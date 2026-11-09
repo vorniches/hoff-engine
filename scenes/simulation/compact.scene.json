@@ -1,0 +1,1484 @@
+{
+  "schemaVersion": 2,
+  "id": "compact",
+  "name": "compact",
+  "seed": 4721,
+  "objects": [
+    {
+      "id": "compact",
+      "type": "assembly.group",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3496820786
+    },
+    {
+      "id": "compact:north",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -38
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "depth": 12,
+        "floors": 5,
+        "width": 40
+      },
+      "seed": 2324531451
+    },
+    {
+      "id": "compact:west",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -38,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "depth": 12,
+        "floors": 5,
+        "width": 40
+      },
+      "seed": 766354639
+    },
+    {
+      "id": "compact:east",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          38,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "depth": 12,
+        "floors": 5,
+        "width": 40
+      },
+      "seed": 3631196933
+    },
+    {
+      "id": "compact:path-north.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -13.7,
+          0,
+          -15.2
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 30.4,
+        "depth": 2
+      },
+      "seed": 1151654518
+    },
+    {
+      "id": "compact:path-north.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          6.3,
+          0,
+          -15.2
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 30.4,
+        "depth": 2
+      },
+      "seed": 1118099280
+    },
+    {
+      "id": "compact:path-west.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -15.200000000000001,
+          0,
+          13.700000000000001
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 30.400000000000002,
+        "depth": 2
+      },
+      "seed": 4285745386
+    },
+    {
+      "id": "compact:path-west.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -15.2,
+          0,
+          -6.299999999999998
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 30.4,
+        "depth": 2
+      },
+      "seed": 4252190148
+    },
+    {
+      "id": "compact:path-east.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          15.2,
+          0,
+          -13.699999999999998
+        ],
+        "rotation": [
+          0,
+          -3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 30.4,
+        "depth": 2
+      },
+      "seed": 650704820
+    },
+    {
+      "id": "compact:path-east.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          15.200000000000001,
+          0,
+          6.300000000000002
+        ],
+        "rotation": [
+          0,
+          -3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 30.400000000000002,
+        "depth": 2
+      },
+      "seed": 684260058
+    },
+    {
+      "id": "compact:spine-x-north.entrance-0-center",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -6.85,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 13.7,
+        "depth": 2
+      },
+      "seed": 1516430237
+    },
+    {
+      "id": "compact:spine-x-center-north.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          3.15,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 6.3,
+        "depth": 2
+      },
+      "seed": 1771116381
+    },
+    {
+      "id": "compact:spine-z-east.entrance-0-west.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -10
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.3999999999999995,
+        "depth": 2
+      },
+      "seed": 3772788256
+    },
+    {
+      "id": "compact:spine-z-west.entrance-2-center",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -3.15
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 6.3,
+        "depth": 2
+      },
+      "seed": 3305173215
+    },
+    {
+      "id": "compact:spine-z-center-east.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          3.15
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 6.3,
+        "depth": 2
+      },
+      "seed": 2609219463
+    },
+    {
+      "id": "compact:spine-z-east.entrance-2-west.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          10
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.3999999999999995,
+        "depth": 2
+      },
+      "seed": 2091270992
+    },
+    {
+      "id": "compact:connections",
+      "type": "network.connections",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "tolerance": 0.01,
+        "nodes": [
+          {
+            "id": "compact:path-north.entrance-0.start",
+            "anchor": {
+              "objectId": "compact:path-north.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:path-north.entrance-0.end",
+            "anchor": {
+              "objectId": "compact:path-north.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "north.entrance-0",
+            "anchor": {
+              "objectId": "compact:north",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "compact:path-north.entrance-2.start",
+            "anchor": {
+              "objectId": "compact:path-north.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:path-north.entrance-2.end",
+            "anchor": {
+              "objectId": "compact:path-north.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "north.entrance-2",
+            "anchor": {
+              "objectId": "compact:north",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "compact:path-west.entrance-0.start",
+            "anchor": {
+              "objectId": "compact:path-west.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:path-west.entrance-0.end",
+            "anchor": {
+              "objectId": "compact:path-west.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "west.entrance-0",
+            "anchor": {
+              "objectId": "compact:west",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "compact:path-west.entrance-2.start",
+            "anchor": {
+              "objectId": "compact:path-west.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:path-west.entrance-2.end",
+            "anchor": {
+              "objectId": "compact:path-west.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "west.entrance-2",
+            "anchor": {
+              "objectId": "compact:west",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "compact:path-east.entrance-0.start",
+            "anchor": {
+              "objectId": "compact:path-east.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:path-east.entrance-0.end",
+            "anchor": {
+              "objectId": "compact:path-east.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "east.entrance-0",
+            "anchor": {
+              "objectId": "compact:east",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "compact:path-east.entrance-2.start",
+            "anchor": {
+              "objectId": "compact:path-east.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:path-east.entrance-2.end",
+            "anchor": {
+              "objectId": "compact:path-east.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "east.entrance-2",
+            "anchor": {
+              "objectId": "compact:east",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "compact:spine-x-north.entrance-0-center.start",
+            "anchor": {
+              "objectId": "compact:spine-x-north.entrance-0-center",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:spine-x-north.entrance-0-center.end",
+            "anchor": {
+              "objectId": "compact:spine-x-north.entrance-0-center",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "compact:spine-x-center-north.entrance-2.start",
+            "anchor": {
+              "objectId": "compact:spine-x-center-north.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:spine-x-center-north.entrance-2.end",
+            "anchor": {
+              "objectId": "compact:spine-x-center-north.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "compact:spine-z-east.entrance-0-west.entrance-2.start",
+            "anchor": {
+              "objectId": "compact:spine-z-east.entrance-0-west.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:spine-z-east.entrance-0-west.entrance-2.end",
+            "anchor": {
+              "objectId": "compact:spine-z-east.entrance-0-west.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "compact:spine-z-west.entrance-2-center.start",
+            "anchor": {
+              "objectId": "compact:spine-z-west.entrance-2-center",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:spine-z-west.entrance-2-center.end",
+            "anchor": {
+              "objectId": "compact:spine-z-west.entrance-2-center",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "compact:spine-z-center-east.entrance-2.start",
+            "anchor": {
+              "objectId": "compact:spine-z-center-east.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:spine-z-center-east.entrance-2.end",
+            "anchor": {
+              "objectId": "compact:spine-z-center-east.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "compact:spine-z-east.entrance-2-west.entrance-0.start",
+            "anchor": {
+              "objectId": "compact:spine-z-east.entrance-2-west.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:spine-z-east.entrance-2-west.entrance-0.end",
+            "anchor": {
+              "objectId": "compact:spine-z-east.entrance-2-west.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "compact:path-north.entrance-0.center",
+            "anchor": {
+              "objectId": "compact:path-north.entrance-0",
+              "anchorId": "center"
+            }
+          },
+          {
+            "id": "compact:holding-0.start",
+            "anchor": {
+              "objectId": "compact:holding-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:holding-0.center",
+            "anchor": {
+              "objectId": "compact:holding-0",
+              "anchorId": "center"
+            }
+          },
+          {
+            "id": "compact:path-north.entrance-2.center",
+            "anchor": {
+              "objectId": "compact:path-north.entrance-2",
+              "anchorId": "center"
+            }
+          },
+          {
+            "id": "compact:holding-1.start",
+            "anchor": {
+              "objectId": "compact:holding-1",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:holding-1.center",
+            "anchor": {
+              "objectId": "compact:holding-1",
+              "anchorId": "center"
+            }
+          },
+          {
+            "id": "compact:path-west.entrance-0.center",
+            "anchor": {
+              "objectId": "compact:path-west.entrance-0",
+              "anchorId": "center"
+            }
+          },
+          {
+            "id": "compact:holding-2.start",
+            "anchor": {
+              "objectId": "compact:holding-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "compact:holding-2.center",
+            "anchor": {
+              "objectId": "compact:holding-2",
+              "anchorId": "center"
+            }
+          }
+        ],
+        "links": [
+          {
+            "id": "approach-north.entrance-0",
+            "from": "north.entrance-0",
+            "to": "compact:path-north.entrance-0.start",
+            "kind": "approach"
+          },
+          {
+            "id": "approach-north.entrance-2",
+            "from": "north.entrance-2",
+            "to": "compact:path-north.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "approach-west.entrance-0",
+            "from": "west.entrance-0",
+            "to": "compact:path-west.entrance-0.start",
+            "kind": "approach"
+          },
+          {
+            "id": "compact:path-west.entrance-2.surface",
+            "from": "compact:path-west.entrance-2.start",
+            "to": "compact:path-west.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "compact:path-west.entrance-2"
+          },
+          {
+            "id": "approach-west.entrance-2",
+            "from": "west.entrance-2",
+            "to": "compact:path-west.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "compact:path-east.entrance-0.surface",
+            "from": "compact:path-east.entrance-0.start",
+            "to": "compact:path-east.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "compact:path-east.entrance-0"
+          },
+          {
+            "id": "approach-east.entrance-0",
+            "from": "east.entrance-0",
+            "to": "compact:path-east.entrance-0.start",
+            "kind": "approach"
+          },
+          {
+            "id": "compact:path-east.entrance-2.surface",
+            "from": "compact:path-east.entrance-2.start",
+            "to": "compact:path-east.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "compact:path-east.entrance-2"
+          },
+          {
+            "id": "approach-east.entrance-2",
+            "from": "east.entrance-2",
+            "to": "compact:path-east.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "compact:spine-x-north.entrance-0-center.surface",
+            "from": "compact:spine-x-north.entrance-0-center.start",
+            "to": "compact:spine-x-north.entrance-0-center.end",
+            "kind": "surface",
+            "surfaceId": "compact:spine-x-north.entrance-0-center"
+          },
+          {
+            "id": "compact:spine-x-center-north.entrance-2.surface",
+            "from": "compact:spine-x-center-north.entrance-2.start",
+            "to": "compact:spine-x-center-north.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "compact:spine-x-center-north.entrance-2"
+          },
+          {
+            "id": "compact:spine-z-east.entrance-0-west.entrance-2.surface",
+            "from": "compact:spine-z-east.entrance-0-west.entrance-2.start",
+            "to": "compact:spine-z-east.entrance-0-west.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "compact:spine-z-east.entrance-0-west.entrance-2"
+          },
+          {
+            "id": "compact:spine-z-west.entrance-2-center.surface",
+            "from": "compact:spine-z-west.entrance-2-center.start",
+            "to": "compact:spine-z-west.entrance-2-center.end",
+            "kind": "surface",
+            "surfaceId": "compact:spine-z-west.entrance-2-center"
+          },
+          {
+            "id": "compact:spine-z-center-east.entrance-2.surface",
+            "from": "compact:spine-z-center-east.entrance-2.start",
+            "to": "compact:spine-z-center-east.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "compact:spine-z-center-east.entrance-2"
+          },
+          {
+            "id": "compact:spine-z-east.entrance-2-west.entrance-0.surface",
+            "from": "compact:spine-z-east.entrance-2-west.entrance-0.start",
+            "to": "compact:spine-z-east.entrance-2-west.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "compact:spine-z-east.entrance-2-west.entrance-0"
+          },
+          {
+            "id": "junction-0",
+            "from": "compact:path-north.entrance-0.end",
+            "to": "compact:spine-x-north.entrance-0-center.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-1",
+            "from": "compact:path-north.entrance-2.end",
+            "to": "compact:spine-x-center-north.entrance-2.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-2",
+            "from": "compact:path-west.entrance-0.end",
+            "to": "compact:spine-z-east.entrance-2-west.entrance-0.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-3",
+            "from": "compact:path-west.entrance-2.end",
+            "to": "compact:spine-z-east.entrance-0-west.entrance-2.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-4",
+            "from": "compact:path-west.entrance-2.end",
+            "to": "compact:spine-z-west.entrance-2-center.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-5",
+            "from": "compact:path-east.entrance-0.end",
+            "to": "compact:spine-z-east.entrance-0-west.entrance-2.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-6",
+            "from": "compact:path-east.entrance-2.end",
+            "to": "compact:spine-z-center-east.entrance-2.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-7",
+            "from": "compact:path-east.entrance-2.end",
+            "to": "compact:spine-z-east.entrance-2-west.entrance-0.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-8",
+            "from": "compact:spine-x-north.entrance-0-center.end",
+            "to": "compact:spine-x-center-north.entrance-2.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-9",
+            "from": "compact:spine-x-north.entrance-0-center.end",
+            "to": "compact:spine-z-west.entrance-2-center.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-10",
+            "from": "compact:spine-x-north.entrance-0-center.end",
+            "to": "compact:spine-z-center-east.entrance-2.start",
+            "kind": "junction"
+          },
+          {
+            "id": "compact:path-north.entrance-0.surface-a",
+            "from": "compact:path-north.entrance-0.start",
+            "to": "compact:path-north.entrance-0.center",
+            "kind": "surface",
+            "surfaceId": "compact:path-north.entrance-0"
+          },
+          {
+            "id": "compact:path-north.entrance-0.surface-b",
+            "from": "compact:path-north.entrance-0.center",
+            "to": "compact:path-north.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "compact:path-north.entrance-0"
+          },
+          {
+            "id": "compact:holding-0.join",
+            "from": "compact:path-north.entrance-0.center",
+            "to": "compact:holding-0.start",
+            "kind": "junction"
+          },
+          {
+            "id": "compact:holding-0.surface",
+            "from": "compact:holding-0.start",
+            "to": "compact:holding-0.center",
+            "kind": "surface",
+            "surfaceId": "compact:holding-0"
+          },
+          {
+            "id": "compact:path-north.entrance-2.surface-a",
+            "from": "compact:path-north.entrance-2.start",
+            "to": "compact:path-north.entrance-2.center",
+            "kind": "surface",
+            "surfaceId": "compact:path-north.entrance-2"
+          },
+          {
+            "id": "compact:path-north.entrance-2.surface-b",
+            "from": "compact:path-north.entrance-2.center",
+            "to": "compact:path-north.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "compact:path-north.entrance-2"
+          },
+          {
+            "id": "compact:holding-1.join",
+            "from": "compact:path-north.entrance-2.center",
+            "to": "compact:holding-1.start",
+            "kind": "junction"
+          },
+          {
+            "id": "compact:holding-1.surface",
+            "from": "compact:holding-1.start",
+            "to": "compact:holding-1.center",
+            "kind": "surface",
+            "surfaceId": "compact:holding-1"
+          },
+          {
+            "id": "compact:path-west.entrance-0.surface-a",
+            "from": "compact:path-west.entrance-0.start",
+            "to": "compact:path-west.entrance-0.center",
+            "kind": "surface",
+            "surfaceId": "compact:path-west.entrance-0"
+          },
+          {
+            "id": "compact:path-west.entrance-0.surface-b",
+            "from": "compact:path-west.entrance-0.center",
+            "to": "compact:path-west.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "compact:path-west.entrance-0"
+          },
+          {
+            "id": "compact:holding-2.join",
+            "from": "compact:path-west.entrance-0.center",
+            "to": "compact:holding-2.start",
+            "kind": "junction"
+          },
+          {
+            "id": "compact:holding-2.surface",
+            "from": "compact:holding-2.start",
+            "to": "compact:holding-2.center",
+            "kind": "surface",
+            "surfaceId": "compact:holding-2"
+          }
+        ]
+      },
+      "seed": 3384984473
+    },
+    {
+      "id": "compact:terrain",
+      "type": "terrain.snow",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 1979490297
+    },
+    {
+      "id": "compact:weather",
+      "type": "weather.snowfall",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "exclusions": []
+      },
+      "seed": 3552982324
+    },
+    {
+      "id": "compact:turn-pad-1",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -13.700000000000003,
+          0,
+          -30.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -13.699999999999996,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-3",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          6.299999999999996,
+          0,
+          -30.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-4",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          6.300000000000003,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-5",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -30.400000000000002,
+          0,
+          13.700000000000001
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-6",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          13.700000000000001
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-7",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -30.4,
+          0,
+          -6.299999999999998
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-8",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -6.299999999999998
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-9",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          30.4,
+          0,
+          -13.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-10",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -13.699999999999996
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-11",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          30.400000000000002,
+          0,
+          6.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-12",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          6.300000000000003
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-13",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-14",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -8.215650382226158e-16,
+          0,
+          -13.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-15",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -6.994405055138486e-16,
+          0,
+          -6.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-16",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -6.994405055138486e-16,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:turn-pad-17",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -8.215650382226158e-16,
+          0,
+          6.300000000000001
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:holding-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -17.7,
+          0,
+          -15.2
+        ],
+        "rotation": [
+          0,
+          -3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 8,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:holding-1",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          2.3,
+          0,
+          -15.2
+        ],
+        "rotation": [
+          0,
+          -3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 8,
+        "depth": 2
+      }
+    },
+    {
+      "id": "compact:holding-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "compact",
+      "transform": {
+        "position": [
+          -15.200000000000001,
+          0,
+          17.700000000000003
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 8,
+        "depth": 2
+      }
+    }
+  ],
+  "views": [
+    {
+      "id": "compact:overview",
+      "relativeTo": "compact",
+      "position": [
+        64,
+        45,
+        64
+      ],
+      "target": [
+        0,
+        4,
+        0
+      ],
+      "fov": 53,
+      "near": 0.07,
+      "far": 500
+    },
+    {
+      "id": "compact:ground",
+      "relativeTo": "compact",
+      "position": [
+        0,
+        1.8,
+        19.2
+      ],
+      "target": [
+        0,
+        5,
+        -32
+      ],
+      "fov": 53,
+      "near": 0.07,
+      "far": 500
+    }
+  ],
+  "initialViewId": "compact:overview",
+  "visual": {
+    "profileId": "winter-courtyard",
+    "profileVersion": 1,
+    "overrides": {}
+  }
+}

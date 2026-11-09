@@ -1,0 +1,196 @@
+{
+  "gap": false,
+  "available": {
+    "first": 1,
+    "last": 17
+  },
+  "events": [
+    {
+      "id": "event:1",
+      "runId": "phase-4-compact",
+      "sequence": 1,
+      "tick": 10,
+      "type": "dispatch",
+      "actorId": "actor:courier-0",
+      "jobId": "job:1",
+      "from": "station-0",
+      "to": "station-2"
+    },
+    {
+      "id": "event:2",
+      "runId": "phase-4-compact",
+      "sequence": 2,
+      "tick": 10,
+      "type": "dispatch",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "from": "station-1",
+      "to": "station-2"
+    },
+    {
+      "id": "event:3",
+      "runId": "phase-4-compact",
+      "sequence": 3,
+      "tick": 10,
+      "type": "pickup-start",
+      "actorId": "actor:courier-0",
+      "jobId": "job:1",
+      "stationId": "station-0"
+    },
+    {
+      "id": "event:4",
+      "runId": "phase-4-compact",
+      "sequence": 4,
+      "tick": 10,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    },
+    {
+      "id": "event:5",
+      "runId": "phase-4-compact",
+      "sequence": 5,
+      "tick": 20,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    },
+    {
+      "id": "event:6",
+      "runId": "phase-4-compact",
+      "sequence": 6,
+      "tick": 22,
+      "type": "pickup-complete",
+      "actorId": "actor:courier-0",
+      "jobId": "job:1"
+    },
+    {
+      "id": "event:7",
+      "runId": "phase-4-compact",
+      "sequence": 7,
+      "tick": 22,
+      "type": "departure",
+      "actorId": "actor:courier-0",
+      "jobId": "job:1",
+      "stationId": "station-0"
+    },
+    {
+      "id": "event:8",
+      "runId": "phase-4-compact",
+      "sequence": 8,
+      "tick": 30,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    },
+    {
+      "id": "event:9",
+      "runId": "phase-4-compact",
+      "sequence": 9,
+      "tick": 40,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    },
+    {
+      "id": "event:10",
+      "runId": "phase-4-compact",
+      "sequence": 10,
+      "tick": 50,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    },
+    {
+      "id": "event:11",
+      "runId": "phase-4-compact",
+      "sequence": 11,
+      "tick": 60,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    },
+    {
+      "id": "event:12",
+      "runId": "phase-4-compact",
+      "sequence": 12,
+      "tick": 70,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    },
+    {
+      "id": "event:13",
+      "runId": "phase-4-compact",
+      "sequence": 13,
+      "tick": 80,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    },
+    {
+      "id": "event:14",
+      "runId": "phase-4-compact",
+      "sequence": 14,
+      "tick": 90,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    },
+    {
+      "id": "event:15",
+      "runId": "phase-4-compact",
+      "sequence": 15,
+      "tick": 100,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    },
+    {
+      "id": "event:16",
+      "runId": "phase-4-compact",
+      "sequence": 16,
+      "tick": 110,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    },
+    {
+      "id": "event:17",
+      "runId": "phase-4-compact",
+      "sequence": 17,
+      "tick": 120,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    }
+  ],
+  "cursor": {
+    "instanceToken": "25c9707c-8c32-4707-9da2-81d2de99ce1a",
+    "after": 17
+  }
+}

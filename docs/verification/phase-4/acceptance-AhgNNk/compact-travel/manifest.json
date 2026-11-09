@@ -1,0 +1,20 @@
+{
+  "evidence": "model-only",
+  "engineVersion": "simulation-1",
+  "sceneDigest": "67b78546badbdecb044da6dd0178e5d40b9c3d32c520eaaeb5a7b5092c6956f3",
+  "scenarioDigest": "229b750e047314bbc757fcf594a3865e63f6f81161e6e0cbbe10c8486ccc7a4e",
+  "stateDigest": "c16048d8b524cba09b20ca8493f2727cdd0e4d04b6c052c1c814b11ccee7dd07",
+  "runId": "phase-4-compact",
+  "tick": 70,
+  "controller": {
+    "node": "v25.2.1",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "files": [
+    "checkpoint.json",
+    "events.json",
+    "report.json",
+    "manifest.json"
+  ]
+}

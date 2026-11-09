@@ -1,0 +1,26 @@
+{
+  "views": [
+    {
+      "id": "courier",
+      "position": [
+        -15.7,
+        2.4,
+        -10.480000000000004
+      ],
+      "target": [
+        -18.7,
+        1,
+        -14.480000000000004
+      ],
+      "fov": 53
+    },
+    "linear:overview",
+    "linear:ground"
+  ],
+  "weatherTime": 0,
+  "viewport": {
+    "width": 640,
+    "height": 400
+  },
+  "timeoutMs": 60000
+}

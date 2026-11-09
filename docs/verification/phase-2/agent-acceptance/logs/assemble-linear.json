@@ -1,0 +1,18 @@
+{
+  "actor": "fresh-context coding agent /root/phase2_acceptance",
+  "command": [
+    "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+    "scripts/scene.js",
+    "assemble",
+    "--request",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/requests/linear.json",
+    "--output",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/scenes/linear.json"
+  ],
+  "startedAt": "2026-11-08T11:56:06.403Z",
+  "elapsedMs": 791,
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"operation\":\"assemble\",\"success\":true,\"result\":{\"evidence\":\"model-only\",\"output\":\"/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/scenes/linear.json\",\"changes\":{\"created\":[\"accept-lane\",\"accept-lane:north\",\"accept-lane:south\",\"accept-lane:path-north.entrance-0\",\"accept-lane:path-north.entrance-2\",\"accept-lane:path-south.entrance-0\",\"accept-lane:path-south.entrance-2\",\"accept-lane:spine-x-north.entrance-0-south.entrance-2\",\"accept-lane:spine-x-south.entrance-2-center\",\"accept-lane:spine-x-center-north.entrance-2\",\"accept-lane:spine-x-north.entrance-2-south.entrance-0\",\"accept-lane:connections\",\"accept-lane:bench-0\",\"accept-lane:bench-1\",\"accept-lane:lamp-0\",\"accept-lane:tree-0\",\"accept-lane:tree-1\",\"accept-lane:terrain\",\"accept-lane:weather\"],\"changed\":[],\"removed\":[],\"referenceAffected\":[],\"affected\":[\"accept-lane\",\"accept-lane:north\",\"accept-lane:south\",\"accept-lane:path-north.entrance-0\",\"accept-lane:path-north.entrance-2\",\"accept-lane:path-south.entrance-0\",\"accept-lane:path-south.entrance-2\",\"accept-lane:spine-x-north.entrance-0-south.entrance-2\",\"accept-lane:spine-x-south.entrance-2-center\",\"accept-lane:spine-x-center-north.entrance-2\",\"accept-lane:spine-x-north.entrance-2-south.entrance-0\",\"accept-lane:connections\",\"accept-lane:bench-0\",\"accept-lane:bench-1\",\"accept-lane:lamp-0\",\"accept-lane:tree-0\",\"accept-lane:tree-1\",\"accept-lane:terrain\",\"accept-lane:weather\"]},\"revision\":1},\"diagnostics\":[]}\n",
+  "stderr": ""
+}

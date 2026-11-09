@@ -1,0 +1,10 @@
+{
+  "src/engine/simulation/checkpoint.js": "cf018297d2ae1a61999d409ccf6aa40cfd5e5312f42fb82ca55fd782f9111f62",
+  "src/engine/simulation/runtime.js": "5ff9316731a40e2ee372ea29038973d263fadaeab1ce79d18404fb5a0fdec8a8",
+  "src/engine/simulation/core.js": "bca9a1a396553b05b5c06d54beedacda1acbf29dff9152d380c2073597e7619c",
+  "src/engine/simulation/activities.js": "8dca8888a867de4e1a8786fb3c9e361cb180a3a27f3bee8757e6523b39fc5227",
+  "src/engine/visual/materials.js": "34e1648f1acab5e6db73aa43b5d6ce2a570ccbf40d39a102fc350a2e50087749",
+  "src/engine/render/adapter.js": "563d24c1fed75bd3bb18e4335b5c2cdd7bca79cc8bf531b29866b741d9c24ff5",
+  "scenes/simulation/compact.scene.json": "9a0bbc2e0698ae926599e5b9c9567e36245d263054c890891c7f6256ee7e1c0b",
+  "scenes/simulation/compact.scenario.json": "4c75feb79505d33ef0f0e2cdf71f181fab492af320b1696a8c9e8ed375bd408a"
+}

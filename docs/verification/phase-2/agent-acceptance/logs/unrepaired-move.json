@@ -1,0 +1,20 @@
+{
+  "actor": "fresh-context coding agent /root/phase2_acceptance",
+  "command": [
+    "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+    "scripts/scene.js",
+    "edit",
+    "--input",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/scenes/compact.json",
+    "--request",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/requests/unrepaired-move.json",
+    "--output",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/scenes/unrepaired-move.json"
+  ],
+  "startedAt": "2026-11-08T11:56:57.581Z",
+  "elapsedMs": 9202,
+  "exitCode": 1,
+  "signal": null,
+  "stdout": "{\"operation\":\"edit\",\"success\":false,\"result\":null,\"diagnostics\":[{\"code\":\"CONNECTION_GAP\",\"path\":\"/params/links\",\"objectId\":\"accept-court:connections\",\"message\":\"Link approach-north.entrance-0 gap 2 exceeds tolerance 0.01\"}]}\n",
+  "stderr": ""
+}

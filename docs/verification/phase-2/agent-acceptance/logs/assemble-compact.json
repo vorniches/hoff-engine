@@ -1,0 +1,18 @@
+{
+  "actor": "fresh-context coding agent /root/phase2_acceptance",
+  "command": [
+    "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+    "scripts/scene.js",
+    "assemble",
+    "--request",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/requests/compact.json",
+    "--output",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/scenes/compact.json"
+  ],
+  "startedAt": "2026-11-08T11:56:04.912Z",
+  "elapsedMs": 800,
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"operation\":\"assemble\",\"success\":true,\"result\":{\"evidence\":\"model-only\",\"output\":\"/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/scenes/compact.json\",\"changes\":{\"created\":[\"accept-court\",\"accept-court:north\",\"accept-court:west\",\"accept-court:east\",\"accept-court:path-north.entrance-0\",\"accept-court:path-north.entrance-2\",\"accept-court:path-west.entrance-0\",\"accept-court:path-west.entrance-2\",\"accept-court:path-east.entrance-0\",\"accept-court:path-east.entrance-2\",\"accept-court:spine-x-north.entrance-0-center\",\"accept-court:spine-x-center-north.entrance-2\",\"accept-court:spine-z-west.entrance-2-east.entrance-0\",\"accept-court:spine-z-east.entrance-0-center\",\"accept-court:spine-z-center-west.entrance-0\",\"accept-court:spine-z-west.entrance-0-east.entrance-2\",\"accept-court:connections\",\"accept-court:bench-0\",\"accept-court:lamp-0\",\"accept-court:lamp-1\",\"accept-court:tree-0\",\"accept-court:terrain\",\"accept-court:weather\"],\"changed\":[],\"removed\":[],\"referenceAffected\":[],\"affected\":[\"accept-court\",\"accept-court:north\",\"accept-court:west\",\"accept-court:east\",\"accept-court:path-north.entrance-0\",\"accept-court:path-north.entrance-2\",\"accept-court:path-west.entrance-0\",\"accept-court:path-west.entrance-2\",\"accept-court:path-east.entrance-0\",\"accept-court:path-east.entrance-2\",\"accept-court:spine-x-north.entrance-0-center\",\"accept-court:spine-x-center-north.entrance-2\",\"accept-court:spine-z-west.entrance-2-east.entrance-0\",\"accept-court:spine-z-east.entrance-0-center\",\"accept-court:spine-z-center-west.entrance-0\",\"accept-court:spine-z-west.entrance-0-east.entrance-2\",\"accept-court:connections\",\"accept-court:bench-0\",\"accept-court:lamp-0\",\"accept-court:lamp-1\",\"accept-court:tree-0\",\"accept-court:terrain\",\"accept-court:weather\"]},\"revision\":1},\"diagnostics\":[]}\n",
+  "stderr": ""
+}

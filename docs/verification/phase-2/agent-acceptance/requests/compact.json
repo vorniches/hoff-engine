@@ -1,0 +1,22 @@
+{
+  "templateId": "compact-courtyard",
+  "templateVersion": 1,
+  "namespace": "accept-court",
+  "seed": 19483,
+  "config": {
+    "buildingWidth": 32,
+    "buildingDepth": 10,
+    "floors": 4,
+    "courtWidth": 60,
+    "courtDepth": 64,
+    "clearance": 4,
+    "pathWidth": 2.5,
+    "benches": 1,
+    "lamps": 2,
+    "trees": 1
+  },
+  "environment": {
+    "profile": "winter-dusk-v1",
+    "overrides": {}
+  }
+}

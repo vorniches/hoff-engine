@@ -1,0 +1,5 @@
+{
+  "networkId": "accept-court:connections",
+  "from": "north.entrance-0",
+  "to": "accept-court:spine-x-north.entrance-0-center.end"
+}

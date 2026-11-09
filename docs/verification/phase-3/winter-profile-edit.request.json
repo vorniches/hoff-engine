@@ -1,0 +1,10 @@
+[
+  {
+    "op": "replaceVisual",
+    "visual": {
+      "profileId": "winter-courtyard",
+      "profileVersion": 1,
+      "overrides": {}
+    }
+  }
+]

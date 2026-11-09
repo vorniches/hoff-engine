@@ -1,0 +1,15 @@
+{
+  "independentFindingsResolved": [
+    "IR-01",
+    "IR-02",
+    "IR-03"
+  ],
+  "nodePassed": 95,
+  "cliPassed": 16,
+  "selectedBrowserPassed": 16,
+  "legacyCaptureBrowserPassed": 1,
+  "legacyViewsCompared": 6,
+  "legacyViewsWithinTolerance": true,
+  "build": "passed with existing Vite advisories",
+  "completePhaseAcceptance": "outside this correction scope"
+}

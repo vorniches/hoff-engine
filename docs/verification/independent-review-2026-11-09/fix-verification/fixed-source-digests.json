@@ -1,0 +1,6 @@
+{
+  "src/engine/simulation/checkpoint.js": "878409671dfbe0b4e4bc85873d1c8fa96500010b66dd0dc141c9f077594816bf",
+  "src/engine/visual/materials.js": "cb99866d8c3a30f43edf02080e5f1b3ffbbe4f9d5b03d8649fbda1bcdbb593da",
+  "tests/integration/review-fixes.test.js": "0ccd9aef849cd011e01462a599dad140739d63820eeba665aaa249b73fd1e745",
+  "tests/browser/review-fixes.spec.js": "d385c3310f009561eccc4607eef6b22cf94f84f74a28bf7eb06125c926baaf4d"
+}

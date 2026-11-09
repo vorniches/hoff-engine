@@ -1,0 +1,33 @@
+{
+  "largeShelterValidation": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "INVALID_PARAMS",
+        "path": "/objects/0/params/width",
+        "objectId": "review-shelter",
+        "message": "must be <= 200"
+      }
+    ]
+  },
+  "largeShelterGeneration": {
+    "exitCode": 1,
+    "signal": null,
+    "out": "",
+    "error": "file:///Users/vornices/videos/src/definitions/limits.js:10\n    throw new RangeError('Construction loop exceeds the supported linear part budget');\n          ^\n\nRangeError: Construction loop exceeds the supported linear part budget\n    at constructionCount (file:///Users/vornices/videos/src/definitions/limits.js:10:11)\n    at shelter (file:///Users/vornices/videos/src/definitions/generators.js:128:20)\n    at shelterGenerator (file:///Users/vornices/videos/src/definitions/generators.js:142:1)\n    at file:///Users/vornices/videos/[eval1]:1:91\n    at ModuleJob.run (node:internal/modules/esm/module_job:413:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:262:26)\n    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:259:20)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v25.2.1\n"
+  },
+  "overflowExposureValidation": false,
+  "syncTimeout": {
+    "accepted": false,
+    "errors": [
+      {
+        "code": "BUILD_FAILED",
+        "path": "/render",
+        "message": "Publication exceeded configured timeout"
+      }
+    ],
+    "revision": 0,
+    "disposed": 1
+  },
+  "tinyLampValidation": true
+}

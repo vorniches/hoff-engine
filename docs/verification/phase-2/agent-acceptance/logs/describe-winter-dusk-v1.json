@@ -1,0 +1,18 @@
+{
+  "actor": "fresh-context coding agent /root/phase2_acceptance",
+  "command": [
+    "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+    "scripts/scene.js",
+    "describe",
+    "--environment",
+    "winter-dusk-v1",
+    "--version",
+    "1"
+  ],
+  "startedAt": "2026-11-08T11:56:04.213Z",
+  "elapsedMs": 698,
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"operation\":\"describe\",\"success\":true,\"result\":{\"id\":\"winter-dusk-v1\",\"version\":1,\"parameterSchema\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"background\":{\"type\":\"string\",\"pattern\":\"^#[0-9a-fA-F]{6}$\"},\"fogColor\":{\"type\":\"string\",\"pattern\":\"^#[0-9a-fA-F]{6}$\"},\"fogDensity\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1},\"exposure\":{\"type\":\"number\",\"minimum\":0,\"maximum\":65536},\"hemisphereSky\":{\"type\":\"string\",\"pattern\":\"^#[0-9a-fA-F]{6}$\"},\"hemisphereGround\":{\"type\":\"string\",\"pattern\":\"^#[0-9a-fA-F]{6}$\"},\"hemisphereIntensity\":{\"type\":\"number\",\"minimum\":0,\"maximum\":65536},\"ambientColor\":{\"type\":\"string\",\"pattern\":\"^#[0-9a-fA-F]{6}$\"},\"ambientIntensity\":{\"type\":\"number\",\"minimum\":0,\"maximum\":65536},\"directionalColor\":{\"type\":\"string\",\"pattern\":\"^#[0-9a-fA-F]{6}$\"},\"directionalIntensity\":{\"type\":\"number\",\"minimum\":0,\"maximum\":65536}},\"required\":[]},\"defaults\":{\"background\":\"#4e606d\",\"fogColor\":\"#52636f\",\"fogDensity\":0.0088,\"exposure\":0.91,\"hemisphereSky\":\"#b4c7d7\",\"hemisphereGround\":\"#465965\",\"hemisphereIntensity\":1.15,\"ambientColor\":\"#6f8595\",\"ambientIntensity\":0.12,\"directionalColor\":\"#b3c6d6\",\"directionalIntensity\":0.28},\"units\":{\"fogDensity\":\"inverse meter\",\"exposure\":\"linear gain\",\"hemisphereIntensity\":\"linear gain\",\"ambientIntensity\":\"linear gain\",\"directionalIntensity\":\"linear gain\"},\"description\":\"Original winter dusk lighting, sky and fog. Bounds preserve finite shader arithmetic.\"},\"diagnostics\":[]}\n",
+  "stderr": ""
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#35434c" />
+  <title>Winter Courtyard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='28'%3E❄%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <main id="scene" aria-label="An explorable three-dimensional snowy residential courtyard"></main>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="controls">
+    <div class="views" role="group" aria-label="Camera presets">
+      <button type="button" data-view="overview" aria-pressed="true">Overview</button>
+      <button type="button" data-view="ground" aria-pressed="false">Courtyard</button>
+      <button type="button" data-view="window" aria-pressed="false">Window view</button>
+    </div>
+    <div class="actions"><button id="pause" type="button" aria-label="Pause snowfall">Pause snow</button><button id="fullscreen" type="button">Fullscreen</button></div>
+    <div class="actions" id="simulation-controls" hidden role="group" aria-label="Simulation clock">
+      <button id="simulation-start" type="button">Start simulation</button>
+      <button id="simulation-pause" type="button">Pause simulation</button>
+      <button id="simulation-step" type="button">Step simulation</button>
+      <output id="simulation-status" aria-live="polite"></output>
+    </div>
+    <p class="hint">Drag to orbit · Right-drag to pan · Scroll to zoom<br>WASD to move · Q / E down / up · Shift to move faster</p>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

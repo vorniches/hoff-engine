@@ -1,0 +1,72 @@
+[
+  {
+    "op": "update",
+    "id": "accept-court:north",
+    "changes": {
+      "transform": {
+        "position": [
+          0,
+          0,
+          -39
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "depth": 10,
+        "floors": 6,
+        "width": 32
+      }
+    }
+  },
+  {
+    "op": "update",
+    "id": "accept-court:path-north.entrance-0",
+    "changes": {
+      "transform": {
+        "position": [
+          -9.366666666666667,
+          0,
+          -16.2
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 32.4,
+        "depth": 2.5
+      }
+    }
+  },
+  {
+    "op": "update",
+    "id": "accept-court:path-north.entrance-2",
+    "changes": {
+      "transform": {
+        "position": [
+          11.966666666666665,
+          0,
+          -16.2
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 32.4,
+        "depth": 2.5
+      }
+    }
+  }
+]

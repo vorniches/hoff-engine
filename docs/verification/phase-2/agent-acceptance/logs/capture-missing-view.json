@@ -1,0 +1,21 @@
+{
+  "actor": "fresh-context coding agent /root/phase2_acceptance",
+  "command": [
+    "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+    "scripts/scene.js",
+    "capture",
+    "--input",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/scenes/linear-reloaded.json",
+    "--request",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/requests/capture-missing-view.json",
+    "--output",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/frames-linear",
+    "--replace"
+  ],
+  "startedAt": "2026-11-08T11:59:53.714Z",
+  "elapsedMs": 9449,
+  "exitCode": 1,
+  "signal": null,
+  "stdout": "{\"operation\":\"capture\",\"success\":false,\"result\":null,\"diagnostics\":[{\"code\":\"MISSING_REFERENCE\",\"path\":\"/view\",\"message\":\"Saved view accept-lane:missing-view must exist\"}]}\n",
+  "stderr": ""
+}

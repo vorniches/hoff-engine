@@ -1,0 +1,42 @@
+import {base,write,run} from './run.mjs';
+import {readFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const read=n=>JSON.parse(readFileSync(`${base}/${n}`));
+const scene=read('scenes/compact.json');
+const objects=scene.objects;
+const north=objects.find(x=>x.id==='accept-court:north');
+const branches=objects.filter(x=>x.id.startsWith('accept-court:path-north.'));
+const network=objects.find(x=>x.type==='network.connections');
+const sha=n=>createHash('sha256').update(readFileSync(`${base}/${n}`)).digest('hex');
+const initial=sha('scenes/compact.json');
+const edit=(name,commands,input='compact',output=name)=>{write(`requests/${name}.json`,commands);return run(name,['edit','--input',`${base}/scenes/${input}.json`,'--request',`${base}/requests/${name}.json`,'--output',`${base}/scenes/${output}.json`]);};
+const badParams=edit('invalid-params',[{op:'update',id:north.id,changes:{params:{...north.params,floors:0}}}]);
+const badNetwork=structuredClone(network.params);badNetwork.nodes[0].anchor.anchorId='missing-anchor';
+const badAnchor=edit('missing-anchor',[{op:'update',id:network.id,changes:{params:badNetwork}}]);
+const transform=structuredClone(north.transform);transform.position[2]-=2;
+const move={op:'update',id:north.id,changes:{transform,params:{...north.params,floors:6}}};
+const gap=edit('unrepaired-move',[move]);
+const repaired=[move,...branches.map(p=>{const t=structuredClone(p.transform);t.position[2]-=1;return {op:'update',id:p.id,changes:{transform:t,params:{...p.params,width:p.params.width+2}}};})];
+const corrected=edit('repaired-move',repaired);
+write('failure-preservation.json',{inputSha256Before:initial,inputSha256After:sha('scenes/compact.json'),inputPreserved:initial===sha('scenes/compact.json'),rejectedOutputsAbsent:['invalid-params','missing-anchor','unrepaired-move'].every(n=>!existsSync(`${base}/scenes/${n}.json`)),failures:[badParams,badAnchor,gap],corrected});
+const route={networkId:network.id,from:'north.entrance-0',to:'accept-court:spine-x-north.entrance-0-center.end'};write('requests/route.json',route);
+run('route-before',['route','--input',`${base}/scenes/compact.json`,'--request',`${base}/requests/route.json`]);
+run('route-after',['route','--input',`${base}/scenes/repaired-move.json`,'--request',`${base}/requests/route.json`]);
+const disconnected=structuredClone(network.params);disconnected.links=disconnected.links.filter(x=>x.from!=='north.entrance-0'&&x.to!=='north.entrance-0');
+edit('disconnect',[{op:'update',id:network.id,changes:{params:disconnected}}]);
+run('route-disconnected',['route','--input',`${base}/scenes/disconnect.json`,'--request',`${base}/requests/route.json`]);
+edit('reconnect',[{op:'update',id:network.id,changes:{params:network.params}}],'disconnect');
+run('route-reconnected',['route','--input',`${base}/scenes/reconnect.json`,'--request',`${base}/requests/route.json`]);
+write('requests/empty-edit.json',[]);
+for(const name of ['repaired-move','linear'])run(`fresh-export-${name}`,['edit','--input',`${base}/scenes/${name}.json`,'--request',`${base}/requests/empty-edit.json`,'--output',`${base}/scenes/${name}-reloaded.json`]);
+for(const name of ['repaired-move','linear'])run(`fresh-validate-${name}`,['validate','--input',`${base}/scenes/${name}-reloaded.json`]);
+const comparisons=[];
+for(const id of ['accept-court:east','accept-court:west','accept-court:bench-0','accept-court:lamp-0','accept-court:tree-0']){
+ const before=run(`digest-before-${id.split(':')[1]}`,['inspect','--input',`${base}/scenes/compact.json`,'--id',id]);
+ const after=run(`digest-after-${id.split(':')[1]}`,['inspect','--input',`${base}/scenes/repaired-move-reloaded.json`,'--id',id]);
+ comparisons.push({id,before:before.result?.object?.render?.localDigest,after:after.result?.object?.render?.localDigest,unchanged:before.result?.object?.render?.localDigest===after.result?.object?.render?.localDigest&&before.success&&after.success});
+}
+write('unrelated-digests.json',comparisons);
+const afterScene=read('scenes/repaired-move.json');const changed=new Set(repaired.map(x=>x.id));write('unrelated-authored-state.json',{checkedIds:objects.filter(x=>!changed.has(x.id)).map(x=>x.id),allUnrelatedRecordsEqual:objects.filter(x=>!changed.has(x.id)).every(x=>JSON.stringify(x)===JSON.stringify(afterScene.objects.find(y=>y.id===x.id))),idSetsEqual:JSON.stringify(objects.map(x=>x.id))===JSON.stringify(afterScene.objects.map(x=>x.id))});
+run('inspect-edited-north',['inspect','--input',`${base}/scenes/repaired-move-reloaded.json`,'--id',north.id]);
+for(const [name,namespace]of [['repaired-move','accept-court'],['linear','accept-lane']]){write(`requests/capture-${name}.json`,{views:[`${namespace}:overview`,`${namespace}:ground`,{id:'rear-side',position:[70,24,-62],target:[0,8,-20],fov:53}],weatherTime:17,viewport:{width:640,height:400},timeoutMs:120000});}

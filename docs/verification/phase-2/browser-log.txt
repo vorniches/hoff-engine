@@ -1,0 +1,26 @@
+
+> winter-courtyard@1.0.0 test:browser
+> playwright test
+
+[WebServer] (node:16822) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 13 tests using 1 worker
+
+(node:16823) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/construction.spec.js:4:1 › P2-R20 P2-R21 P2-R25 requested scenes, saved/explicit views and diagnostics use actual publication (1.5s)
+  ✓   2 tests/browser/construction.spec.js:14:1 › P2-R21 P2-R22 console failure after preparation rejects a capture frame (556ms)
+  ✓   3 tests/browser/construction.spec.js:22:1 › P2-R21 P2-R27 broken candidate shader blocks publication in tooling and valid reload recovers (656ms)
+  ✓   4 tests/browser/construction.spec.js:27:1 › P2-R21 invalid review camera/time preserves observer state and rejects GPU overflow (410ms)
+  ✓   5 tests/browser/construction.spec.js:32:1 › P2-R21 explicit review poses are exact through later draws, including low and near-target cameras (466ms)
+  ✓   6 tests/browser/construction.spec.js:37:1 › P2-R06 P2-R27 actual snowfall GPU camera follows a moved, rotated and scaled assembly (748ms)
+  ✓   7 tests/browser/world.spec.js:7:1 › R11 R21 R24 R26 full courtyard acceptance, presentation and single viewer lifecycle (1.9s)
+  ✓   8 tests/browser/world.spec.js:30:55 › F2 R16 R17 R19 unconditional shader failure blocks publication and recovers (1.1s)
+  ✓   9 tests/browser/world.spec.js:30:55 › F2 R16 R17 R19 tone-mapping shader failure blocks publication and recovers (1.1s)
+  ✓  10 tests/browser/world.spec.js:57:1 › F1 F3 R02 R26 R27 unsafe edits reject before generation and supported GPU uniforms stay finite (931ms)
+  ✓  11 tests/browser/world.spec.js:90:1 › R23 real shaders compile after room transforms and final exclusion removal (976ms)
+  ✓  12 tests/browser/world.spec.js:97:1 › R25 fixed-time migration frames and spatial review views (1.5s)
+  ✓  13 tests/browser/world.spec.js:108:1 › R27 invalid initial scene shows actionable error and valid load recovers (434ms)
+
+  13 passed (13.7s)

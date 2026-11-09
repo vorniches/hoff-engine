@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "capacity-deliveries",
+  "scenarioId": "courtyard-deliveries",
+  "scenarioVersion": 1,
+  "sceneDigest": "2fc81228873a6f56763db216d04f46cbe5780192b6188587aaaa9cedc4b52c2a",
+  "seed": 4721,
+  "networkId": "capacity:connections",
+  "actorDefinition": {
+    "id": "courier",
+    "version": 1
+  },
+  "activities": {
+    "wait": 1,
+    "move-along-route": 1,
+    "pickup": 1,
+    "delivery": 1
+  },
+  "actors": [
+    {
+      "id": "actor:courier-0",
+      "stationId": "station-0"
+    },
+    {
+      "id": "actor:courier-1",
+      "stationId": "station-1"
+    },
+    {
+      "id": "actor:courier-2",
+      "stationId": "station-2"
+    },
+    {
+      "id": "actor:courier-3",
+      "stationId": "station-3"
+    }
+  ],
+  "stations": [
+    {
+      "id": "station-0",
+      "nodeId": "capacity:holding-0.center",
+      "entrance": {
+        "objectId": "capacity:north",
+        "anchorId": "entrance-0.approach"
+      }
+    },
+    {
+      "id": "station-1",
+      "nodeId": "capacity:holding-1.center",
+      "entrance": {
+        "objectId": "capacity:north",
+        "anchorId": "entrance-2.approach"
+      }
+    },
+    {
+      "id": "station-2",
+      "nodeId": "capacity:holding-2.center",
+      "entrance": {
+        "objectId": "capacity:north",
+        "anchorId": "entrance-4.approach"
+      }
+    },
+    {
+      "id": "station-3",
+      "nodeId": "capacity:holding-3.center",
+      "entrance": {
+        "objectId": "capacity:north",
+        "anchorId": "entrance-6.approach"
+      }
+    },
+    {
+      "id": "station-4",
+      "nodeId": "capacity:holding-4.center",
+      "entrance": {
+        "objectId": "capacity:west",
+        "anchorId": "entrance-0.approach"
+      }
+    },
+    {
+      "id": "station-5",
+      "nodeId": "capacity:holding-5.center",
+      "entrance": {
+        "objectId": "capacity:west",
+        "anchorId": "entrance-2.approach"
+      }
+    },
+    {
+      "id": "station-6",
+      "nodeId": "capacity:holding-6.center",
+      "entrance": {
+        "objectId": "capacity:west",
+        "anchorId": "entrance-4.approach"
+      }
+    },
+    {
+      "id": "station-7",
+      "nodeId": "capacity:holding-7.center",
+      "entrance": {
+        "objectId": "capacity:west",
+        "anchorId": "entrance-6.approach"
+      }
+    }
+  ],
+  "rules": {
+    "tickMs": 1000,
+    "speed": 4,
+    "pickupTicks": 12,
+    "deliveryTicks": 12,
+    "waitTicks": 10,
+    "retryTicks": 10,
+    "objective": 8,
+    "repeat": false,
+    "repeatDelayTicks": 20,
+    "eventRetention": 1024
+  }
+}

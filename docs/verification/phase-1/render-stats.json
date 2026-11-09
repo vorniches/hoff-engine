@@ -1,0 +1,218 @@
+{
+  "window": {
+    "ready": true,
+    "paused": true,
+    "elapsed": 0,
+    "viewMode": "window",
+    "camera": [
+      -3.6637359812630166e-15,
+      20.5,
+      41.99999999999998
+    ],
+    "target": [
+      -0.7000000000000034,
+      20.099999999999987,
+      -47.99999999999999
+    ],
+    "snowCount": 32000,
+    "instances": 42641,
+    "drawCalls": 78,
+    "triangles": 801170,
+    "geometries": 23,
+    "width": 640,
+    "height": 400,
+    "pixelRatio": 1,
+    "frames": 4,
+    "completedDraws": 4,
+    "animationLoops": 1,
+    "proceduralMaterials": true,
+    "initialLoadMs": 443.90000009536743,
+    "world": {
+      "revision": 1,
+      "disposed": false,
+      "generationId": 1,
+      "instances": 42641,
+      "errors": []
+    }
+  },
+  "ground": {
+    "ready": true,
+    "paused": true,
+    "elapsed": 0,
+    "viewMode": "ground",
+    "camera": [
+      -47,
+      1.7999999999999963,
+      -18.000000000000004
+    ],
+    "target": [
+      -4.999999999999999,
+      4.999999999999999,
+      -45
+    ],
+    "snowCount": 32000,
+    "instances": 42641,
+    "drawCalls": 67,
+    "triangles": 801038,
+    "geometries": 23,
+    "width": 640,
+    "height": 400,
+    "pixelRatio": 1,
+    "frames": 11,
+    "completedDraws": 11,
+    "animationLoops": 1,
+    "proceduralMaterials": true,
+    "initialLoadMs": 443.90000009536743,
+    "world": {
+      "revision": 1,
+      "disposed": false,
+      "generationId": 1,
+      "instances": 42641,
+      "errors": []
+    }
+  },
+  "overview": {
+    "ready": true,
+    "paused": true,
+    "elapsed": 0,
+    "viewMode": "overview",
+    "camera": [
+      105,
+      69,
+      110.00000000000001
+    ],
+    "target": [
+      0,
+      3,
+      -15
+    ],
+    "snowCount": 32000,
+    "instances": 42641,
+    "drawCalls": 90,
+    "triangles": 801194,
+    "geometries": 23,
+    "width": 640,
+    "height": 400,
+    "pixelRatio": 1,
+    "frames": 18,
+    "completedDraws": 18,
+    "animationLoops": 1,
+    "proceduralMaterials": true,
+    "initialLoadMs": 443.90000009536743,
+    "world": {
+      "revision": 1,
+      "disposed": false,
+      "generationId": 1,
+      "instances": 42641,
+      "errors": []
+    }
+  },
+  "rear-review": {
+    "ready": true,
+    "paused": true,
+    "elapsed": 0,
+    "viewMode": "rear-review",
+    "camera": [
+      6.735557395310443e-15,
+      30.000000000000007,
+      -85
+    ],
+    "target": [
+      0,
+      12,
+      -30
+    ],
+    "snowCount": 32000,
+    "instances": 42641,
+    "drawCalls": 66,
+    "triangles": 801146,
+    "geometries": 23,
+    "width": 640,
+    "height": 400,
+    "pixelRatio": 1,
+    "frames": 27,
+    "completedDraws": 27,
+    "animationLoops": 1,
+    "proceduralMaterials": true,
+    "initialLoadMs": 443.90000009536743,
+    "world": {
+      "revision": 2,
+      "disposed": false,
+      "generationId": 2,
+      "instances": 42641,
+      "errors": []
+    }
+  },
+  "side-review": {
+    "ready": true,
+    "paused": true,
+    "elapsed": 0,
+    "viewMode": "side-review",
+    "camera": [
+      109.99999999999997,
+      31.999999999999996,
+      -65
+    ],
+    "target": [
+      20,
+      12,
+      -30
+    ],
+    "snowCount": 32000,
+    "instances": 42641,
+    "drawCalls": 85,
+    "triangles": 801184,
+    "geometries": 23,
+    "width": 640,
+    "height": 400,
+    "pixelRatio": 1,
+    "frames": 34,
+    "completedDraws": 34,
+    "animationLoops": 1,
+    "proceduralMaterials": true,
+    "initialLoadMs": 443.90000009536743,
+    "world": {
+      "revision": 2,
+      "disposed": false,
+      "generationId": 2,
+      "instances": 42641,
+      "errors": []
+    }
+  },
+  "window-outside": {
+    "ready": true,
+    "paused": true,
+    "elapsed": 0,
+    "viewMode": "window-outside",
+    "camera": [
+      4.000000000000001,
+      21,
+      32
+    ],
+    "target": [
+      0,
+      21,
+      42
+    ],
+    "snowCount": 32000,
+    "instances": 42641,
+    "drawCalls": 41,
+    "triangles": 720224,
+    "geometries": 23,
+    "width": 640,
+    "height": 400,
+    "pixelRatio": 1,
+    "frames": 41,
+    "completedDraws": 41,
+    "animationLoops": 1,
+    "proceduralMaterials": true,
+    "initialLoadMs": 443.90000009536743,
+    "world": {
+      "revision": 2,
+      "disposed": false,
+      "generationId": 2,
+      "instances": 42641,
+      "errors": []
+    }
+  }
+}

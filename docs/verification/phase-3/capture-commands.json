@@ -1,0 +1,155 @@
+[
+  {
+    "actor": "automation",
+    "command": [
+      "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+      "scripts/scene.js",
+      "capture",
+      "--input",
+      "scenes/winter-reference.scene.json",
+      "--request",
+      "docs/verification/phase-3/reference-capture.request.json",
+      "--output",
+      "docs/verification/phase-3/review-frames",
+      "--replace"
+    ],
+    "exitCode": 0,
+    "elapsedMs": 7312.230041999999
+  },
+  {
+    "actor": "automation",
+    "command": [
+      "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+      "scripts/scene.js",
+      "capture",
+      "--input",
+      "scenes/winter-reference.scene.json",
+      "--request",
+      "docs/verification/phase-3/spatial-capture.request.json",
+      "--output",
+      "docs/verification/phase-3/review-spatial",
+      "--replace"
+    ],
+    "exitCode": 0,
+    "elapsedMs": 4517.020667000001
+  },
+  {
+    "actor": "automation",
+    "command": [
+      "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+      "scripts/scene.js",
+      "capture",
+      "--input",
+      "scenes/winter-reference.scene.json",
+      "--request",
+      "docs/verification/phase-3/base-color-capture.request.json",
+      "--output",
+      "docs/verification/phase-3/review-base-color",
+      "--replace"
+    ],
+    "exitCode": 0,
+    "elapsedMs": 3976.8040410000012
+  },
+  {
+    "actor": "automation",
+    "command": [
+      "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+      "scripts/scene.js",
+      "capture",
+      "--input",
+      "scenes/winter-reference.scene.json",
+      "--request",
+      "docs/verification/phase-3/no-weather-capture.request.json",
+      "--output",
+      "docs/verification/phase-3/review-no-weather",
+      "--replace"
+    ],
+    "exitCode": 0,
+    "elapsedMs": 3865.338625000002
+  },
+  {
+    "actor": "automation",
+    "command": [
+      "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+      "scripts/scene.js",
+      "capture",
+      "--input",
+      "scenes/winter-reference.scene.json",
+      "--request",
+      "docs/verification/phase-3/no-atmosphere-capture.request.json",
+      "--output",
+      "docs/verification/phase-3/review-no-atmosphere",
+      "--replace"
+    ],
+    "exitCode": 0,
+    "elapsedMs": 3977.2160829999993
+  },
+  {
+    "actor": "automation",
+    "command": [
+      "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+      "scripts/scene.js",
+      "capture",
+      "--input",
+      "scenes/examples/compact.visual.scene.json",
+      "--request",
+      "scenes/examples/capture.request.json",
+      "--output",
+      "docs/verification/phase-3/review-compact",
+      "--replace"
+    ],
+    "exitCode": 0,
+    "elapsedMs": 1740.0515000000014
+  },
+  {
+    "actor": "automation",
+    "command": [
+      "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+      "scripts/scene.js",
+      "capture",
+      "--input",
+      "scenes/examples/linear.visual.scene.json",
+      "--request",
+      "scenes/examples/linear-capture.request.json",
+      "--output",
+      "docs/verification/phase-3/review-linear",
+      "--replace"
+    ],
+    "exitCode": 0,
+    "elapsedMs": 1751.249749999999
+  },
+  {
+    "actor": "automation",
+    "command": [
+      "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+      "scripts/scene.js",
+      "capture",
+      "--input",
+      "scenes/winter-reference.scene.json",
+      "--request",
+      "docs/verification/phase-3/repeat-capture.request.json",
+      "--output",
+      "docs/verification/phase-3/review-repeat",
+      "--replace"
+    ],
+    "exitCode": 0,
+    "elapsedMs": 3739.222833
+  },
+  {
+    "actor": "automation",
+    "command": [
+      "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+      "scripts/scene.js",
+      "capture",
+      "--input",
+      "docs/verification/phase-3/reloaded/reference.scene.json",
+      "--request",
+      "docs/verification/phase-3/repeat-capture.request.json",
+      "--output",
+      "docs/verification/phase-3/review-reload",
+      "--replace"
+    ],
+    "exitCode": 0,
+    "elapsedMs": 3760.715167000002
+  }
+]

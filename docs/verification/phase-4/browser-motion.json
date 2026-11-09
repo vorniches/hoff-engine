@@ -1,0 +1,242 @@
+{
+  "evidence": "automation-browser-render",
+  "frames": [
+    {
+      "target": "pickup",
+      "tick": 16,
+      "drawn": {
+        "authoritativeTick": 16,
+        "previousTick": 10,
+        "drawnTick": 16,
+        "interpolation": 1,
+        "policy": "previous/current world position; authoritative current activity pose",
+        "staticGenerationId": 1,
+        "actors": 2,
+        "parts": 22,
+        "poses": [
+          {
+            "actorId": "actor:courier-0",
+            "phase": "pickup",
+            "position": [
+              -17.7,
+              0.035,
+              -15.2
+            ],
+            "heading": 0,
+            "arms": [
+              -0.24000000000000002,
+              -0.24000000000000002
+            ],
+            "legs": [
+              0,
+              0
+            ],
+            "parcel": {
+              "actorId": "actor:courier-0",
+              "partId": "parcel",
+              "role": "wood",
+              "jobId": "job:1",
+              "parcelId": "parcel:1",
+              "position": [
+                -17.7,
+                0.155,
+                -15.2
+              ]
+            }
+          },
+          {
+            "actorId": "actor:courier-1",
+            "phase": "waiting",
+            "position": [
+              2.3,
+              0.035,
+              -15.2
+            ],
+            "heading": 0,
+            "arms": [
+              0,
+              0
+            ],
+            "legs": [
+              0,
+              0
+            ],
+            "parcel": {
+              "actorId": "actor:courier-1",
+              "partId": "parcel",
+              "role": "wood",
+              "jobId": "job:2",
+              "parcelId": "parcel:2",
+              "position": [
+                2.3,
+                0.155,
+                -15.2
+              ]
+            }
+          }
+        ],
+        "ownedGeometries": 22,
+        "borrowedMaterials": true,
+        "cleanupErrors": []
+      }
+    },
+    {
+      "target": "travelling",
+      "tick": 29,
+      "drawn": {
+        "authoritativeTick": 29,
+        "previousTick": 22,
+        "drawnTick": 29,
+        "interpolation": 1,
+        "policy": "previous/current world position; authoritative current activity pose",
+        "staticGenerationId": 1,
+        "actors": 2,
+        "parts": 22,
+        "poses": [
+          {
+            "actorId": "actor:courier-0",
+            "phase": "travelling",
+            "position": [
+              -16.72,
+              0.035,
+              -15.2
+            ],
+            "heading": 1.5707963267948966,
+            "arms": [
+              -0.16,
+              -0.16
+            ],
+            "legs": [
+              -0.17998240653863554,
+              0.17998240653863554
+            ],
+            "parcel": {
+              "actorId": "actor:courier-0",
+              "partId": "parcel",
+              "role": "wood",
+              "jobId": "job:1",
+              "parcelId": "parcel:1",
+              "position": [
+                -16.54,
+                1.055,
+                -15.2
+              ]
+            }
+          },
+          {
+            "actorId": "actor:courier-1",
+            "phase": "waiting",
+            "position": [
+              2.3,
+              0.035,
+              -15.2
+            ],
+            "heading": 0,
+            "arms": [
+              0,
+              0
+            ],
+            "legs": [
+              0,
+              0
+            ],
+            "parcel": {
+              "actorId": "actor:courier-1",
+              "partId": "parcel",
+              "role": "wood",
+              "jobId": "job:2",
+              "parcelId": "parcel:2",
+              "position": [
+                2.3,
+                0.155,
+                -15.2
+              ]
+            }
+          }
+        ],
+        "ownedGeometries": 22,
+        "borrowedMaterials": true,
+        "cleanupErrors": []
+      }
+    },
+    {
+      "target": "delivery",
+      "tick": 498,
+      "drawn": {
+        "authoritativeTick": 498,
+        "previousTick": 492,
+        "drawnTick": 498,
+        "interpolation": 1,
+        "policy": "previous/current world position; authoritative current activity pose",
+        "staticGenerationId": 1,
+        "actors": 2,
+        "parts": 22,
+        "poses": [
+          {
+            "actorId": "actor:courier-0",
+            "phase": "delivery",
+            "position": [
+              -15.200000000000001,
+              0.035,
+              17.700000000000003
+            ],
+            "heading": 0,
+            "arms": [
+              -0.24000000000000002,
+              -0.24000000000000002
+            ],
+            "legs": [
+              0,
+              0
+            ],
+            "parcel": {
+              "actorId": "actor:courier-0",
+              "partId": "parcel",
+              "role": "wood",
+              "jobId": "job:1",
+              "parcelId": "parcel:1",
+              "position": [
+                -15.200000000000001,
+                0.505,
+                17.880000000000003
+              ]
+            }
+          },
+          {
+            "actorId": "actor:courier-1",
+            "phase": "waiting",
+            "position": [
+              2.3,
+              0.035,
+              -15.2
+            ],
+            "heading": 0,
+            "arms": [
+              0,
+              0
+            ],
+            "legs": [
+              0,
+              0
+            ],
+            "parcel": {
+              "actorId": "actor:courier-1",
+              "partId": "parcel",
+              "role": "wood",
+              "jobId": "job:2",
+              "parcelId": "parcel:2",
+              "position": [
+                2.3,
+                0.155,
+                -15.2
+              ]
+            }
+          }
+        ],
+        "ownedGeometries": 22,
+        "borrowedMaterials": true,
+        "cleanupErrors": []
+      }
+    }
+  ]
+}

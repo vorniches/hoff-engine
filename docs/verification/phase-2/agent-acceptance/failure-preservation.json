@@ -1,0 +1,57 @@
+{
+  "inputSha256Before": "75b2b26de267568795fe3890f29588611387c526d0e1dc6299275a833a13377d",
+  "inputSha256After": "75b2b26de267568795fe3890f29588611387c526d0e1dc6299275a833a13377d",
+  "inputPreserved": true,
+  "rejectedOutputsAbsent": true,
+  "failures": [
+    {
+      "operation": "edit",
+      "success": false,
+      "result": null,
+      "diagnostics": [
+        {
+          "code": "INVALID_PARAMS",
+          "path": "/objects/1/params/floors",
+          "objectId": "accept-court:north",
+          "message": "must be >= 1"
+        }
+      ]
+    },
+    {
+      "operation": "edit",
+      "success": false,
+      "result": null,
+      "diagnostics": [
+        {
+          "code": "MISSING_ANCHOR",
+          "path": "/objects/accept-court:connections/params/nodes/accept-court:path-north.entrance-0.start",
+          "objectId": "accept-court:path-north.entrance-0",
+          "message": "Missing anchor missing-anchor"
+        }
+      ]
+    },
+    {
+      "operation": "edit",
+      "success": false,
+      "result": null,
+      "diagnostics": [
+        {
+          "code": "CONNECTION_GAP",
+          "path": "/params/links",
+          "objectId": "accept-court:connections",
+          "message": "Link approach-north.entrance-0 gap 2 exceeds tolerance 0.01"
+        }
+      ]
+    }
+  ],
+  "corrected": {
+    "operation": "edit",
+    "success": true,
+    "result": {
+      "evidence": "model-only",
+      "output": "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/scenes/repaired-move.json",
+      "revision": 2
+    },
+    "diagnostics": []
+  }
+}

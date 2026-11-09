@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "simulation-1",
+  "sceneDigest": "67b78546badbdecb044da6dd0178e5d40b9c3d32c520eaaeb5a7b5092c6956f3",
+  "scenarioDigest": "229b750e047314bbc757fcf594a3865e63f6f81161e6e0cbbe10c8486ccc7a4e",
+  "stateDigest": "ecbc53edcc04a42c0b2fb5a22b1457a10aa7e49a26d61803d813558d17656316",
+  "state": {
+    "runId": "independent-review",
+    "tick": 10,
+    "revision": 10,
+    "actors": [
+      {
+        "id": "actor:courier-0",
+        "stationId": "station-0",
+        "phase": "pickup",
+        "deadline": 22,
+        "position": [
+          -17.7,
+          0.035,
+          -15.2
+        ],
+        "yaw": 0,
+        "walkDistance": 0,
+        "jobId": "job:1",
+        "rng": 1907645570,
+        "activityRng": 3075907775
+      },
+      {
+        "id": "actor:courier-1",
+        "stationId": "station-1",
+        "phase": "idle",
+        "deadline": 20,
+        "position": [
+          2.3,
+          0.035,
+          -15.2
+        ],
+        "yaw": 0,
+        "walkDistance": 0,
+        "jobId": null,
+        "rng": 1924423189,
+        "activityRng": 3059130156
+      }
+    ],
+    "jobs": [
+      {
+        "id": "job:1",
+        "parcelId": "parcel:1",
+        "actorId": "actor:courier-0",
+        "from": "station-0",
+        "to": "station-2",
+        "phase": "pickup",
+        "parcelOwner": {
+          "kind": "station",
+          "id": "station-0"
+        },
+        "routeId": "station-0>station-2",
+        "progress": 0,
+        "ticket": 1,
+        "createdTick": 10,
+        "interactionStart": 10,
+        "deadline": 22,
+        "nextRetry": 10,
+        "waitReason": null,
+        "blockers": []
+      },
+      {
+        "id": "job:2",
+        "parcelId": "parcel:2",
+        "actorId": "actor:does-not-exist",
+        "from": "station-1",
+        "to": "station-2",
+        "phase": "waiting",
+        "parcelOwner": {
+          "kind": "station",
+          "id": "station-1"
+        },
+        "routeId": "station-1>station-2",
+        "progress": 0,
+        "ticket": 2,
+        "createdTick": 10,
+        "interactionStart": 0,
+        "deadline": 0,
+        "nextRetry": 20,
+        "waitReason": "occupied",
+        "blockers": [
+          {
+            "resource": "route:station-0>station-2",
+            "owner": "actor:courier-0"
+          }
+        ]
+      }
+    ],
+    "reservations": [
+      {
+        "jobId": "job:1",
+        "actorId": "actor:courier-0",
+        "routeId": "station-0>station-2",
+        "source": "station-0",
+        "destination": "station-2"
+      }
+    ],
+    "occupancy": {
+      "station-0": "actor:courier-0",
+      "station-1": "actor:courier-1"
+    },
+    "nextJobId": 3,
+    "nextTicket": 3,
+    "dispatchRng": 1923199873,
+    "round": {
+      "index": 1,
+      "delivered": 0,
+      "completed": 0,
+      "nextTick": 0,
+      "status": "active"
+    },
+    "counters": {
+      "delivered": 0,
+      "rounds": 0,
+      "unreachable": 0
+    },
+    "events": {
+      "nextSequence": 5,
+      "records": [
+        {
+          "id": "event:1",
+          "runId": "independent-review",
+          "sequence": 1,
+          "tick": 10,
+          "type": "dispatch",
+          "actorId": "actor:courier-0",
+          "jobId": "job:1",
+          "from": "station-0",
+          "to": "station-2"
+        },
+        {
+          "id": "event:2",
+          "runId": "independent-review",
+          "sequence": 2,
+          "tick": 10,
+          "type": "dispatch",
+          "actorId": "actor:courier-1",
+          "jobId": "job:2",
+          "from": "station-1",
+          "to": "station-2"
+        },
+        {
+          "id": "event:3",
+          "runId": "independent-review",
+          "sequence": 3,
+          "tick": 10,
+          "type": "pickup-start",
+          "actorId": "actor:courier-0",
+          "jobId": "job:1",
+          "stationId": "station-0"
+        },
+        {
+          "id": "event:4",
+          "runId": "independent-review",
+          "sequence": 4,
+          "tick": 10,
+          "type": "waiting",
+          "actorId": "actor:courier-1",
+          "jobId": "job:2",
+          "ticket": 2,
+          "reason": "occupied"
+        }
+      ]
+    }
+  }
+}

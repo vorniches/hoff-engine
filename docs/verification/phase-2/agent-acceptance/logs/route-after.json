@@ -1,0 +1,18 @@
+{
+  "actor": "fresh-context coding agent /root/phase2_acceptance",
+  "command": [
+    "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+    "scripts/scene.js",
+    "route",
+    "--input",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/scenes/repaired-move.json",
+    "--request",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/requests/route.json"
+  ],
+  "startedAt": "2026-11-08T11:57:23.717Z",
+  "elapsedMs": 8911,
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"operation\":\"route\",\"success\":true,\"result\":{\"evidence\":\"model-only\",\"status\":\"connected\",\"revision\":1,\"networkId\":\"accept-court:connections\",\"nodes\":[{\"id\":\"north.entrance-0\",\"anchor\":{\"objectId\":\"accept-court:north\",\"anchorId\":\"entrance-0.approach\"},\"kind\":\"entrance-approach\",\"position\":[-9.366666666666667,0.035,-32.4]},{\"id\":\"accept-court:path-north.entrance-0.start\",\"anchor\":{\"objectId\":\"accept-court:path-north.entrance-0\",\"anchorId\":\"start\"},\"kind\":\"path-end\",\"position\":[-9.36666666666667,0.035,-32.4]},{\"id\":\"accept-court:path-north.entrance-0.end\",\"anchor\":{\"objectId\":\"accept-court:path-north.entrance-0\",\"anchorId\":\"end\"},\"kind\":\"path-end\",\"position\":[-9.366666666666664,0.035,0]},{\"id\":\"accept-court:spine-x-north.entrance-0-center.start\",\"anchor\":{\"objectId\":\"accept-court:spine-x-north.entrance-0-center\",\"anchorId\":\"start\"},\"kind\":\"path-end\",\"position\":[-9.3666667,0.035,0]},{\"id\":\"accept-court:spine-x-north.entrance-0-center.end\",\"anchor\":{\"objectId\":\"accept-court:spine-x-north.entrance-0-center\",\"anchorId\":\"end\"},\"kind\":\"path-end\",\"position\":[0,0.035,0]}],\"links\":[{\"id\":\"approach-north.entrance-0\",\"from\":\"north.entrance-0\",\"to\":\"accept-court:path-north.entrance-0.start\",\"kind\":\"approach\",\"length\":3.552713678800501e-15,\"geometry\":[[-9.366666666666667,0.035,-32.4],[-9.36666666666667,0.035,-32.4]]},{\"id\":\"accept-court:path-north.entrance-0.surface\",\"from\":\"accept-court:path-north.entrance-0.start\",\"to\":\"accept-court:path-north.entrance-0.end\",\"kind\":\"surface\",\"surfaceId\":\"accept-court:path-north.entrance-0\",\"length\":32.4,\"geometry\":[[-9.36666666666667,0.035,-32.4],[-9.366666666666664,0.035,0]]},{\"id\":\"junction-0\",\"from\":\"accept-court:path-north.entrance-0.end\",\"to\":\"accept-court:spine-x-north.entrance-0-center.start\",\"kind\":\"junction\",\"length\":3.33333360913457e-8,\"geometry\":[[-9.366666666666664,0.035,0],[-9.3666667,0.035,0]]},{\"id\":\"accept-court:spine-x-north.entrance-0-center.surface\",\"from\":\"accept-court:spine-x-north.entrance-0-center.start\",\"to\":\"accept-court:spine-x-north.entrance-0-center.end\",\"kind\":\"surface\",\"surfaceId\":\"accept-court:spine-x-north.entrance-0-center\",\"length\":9.3666667,\"geometry\":[[-9.3666667,0.035,0],[0,0.035,0]]}],\"geometry\":[[-9.366666666666667,0.035,-32.4],[-9.36666666666667,0.035,-32.4],[-9.366666666666664,0.035,0],[-9.3666667,0.035,0],[0,0.035,0]],\"distance\":41.76666673333334},\"diagnostics\":[]}\n",
+  "stderr": ""
+}

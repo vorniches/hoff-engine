@@ -1,0 +1,30 @@
+
+> winter-courtyard@1.0.0 test:visual
+> node scripts/review-migration.js
+
+{
+  window: {
+    meanAbsoluteChannelDifference: 0.00001171875,
+    fractionPixelsOverEightLevels: 0
+  },
+  ground: {
+    meanAbsoluteChannelDifference: 0.000029947916666666665,
+    fractionPixelsOverEightLevels: 0
+  },
+  overview: {
+    meanAbsoluteChannelDifference: 0.00015104166666666667,
+    fractionPixelsOverEightLevels: 0
+  },
+  'rear-review': {
+    meanAbsoluteChannelDifference: 0.000041666666666666665,
+    fractionPixelsOverEightLevels: 0
+  },
+  'side-review': {
+    meanAbsoluteChannelDifference: 0.00010286458333333333,
+    fractionPixelsOverEightLevels: 0
+  },
+  'window-outside': {
+    meanAbsoluteChannelDifference: 0,
+    fractionPixelsOverEightLevels: 0
+  }
+}

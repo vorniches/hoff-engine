@@ -1,0 +1,11 @@
+{
+  "views": [
+    "accept-lane:missing-view"
+  ],
+  "weatherTime": 17,
+  "viewport": {
+    "width": 640,
+    "height": 400
+  },
+  "timeoutMs": 120000
+}

@@ -1,0 +1,98 @@
+{
+  "tolerance": {
+    "maxChannelDifference": 1,
+    "derivation": "Observed same-state and reload samples below; one channel level allows byte rounding on this recorded graphics environment."
+  },
+  "pairs": [
+    {
+      "label": "legacy-migration-0",
+      "a": "before-legacy/frame-0.png",
+      "b": "migrated-legacy/frame-0.png",
+      "width": 1815,
+      "height": 1017,
+      "maxChannelDifference": 0,
+      "meanAbsoluteChannelDifference": 0,
+      "fractionChanged": 0
+    },
+    {
+      "label": "legacy-migration-1",
+      "a": "before-legacy/frame-1.png",
+      "b": "migrated-legacy/frame-1.png",
+      "width": 1815,
+      "height": 1017,
+      "maxChannelDifference": 0,
+      "meanAbsoluteChannelDifference": 0,
+      "fractionChanged": 0
+    },
+    {
+      "label": "legacy-migration-2",
+      "a": "before-legacy/frame-2.png",
+      "b": "migrated-legacy/frame-2.png",
+      "width": 1815,
+      "height": 1017,
+      "maxChannelDifference": 0,
+      "meanAbsoluteChannelDifference": 0,
+      "fractionChanged": 0
+    },
+    {
+      "label": "same-state-0",
+      "a": "review-frames/frame-0.png",
+      "b": "review-repeat/frame-0.png",
+      "width": 1815,
+      "height": 1017,
+      "maxChannelDifference": 0,
+      "meanAbsoluteChannelDifference": 0,
+      "fractionChanged": 0
+    },
+    {
+      "label": "fresh-reload-0",
+      "a": "review-repeat/frame-0.png",
+      "b": "review-reload/frame-0.png",
+      "width": 1815,
+      "height": 1017,
+      "maxChannelDifference": 0,
+      "meanAbsoluteChannelDifference": 0,
+      "fractionChanged": 0
+    },
+    {
+      "label": "same-state-1",
+      "a": "review-frames/frame-1.png",
+      "b": "review-repeat/frame-1.png",
+      "width": 1815,
+      "height": 1017,
+      "maxChannelDifference": 0,
+      "meanAbsoluteChannelDifference": 0,
+      "fractionChanged": 0
+    },
+    {
+      "label": "fresh-reload-1",
+      "a": "review-repeat/frame-1.png",
+      "b": "review-reload/frame-1.png",
+      "width": 1815,
+      "height": 1017,
+      "maxChannelDifference": 0,
+      "meanAbsoluteChannelDifference": 0,
+      "fractionChanged": 0
+    },
+    {
+      "label": "same-state-2",
+      "a": "review-frames/frame-3.png",
+      "b": "review-repeat/frame-2.png",
+      "width": 1815,
+      "height": 1017,
+      "maxChannelDifference": 0,
+      "meanAbsoluteChannelDifference": 0,
+      "fractionChanged": 0
+    },
+    {
+      "label": "fresh-reload-2",
+      "a": "review-repeat/frame-2.png",
+      "b": "review-reload/frame-2.png",
+      "width": 1815,
+      "height": 1017,
+      "maxChannelDifference": 0,
+      "meanAbsoluteChannelDifference": 0,
+      "fractionChanged": 0
+    }
+  ]
+}

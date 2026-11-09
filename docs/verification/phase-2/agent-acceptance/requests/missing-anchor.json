@@ -1,0 +1,411 @@
+[
+  {
+    "op": "update",
+    "id": "accept-court:connections",
+    "changes": {
+      "params": {
+        "tolerance": 0.01,
+        "nodes": [
+          {
+            "id": "accept-court:path-north.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-court:path-north.entrance-0",
+              "anchorId": "missing-anchor"
+            }
+          },
+          {
+            "id": "accept-court:path-north.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-court:path-north.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "north.entrance-0",
+            "anchor": {
+              "objectId": "accept-court:north",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "accept-court:path-north.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-court:path-north.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:path-north.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-court:path-north.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "north.entrance-2",
+            "anchor": {
+              "objectId": "accept-court:north",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "accept-court:path-west.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-court:path-west.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:path-west.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-court:path-west.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "west.entrance-0",
+            "anchor": {
+              "objectId": "accept-court:west",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "accept-court:path-west.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-court:path-west.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:path-west.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-court:path-west.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "west.entrance-2",
+            "anchor": {
+              "objectId": "accept-court:west",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "accept-court:path-east.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-court:path-east.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:path-east.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-court:path-east.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "east.entrance-0",
+            "anchor": {
+              "objectId": "accept-court:east",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "accept-court:path-east.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-court:path-east.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:path-east.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-court:path-east.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "east.entrance-2",
+            "anchor": {
+              "objectId": "accept-court:east",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "accept-court:spine-x-north.entrance-0-center.start",
+            "anchor": {
+              "objectId": "accept-court:spine-x-north.entrance-0-center",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:spine-x-north.entrance-0-center.end",
+            "anchor": {
+              "objectId": "accept-court:spine-x-north.entrance-0-center",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-court:spine-x-center-north.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-court:spine-x-center-north.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:spine-x-center-north.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-court:spine-x-center-north.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-west.entrance-2-east.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-court:spine-z-west.entrance-2-east.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-west.entrance-2-east.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-court:spine-z-west.entrance-2-east.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-east.entrance-0-center.start",
+            "anchor": {
+              "objectId": "accept-court:spine-z-east.entrance-0-center",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-east.entrance-0-center.end",
+            "anchor": {
+              "objectId": "accept-court:spine-z-east.entrance-0-center",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-center-west.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-court:spine-z-center-west.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-center-west.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-court:spine-z-center-west.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-west.entrance-0-east.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-court:spine-z-west.entrance-0-east.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-west.entrance-0-east.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-court:spine-z-west.entrance-0-east.entrance-2",
+              "anchorId": "end"
+            }
+          }
+        ],
+        "links": [
+          {
+            "id": "accept-court:path-north.entrance-0.surface",
+            "from": "accept-court:path-north.entrance-0.start",
+            "to": "accept-court:path-north.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:path-north.entrance-0"
+          },
+          {
+            "id": "approach-north.entrance-0",
+            "from": "north.entrance-0",
+            "to": "accept-court:path-north.entrance-0.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-court:path-north.entrance-2.surface",
+            "from": "accept-court:path-north.entrance-2.start",
+            "to": "accept-court:path-north.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:path-north.entrance-2"
+          },
+          {
+            "id": "approach-north.entrance-2",
+            "from": "north.entrance-2",
+            "to": "accept-court:path-north.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-court:path-west.entrance-0.surface",
+            "from": "accept-court:path-west.entrance-0.start",
+            "to": "accept-court:path-west.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:path-west.entrance-0"
+          },
+          {
+            "id": "approach-west.entrance-0",
+            "from": "west.entrance-0",
+            "to": "accept-court:path-west.entrance-0.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-court:path-west.entrance-2.surface",
+            "from": "accept-court:path-west.entrance-2.start",
+            "to": "accept-court:path-west.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:path-west.entrance-2"
+          },
+          {
+            "id": "approach-west.entrance-2",
+            "from": "west.entrance-2",
+            "to": "accept-court:path-west.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-court:path-east.entrance-0.surface",
+            "from": "accept-court:path-east.entrance-0.start",
+            "to": "accept-court:path-east.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:path-east.entrance-0"
+          },
+          {
+            "id": "approach-east.entrance-0",
+            "from": "east.entrance-0",
+            "to": "accept-court:path-east.entrance-0.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-court:path-east.entrance-2.surface",
+            "from": "accept-court:path-east.entrance-2.start",
+            "to": "accept-court:path-east.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:path-east.entrance-2"
+          },
+          {
+            "id": "approach-east.entrance-2",
+            "from": "east.entrance-2",
+            "to": "accept-court:path-east.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-court:spine-x-north.entrance-0-center.surface",
+            "from": "accept-court:spine-x-north.entrance-0-center.start",
+            "to": "accept-court:spine-x-north.entrance-0-center.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:spine-x-north.entrance-0-center"
+          },
+          {
+            "id": "accept-court:spine-x-center-north.entrance-2.surface",
+            "from": "accept-court:spine-x-center-north.entrance-2.start",
+            "to": "accept-court:spine-x-center-north.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:spine-x-center-north.entrance-2"
+          },
+          {
+            "id": "accept-court:spine-z-west.entrance-2-east.entrance-0.surface",
+            "from": "accept-court:spine-z-west.entrance-2-east.entrance-0.start",
+            "to": "accept-court:spine-z-west.entrance-2-east.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:spine-z-west.entrance-2-east.entrance-0"
+          },
+          {
+            "id": "accept-court:spine-z-east.entrance-0-center.surface",
+            "from": "accept-court:spine-z-east.entrance-0-center.start",
+            "to": "accept-court:spine-z-east.entrance-0-center.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:spine-z-east.entrance-0-center"
+          },
+          {
+            "id": "accept-court:spine-z-center-west.entrance-0.surface",
+            "from": "accept-court:spine-z-center-west.entrance-0.start",
+            "to": "accept-court:spine-z-center-west.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:spine-z-center-west.entrance-0"
+          },
+          {
+            "id": "accept-court:spine-z-west.entrance-0-east.entrance-2.surface",
+            "from": "accept-court:spine-z-west.entrance-0-east.entrance-2.start",
+            "to": "accept-court:spine-z-west.entrance-0-east.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:spine-z-west.entrance-0-east.entrance-2"
+          },
+          {
+            "id": "junction-0",
+            "from": "accept-court:path-north.entrance-0.end",
+            "to": "accept-court:spine-x-north.entrance-0-center.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-1",
+            "from": "accept-court:path-north.entrance-2.end",
+            "to": "accept-court:spine-x-center-north.entrance-2.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-2",
+            "from": "accept-court:path-west.entrance-0.end",
+            "to": "accept-court:spine-z-center-west.entrance-0.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-3",
+            "from": "accept-court:path-west.entrance-0.end",
+            "to": "accept-court:spine-z-west.entrance-0-east.entrance-2.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-4",
+            "from": "accept-court:path-west.entrance-2.end",
+            "to": "accept-court:spine-z-west.entrance-2-east.entrance-0.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-5",
+            "from": "accept-court:path-east.entrance-0.end",
+            "to": "accept-court:spine-z-west.entrance-2-east.entrance-0.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-6",
+            "from": "accept-court:path-east.entrance-0.end",
+            "to": "accept-court:spine-z-east.entrance-0-center.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-7",
+            "from": "accept-court:path-east.entrance-2.end",
+            "to": "accept-court:spine-z-west.entrance-0-east.entrance-2.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-8",
+            "from": "accept-court:spine-x-north.entrance-0-center.end",
+            "to": "accept-court:spine-x-center-north.entrance-2.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-9",
+            "from": "accept-court:spine-x-north.entrance-0-center.end",
+            "to": "accept-court:spine-z-east.entrance-0-center.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-10",
+            "from": "accept-court:spine-x-north.entrance-0-center.end",
+            "to": "accept-court:spine-z-center-west.entrance-0.start",
+            "kind": "junction"
+          }
+        ]
+      }
+    }
+  }
+]

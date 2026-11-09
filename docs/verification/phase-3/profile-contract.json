@@ -1,0 +1,2228 @@
+{
+  "profileId": "winter-courtyard",
+  "profileVersion": 1,
+  "purpose": "Reusable procedural cold-dusk courtyard appearance",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "materials": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "wall": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "brick"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "wallSide": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "brick"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "concrete": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "concrete"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "ledge": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "concrete"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "panel": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "cladding"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "panelGrey": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "cladding"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "panelFaded": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "cladding"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "glass": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "glass"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "glassGrey": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "glass"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "glassBlack": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "glass"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "frame": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "plain"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "oldFrame": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "wood"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "recess": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "plain"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "curtain": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "wood"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "snow": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "snow"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "road": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "road"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "metal": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "metal"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "wood": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "wood"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "bark": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "bark"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "birch": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "bark"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "ac": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "concrete"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "dark": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "plain"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "plinth": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "concrete"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "red": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "metal"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "blue": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "metal"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "warm": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "plain"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          },
+          "lamp": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "const": "emissive"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0.08,
+                "maximum": 1,
+                "description": "unitless"
+              },
+              "relief": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2,
+                "description": "relative relief amplitude"
+              },
+              "patternScale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 4,
+                "description": "relative dimensions in world meters"
+              },
+              "aging": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "unitless color variation"
+              },
+              "snow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "upward-facing snow coverage"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "sRGB color"
+              },
+              "emissiveIntensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4,
+                "description": "linear intensity"
+              }
+            }
+          }
+        }
+      },
+      "lighting": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "hemisphereSky": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "sRGB color"
+          },
+          "hemisphereGround": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "sRGB color"
+          },
+          "hemisphereIntensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "linear intensity"
+          },
+          "ambientColor": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "sRGB color"
+          },
+          "ambientIntensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "linear intensity"
+          },
+          "directionalColor": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "sRGB color"
+          },
+          "directionalIntensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "linear intensity"
+          },
+          "direction": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -128,
+              "maximum": 128,
+              "description": "world meters from shadow center"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "lampColor": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "sRGB color"
+          },
+          "lampIntensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 32,
+            "description": "candela"
+          },
+          "lampRange": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 16,
+            "description": "world meters"
+          }
+        }
+      },
+      "sky": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "horizon": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "sRGB color"
+          },
+          "zenith": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "sRGB color"
+          }
+        }
+      },
+      "atmosphere": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fogColor": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "sRGB color"
+          },
+          "fogDensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.05,
+            "description": "inverse world meters"
+          }
+        }
+      },
+      "weather": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tint": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "sRGB color"
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "unitless"
+          },
+          "size": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 2,
+            "description": "relative to original physical size"
+          },
+          "nearSoftness": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 0.4,
+            "description": "sprite radius"
+          },
+          "farSoftness": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 0.4,
+            "description": "sprite radius"
+          },
+          "fadeStart": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 160,
+            "description": "view-space meters"
+          },
+          "fadeEnd": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 190,
+            "description": "view-space meters"
+          }
+        }
+      },
+      "rendering": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "exposure": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 4,
+            "description": "linear multiplier"
+          },
+          "toneMapping": {
+            "const": "aces-filmic"
+          },
+          "outputColorSpace": {
+            "const": "srgb"
+          },
+          "shadowType": {
+            "const": "pcf-soft"
+          },
+          "shadows": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "defaults": {
+    "materials": {
+      "wall": {
+        "family": "brick",
+        "color": "#949995",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "wallSide": {
+        "family": "brick",
+        "color": "#929992",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "concrete": {
+        "family": "concrete",
+        "color": "#747f83",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "ledge": {
+        "family": "concrete",
+        "color": "#66757d",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "panel": {
+        "family": "cladding",
+        "color": "#74838c",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "panelGrey": {
+        "family": "cladding",
+        "color": "#7b878d",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "panelFaded": {
+        "family": "cladding",
+        "color": "#818b8e",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "glass": {
+        "family": "glass",
+        "color": "#293e49",
+        "roughness": 0.38,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "glassGrey": {
+        "family": "glass",
+        "color": "#3c505a",
+        "roughness": 0.38,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "glassBlack": {
+        "family": "glass",
+        "color": "#23343d",
+        "roughness": 0.38,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "frame": {
+        "family": "plain",
+        "color": "#85979e",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "oldFrame": {
+        "family": "wood",
+        "color": "#777d77",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "recess": {
+        "family": "plain",
+        "color": "#25353c",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "curtain": {
+        "family": "wood",
+        "color": "#727e81",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "snow": {
+        "family": "snow",
+        "color": "#b3c0c7",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "road": {
+        "family": "road",
+        "color": "#637983",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "metal": {
+        "family": "metal",
+        "color": "#435964",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "wood": {
+        "family": "wood",
+        "color": "#5a6668",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "bark": {
+        "family": "bark",
+        "color": "#4b575b",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "birch": {
+        "family": "bark",
+        "color": "#7e8b8c",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "ac": {
+        "family": "concrete",
+        "color": "#919d9f",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "dark": {
+        "family": "plain",
+        "color": "#34474f",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "plinth": {
+        "family": "concrete",
+        "color": "#5d696c",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "red": {
+        "family": "metal",
+        "color": "#725b58",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "blue": {
+        "family": "metal",
+        "color": "#506f7f",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 0
+      },
+      "warm": {
+        "family": "plain",
+        "color": "#8b8d83",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#8f927f",
+        "emissiveIntensity": 0.08
+      },
+      "lamp": {
+        "family": "emissive",
+        "color": "#e7f4f2",
+        "roughness": 0.93,
+        "relief": 1,
+        "patternScale": 1,
+        "aging": 1,
+        "snow": 0,
+        "emissive": "#d2e5ee",
+        "emissiveIntensity": 2
+      }
+    },
+    "lighting": {
+      "hemisphereSky": "#b4c7d7",
+      "hemisphereGround": "#465965",
+      "hemisphereIntensity": 1.8,
+      "ambientColor": "#81919d",
+      "ambientIntensity": 0.3,
+      "directionalColor": "#bbcbd6",
+      "directionalIntensity": 0.4,
+      "direction": [
+        -45,
+        90,
+        25
+      ],
+      "lampColor": "#d2e5ee",
+      "lampIntensity": 14,
+      "lampRange": 10
+    },
+    "sky": {
+      "horizon": "#566571",
+      "zenith": "#455360"
+    },
+    "atmosphere": {
+      "fogColor": "#52636f",
+      "fogDensity": 0.007
+    },
+    "weather": {
+      "tint": "#c9d8e2",
+      "opacity": 0.72,
+      "size": 1,
+      "nearSoftness": 0.12,
+      "farSoftness": 0.2,
+      "fadeStart": 85,
+      "fadeEnd": 155
+    },
+    "rendering": {
+      "exposure": 0.91,
+      "toneMapping": "aces-filmic",
+      "outputColorSpace": "srgb",
+      "shadowType": "pcf-soft",
+      "shadows": true
+    }
+  },
+  "roles": {
+    "wall": "brick",
+    "wallSide": "brick",
+    "concrete": "concrete",
+    "ledge": "concrete",
+    "panel": "cladding",
+    "panelGrey": "cladding",
+    "panelFaded": "cladding",
+    "glass": "glass",
+    "glassGrey": "glass",
+    "glassBlack": "glass",
+    "frame": "plain",
+    "oldFrame": "wood",
+    "recess": "plain",
+    "curtain": "wood",
+    "snow": "snow",
+    "road": "road",
+    "metal": "metal",
+    "wood": "wood",
+    "bark": "bark",
+    "birch": "bark",
+    "ac": "concrete",
+    "dark": "plain",
+    "plinth": "concrete",
+    "red": "metal",
+    "blue": "metal",
+    "warm": "plain",
+    "lamp": "emissive"
+  },
+  "familyConventions": {
+    "brick": {
+      "baseCellMeters": [
+        0.255,
+        0.078
+      ]
+    },
+    "cladding": {
+      "basePitchMeters": 0.14
+    },
+    "wood": {
+      "grainFrequencyPerMeter": [
+        2,
+        95,
+        7
+      ]
+    },
+    "bark": {
+      "grainFrequencyPerMeter": [
+        35,
+        1.7,
+        35
+      ]
+    },
+    "concrete": {
+      "agingFrequencyPerMeter": 2.1,
+      "reliefFrequencyPerMeter": 24
+    },
+    "snow": {
+      "driftFrequencyPerMeter": 0.27,
+      "reliefFrequencyPerMeter": 45
+    },
+    "road": {
+      "snowFrequencyPerMeter": [
+        0.36,
+        0.4
+      ],
+      "reliefFrequencyPerMeter": 60
+    },
+    "glass": {
+      "approximation": "Bounded procedural sky blend and grazing response; standard roughness",
+      "environmentResources": 0
+    }
+  },
+  "compatibleDefinitions": [
+    {
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "interior.window-room",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "terrain.snow",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "surface.path",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "surface.path",
+      "typeVersion": 2,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "structure.shelter",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "structure.shelter",
+      "typeVersion": 2,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "vehicle.sedan",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "playground.swing-sandbox",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "prop.drying-rack",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "weather.snowfall",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "assembly.group",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    },
+    {
+      "type": "network.connections",
+      "typeVersion": 1,
+      "materialInterface": "semantic-palette-v1"
+    }
+  ],
+  "coordinates": "Owner-oriented metric coordinates retaining world scale; stable owner origin",
+  "variation": "FNV-1a of owner identity and role, independent from construction LCG",
+  "weatherStrategy": {
+    "kind": "projection-scaled-point-sprites",
+    "minimumCssPixels": 1,
+    "maximumCssPixelsAtUnitSize": 19,
+    "hardwarePolicy": "Reject incompatible minimum or maximum point-size limits"
+  },
+  "requiredCapabilities": [
+    "WebGL2",
+    "fragment derivatives",
+    "linked canvas and shadow variants"
+  ],
+  "limits": {
+    "objects": 512,
+    "instances": 65536,
+    "standaloneVertices": 262144,
+    "weatherOwners": 2,
+    "localLights": 16,
+    "shadowMaps": 1,
+    "shadowSize": 2048,
+    "worldCoordinate": 4096,
+    "worldScaleMin": 0.01,
+    "worldScaleMax": 64,
+    "shadowSpan": 1024
+  },
+  "examples": [
+    {
+      "profileId": "winter-courtyard",
+      "profileVersion": 1,
+      "overrides": {}
+    }
+  ]
+}

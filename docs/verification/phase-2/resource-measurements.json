@@ -1,0 +1,63 @@
+{
+  "node": "v25.2.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "rows": [
+    {
+      "templateId": "compact-courtyard",
+      "label": "default",
+      "config": {},
+      "objects": 25,
+      "nodes": 30,
+      "links": 29,
+      "expansionMs": 28.82258299999998
+    },
+    {
+      "templateId": "compact-courtyard",
+      "label": "maximum",
+      "config": {
+        "buildingWidth": 80,
+        "buildingDepth": 20,
+        "floors": 12,
+        "courtWidth": 160,
+        "courtDepth": 160,
+        "clearance": 20,
+        "benches": 8,
+        "lamps": 8,
+        "trees": 8
+      },
+      "objects": 55,
+      "nodes": 60,
+      "links": 59,
+      "expansionMs": 10.851124999999996
+    },
+    {
+      "templateId": "linear-courtyard",
+      "label": "default",
+      "config": {},
+      "objects": 20,
+      "nodes": 20,
+      "links": 19,
+      "expansionMs": 2.110208
+    },
+    {
+      "templateId": "linear-courtyard",
+      "label": "maximum",
+      "config": {
+        "buildingWidth": 80,
+        "buildingDepth": 20,
+        "floors": 12,
+        "courtWidth": 160,
+        "courtDepth": 160,
+        "clearance": 20,
+        "benches": 8,
+        "lamps": 8,
+        "trees": 8
+      },
+      "objects": 46,
+      "nodes": 40,
+      "links": 39,
+      "expansionMs": 5.211582999999962
+    }
+  ]
+}

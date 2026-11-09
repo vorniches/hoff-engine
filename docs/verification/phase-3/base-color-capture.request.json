@@ -1,0 +1,18 @@
+{
+  "views": [
+    "window",
+    "facade",
+    "ground"
+  ],
+  "weatherTime": 17,
+  "viewport": {
+    "width": 1815,
+    "height": 1017
+  },
+  "timeoutMs": 120000,
+  "diagnostics": {
+    "baseColor": true,
+    "weather": false,
+    "atmosphere": false
+  }
+}

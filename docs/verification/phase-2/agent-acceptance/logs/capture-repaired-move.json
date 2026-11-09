@@ -1,0 +1,20 @@
+{
+  "actor": "fresh-context coding agent /root/phase2_acceptance",
+  "command": [
+    "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+    "scripts/scene.js",
+    "capture",
+    "--input",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/scenes/repaired-move-reloaded.json",
+    "--request",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/requests/capture-repaired-move.json",
+    "--output",
+    "/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/frames-repaired-move"
+  ],
+  "startedAt": "2026-11-08T11:58:58.818Z",
+  "elapsedMs": 10939,
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"operation\":\"capture\",\"success\":true,\"result\":{\"output\":\"/Users/vornices/videos/docs/verification/phase-2/agent-acceptance/frames-repaired-move\",\"evidence\":\"browser-render\",\"sessionId\":\"307bb6c0-700c-4cf6-9700-1e5239cf1929\",\"sceneId\":\"accept-court\",\"frames\":[{\"file\":\"frame-0.png\",\"selectedView\":\"accept-court:overview\",\"weatherTime\":17,\"viewport\":{\"width\":640,\"height\":400},\"revision\":1,\"diagnostics\":{\"ready\":true,\"paused\":true,\"elapsed\":17,\"viewMode\":\"accept-court:overview\",\"camera\":[60.00000000000001,45,63.99999999999999],\"target\":[0,4,0],\"snowCount\":32000,\"instances\":3803,\"drawCalls\":32,\"triangles\":103808,\"geometries\":8,\"width\":640,\"height\":400,\"pixelRatio\":1,\"frames\":10,\"completedDraws\":7,\"animationLoops\":1,\"proceduralMaterials\":true,\"initialLoadMs\":null,\"world\":{\"revision\":1,\"disposed\":false,\"generationId\":1,\"instances\":3803,\"errors\":[]}}},{\"file\":\"frame-1.png\",\"selectedView\":\"accept-court:ground\",\"weatherTime\":17,\"viewport\":{\"width\":640,\"height\":400},\"revision\":1,\"diagnostics\":{\"ready\":true,\"paused\":true,\"elapsed\":17,\"viewMode\":\"accept-court:ground\",\"camera\":[0,1.799999999999995,19.200000000000003],\"target\":[0,5,-32],\"snowCount\":32000,\"instances\":3803,\"drawCalls\":32,\"triangles\":103808,\"geometries\":8,\"width\":640,\"height\":400,\"pixelRatio\":1,\"frames\":44,\"completedDraws\":41,\"animationLoops\":1,\"proceduralMaterials\":true,\"initialLoadMs\":null,\"world\":{\"revision\":1,\"disposed\":false,\"generationId\":1,\"instances\":3803,\"errors\":[]}}},{\"file\":\"frame-2.png\",\"selectedView\":{\"id\":\"rear-side\",\"position\":[70,24,-62],\"target\":[0,8,-20],\"fov\":53},\"weatherTime\":17,\"viewport\":{\"width\":640,\"height\":400},\"revision\":1,\"diagnostics\":{\"ready\":true,\"paused\":true,\"elapsed\":17,\"viewMode\":\"rear-side\",\"camera\":[69.99999999999999,24,-61.99999999999998],\"target\":[0,7.999999999999998,-20],\"snowCount\":32000,\"instances\":3803,\"drawCalls\":32,\"triangles\":103808,\"geometries\":8,\"width\":640,\"height\":400,\"pixelRatio\":1,\"frames\":82,\"completedDraws\":79,\"animationLoops\":1,\"proceduralMaterials\":true,\"initialLoadMs\":null,\"world\":{\"revision\":1,\"disposed\":false,\"generationId\":1,\"instances\":3803,\"errors\":[]}}}]},\"diagnostics\":[]}\n",
+  "stderr": ""
+}

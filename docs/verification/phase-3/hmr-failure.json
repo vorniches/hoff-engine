@@ -1,0 +1,1 @@
+{"operation":"capture","success":false,"result":null,"diagnostics":[{"code":"RENDER_FAILED","path":"/browser","message":"WebSocket connection to 'ws://127.0.0.1:24678/?token=hO0c-giJkPB9' failed: Error during WebSocket handshake: Unexpected response code: 400\n[vite] failed to connect to websocket (Error: WebSocket closed without opened.). \nWebSocket closed without opened."}]}

@@ -1,0 +1,62 @@
+[
+  {
+    "probe": "paused world pin",
+    "rejected": true,
+    "worldPreserved": true
+  },
+  {
+    "probe": "stale queued control",
+    "first": "fulfilled",
+    "second": "rejected",
+    "error": [
+      {
+        "code": "STALE_REVISION",
+        "path": "/expectedRevision",
+        "message": "Inspect simulation and retry the control"
+      }
+    ],
+    "unintendedTick": false
+  },
+  {
+    "probe": "cancel after cooperative staging",
+    "rejected": true,
+    "error": "independent cancellation",
+    "checkpointPreserved": true,
+    "lifecycle": "paused"
+  },
+  {
+    "probe": "event history retention",
+    "retained": 32,
+    "totalSequences": 188,
+    "explicitGap": true,
+    "completedRounds": 1
+  },
+  {
+    "probe": "fresh-runtime continuation beyond event retention",
+    "completeStateMatches": true
+  },
+  {
+    "probe": "progress greater than total walked distance",
+    "expected": "reject impossible movement state before activation",
+    "accepted": true,
+    "error": null,
+    "tick": 22,
+    "routeProgress": 65.73000000000002,
+    "totalWalkedDistance": 0,
+    "originalPosition": [
+      -17.7,
+      0.035,
+      -15.2
+    ],
+    "publishedPosition": [
+      -15.200000000000001,
+      0.035,
+      17.63000000000002
+    ],
+    "phaseAfterTick": "delivery"
+  },
+  {
+    "probe": "world editable after unload",
+    "revisionAdvanced": true
+  }
+]

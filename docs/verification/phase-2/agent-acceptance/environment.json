@@ -1,0 +1,17 @@
+{
+  "node": "v25.2.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "23.5.0",
+  "cpus": [
+    "Apple M1",
+    "Apple M1",
+    "Apple M1",
+    "Apple M1",
+    "Apple M1",
+    "Apple M1",
+    "Apple M1",
+    "Apple M1"
+  ],
+  "recordedAt": "2026-11-08T11:58:25.173Z"
+}

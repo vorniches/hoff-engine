@@ -1,0 +1,34 @@
+{
+  "results": {
+    "shaderGate": {
+      "accepted": false,
+      "errors": [
+        {
+          "code": "BUILD_FAILED",
+          "path": "/render/shaders",
+          "message": "Canvas program failed to link: Fragment shader is not compiled.\n\nERROR: 0:536: 'INVALID_ONSCREEN_SHADER_TOKEN' : undeclared identifier\nERROR: 0:539: 'pc_fragColor' : syntax error\n"
+        }
+      ],
+      "revision": 1,
+      "before": 1
+    },
+    "failedProgramCount": 0,
+    "exposureValidation": false,
+    "exposure": {
+      "accepted": false,
+      "errors": [
+        {
+          "code": "INVALID_PARAMS",
+          "path": "/environment/overrides/exposure",
+          "message": "must be <= 65536"
+        },
+        {
+          "code": "INVALID_PARAMS",
+          "path": "/environment/overrides/exposure",
+          "message": "must be <= 65536"
+        }
+      ]
+    }
+  },
+  "consoleErrors": []
+}

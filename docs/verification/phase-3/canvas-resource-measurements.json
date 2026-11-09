@@ -1,0 +1,1180 @@
+[
+  {
+    "bundle": "review-frames",
+    "view": "window",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 42595,
+    "drawCalls": 102,
+    "triangles": 808144,
+    "geometries": 106,
+    "textures": 3,
+    "programs": 38,
+    "ownedResources": {
+      "total": 246,
+      "geometries": 157,
+      "materials": 45,
+      "textures": 1
+    },
+    "lights": {
+      "point": 10,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.36377439990406857,
+          -300
+        ],
+        "max": [
+          300,
+          32.98,
+          300
+        ]
+      },
+      "diameter": 853.1830234356029,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41659327316191547,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 1815,
+      "height": 1017
+    }
+  },
+  {
+    "bundle": "review-frames",
+    "view": "ground",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 42595,
+    "drawCalls": 91,
+    "triangles": 809678,
+    "geometries": 106,
+    "textures": 3,
+    "programs": 38,
+    "ownedResources": {
+      "total": 246,
+      "geometries": 157,
+      "materials": 45,
+      "textures": 1
+    },
+    "lights": {
+      "point": 10,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.36377439990406857,
+          -300
+        ],
+        "max": [
+          300,
+          32.98,
+          300
+        ]
+      },
+      "diameter": 853.1830234356029,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41659327316191547,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 1815,
+      "height": 1017
+    }
+  },
+  {
+    "bundle": "review-frames",
+    "view": "overview",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 42595,
+    "drawCalls": 135,
+    "triangles": 818722,
+    "geometries": 106,
+    "textures": 3,
+    "programs": 38,
+    "ownedResources": {
+      "total": 246,
+      "geometries": 157,
+      "materials": 45,
+      "textures": 1
+    },
+    "lights": {
+      "point": 10,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.36377439990406857,
+          -300
+        ],
+        "max": [
+          300,
+          32.98,
+          300
+        ]
+      },
+      "diameter": 853.1830234356029,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41659327316191547,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 1815,
+      "height": 1017
+    }
+  },
+  {
+    "bundle": "review-frames",
+    "view": "facade",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 42595,
+    "drawCalls": 86,
+    "triangles": 807478,
+    "geometries": 106,
+    "textures": 3,
+    "programs": 38,
+    "ownedResources": {
+      "total": 246,
+      "geometries": 157,
+      "materials": 45,
+      "textures": 1
+    },
+    "lights": {
+      "point": 10,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.36377439990406857,
+          -300
+        ],
+        "max": [
+          300,
+          32.98,
+          300
+        ]
+      },
+      "diameter": 853.1830234356029,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41659327316191547,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 1815,
+      "height": 1017
+    }
+  },
+  {
+    "bundle": "review-frames",
+    "view": "entrance",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 42595,
+    "drawCalls": 63,
+    "triangles": 802228,
+    "geometries": 106,
+    "textures": 3,
+    "programs": 38,
+    "ownedResources": {
+      "total": 246,
+      "geometries": 157,
+      "materials": 45,
+      "textures": 1
+    },
+    "lights": {
+      "point": 10,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.36377439990406857,
+          -300
+        ],
+        "max": [
+          300,
+          32.98,
+          300
+        ]
+      },
+      "diameter": 853.1830234356029,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41659327316191547,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 1815,
+      "height": 1017
+    }
+  },
+  {
+    "bundle": "review-frames",
+    "view": "bench",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 42595,
+    "drawCalls": 84,
+    "triangles": 806598,
+    "geometries": 106,
+    "textures": 3,
+    "programs": 38,
+    "ownedResources": {
+      "total": 246,
+      "geometries": 157,
+      "materials": 45,
+      "textures": 1
+    },
+    "lights": {
+      "point": 10,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.36377439990406857,
+          -300
+        ],
+        "max": [
+          300,
+          32.98,
+          300
+        ]
+      },
+      "diameter": 853.1830234356029,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41659327316191547,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 1815,
+      "height": 1017
+    }
+  },
+  {
+    "bundle": "review-frames",
+    "view": "roof",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 42595,
+    "drawCalls": 65,
+    "triangles": 802950,
+    "geometries": 106,
+    "textures": 3,
+    "programs": 38,
+    "ownedResources": {
+      "total": 246,
+      "geometries": 157,
+      "materials": 45,
+      "textures": 1
+    },
+    "lights": {
+      "point": 10,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.36377439990406857,
+          -300
+        ],
+        "max": [
+          300,
+          32.98,
+          300
+        ]
+      },
+      "diameter": 853.1830234356029,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41659327316191547,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 1815,
+      "height": 1017
+    }
+  },
+  {
+    "bundle": "review-frames",
+    "view": "lamp",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 42595,
+    "drawCalls": 45,
+    "triangles": 799480,
+    "geometries": 106,
+    "textures": 3,
+    "programs": 38,
+    "ownedResources": {
+      "total": 246,
+      "geometries": 157,
+      "materials": 45,
+      "textures": 1
+    },
+    "lights": {
+      "point": 10,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.36377439990406857,
+          -300
+        ],
+        "max": [
+          300,
+          32.98,
+          300
+        ]
+      },
+      "diameter": 853.1830234356029,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41659327316191547,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 1815,
+      "height": 1017
+    }
+  },
+  {
+    "bundle": "review-spatial",
+    "view": "rear-review",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 42595,
+    "drawCalls": 115,
+    "triangles": 818682,
+    "geometries": 106,
+    "textures": 3,
+    "programs": 38,
+    "ownedResources": {
+      "total": 246,
+      "geometries": 157,
+      "materials": 45,
+      "textures": 1
+    },
+    "lights": {
+      "point": 10,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.36377439990406857,
+          -300
+        ],
+        "max": [
+          300,
+          32.98,
+          300
+        ]
+      },
+      "diameter": 853.1830234356029,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41659327316191547,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 1815,
+      "height": 1017
+    }
+  },
+  {
+    "bundle": "review-spatial",
+    "view": "side-review",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 42595,
+    "drawCalls": 132,
+    "triangles": 818716,
+    "geometries": 106,
+    "textures": 3,
+    "programs": 38,
+    "ownedResources": {
+      "total": 246,
+      "geometries": 157,
+      "materials": 45,
+      "textures": 1
+    },
+    "lights": {
+      "point": 10,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.36377439990406857,
+          -300
+        ],
+        "max": [
+          300,
+          32.98,
+          300
+        ]
+      },
+      "diameter": 853.1830234356029,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41659327316191547,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 1815,
+      "height": 1017
+    }
+  },
+  {
+    "bundle": "review-spatial",
+    "view": "window-outside",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 42595,
+    "drawCalls": 46,
+    "triangles": 721144,
+    "geometries": 106,
+    "textures": 3,
+    "programs": 38,
+    "ownedResources": {
+      "total": 246,
+      "geometries": 157,
+      "materials": 45,
+      "textures": 1
+    },
+    "lights": {
+      "point": 10,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.36377439990406857,
+          -300
+        ],
+        "max": [
+          300,
+          32.98,
+          300
+        ]
+      },
+      "diameter": 853.1830234356029,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41659327316191547,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 1815,
+      "height": 1017
+    }
+  },
+  {
+    "bundle": "review-spatial",
+    "view": "reverse",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 42595,
+    "drawCalls": 54,
+    "triangles": 722830,
+    "geometries": 106,
+    "textures": 3,
+    "programs": 38,
+    "ownedResources": {
+      "total": 246,
+      "geometries": 157,
+      "materials": 45,
+      "textures": 1
+    },
+    "lights": {
+      "point": 10,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.36377439990406857,
+          -300
+        ],
+        "max": [
+          300,
+          32.98,
+          300
+        ]
+      },
+      "diameter": 853.1830234356029,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41659327316191547,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 1815,
+      "height": 1017
+    }
+  },
+  {
+    "bundle": "review-compact",
+    "view": "compact:overview",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 5456,
+    "drawCalls": 32,
+    "triangles": 129884,
+    "geometries": 29,
+    "textures": 3,
+    "programs": 33,
+    "ownedResources": {
+      "total": 94,
+      "geometries": 33,
+      "materials": 32,
+      "textures": 1
+    },
+    "lights": {
+      "point": 2,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.22,
+          -300
+        ],
+        "max": [
+          300,
+          19.18,
+          300
+        ]
+      },
+      "diameter": 852.7498807069136,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41638177768892265,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "bundle": "review-compact",
+    "view": "compact:ground",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 5456,
+    "drawCalls": 32,
+    "triangles": 129884,
+    "geometries": 29,
+    "textures": 3,
+    "programs": 33,
+    "ownedResources": {
+      "total": 94,
+      "geometries": 33,
+      "materials": 32,
+      "textures": 1
+    },
+    "lights": {
+      "point": 2,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.22,
+          -300
+        ],
+        "max": [
+          300,
+          19.18,
+          300
+        ]
+      },
+      "diameter": 852.7498807069136,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41638177768892265,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "bundle": "review-compact",
+    "view": {
+      "id": "side",
+      "position": [
+        85,
+        25,
+        -45
+      ],
+      "target": [
+        0,
+        10,
+        -30
+      ],
+      "fov": 53
+    },
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 5456,
+    "drawCalls": 32,
+    "triangles": 129884,
+    "geometries": 29,
+    "textures": 3,
+    "programs": 33,
+    "ownedResources": {
+      "total": 94,
+      "geometries": 33,
+      "materials": 32,
+      "textures": 1
+    },
+    "lights": {
+      "point": 2,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.22,
+          -300
+        ],
+        "max": [
+          300,
+          19.18,
+          300
+        ]
+      },
+      "diameter": 852.7498807069136,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.41638177768892265,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "bundle": "review-linear",
+    "view": "linear:overview",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 3751,
+    "drawCalls": 35,
+    "triangles": 109430,
+    "geometries": 30,
+    "textures": 3,
+    "programs": 33,
+    "ownedResources": {
+      "total": 97,
+      "geometries": 34,
+      "materials": 33,
+      "textures": 1
+    },
+    "lights": {
+      "point": 3,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.22,
+          -300
+        ],
+        "max": [
+          300,
+          16.22,
+          300
+        ]
+      },
+      "diameter": 852.6873827269968,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.4163512610971664,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "bundle": "review-linear",
+    "view": "linear:ground",
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 3751,
+    "drawCalls": 35,
+    "triangles": 109430,
+    "geometries": 30,
+    "textures": 3,
+    "programs": 33,
+    "ownedResources": {
+      "total": 97,
+      "geometries": 34,
+      "materials": 33,
+      "textures": 1
+    },
+    "lights": {
+      "point": 3,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.22,
+          -300
+        ],
+        "max": [
+          300,
+          16.22,
+          300
+        ]
+      },
+      "diameter": 852.6873827269968,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.4163512610971664,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "bundle": "review-linear",
+    "view": {
+      "id": "rear",
+      "position": [
+        -75,
+        24,
+        -65
+      ],
+      "target": [
+        0,
+        9,
+        -38
+      ],
+      "fov": 53
+    },
+    "graphics": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "pointSizeRange": [
+        1,
+        511
+      ],
+      "maxTextureSize": 16384,
+      "maxVertexAttributes": 16,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+    },
+    "profile": {
+      "id": "winter-courtyard",
+      "version": 1
+    },
+    "instances": 3751,
+    "drawCalls": 35,
+    "triangles": 109430,
+    "geometries": 30,
+    "textures": 3,
+    "programs": 33,
+    "ownedResources": {
+      "total": 97,
+      "geometries": 34,
+      "materials": 33,
+      "textures": 1
+    },
+    "lights": {
+      "point": 3,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "particles": 32000,
+    "shadow": {
+      "region": {
+        "min": [
+          -300,
+          -0.22,
+          -300
+        ],
+        "max": [
+          300,
+          16.22,
+          300
+        ]
+      },
+      "diameter": 852.6873827269968,
+      "mapSize": 2048,
+      "worldMetersPerTexel": 0.4163512610971664,
+      "shadowMaps": 1
+    },
+    "pixelRatio": 1,
+    "viewport": {
+      "width": 640,
+      "height": 400
+    }
+  }
+]

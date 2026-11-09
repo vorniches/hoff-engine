@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "simulation-1",
+  "sceneDigest": "67b78546badbdecb044da6dd0178e5d40b9c3d32c520eaaeb5a7b5092c6956f3",
+  "scenarioDigest": "229b750e047314bbc757fcf594a3865e63f6f81161e6e0cbbe10c8486ccc7a4e",
+  "stateDigest": "09bc3fdfa24f75089a6b5ed1ec48bff82b0ed3967057611aea201f0814ee63e5",
+  "state": {
+    "runId": "movement-check",
+    "tick": 22,
+    "revision": 22,
+    "actors": [
+      {
+        "id": "actor:courier-0",
+        "stationId": "station-0",
+        "phase": "travelling",
+        "deadline": 0,
+        "position": [
+          -15.200000000000001,
+          0.035,
+          17.63000000000002
+        ],
+        "yaw": 0,
+        "walkDistance": 0,
+        "jobId": "job:1",
+        "rng": 1907645570,
+        "activityRng": 3075907775
+      },
+      {
+        "id": "actor:courier-1",
+        "stationId": "station-1",
+        "phase": "waiting",
+        "deadline": 0,
+        "position": [
+          2.3,
+          0.035,
+          -15.2
+        ],
+        "yaw": 0,
+        "walkDistance": 0,
+        "jobId": "job:2",
+        "rng": 1924423189,
+        "activityRng": 3059130156
+      }
+    ],
+    "jobs": [
+      {
+        "id": "job:1",
+        "parcelId": "parcel:1",
+        "actorId": "actor:courier-0",
+        "from": "station-0",
+        "to": "station-2",
+        "phase": "travelling",
+        "parcelOwner": {
+          "kind": "actor",
+          "id": "actor:courier-0"
+        },
+        "routeId": "station-0>station-2",
+        "progress": 65.73000000000002,
+        "ticket": 1,
+        "createdTick": 10,
+        "interactionStart": 10,
+        "deadline": 0,
+        "nextRetry": 10,
+        "waitReason": null,
+        "blockers": []
+      },
+      {
+        "id": "job:2",
+        "parcelId": "parcel:2",
+        "actorId": "actor:courier-1",
+        "from": "station-1",
+        "to": "station-2",
+        "phase": "waiting",
+        "parcelOwner": {
+          "kind": "station",
+          "id": "station-1"
+        },
+        "routeId": "station-1>station-2",
+        "progress": 0,
+        "ticket": 2,
+        "createdTick": 10,
+        "interactionStart": 0,
+        "deadline": 0,
+        "nextRetry": 30,
+        "waitReason": "occupied",
+        "blockers": [
+          {
+            "resource": "route:station-0>station-2",
+            "owner": "actor:courier-0"
+          }
+        ]
+      }
+    ],
+    "reservations": [
+      {
+        "jobId": "job:1",
+        "actorId": "actor:courier-0",
+        "routeId": "station-0>station-2",
+        "source": "station-0",
+        "destination": "station-2"
+      }
+    ],
+    "occupancy": {
+      "station-1": "actor:courier-1"
+    },
+    "nextJobId": 3,
+    "nextTicket": 3,
+    "dispatchRng": 1923199873,
+    "round": {
+      "index": 1,
+      "delivered": 0,
+      "completed": 0,
+      "nextTick": 0,
+      "status": "active"
+    },
+    "counters": {
+      "delivered": 0,
+      "rounds": 0,
+      "unreachable": 0
+    },
+    "events": {
+      "nextSequence": 8,
+      "records": [
+        {
+          "id": "event:1",
+          "runId": "movement-check",
+          "sequence": 1,
+          "tick": 10,
+          "type": "dispatch",
+          "actorId": "actor:courier-0",
+          "jobId": "job:1",
+          "from": "station-0",
+          "to": "station-2"
+        },
+        {
+          "id": "event:2",
+          "runId": "movement-check",
+          "sequence": 2,
+          "tick": 10,
+          "type": "dispatch",
+          "actorId": "actor:courier-1",
+          "jobId": "job:2",
+          "from": "station-1",
+          "to": "station-2"
+        },
+        {
+          "id": "event:3",
+          "runId": "movement-check",
+          "sequence": 3,
+          "tick": 10,
+          "type": "pickup-start",
+          "actorId": "actor:courier-0",
+          "jobId": "job:1",
+          "stationId": "station-0"
+        },
+        {
+          "id": "event:4",
+          "runId": "movement-check",
+          "sequence": 4,
+          "tick": 10,
+          "type": "waiting",
+          "actorId": "actor:courier-1",
+          "jobId": "job:2",
+          "ticket": 2,
+          "reason": "occupied"
+        },
+        {
+          "id": "event:5",
+          "runId": "movement-check",
+          "sequence": 5,
+          "tick": 20,
+          "type": "waiting",
+          "actorId": "actor:courier-1",
+          "jobId": "job:2",
+          "ticket": 2,
+          "reason": "occupied"
+        },
+        {
+          "id": "event:6",
+          "runId": "movement-check",
+          "sequence": 6,
+          "tick": 22,
+          "type": "pickup-complete",
+          "actorId": "actor:courier-0",
+          "jobId": "job:1"
+        },
+        {
+          "id": "event:7",
+          "runId": "movement-check",
+          "sequence": 7,
+          "tick": 22,
+          "type": "departure",
+          "actorId": "actor:courier-0",
+          "jobId": "job:1",
+          "stationId": "station-0"
+        }
+      ]
+    }
+  }
+}

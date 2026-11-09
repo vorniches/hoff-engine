@@ -1,0 +1,30 @@
+
+> winter-courtyard@1.0.0 test:browser
+> playwright test
+
+
+Running 21 tests using 1 worker
+
+  ✓   1 tests/browser/construction.spec.js:4:1 › P2-R20 P2-R21 P2-R25 requested scenes, saved/explicit views and diagnostics use actual publication (1.3s)
+  ✓   2 tests/browser/construction.spec.js:14:1 › P2-R21 P2-R22 console failure after preparation rejects a capture frame (562ms)
+  ✓   3 tests/browser/construction.spec.js:22:1 › P2-R21 P2-R27 broken candidate shader blocks publication in tooling and valid reload recovers (647ms)
+  ✓   4 tests/browser/construction.spec.js:27:1 › P2-R21 invalid review camera/time preserves observer state and rejects GPU overflow (414ms)
+  ✓   5 tests/browser/construction.spec.js:32:1 › P2-R21 explicit review poses are exact through later draws, including low and near-target cameras (515ms)
+  ✓   6 tests/browser/construction.spec.js:37:1 › P2-R06 P2-R27 actual snowfall GPU camera follows a moved, rotated and scaled assembly (801ms)
+  ✓   7 tests/browser/visual.spec.js:7:1 › P3 R14 R17 R18 R23 R24 actual canvas visual state, projection and transient diagnostics (723ms)
+  ✓   8 tests/browser/visual.spec.js:20:1 › P3 R06 R25 winter canvas-only shader fault preserves renderer and generation, then recovers (1.2s)
+  ✓   9 tests/browser/visual.spec.js:34:1 › P3 R09 R10 R18 transformed winter assemblies and boundary controls produce finite canvas uniforms (1.6s)
+  ✓  10 tests/browser/visual.spec.js:52:42 › P3 R25 target-only shader fault rejects the prepared winter generation (1.5s)
+  ✓  11 tests/browser/visual.spec.js:52:42 › P3 R25 shadow-only shader fault rejects the prepared winter generation (1.4s)
+  ✓  12 tests/browser/visual.spec.js:69:1 › P3 R19 R26 winter navigation and repeated visual replacement retain bounded live resources (1.2s)
+  ✓  13 tests/browser/visual.spec.js:83:1 › P3 R06 R10 unsupported live legacy pose rejects a winter edit and valid load or view recovers (1.6s)
+  ✓  14 tests/browser/visual.spec.js:94:1 › P3 R14 controlled linear display fixture matches material, sky and weather canvas output (944ms)
+  ✓  15 tests/browser/world.spec.js:8:1 › R11 R21 R24 R26 full courtyard acceptance, presentation and single viewer lifecycle (1.9s)
+  ✓  16 tests/browser/world.spec.js:31:55 › F2 R16 R17 R19 unconditional shader failure blocks publication and recovers (1.1s)
+  ✓  17 tests/browser/world.spec.js:31:55 › F2 R16 R17 R19 tone-mapping shader failure blocks publication and recovers (1.1s)
+  ✓  18 tests/browser/world.spec.js:58:1 › F1 F3 R02 R26 R27 unsafe edits reject before generation and supported GPU uniforms stay finite (956ms)
+  ✓  19 tests/browser/world.spec.js:91:1 › R23 real shaders compile after room transforms and final exclusion removal (996ms)
+  ✓  20 tests/browser/world.spec.js:98:1 › R25 fixed-time migration frames and spatial review views (1.5s)
+  ✓  21 tests/browser/world.spec.js:109:1 › R27 invalid initial scene shows actionable error and valid load recovers (401ms)
+
+  21 passed (24.0s)

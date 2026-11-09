@@ -1,0 +1,2160 @@
+{
+  "evidence": "automation using public programmatic and CLI operations",
+  "directory": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk",
+  "layouts": [
+    {
+      "name": "compact",
+      "branches": [
+        {
+          "phase": "interaction-and-contention",
+          "tick": 15,
+          "continuedTick": 65,
+          "stateDigest": "504dbce45e97d7215bf9f13b66c160ce1a3401566f2a645764c9bf5f26c8bb28",
+          "equal": true
+        },
+        {
+          "phase": "travel",
+          "tick": 70,
+          "continuedTick": 120,
+          "stateDigest": "9dbf06638fda08cbd42a0758e4b37dad10526b4ee844a11324a0d2d50a6236ed",
+          "equal": true
+        },
+        {
+          "phase": "delivery",
+          "tick": 492,
+          "continuedTick": 542,
+          "stateDigest": "7acda34f1e1160c7e8fb920e5a90da494cb580a7a33fdb77a208adac05cafc17",
+          "equal": true
+        }
+      ],
+      "completed": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-complete",
+        "evidence": "model-only",
+        "requestedTicks": 4000,
+        "startingTick": 0,
+        "actualTick": 1376,
+        "lifecycle": "completed",
+        "stateDigest": "a80d895495e1b14968013e0b75ae5e1dc0ef180230dbb3c0067474af330d7908",
+        "counters": {
+          "delivered": 3,
+          "rounds": 1,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "name": "linear",
+      "branches": [
+        {
+          "phase": "interaction-and-contention",
+          "tick": 15,
+          "continuedTick": 65,
+          "stateDigest": "eaf821a570a27cace6b2d96278c13f47ba10523d10c837bd6fcd2c0990ddd300",
+          "equal": true
+        },
+        {
+          "phase": "travel",
+          "tick": 70,
+          "continuedTick": 120,
+          "stateDigest": "0a01dc4daa18aa65867f2d05d5f98cd6213c736d799f2885c6166c3037e5983b",
+          "equal": true
+        },
+        {
+          "phase": "delivery",
+          "tick": 611,
+          "continuedTick": 661,
+          "stateDigest": "648954dbd9c5740bbee922f32cec752ab85f5ba2d4b12a33d45a8ced619bb6d5",
+          "equal": true
+        }
+      ],
+      "completed": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-complete",
+        "evidence": "model-only",
+        "requestedTicks": 4000,
+        "startingTick": 0,
+        "actualTick": 1553,
+        "lifecycle": "completed",
+        "stateDigest": "ec5d0e2371a034d3e44f50699348ff2b359d89b144cbb19de320b01f3217f71d",
+        "counters": {
+          "delivered": 3,
+          "rounds": 1,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "validate-scenario",
+        "--input",
+        "scenes/simulation/compact.scene.json",
+        "--scenario",
+        "scenes/simulation/compact.scenario.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 565.791583,
+      "result": {
+        "evidence": "model-only",
+        "valid": true,
+        "sceneDigest": "67b78546badbdecb044da6dd0178e5d40b9c3d32c520eaaeb5a7b5092c6956f3",
+        "scenarioDigest": "229b750e047314bbc757fcf594a3865e63f6f81161e6e0cbbe10c8486ccc7a4e",
+        "navigation": {
+          "sceneDigest": "67b78546badbdecb044da6dd0178e5d40b9c3d32c520eaaeb5a7b5092c6956f3",
+          "networkId": "compact:connections",
+          "shape": {
+            "radius": 0.28,
+            "height": 1.72
+          },
+          "stations": [
+            {
+              "id": "station-0",
+              "nodeId": "compact:holding-0.center",
+              "entrance": {
+                "objectId": "compact:north",
+                "anchorId": "entrance-0.approach"
+              },
+              "position": [
+                -17.7,
+                0.035,
+                -15.2
+              ]
+            },
+            {
+              "id": "station-1",
+              "nodeId": "compact:holding-1.center",
+              "entrance": {
+                "objectId": "compact:north",
+                "anchorId": "entrance-2.approach"
+              },
+              "position": [
+                2.3,
+                0.035,
+                -15.2
+              ]
+            },
+            {
+              "id": "station-2",
+              "nodeId": "compact:holding-2.center",
+              "entrance": {
+                "objectId": "compact:west",
+                "anchorId": "entrance-0.approach"
+              },
+              "position": [
+                -15.200000000000001,
+                0.035,
+                17.700000000000003
+              ]
+            }
+          ],
+          "routes": [
+            {
+              "id": "station-0>station-1",
+              "from": "station-0",
+              "to": "station-1",
+              "nodes": [
+                "compact:holding-0.center",
+                "compact:holding-0.start",
+                "compact:path-north.entrance-0.center",
+                "compact:path-north.entrance-0.end",
+                "compact:spine-x-north.entrance-0-center.start",
+                "compact:spine-x-north.entrance-0-center.end",
+                "compact:spine-x-center-north.entrance-2.start",
+                "compact:spine-x-center-north.entrance-2.end",
+                "compact:path-north.entrance-2.end",
+                "compact:path-north.entrance-2.center",
+                "compact:holding-1.start",
+                "compact:holding-1.center"
+              ],
+              "links": [
+                "compact:holding-0.surface",
+                "compact:holding-0.join",
+                "compact:path-north.entrance-0.surface-b",
+                "junction-0",
+                "compact:spine-x-north.entrance-0-center.surface",
+                "junction-8",
+                "compact:spine-x-center-north.entrance-2.surface",
+                "junction-1",
+                "compact:path-north.entrance-2.surface-b",
+                "compact:holding-1.join",
+                "compact:holding-1.surface"
+              ],
+              "geometry": [
+                [
+                  -17.7,
+                  0.035,
+                  -15.2
+                ],
+                [
+                  -13.7,
+                  0.035,
+                  -15.2
+                ],
+                [
+                  -13.699999999999996,
+                  0.035,
+                  0
+                ],
+                [
+                  0,
+                  0.035,
+                  0
+                ],
+                [
+                  6.3,
+                  0.035,
+                  0
+                ],
+                [
+                  6.3,
+                  0.035,
+                  -15.2
+                ],
+                [
+                  2.3,
+                  0.035,
+                  -15.2
+                ]
+              ],
+              "distance": 58.400000000000006
+            },
+            {
+              "id": "station-0>station-2",
+              "from": "station-0",
+              "to": "station-2",
+              "nodes": [
+                "compact:holding-0.center",
+                "compact:holding-0.start",
+                "compact:path-north.entrance-0.center",
+                "compact:path-north.entrance-0.end",
+                "compact:spine-x-north.entrance-0-center.start",
+                "compact:spine-x-north.entrance-0-center.end",
+                "compact:spine-z-center-east.entrance-2.start",
+                "compact:spine-z-center-east.entrance-2.end",
+                "compact:path-east.entrance-2.end",
+                "compact:spine-z-east.entrance-2-west.entrance-0.start",
+                "compact:spine-z-east.entrance-2-west.entrance-0.end",
+                "compact:path-west.entrance-0.end",
+                "compact:path-west.entrance-0.center",
+                "compact:holding-2.start",
+                "compact:holding-2.center"
+              ],
+              "links": [
+                "compact:holding-0.surface",
+                "compact:holding-0.join",
+                "compact:path-north.entrance-0.surface-b",
+                "junction-0",
+                "compact:spine-x-north.entrance-0-center.surface",
+                "junction-10",
+                "compact:spine-z-center-east.entrance-2.surface",
+                "junction-6",
+                "junction-7",
+                "compact:spine-z-east.entrance-2-west.entrance-0.surface",
+                "junction-2",
+                "compact:path-west.entrance-0.surface-b",
+                "compact:holding-2.join",
+                "compact:holding-2.surface"
+              ],
+              "geometry": [
+                [
+                  -17.7,
+                  0.035,
+                  -15.2
+                ],
+                [
+                  -13.7,
+                  0.035,
+                  -15.2
+                ],
+                [
+                  -13.699999999999996,
+                  0.035,
+                  0
+                ],
+                [
+                  0,
+                  0.035,
+                  0
+                ],
+                [
+                  6.994405055138486e-16,
+                  0.035,
+                  6.3
+                ],
+                [
+                  8.215650382226158e-16,
+                  0.035,
+                  13.7
+                ],
+                [
+                  -15.200000000000001,
+                  0.035,
+                  13.700000000000001
+                ],
+                [
+                  -15.200000000000001,
+                  0.035,
+                  17.700000000000003
+                ]
+              ],
+              "distance": 65.80000000000001
+            },
+            {
+              "id": "station-1>station-0",
+              "from": "station-1",
+              "to": "station-0",
+              "nodes": [
+                "compact:holding-1.center",
+                "compact:holding-1.start",
+                "compact:path-north.entrance-2.center",
+                "compact:path-north.entrance-2.end",
+                "compact:spine-x-center-north.entrance-2.end",
+                "compact:spine-x-center-north.entrance-2.start",
+                "compact:spine-x-north.entrance-0-center.end",
+                "compact:spine-x-north.entrance-0-center.start",
+                "compact:path-north.entrance-0.end",
+                "compact:path-north.entrance-0.center",
+                "compact:holding-0.start",
+                "compact:holding-0.center"
+              ],
+              "links": [
+                "compact:holding-1.surface",
+                "compact:holding-1.join",
+                "compact:path-north.entrance-2.surface-b",
+                "junction-1",
+                "compact:spine-x-center-north.entrance-2.surface",
+                "junction-8",
+                "compact:spine-x-north.entrance-0-center.surface",
+                "junction-0",
+                "compact:path-north.entrance-0.surface-b",
+                "compact:holding-0.join",
+                "compact:holding-0.surface"
+              ],
+              "geometry": [
+                [
+                  2.3,
+                  0.035,
+                  -15.2
+                ],
+                [
+                  6.3,
+                  0.035,
+                  -15.2
+                ],
+                [
+                  6.300000000000003,
+                  0.035,
+                  0
+                ],
+                [
+                  0,
+                  0.035,
+                  0
+                ],
+                [
+                  -13.7,
+                  0.035,
+                  0
+                ],
+                [
+                  -13.7,
+                  0.035,
+                  -15.2
+                ],
+                [
+                  -17.7,
+                  0.035,
+                  -15.2
+                ]
+              ],
+              "distance": 58.400000000000006
+            },
+            {
+              "id": "station-1>station-2",
+              "from": "station-1",
+              "to": "station-2",
+              "nodes": [
+                "compact:holding-1.center",
+                "compact:holding-1.start",
+                "compact:path-north.entrance-2.center",
+                "compact:path-north.entrance-2.end",
+                "compact:spine-x-center-north.entrance-2.end",
+                "compact:spine-x-center-north.entrance-2.start",
+                "compact:spine-x-north.entrance-0-center.end",
+                "compact:spine-z-center-east.entrance-2.start",
+                "compact:spine-z-center-east.entrance-2.end",
+                "compact:path-east.entrance-2.end",
+                "compact:spine-z-east.entrance-2-west.entrance-0.start",
+                "compact:spine-z-east.entrance-2-west.entrance-0.end",
+                "compact:path-west.entrance-0.end",
+                "compact:path-west.entrance-0.center",
+                "compact:holding-2.start",
+                "compact:holding-2.center"
+              ],
+              "links": [
+                "compact:holding-1.surface",
+                "compact:holding-1.join",
+                "compact:path-north.entrance-2.surface-b",
+                "junction-1",
+                "compact:spine-x-center-north.entrance-2.surface",
+                "junction-8",
+                "junction-10",
+                "compact:spine-z-center-east.entrance-2.surface",
+                "junction-6",
+                "junction-7",
+                "compact:spine-z-east.entrance-2-west.entrance-0.surface",
+                "junction-2",
+                "compact:path-west.entrance-0.surface-b",
+                "compact:holding-2.join",
+                "compact:holding-2.surface"
+              ],
+              "geometry": [
+                [
+                  2.3,
+                  0.035,
+                  -15.2
+                ],
+                [
+                  6.3,
+                  0.035,
+                  -15.2
+                ],
+                [
+                  6.300000000000003,
+                  0.035,
+                  0
+                ],
+                [
+                  0,
+                  0.035,
+                  0
+                ],
+                [
+                  6.994405055138486e-16,
+                  0.035,
+                  6.3
+                ],
+                [
+                  8.215650382226158e-16,
+                  0.035,
+                  13.7
+                ],
+                [
+                  -15.200000000000001,
+                  0.035,
+                  13.700000000000001
+                ],
+                [
+                  -15.200000000000001,
+                  0.035,
+                  17.700000000000003
+                ]
+              ],
+              "distance": 58.40000000000001
+            },
+            {
+              "id": "station-2>station-0",
+              "from": "station-2",
+              "to": "station-0",
+              "nodes": [
+                "compact:holding-2.center",
+                "compact:holding-2.start",
+                "compact:path-west.entrance-0.center",
+                "compact:path-west.entrance-0.end",
+                "compact:spine-z-east.entrance-2-west.entrance-0.end",
+                "compact:spine-z-east.entrance-2-west.entrance-0.start",
+                "compact:path-east.entrance-2.end",
+                "compact:spine-z-center-east.entrance-2.end",
+                "compact:spine-z-center-east.entrance-2.start",
+                "compact:spine-x-north.entrance-0-center.end",
+                "compact:spine-x-north.entrance-0-center.start",
+                "compact:path-north.entrance-0.end",
+                "compact:path-north.entrance-0.center",
+                "compact:holding-0.start",
+                "compact:holding-0.center"
+              ],
+              "links": [
+                "compact:holding-2.surface",
+                "compact:holding-2.join",
+                "compact:path-west.entrance-0.surface-b",
+                "junction-2",
+                "compact:spine-z-east.entrance-2-west.entrance-0.surface",
+                "junction-7",
+                "junction-6",
+                "compact:spine-z-center-east.entrance-2.surface",
+                "junction-10",
+                "compact:spine-x-north.entrance-0-center.surface",
+                "junction-0",
+                "compact:path-north.entrance-0.surface-b",
+                "compact:holding-0.join",
+                "compact:holding-0.surface"
+              ],
+              "geometry": [
+                [
+                  -15.200000000000001,
+                  0.035,
+                  17.700000000000003
+                ],
+                [
+                  -15.200000000000003,
+                  0.035,
+                  13.700000000000003
+                ],
+                [
+                  0,
+                  0.035,
+                  13.700000000000001
+                ],
+                [
+                  -8.215650382226158e-16,
+                  0.035,
+                  6.300000000000001
+                ],
+                [
+                  -6.994405055138486e-16,
+                  0.035,
+                  0
+                ],
+                [
+                  -13.7,
+                  0.035,
+                  0
+                ],
+                [
+                  -13.7,
+                  0.035,
+                  -15.2
+                ],
+                [
+                  -17.7,
+                  0.035,
+                  -15.2
+                ]
+              ],
+              "distance": 65.80000000000001
+            },
+            {
+              "id": "station-2>station-1",
+              "from": "station-2",
+              "to": "station-1",
+              "nodes": [
+                "compact:holding-2.center",
+                "compact:holding-2.start",
+                "compact:path-west.entrance-0.center",
+                "compact:path-west.entrance-0.end",
+                "compact:spine-z-east.entrance-2-west.entrance-0.end",
+                "compact:spine-z-east.entrance-2-west.entrance-0.start",
+                "compact:path-east.entrance-2.end",
+                "compact:spine-z-center-east.entrance-2.end",
+                "compact:spine-z-center-east.entrance-2.start",
+                "compact:spine-x-north.entrance-0-center.end",
+                "compact:spine-x-center-north.entrance-2.start",
+                "compact:spine-x-center-north.entrance-2.end",
+                "compact:path-north.entrance-2.end",
+                "compact:path-north.entrance-2.center",
+                "compact:holding-1.start",
+                "compact:holding-1.center"
+              ],
+              "links": [
+                "compact:holding-2.surface",
+                "compact:holding-2.join",
+                "compact:path-west.entrance-0.surface-b",
+                "junction-2",
+                "compact:spine-z-east.entrance-2-west.entrance-0.surface",
+                "junction-7",
+                "junction-6",
+                "compact:spine-z-center-east.entrance-2.surface",
+                "junction-10",
+                "junction-8",
+                "compact:spine-x-center-north.entrance-2.surface",
+                "junction-1",
+                "compact:path-north.entrance-2.surface-b",
+                "compact:holding-1.join",
+                "compact:holding-1.surface"
+              ],
+              "geometry": [
+                [
+                  -15.200000000000001,
+                  0.035,
+                  17.700000000000003
+                ],
+                [
+                  -15.200000000000003,
+                  0.035,
+                  13.700000000000003
+                ],
+                [
+                  0,
+                  0.035,
+                  13.700000000000001
+                ],
+                [
+                  -8.215650382226158e-16,
+                  0.035,
+                  6.300000000000001
+                ],
+                [
+                  -6.994405055138486e-16,
+                  0.035,
+                  0
+                ],
+                [
+                  6.3,
+                  0.035,
+                  0
+                ],
+                [
+                  6.3,
+                  0.035,
+                  -15.2
+                ],
+                [
+                  2.3,
+                  0.035,
+                  -15.2
+                ]
+              ],
+              "distance": 58.40000000000002
+            }
+          ],
+          "unreachable": [],
+          "conflicts": {
+            "station-0>station-1": [
+              "station-0>station-1",
+              "station-0>station-2",
+              "station-1>station-0",
+              "station-1>station-2",
+              "station-2>station-0",
+              "station-2>station-1"
+            ],
+            "station-0>station-2": [
+              "station-0>station-1",
+              "station-0>station-2",
+              "station-1>station-0",
+              "station-1>station-2",
+              "station-2>station-0",
+              "station-2>station-1"
+            ],
+            "station-1>station-0": [
+              "station-0>station-1",
+              "station-0>station-2",
+              "station-1>station-0",
+              "station-1>station-2",
+              "station-2>station-0",
+              "station-2>station-1"
+            ],
+            "station-1>station-2": [
+              "station-0>station-1",
+              "station-0>station-2",
+              "station-1>station-0",
+              "station-1>station-2",
+              "station-2>station-0",
+              "station-2>station-1"
+            ],
+            "station-2>station-0": [
+              "station-0>station-1",
+              "station-0>station-2",
+              "station-1>station-0",
+              "station-1>station-2",
+              "station-2>station-0",
+              "station-2>station-1"
+            ],
+            "station-2>station-1": [
+              "station-0>station-1",
+              "station-0>station-2",
+              "station-1>station-0",
+              "station-1>station-2",
+              "station-2>station-0",
+              "station-2>station-1"
+            ]
+          },
+          "policy": "shortest-distance, lexicographic edge tie-break; full-trip FIFO eligible reservations",
+          "budgets": {
+            "nodes": 39,
+            "links": 38,
+            "routes": 6,
+            "conflictPairs": 36
+          }
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/compact.scene.json",
+        "--scenario",
+        "scenes/simulation/compact.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-interaction-and-contention.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-interaction-and-contention"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 693.1570409999999,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-interaction-and-contention",
+        "evidence": "model-only",
+        "requestedTicks": 15,
+        "startingTick": 0,
+        "actualTick": 15,
+        "lifecycle": "paused",
+        "stateDigest": "683ecdab1ddfb8eb155c9c5850a758bdd956b41cdcfd30f6f3198a0fc03c9a6d",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/compact.scene.json",
+        "--scenario",
+        "scenes/simulation/compact.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-interaction-and-contention-continue.request.json",
+        "--snapshot",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-interaction-and-contention/checkpoint.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-interaction-and-contention-continued"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 685.9140830000001,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-interaction-and-contention-continued",
+        "evidence": "model-only",
+        "requestedTicks": 50,
+        "startingTick": 15,
+        "actualTick": 65,
+        "lifecycle": "paused",
+        "stateDigest": "504dbce45e97d7215bf9f13b66c160ce1a3401566f2a645764c9bf5f26c8bb28",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/compact.scene.json",
+        "--scenario",
+        "scenes/simulation/compact.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-interaction-and-contention-whole.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-interaction-and-contention-whole"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 674.9928749999999,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-interaction-and-contention-whole",
+        "evidence": "model-only",
+        "requestedTicks": 65,
+        "startingTick": 0,
+        "actualTick": 65,
+        "lifecycle": "paused",
+        "stateDigest": "504dbce45e97d7215bf9f13b66c160ce1a3401566f2a645764c9bf5f26c8bb28",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/compact.scene.json",
+        "--scenario",
+        "scenes/simulation/compact.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-travel.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-travel"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 665.5906249999998,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-travel",
+        "evidence": "model-only",
+        "requestedTicks": 70,
+        "startingTick": 0,
+        "actualTick": 70,
+        "lifecycle": "paused",
+        "stateDigest": "c16048d8b524cba09b20ca8493f2727cdd0e4d04b6c052c1c814b11ccee7dd07",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/compact.scene.json",
+        "--scenario",
+        "scenes/simulation/compact.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-travel-continue.request.json",
+        "--snapshot",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-travel/checkpoint.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-travel-continued"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 714.3518749999998,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-travel-continued",
+        "evidence": "model-only",
+        "requestedTicks": 50,
+        "startingTick": 70,
+        "actualTick": 120,
+        "lifecycle": "paused",
+        "stateDigest": "9dbf06638fda08cbd42a0758e4b37dad10526b4ee844a11324a0d2d50a6236ed",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/compact.scene.json",
+        "--scenario",
+        "scenes/simulation/compact.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-travel-whole.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-travel-whole"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 674.5142080000005,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-travel-whole",
+        "evidence": "model-only",
+        "requestedTicks": 120,
+        "startingTick": 0,
+        "actualTick": 120,
+        "lifecycle": "paused",
+        "stateDigest": "9dbf06638fda08cbd42a0758e4b37dad10526b4ee844a11324a0d2d50a6236ed",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "capture",
+        "--input",
+        "scenes/simulation/compact.scene.json",
+        "--scenario",
+        "scenes/simulation/compact.scenario.json",
+        "--snapshot",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-travel/checkpoint.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-capture.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-frames"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 2316.8125839999993,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-frames",
+        "frames": 3,
+        "simulation": {
+          "engineVersion": "simulation-1",
+          "sceneDigest": "67b78546badbdecb044da6dd0178e5d40b9c3d32c520eaaeb5a7b5092c6956f3",
+          "scenarioDigest": "229b750e047314bbc757fcf594a3865e63f6f81161e6e0cbbe10c8486ccc7a4e",
+          "stateDigest": "c16048d8b524cba09b20ca8493f2727cdd0e4d04b6c052c1c814b11ccee7dd07",
+          "runId": "phase-4-compact",
+          "tick": 70,
+          "lifecycle": "paused",
+          "eventRange": {
+            "first": 1,
+            "last": 12
+          }
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/compact.scene.json",
+        "--scenario",
+        "scenes/simulation/compact.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-delivery.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-delivery"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 706.2316249999994,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-delivery",
+        "evidence": "model-only",
+        "requestedTicks": 492,
+        "startingTick": 0,
+        "actualTick": 492,
+        "lifecycle": "paused",
+        "stateDigest": "74401b24bab8908e94d28b12e6548c55ccd43c64eb0a13a33634cc6f05b953f6",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/compact.scene.json",
+        "--scenario",
+        "scenes/simulation/compact.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-delivery-continue.request.json",
+        "--snapshot",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-delivery/checkpoint.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-delivery-continued"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 691.6670409999988,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-delivery-continued",
+        "evidence": "model-only",
+        "requestedTicks": 50,
+        "startingTick": 492,
+        "actualTick": 542,
+        "lifecycle": "paused",
+        "stateDigest": "7acda34f1e1160c7e8fb920e5a90da494cb580a7a33fdb77a208adac05cafc17",
+        "counters": {
+          "delivered": 1,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/compact.scene.json",
+        "--scenario",
+        "scenes/simulation/compact.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-delivery-whole.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-delivery-whole"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 711.6576250000016,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-delivery-whole",
+        "evidence": "model-only",
+        "requestedTicks": 542,
+        "startingTick": 0,
+        "actualTick": 542,
+        "lifecycle": "paused",
+        "stateDigest": "7acda34f1e1160c7e8fb920e5a90da494cb580a7a33fdb77a208adac05cafc17",
+        "counters": {
+          "delivered": 1,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/compact.scene.json",
+        "--scenario",
+        "scenes/simulation/compact.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-complete.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-complete"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 841.6609580000004,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/compact-complete",
+        "evidence": "model-only",
+        "requestedTicks": 4000,
+        "startingTick": 0,
+        "actualTick": 1376,
+        "lifecycle": "completed",
+        "stateDigest": "a80d895495e1b14968013e0b75ae5e1dc0ef180230dbb3c0067474af330d7908",
+        "counters": {
+          "delivered": 3,
+          "rounds": 1,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "validate-scenario",
+        "--input",
+        "scenes/simulation/linear.scene.json",
+        "--scenario",
+        "scenes/simulation/linear.scenario.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 506.85829100000046,
+      "result": {
+        "evidence": "model-only",
+        "valid": true,
+        "sceneDigest": "cb2993515dc30671a73aa356d1e38a6f64c9a8587ea79b48db344dbcfcbe88b2",
+        "scenarioDigest": "5c02cfe098265a063d1267b53bf538275567828c62d7988135b270140c55cf58",
+        "navigation": {
+          "sceneDigest": "cb2993515dc30671a73aa356d1e38a6f64c9a8587ea79b48db344dbcfcbe88b2",
+          "networkId": "linear:connections",
+          "shape": {
+            "radius": 0.28,
+            "height": 1.72
+          },
+          "stations": [
+            {
+              "id": "station-0",
+              "nodeId": "linear:holding-0.center",
+              "entrance": {
+                "objectId": "linear:north",
+                "anchorId": "entrance-0.approach"
+              },
+              "position": [
+                -22.7,
+                0.035,
+                -17.2
+              ]
+            },
+            {
+              "id": "station-1",
+              "nodeId": "linear:holding-1.center",
+              "entrance": {
+                "objectId": "linear:north",
+                "anchorId": "entrance-2.approach"
+              },
+              "position": [
+                -2.7,
+                0.035,
+                -17.2
+              ]
+            },
+            {
+              "id": "station-2",
+              "nodeId": "linear:holding-2.center",
+              "entrance": {
+                "objectId": "linear:north",
+                "anchorId": "entrance-4.approach"
+              },
+              "position": [
+                17.3,
+                0.035,
+                -17.2
+              ]
+            }
+          ],
+          "routes": [
+            {
+              "id": "station-0>station-1",
+              "from": "station-0",
+              "to": "station-1",
+              "nodes": [
+                "linear:holding-0.center",
+                "linear:holding-0.start",
+                "linear:path-north.entrance-0.center",
+                "linear:path-north.entrance-0.end",
+                "linear:spine-x-north.entrance-0-south.entrance-2.start",
+                "linear:spine-x-north.entrance-0-south.entrance-2.end",
+                "linear:path-south.entrance-2.end",
+                "linear:spine-x-south.entrance-2-center.start",
+                "linear:spine-x-south.entrance-2-center.end",
+                "linear:spine-x-center-north.entrance-2.start",
+                "linear:spine-x-center-north.entrance-2.end",
+                "linear:path-north.entrance-2.end",
+                "linear:path-north.entrance-2.center",
+                "linear:holding-1.start",
+                "linear:holding-1.center"
+              ],
+              "links": [
+                "linear:holding-0.surface",
+                "linear:holding-0.join",
+                "linear:path-north.entrance-0.surface-b",
+                "junction-1",
+                "linear:spine-x-north.entrance-0-south.entrance-2.surface",
+                "junction-7",
+                "junction-8",
+                "linear:spine-x-south.entrance-2-center.surface",
+                "junction-10",
+                "linear:spine-x-center-north.entrance-2.surface",
+                "junction-2",
+                "linear:path-north.entrance-2.surface-b",
+                "linear:holding-1.join",
+                "linear:holding-1.surface"
+              ],
+              "geometry": [
+                [
+                  -22.7,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  -18.7,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  -18.699999999999996,
+                  0.035,
+                  0
+                ],
+                [
+                  -1.3000000000000007,
+                  0.035,
+                  0
+                ],
+                [
+                  0,
+                  0.035,
+                  0
+                ],
+                [
+                  1.3,
+                  0.035,
+                  0
+                ],
+                [
+                  1.3,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  -2.7,
+                  0.035,
+                  -17.2
+                ]
+              ],
+              "distance": 62.40000000000002
+            },
+            {
+              "id": "station-0>station-2",
+              "from": "station-0",
+              "to": "station-2",
+              "nodes": [
+                "linear:holding-0.center",
+                "linear:holding-0.start",
+                "linear:path-north.entrance-0.center",
+                "linear:path-north.entrance-0.end",
+                "linear:spine-x-north.entrance-0-south.entrance-2.start",
+                "linear:spine-x-north.entrance-0-south.entrance-2.end",
+                "linear:path-south.entrance-2.end",
+                "linear:spine-x-south.entrance-2-center.start",
+                "linear:spine-x-south.entrance-2-center.end",
+                "linear:spine-x-center-north.entrance-2.start",
+                "linear:spine-x-center-north.entrance-2.end",
+                "linear:path-north.entrance-2.end",
+                "linear:spine-x-north.entrance-2-south.entrance-0.start",
+                "linear:spine-x-north.entrance-2-south.entrance-0.end",
+                "linear:path-south.entrance-0.end",
+                "linear:spine-x-south.entrance-0-north.entrance-4.start",
+                "linear:spine-x-south.entrance-0-north.entrance-4.end",
+                "linear:path-north.entrance-4.end",
+                "linear:path-north.entrance-4.center",
+                "linear:holding-2.start",
+                "linear:holding-2.center"
+              ],
+              "links": [
+                "linear:holding-0.surface",
+                "linear:holding-0.join",
+                "linear:path-north.entrance-0.surface-b",
+                "junction-1",
+                "linear:spine-x-north.entrance-0-south.entrance-2.surface",
+                "junction-7",
+                "junction-8",
+                "linear:spine-x-south.entrance-2-center.surface",
+                "junction-10",
+                "linear:spine-x-center-north.entrance-2.surface",
+                "junction-2",
+                "junction-3",
+                "linear:spine-x-north.entrance-2-south.entrance-0.surface",
+                "junction-5",
+                "junction-6",
+                "linear:spine-x-south.entrance-0-north.entrance-4.surface",
+                "junction-4",
+                "linear:path-north.entrance-4.surface-b",
+                "linear:holding-2.join",
+                "linear:holding-2.surface"
+              ],
+              "geometry": [
+                [
+                  -22.7,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  -18.7,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  -18.699999999999996,
+                  0.035,
+                  0
+                ],
+                [
+                  -1.3000000000000007,
+                  0.035,
+                  0
+                ],
+                [
+                  0,
+                  0.035,
+                  0
+                ],
+                [
+                  1.3,
+                  0.035,
+                  0
+                ],
+                [
+                  18.7,
+                  0.035,
+                  0
+                ],
+                [
+                  21.3,
+                  0.035,
+                  0
+                ],
+                [
+                  21.3,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  17.3,
+                  0.035,
+                  -17.2
+                ]
+              ],
+              "distance": 82.40000000000003
+            },
+            {
+              "id": "station-1>station-0",
+              "from": "station-1",
+              "to": "station-0",
+              "nodes": [
+                "linear:holding-1.center",
+                "linear:holding-1.start",
+                "linear:path-north.entrance-2.center",
+                "linear:path-north.entrance-2.end",
+                "linear:spine-x-center-north.entrance-2.end",
+                "linear:spine-x-center-north.entrance-2.start",
+                "linear:spine-x-south.entrance-2-center.end",
+                "linear:spine-x-south.entrance-2-center.start",
+                "linear:path-south.entrance-2.end",
+                "linear:spine-x-north.entrance-0-south.entrance-2.end",
+                "linear:spine-x-north.entrance-0-south.entrance-2.start",
+                "linear:path-north.entrance-0.end",
+                "linear:path-north.entrance-0.center",
+                "linear:holding-0.start",
+                "linear:holding-0.center"
+              ],
+              "links": [
+                "linear:holding-1.surface",
+                "linear:holding-1.join",
+                "linear:path-north.entrance-2.surface-b",
+                "junction-2",
+                "linear:spine-x-center-north.entrance-2.surface",
+                "junction-10",
+                "linear:spine-x-south.entrance-2-center.surface",
+                "junction-8",
+                "junction-7",
+                "linear:spine-x-north.entrance-0-south.entrance-2.surface",
+                "junction-1",
+                "linear:path-north.entrance-0.surface-b",
+                "linear:holding-0.join",
+                "linear:holding-0.surface"
+              ],
+              "geometry": [
+                [
+                  -2.7,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  1.2999999999999998,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  1.3000000000000038,
+                  0.035,
+                  0
+                ],
+                [
+                  0,
+                  0.035,
+                  0
+                ],
+                [
+                  -1.3,
+                  0.035,
+                  0
+                ],
+                [
+                  -18.7,
+                  0.035,
+                  0
+                ],
+                [
+                  -18.7,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  -22.7,
+                  0.035,
+                  -17.2
+                ]
+              ],
+              "distance": 62.40000000000002
+            },
+            {
+              "id": "station-1>station-2",
+              "from": "station-1",
+              "to": "station-2",
+              "nodes": [
+                "linear:holding-1.center",
+                "linear:holding-1.start",
+                "linear:path-north.entrance-2.center",
+                "linear:path-north.entrance-2.end",
+                "linear:spine-x-north.entrance-2-south.entrance-0.start",
+                "linear:spine-x-north.entrance-2-south.entrance-0.end",
+                "linear:path-south.entrance-0.end",
+                "linear:spine-x-south.entrance-0-north.entrance-4.start",
+                "linear:spine-x-south.entrance-0-north.entrance-4.end",
+                "linear:path-north.entrance-4.end",
+                "linear:path-north.entrance-4.center",
+                "linear:holding-2.start",
+                "linear:holding-2.center"
+              ],
+              "links": [
+                "linear:holding-1.surface",
+                "linear:holding-1.join",
+                "linear:path-north.entrance-2.surface-b",
+                "junction-3",
+                "linear:spine-x-north.entrance-2-south.entrance-0.surface",
+                "junction-5",
+                "junction-6",
+                "linear:spine-x-south.entrance-0-north.entrance-4.surface",
+                "junction-4",
+                "linear:path-north.entrance-4.surface-b",
+                "linear:holding-2.join",
+                "linear:holding-2.surface"
+              ],
+              "geometry": [
+                [
+                  -2.7,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  1.2999999999999998,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  1.3000000000000038,
+                  0.035,
+                  0
+                ],
+                [
+                  18.7,
+                  0.035,
+                  0
+                ],
+                [
+                  21.3,
+                  0.035,
+                  0
+                ],
+                [
+                  21.3,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  17.3,
+                  0.035,
+                  -17.2
+                ]
+              ],
+              "distance": 62.40000000000002
+            },
+            {
+              "id": "station-2>station-0",
+              "from": "station-2",
+              "to": "station-0",
+              "nodes": [
+                "linear:holding-2.center",
+                "linear:holding-2.start",
+                "linear:path-north.entrance-4.center",
+                "linear:path-north.entrance-4.end",
+                "linear:spine-x-south.entrance-0-north.entrance-4.end",
+                "linear:spine-x-south.entrance-0-north.entrance-4.start",
+                "linear:path-south.entrance-0.end",
+                "linear:spine-x-north.entrance-2-south.entrance-0.end",
+                "linear:spine-x-north.entrance-2-south.entrance-0.start",
+                "linear:path-north.entrance-2.end",
+                "linear:spine-x-center-north.entrance-2.end",
+                "linear:spine-x-center-north.entrance-2.start",
+                "linear:spine-x-south.entrance-2-center.end",
+                "linear:spine-x-south.entrance-2-center.start",
+                "linear:path-south.entrance-2.end",
+                "linear:spine-x-north.entrance-0-south.entrance-2.end",
+                "linear:spine-x-north.entrance-0-south.entrance-2.start",
+                "linear:path-north.entrance-0.end",
+                "linear:path-north.entrance-0.center",
+                "linear:holding-0.start",
+                "linear:holding-0.center"
+              ],
+              "links": [
+                "linear:holding-2.surface",
+                "linear:holding-2.join",
+                "linear:path-north.entrance-4.surface-b",
+                "junction-4",
+                "linear:spine-x-south.entrance-0-north.entrance-4.surface",
+                "junction-6",
+                "junction-5",
+                "linear:spine-x-north.entrance-2-south.entrance-0.surface",
+                "junction-3",
+                "junction-2",
+                "linear:spine-x-center-north.entrance-2.surface",
+                "junction-10",
+                "linear:spine-x-south.entrance-2-center.surface",
+                "junction-8",
+                "junction-7",
+                "linear:spine-x-north.entrance-0-south.entrance-2.surface",
+                "junction-1",
+                "linear:path-north.entrance-0.surface-b",
+                "linear:holding-0.join",
+                "linear:holding-0.surface"
+              ],
+              "geometry": [
+                [
+                  17.3,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  21.3,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  21.300000000000004,
+                  0.035,
+                  0
+                ],
+                [
+                  18.7,
+                  0.035,
+                  0
+                ],
+                [
+                  1.3000000000000007,
+                  0.035,
+                  0
+                ],
+                [
+                  0,
+                  0.035,
+                  0
+                ],
+                [
+                  -1.3,
+                  0.035,
+                  0
+                ],
+                [
+                  -18.7,
+                  0.035,
+                  0
+                ],
+                [
+                  -18.7,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  -22.7,
+                  0.035,
+                  -17.2
+                ]
+              ],
+              "distance": 82.40000000000003
+            },
+            {
+              "id": "station-2>station-1",
+              "from": "station-2",
+              "to": "station-1",
+              "nodes": [
+                "linear:holding-2.center",
+                "linear:holding-2.start",
+                "linear:path-north.entrance-4.center",
+                "linear:path-north.entrance-4.end",
+                "linear:spine-x-south.entrance-0-north.entrance-4.end",
+                "linear:spine-x-south.entrance-0-north.entrance-4.start",
+                "linear:path-south.entrance-0.end",
+                "linear:spine-x-north.entrance-2-south.entrance-0.end",
+                "linear:spine-x-north.entrance-2-south.entrance-0.start",
+                "linear:path-north.entrance-2.end",
+                "linear:path-north.entrance-2.center",
+                "linear:holding-1.start",
+                "linear:holding-1.center"
+              ],
+              "links": [
+                "linear:holding-2.surface",
+                "linear:holding-2.join",
+                "linear:path-north.entrance-4.surface-b",
+                "junction-4",
+                "linear:spine-x-south.entrance-0-north.entrance-4.surface",
+                "junction-6",
+                "junction-5",
+                "linear:spine-x-north.entrance-2-south.entrance-0.surface",
+                "junction-3",
+                "linear:path-north.entrance-2.surface-b",
+                "linear:holding-1.join",
+                "linear:holding-1.surface"
+              ],
+              "geometry": [
+                [
+                  17.3,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  21.3,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  21.300000000000004,
+                  0.035,
+                  0
+                ],
+                [
+                  18.7,
+                  0.035,
+                  0
+                ],
+                [
+                  1.3000000000000007,
+                  0.035,
+                  0
+                ],
+                [
+                  1.3,
+                  0.035,
+                  -17.2
+                ],
+                [
+                  -2.7,
+                  0.035,
+                  -17.2
+                ]
+              ],
+              "distance": 62.400000000000006
+            }
+          ],
+          "unreachable": [],
+          "conflicts": {
+            "station-0>station-1": [
+              "station-0>station-1",
+              "station-0>station-2",
+              "station-1>station-0",
+              "station-1>station-2",
+              "station-2>station-0",
+              "station-2>station-1"
+            ],
+            "station-0>station-2": [
+              "station-0>station-1",
+              "station-0>station-2",
+              "station-1>station-0",
+              "station-1>station-2",
+              "station-2>station-0",
+              "station-2>station-1"
+            ],
+            "station-1>station-0": [
+              "station-0>station-1",
+              "station-0>station-2",
+              "station-1>station-0",
+              "station-1>station-2",
+              "station-2>station-0",
+              "station-2>station-1"
+            ],
+            "station-1>station-2": [
+              "station-0>station-1",
+              "station-0>station-2",
+              "station-1>station-0",
+              "station-1>station-2",
+              "station-2>station-0",
+              "station-2>station-1"
+            ],
+            "station-2>station-0": [
+              "station-0>station-1",
+              "station-0>station-2",
+              "station-1>station-0",
+              "station-1>station-2",
+              "station-2>station-0",
+              "station-2>station-1"
+            ],
+            "station-2>station-1": [
+              "station-0>station-1",
+              "station-0>station-2",
+              "station-1>station-0",
+              "station-1>station-2",
+              "station-2>station-0",
+              "station-2>station-1"
+            ]
+          },
+          "policy": "shortest-distance, lexicographic edge tie-break; full-trip FIFO eligible reservations",
+          "budgets": {
+            "nodes": 39,
+            "links": 38,
+            "routes": 6,
+            "conflictPairs": 36
+          }
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/linear.scene.json",
+        "--scenario",
+        "scenes/simulation/linear.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-interaction-and-contention.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-interaction-and-contention"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 678.4138750000002,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-interaction-and-contention",
+        "evidence": "model-only",
+        "requestedTicks": 15,
+        "startingTick": 0,
+        "actualTick": 15,
+        "lifecycle": "paused",
+        "stateDigest": "9905aa4d536a11f681aa9be4dd679d7dae309b062b4d3c202906dc7690331df4",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/linear.scene.json",
+        "--scenario",
+        "scenes/simulation/linear.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-interaction-and-contention-continue.request.json",
+        "--snapshot",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-interaction-and-contention/checkpoint.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-interaction-and-contention-continued"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 692.6329159999987,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-interaction-and-contention-continued",
+        "evidence": "model-only",
+        "requestedTicks": 50,
+        "startingTick": 15,
+        "actualTick": 65,
+        "lifecycle": "paused",
+        "stateDigest": "eaf821a570a27cace6b2d96278c13f47ba10523d10c837bd6fcd2c0990ddd300",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/linear.scene.json",
+        "--scenario",
+        "scenes/simulation/linear.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-interaction-and-contention-whole.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-interaction-and-contention-whole"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 653.9005830000006,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-interaction-and-contention-whole",
+        "evidence": "model-only",
+        "requestedTicks": 65,
+        "startingTick": 0,
+        "actualTick": 65,
+        "lifecycle": "paused",
+        "stateDigest": "eaf821a570a27cace6b2d96278c13f47ba10523d10c837bd6fcd2c0990ddd300",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/linear.scene.json",
+        "--scenario",
+        "scenes/simulation/linear.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-travel.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-travel"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 655.2306669999998,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-travel",
+        "evidence": "model-only",
+        "requestedTicks": 70,
+        "startingTick": 0,
+        "actualTick": 70,
+        "lifecycle": "paused",
+        "stateDigest": "dd046a77376c4d2bdd6748cdd7d1e95e1ea4ba07e7e16aa8acf0defcae9cf2ec",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/linear.scene.json",
+        "--scenario",
+        "scenes/simulation/linear.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-travel-continue.request.json",
+        "--snapshot",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-travel/checkpoint.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-travel-continued"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 677.6050839999989,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-travel-continued",
+        "evidence": "model-only",
+        "requestedTicks": 50,
+        "startingTick": 70,
+        "actualTick": 120,
+        "lifecycle": "paused",
+        "stateDigest": "0a01dc4daa18aa65867f2d05d5f98cd6213c736d799f2885c6166c3037e5983b",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/linear.scene.json",
+        "--scenario",
+        "scenes/simulation/linear.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-travel-whole.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-travel-whole"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 667.9294590000009,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-travel-whole",
+        "evidence": "model-only",
+        "requestedTicks": 120,
+        "startingTick": 0,
+        "actualTick": 120,
+        "lifecycle": "paused",
+        "stateDigest": "0a01dc4daa18aa65867f2d05d5f98cd6213c736d799f2885c6166c3037e5983b",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "capture",
+        "--input",
+        "scenes/simulation/linear.scene.json",
+        "--scenario",
+        "scenes/simulation/linear.scenario.json",
+        "--snapshot",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-travel/checkpoint.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-capture.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-frames"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 1884.902791999999,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-frames",
+        "frames": 3,
+        "simulation": {
+          "engineVersion": "simulation-1",
+          "sceneDigest": "cb2993515dc30671a73aa356d1e38a6f64c9a8587ea79b48db344dbcfcbe88b2",
+          "scenarioDigest": "5c02cfe098265a063d1267b53bf538275567828c62d7988135b270140c55cf58",
+          "stateDigest": "dd046a77376c4d2bdd6748cdd7d1e95e1ea4ba07e7e16aa8acf0defcae9cf2ec",
+          "runId": "phase-4-linear",
+          "tick": 70,
+          "lifecycle": "paused",
+          "eventRange": {
+            "first": 1,
+            "last": 12
+          }
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/linear.scene.json",
+        "--scenario",
+        "scenes/simulation/linear.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-delivery.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-delivery"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 700.4444159999985,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-delivery",
+        "evidence": "model-only",
+        "requestedTicks": 611,
+        "startingTick": 0,
+        "actualTick": 611,
+        "lifecycle": "paused",
+        "stateDigest": "6be408c2b028252e71a71dd85904186e610e5d973390228db1a59f6b4798f890",
+        "counters": {
+          "delivered": 0,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/linear.scene.json",
+        "--scenario",
+        "scenes/simulation/linear.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-delivery-continue.request.json",
+        "--snapshot",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-delivery/checkpoint.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-delivery-continued"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 680.4787499999984,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-delivery-continued",
+        "evidence": "model-only",
+        "requestedTicks": 50,
+        "startingTick": 611,
+        "actualTick": 661,
+        "lifecycle": "paused",
+        "stateDigest": "648954dbd9c5740bbee922f32cec752ab85f5ba2d4b12a33d45a8ced619bb6d5",
+        "counters": {
+          "delivered": 1,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/linear.scene.json",
+        "--scenario",
+        "scenes/simulation/linear.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-delivery-whole.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-delivery-whole"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 712.8780420000003,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-delivery-whole",
+        "evidence": "model-only",
+        "requestedTicks": 661,
+        "startingTick": 0,
+        "actualTick": 661,
+        "lifecycle": "paused",
+        "stateDigest": "648954dbd9c5740bbee922f32cec752ab85f5ba2d4b12a33d45a8ced619bb6d5",
+        "counters": {
+          "delivered": 1,
+          "rounds": 0,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    },
+    {
+      "command": [
+        "node",
+        "scripts/scene.js",
+        "simulate",
+        "--input",
+        "scenes/simulation/linear.scene.json",
+        "--scenario",
+        "scenes/simulation/linear.scenario.json",
+        "--request",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-complete.request.json",
+        "--output",
+        "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-complete"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 862.6219579999997,
+      "result": {
+        "output": "/Users/vornices/videos/docs/verification/phase-4/acceptance-AhgNNk/linear-complete",
+        "evidence": "model-only",
+        "requestedTicks": 4000,
+        "startingTick": 0,
+        "actualTick": 1553,
+        "lifecycle": "completed",
+        "stateDigest": "ec5d0e2371a034d3e44f50699348ff2b359d89b144cbb19de320b01f3217f71d",
+        "counters": {
+          "delivered": 3,
+          "rounds": 1,
+          "unreachable": 0
+        },
+        "navigation": {
+          "nodes": 39,
+          "links": 38,
+          "routes": 6,
+          "conflictPairs": 36
+        }
+      }
+    }
+  ]
+}

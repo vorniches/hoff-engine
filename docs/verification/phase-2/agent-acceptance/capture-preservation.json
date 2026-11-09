@@ -1,0 +1,27 @@
+{
+  "before": {
+    "frame-0.png": "79f21f509ff3b1c99a9a5a42ccf4e5cbf94837a829fb1381b623849c159dfc73",
+    "frame-1.png": "45b2ef315bc79a0c63d6710a495e10f14c72612dd0e5862419bca409435e32b1",
+    "frame-2.png": "f1416fb2f25675ec79d79a2365628bad61f68507e64f6136a24c025ace7323d4",
+    "manifest.json": "65fcbdba3345140e2e6544173a0c58548a3727d9eb16e5c8a601345d20b46989"
+  },
+  "after": {
+    "frame-0.png": "79f21f509ff3b1c99a9a5a42ccf4e5cbf94837a829fb1381b623849c159dfc73",
+    "frame-1.png": "45b2ef315bc79a0c63d6710a495e10f14c72612dd0e5862419bca409435e32b1",
+    "frame-2.png": "f1416fb2f25675ec79d79a2365628bad61f68507e64f6136a24c025ace7323d4",
+    "manifest.json": "65fcbdba3345140e2e6544173a0c58548a3727d9eb16e5c8a601345d20b46989"
+  },
+  "unchanged": true,
+  "failure": {
+    "operation": "capture",
+    "success": false,
+    "result": null,
+    "diagnostics": [
+      {
+        "code": "MISSING_REFERENCE",
+        "path": "/view",
+        "message": "Saved view accept-lane:missing-view must exist"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+
+> winter-courtyard@1.0.0 validate:scenes
+> node scripts/validate-scene.js
+
+scenes/minimal.scene.json: valid
+scenes/winter-courtyard.scene.json: valid

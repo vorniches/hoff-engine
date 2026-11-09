@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "id": "minimal",
+  "name": "Minimal managed world",
+  "seed": 317021,
+  "environment": {
+    "profile": "winter-dusk-v1",
+    "overrides": {}
+  },
+  "objects": [
+    {
+      "id": "north-right",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          29,
+          0,
+          -30
+        ],
+        "rotation": [
+          0,
+          -0.035,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 62,
+        "floors": 7,
+        "depth": 12
+      },
+      "seed": 2716800332
+    },
+    {
+      "id": "south-left",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -27,
+          0,
+          49
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 78,
+        "floors": 8,
+        "depth": 12
+      },
+      "seed": 3516377184
+    },
+    {
+      "id": "bench-001",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -35,
+          0,
+          -14
+        ],
+        "rotation": [
+          0,
+          0.15,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    },
+    {
+      "id": "car-001",
+      "type": "vehicle.sedan",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -60,
+          0,
+          -39
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "color": "dark"
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "lamp-001",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -16,
+          0,
+          -59
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 3.4,
+        "localLight": true
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "ground",
+      "type": "terrain.snow",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {}
+    },
+    {
+      "id": "window-room",
+      "type": "interior.window-room",
+      "typeVersion": 1,
+      "parentId": "south-left",
+      "transform": {
+        "position": [
+          -26.999999999999996,
+          20.5,
+          7
+        ],
+        "rotation": [
+          -3.141592653589793,
+          -1.2246467991473532e-16,
+          -3.141592653589793
+        ],
+        "scale": 1
+      },
+      "params": {}
+    },
+    {
+      "id": "snowfall",
+      "type": "weather.snowfall",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "exclusions": [
+          "window-room"
+        ]
+      },
+      "seed": 3405935527
+    }
+  ],
+  "views": [
+    {
+      "id": "window",
+      "relativeTo": "window-room",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "target": [
+        -0.7,
+        -0.4,
+        -90
+      ],
+      "fov": 53
+    },
+    {
+      "id": "overview",
+      "relativeTo": null,
+      "position": [
+        105,
+        69,
+        110
+      ],
+      "target": [
+        0,
+        3,
+        -15
+      ],
+      "fov": 53
+    },
+    {
+      "id": "ground",
+      "relativeTo": null,
+      "position": [
+        -47,
+        1.8,
+        -18
+      ],
+      "target": [
+        -5,
+        5,
+        -45
+      ],
+      "fov": 53
+    }
+  ],
+  "initialViewId": "window"
+}

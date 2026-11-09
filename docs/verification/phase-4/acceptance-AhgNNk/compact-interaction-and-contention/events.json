@@ -1,0 +1,56 @@
+{
+  "gap": false,
+  "available": {
+    "first": 1,
+    "last": 4
+  },
+  "events": [
+    {
+      "id": "event:1",
+      "runId": "phase-4-compact",
+      "sequence": 1,
+      "tick": 10,
+      "type": "dispatch",
+      "actorId": "actor:courier-0",
+      "jobId": "job:1",
+      "from": "station-0",
+      "to": "station-2"
+    },
+    {
+      "id": "event:2",
+      "runId": "phase-4-compact",
+      "sequence": 2,
+      "tick": 10,
+      "type": "dispatch",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "from": "station-1",
+      "to": "station-2"
+    },
+    {
+      "id": "event:3",
+      "runId": "phase-4-compact",
+      "sequence": 3,
+      "tick": 10,
+      "type": "pickup-start",
+      "actorId": "actor:courier-0",
+      "jobId": "job:1",
+      "stationId": "station-0"
+    },
+    {
+      "id": "event:4",
+      "runId": "phase-4-compact",
+      "sequence": 4,
+      "tick": 10,
+      "type": "waiting",
+      "actorId": "actor:courier-1",
+      "jobId": "job:2",
+      "ticket": 2,
+      "reason": "occupied"
+    }
+  ],
+  "cursor": {
+    "instanceToken": "a3f4772b-68a9-45a2-b16a-1ac97f8a83eb",
+    "after": 4
+  }
+}

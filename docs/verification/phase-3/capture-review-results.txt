@@ -1,0 +1,9 @@
+review-frames: actual canvas capture published
+review-spatial: actual canvas capture published
+review-base-color: actual canvas capture published
+review-no-weather: actual canvas capture published
+review-no-atmosphere: actual canvas capture published
+review-compact: actual canvas capture published
+review-linear: actual canvas capture published
+review-repeat: actual canvas capture published
+review-reload: actual canvas capture published

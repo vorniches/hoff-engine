@@ -1,0 +1,113 @@
+
+> winter-courtyard@1.0.0 test
+> node --test tests/unit/*.test.js tests/integration/*.test.js
+
+✔ P2-R04 P2-R05 semantics match actual generated doors, floors, seats and lamp locations (193.893583ms)
+✔ P2-R06 P2-R07 anchor placement uses snapshot, offset and parent space with explicit re-placement (568.0055ms)
+✔ P2-R08 P2-R13 P2-R15 failed structural edits preserve committed semantics; repaired batch succeeds (199.646375ms)
+✔ P2-R09 P2-R11 P2-R16 dry-run candidate executes once and stale queued construction rejects (213.264917ms)
+✔ P2-R12 replacement preserves outside objects and reports all manually edited descendants (263.882084ms)
+✔ P2-R14 P2-R25 routes preserve intentional disconnection, cycles, transformed geometry and reload (289.30975ms)
+✔ P2-R03 discovery and committed semantic inspection allocate no render-generation resources (105.385792ms)
+✔ P2-R05 generated envelopes cover actual owned geometry across the original family inventory (413.766459ms)
+✔ P2-R02 exact type versions are honored by validation, layout and actual generation (110.313209ms)
+✔ P2-R06 semantic identities survive reordering, seed variation and reparenting (285.278542ms)
+✔ P2-R15 P2-R16 construction cannot mutate validated authored or shared structural inputs (350.266958ms)
+✔ P2-R14 cyclic authored links terminate and return detached route geometry (171.397625ms)
+✔ P2-R15 staged publication exposes semantics from one committed revision (183.150875ms)
+✔ P2-R05 lamp effect descriptor matches its actual world-range light under scaled parents (88.923541ms)
+✔ P2-R06 P2-R27 snowfall wrapping uses observer coordinates in its transformed owner space (181.076ms)
+✔ R08 R09 R10 R24 public acceptance exercise and final-state reference repair (520.293084ms)
+✔ R12 deterministic local parts across reorder, unrelated edit/removal, parents and reload (524.375125ms)
+✔ R13 R14 ownership maps, nested rotated parts and generation-stale locations (232.827583ms)
+✔ R15 standalone lamp, terrain, room, vehicle and weather follow owners and disappear (680.624708ms)
+✔ R16 generator failure preserves authored state, revision, ownership and visible root (322.08275ms)
+✔ R18 staged preparation publishes model and render together at one frame boundary (685.471458ms)
+✔ R19 allocations dispose exactly once on replacement, generator failure and disposal (255.05225ms)
+✔ R20 serialized latest-revision commands, failure recovery, disposal during preparation (286.538417ms)
+✔ R20 bounded asynchronous preparation and late-result cleanup (16.540042ms)
+✔ R22 complete authored inventory and every generated part has an owner (379.667458ms)
+✔ R23 reference-derived room exclusion tracks movement, rotation, scale and reparenting (250.386209ms)
+✖ R27 invalid initial load recovers through the same public runtime (1.670875ms)
+✔ R19 all real generation resources and light shadows release exactly once (174.359375ms)
+✔ R20 publication timeout cancels the viewer and preserves committed state (87.271416ms)
+✔ F1 F3 R16 R20 R26 invalid construction and environment edits preserve state and recover (175.931ms)
+✔ P2-R01 P2-R03 catalog schemas, defaults, examples and snapshots match registered contracts (18.467583ms)
+✔ P2-R02 exact definition and template versions coexist without substitution (2.94425ms)
+✔ P2-R04 P2-R05 required semantic coverage is concrete for every existing family (29.098084ms)
+✔ P2-R10 P2-R28 template limits reject invalid combinations and excessive counts before expansion (29.834875ms)
+✔ P2-R13 P2-R14 invalid surface geometry, orientation, anchors, kinds and graph budgets reject (41.596041ms)
+✔ P2-R13 supporting surface containment and aggregate distances are verified before allocation (13.433625ms)
+✔ P2-R10 exact envelope boundary is supported and a smaller clearance combination rejects (3.829667ms)
+✔ P2-R03 P2-R28 derived semantic envelopes reject non-finite construction data (6.33625ms)
+✔ P2-R01 P2-R03 validation snapshots cannot mutate declared defaults through array aliases (9.610708ms)
+✖ R01 strict schema, definition, profile and version contracts (12.813916ms)
+✔ R02 finite JSON, geometry requirements and camera validation (4.031459ms)
+✔ R03 unique identity-safe IDs and detached snapshots (3.583417ms)
+✔ R04 nested translation, rotation, scale and invalid hierarchy (3.036917ms)
+✔ R05 typed weather references and saved views (1.006875ms)
+✔ R06 full field replacement, create and immutable definition identity (7.985208ms)
+✔ R07 explicit cascade, surviving references, and supplied local reparent pose (3.751417ms)
+✔ R10 normalization is copied, idempotent and JSON round-trips (8.273708ms)
+✔ R12 stable seed fixtures and prototype-compatible LCG (0.234083ms)
+✔ R27 structured diagnostics carry object and path context (0.753333ms)
+✔ F1 R02 dimension-driven construction rejects oversized shelters and bounds integer loops (116.152209ms)
+✔ F3 R02 finite shader arithmetic envelope validates every environment numeric input (8.039833ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 49
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4835.641667
+
+✖ failing tests:
+
+test at tests/integration/runtime.test.js:109:1
+✖ R27 invalid initial load recovers through the same public runtime (1.670875ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  WorldError: INVALID_SCHEMA /id: must have required property 'id'
+  INVALID_SCHEMA /name: must have required property 'name'
+  INVALID_SCHEMA /seed: must have required property 'seed'
+  INVALID_SCHEMA /visual: must have required property 'visual'
+  INVALID_SCHEMA /objects: must have required property 'objects'
+  INVALID_SCHEMA /views: must have required property 'views'
+  INVALID_SCHEMA /initialViewId: must have required property 'initialViewId'
+      at async TestContext.<anonymous> (file:///Users/vornices/videos/tests/integration/runtime.test.js:109:111)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: WorldError: INVALID_SCHEMA /id: must have required property 'id'
+    INVALID_SCHEMA /name: must have required property 'name'
+    INVALID_SCHEMA /seed: must have required property 'seed'
+    INVALID_SCHEMA /visual: must have required property 'visual'
+    INVALID_SCHEMA /objects: must have required property 'objects'
+    INVALID_SCHEMA /views: must have required property 'views'
+    INVALID_SCHEMA /initialViewId: must have required property 'initialViewId'
+        at requireScene (file:///Users/vornices/videos/src/engine/scene/validation.js:112:112)
+        at file:///Users/vornices/videos/src/engine/runtime.js:69:19,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/unit/world.test.js:12:1
+✖ R01 strict schema, definition, profile and version contracts (12.813916ms)
+  AssertionError [ERR_ASSERTION]: [{"code":"INVALID_SCHEMA","path":"/visual","message":"must have required property 'visual'"},{"code":"INVALID_SCHEMA","path":"/environment","message":"must NOT have additional properties"}]
+      at check (file:///Users/vornices/videos/tests/unit/world.test.js:11:114)
+      at TestContext.<anonymous> (file:///Users/vornices/videos/tests/unit/world.test.js:15:2)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

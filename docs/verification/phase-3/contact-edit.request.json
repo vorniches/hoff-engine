@@ -1,0 +1,286 @@
+[
+  {
+    "op": "remove",
+    "id": "shelter-001"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "shelter-001",
+      "type": "structure.shelter",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -47,
+          0,
+          -23.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 39
+      },
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "shelter-002"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "shelter-002",
+      "type": "structure.shelter",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -8,
+          0,
+          -33.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 11
+      },
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-001"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-001",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -35,
+          0,
+          -14
+        ],
+        "rotation": [
+          0,
+          0.15,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-002"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-002",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          32,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.13,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-003"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-003",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -48,
+          0,
+          -23
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-004"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-004",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          48,
+          0,
+          -22
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-005"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-005",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -27,
+          0,
+          3
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-006"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-006",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          25,
+          0,
+          3
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-007"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-007",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -44,
+          0,
+          21
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-008"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-008",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          42,
+          0,
+          21
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  }
+]

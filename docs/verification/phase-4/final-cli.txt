@@ -1,0 +1,28 @@
+
+> winter-courtyard@1.0.0 test:cli
+> node --test tests/cli/*.test.js
+
+✔ P2-R17 P2-R19 P2-R24 CLI contracts reject unknown flags, versions, malformed and executable-looking data (5294.913125ms)
+✔ P2-R18 P2-R19 P2-R25 P2-R29 process authoring, inspection, routes, edits and fresh reload (6141.730708ms)
+✔ P2-R18 P2-R22 atomic file/bundle failures preserve prior outputs and clean owned staging (5.047833ms)
+✔ P2-R23 bounded waits reject timeout and cancellation (12.812125ms)
+✔ P2-R23 preview refuses occupied ports and releases only its owned server on interrupt (1143.644875ms)
+✔ P2-R22 P2-R23 missing browser cleans session and preserves prior artifact directory (573.331084ms)
+✔ P2-R21 P2-R22 actual capture failure preserves the previous bundle and valid retry publishes (2752.452666ms)
+✔ P2-R23 interruption during capture cleans owned processes and preserves artifacts (607.825666ms)
+✔ P2-R23 readiness timeout releases an actual owned session and preserves an unrelated listener (45.030041ms)
+✔ P2-R12 P2-R19 CLI replacement repairs external references in the same candidate (2863.683041ms)
+✔ public: discovery, validation and fresh-process checkpoint continuation (5126.517583ms)
+✔ publication: rejected output replacement and invalid continuation preserve bytes (3085.334542ms)
+✔ preview: a scenario session is paused input with an owned shutdown (762.403792ms)
+✔ P3 R04 R22 R27 public discovery migration edits resets and fresh-process reload preserve files (7627.301917ms)
+✔ P3 R23 R24 R27 new-profile capture provenance and failed replacement preserve complete prior artifacts (5170.385917ms)
+✔ P3 R26 independent active sessions own their client sockets and close with browsers connected (1979.963542ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19960.18725

@@ -1,0 +1,13 @@
+
+> winter-courtyard@1.0.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 233 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.49 kB │ gzip:   0.74 kB
+dist/assets/index-Dygs5Zbr.css    1.46 kB │ gzip:   0.82 kB
+dist/assets/index-COlE1gbj.js   814.86 kB │ gzip: 221.16 kB
+✓ built in 996ms

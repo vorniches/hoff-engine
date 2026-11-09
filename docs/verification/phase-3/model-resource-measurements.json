@@ -1,0 +1,57 @@
+{
+  "node": "v25.2.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "results": [
+    {
+      "file": "scenes/winter-reference.scene.json",
+      "loadMs": 689.194917,
+      "instances": 42595,
+      "ownedResources": 237,
+      "standaloneVertices": 111972,
+      "shadow": {
+        "region": {
+          "min": [
+            -300,
+            -0.36377439990406857,
+            -300
+          ],
+          "max": [
+            300,
+            32.98,
+            300
+          ]
+        },
+        "diameter": 853.1830234356029,
+        "mapSize": 2048,
+        "worldMetersPerTexel": 0.41659327316191547,
+        "shadowMaps": 1
+      }
+    },
+    {
+      "file": "/tmp/phase3-compact.scene.json",
+      "loadMs": 200.04995899999994,
+      "instances": 5456,
+      "ownedResources": 94,
+      "standaloneVertices": 85052,
+      "shadow": {
+        "region": {
+          "min": [
+            -300,
+            -0.22,
+            -300
+          ],
+          "max": [
+            300,
+            19.18,
+            300
+          ]
+        },
+        "diameter": 852.7498807069136,
+        "mapSize": 2048,
+        "worldMetersPerTexel": 0.41638177768892265,
+        "shadowMaps": 1
+      }
+    }
+  ]
+}

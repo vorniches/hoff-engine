@@ -1,0 +1,5 @@
+scenes/minimal.scene.json: valid
+scenes/winter-courtyard.scene.json: valid
+scenes/winter-reference.scene.json: valid
+scenes/examples/compact.visual.scene.json: valid
+scenes/examples/linear.visual.scene.json: valid

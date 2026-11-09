@@ -1,0 +1,13 @@
+✔ continuation: travel, timed interaction and contention checkpoints reproduce state (69.612125ms)
+✔ activities: delivery credits once and rejects wrong phases and ownership (29.5635ms)
+✔ blocked: impossible component capacity rejects and unreachable targets stay explicit (80.915375ms)
+✔ owners: inspection reports current resources between retry boundaries (203.229208ms)
+✔ JSON identifiers: inherited JavaScript names remain ordinary vacant terminals (171.4205ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 884.79875

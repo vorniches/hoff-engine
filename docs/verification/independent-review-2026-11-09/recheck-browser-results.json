@@ -1,0 +1,40 @@
+{
+  "snowOrientation": {
+    "expected": "Both identical world-up cube faces receive the same snow coverage",
+    "samples": [
+      {
+        "rotationZ": 0,
+        "worldFacingSurface": "up",
+        "centerPixel": [
+          226,
+          226,
+          226,
+          255
+        ],
+        "glError": 0
+      },
+      {
+        "rotationZ": 1.5707963267948966,
+        "worldFacingSurface": "up",
+        "centerPixel": [
+          250,
+          16,
+          20,
+          255
+        ],
+        "glError": 0
+      }
+    ]
+  },
+  "invalidReview": {
+    "rejected": true,
+    "errors": [
+      {
+        "code": "MISSING_REFERENCE",
+        "path": "/view",
+        "message": "Saved view missing must exist"
+      }
+    ],
+    "preserved": true
+  }
+}

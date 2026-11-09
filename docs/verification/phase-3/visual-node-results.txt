@@ -1,0 +1,16 @@
+✔ P3 R05 R06 R08 R26 visual edits preserve identity, reject atomically and recover (1053.805834ms)
+✔ P3 R07 R09 all winter palette materials receive finite owner frame attributes (195.328042ms)
+✔ P3 R10 R16 R26 unsupported coverage, hardware and tiny GPU parts preserve the world (774.240375ms)
+✔ P3 R20 new snow definitions preserve support anchors and actual geometry envelopes (240.918083ms)
+✔ P3 R02 R03 exact discovery and strict recursive authored overrides (325.415875ms)
+✔ P3 R04 migration is explicit, detached and legacy-equivalent (14.964166ms)
+✔ P3 R09 metric frames retain world meters and follow translated rotated scaled owners (0.565792ms)
+✔ P3 R10 R16 limits reject oversized transforms and lamp budgets before preparation (55.778333ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2508.281917

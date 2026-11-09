@@ -1,0 +1,25 @@
+✔ P2-R04 P2-R05 semantics match actual generated doors, floors, seats and lamp locations (186.889917ms)
+✔ P2-R06 P2-R07 anchor placement uses snapshot, offset and parent space with explicit re-placement (527.068667ms)
+✔ P2-R08 P2-R13 P2-R15 failed structural edits preserve committed semantics; repaired batch succeeds (190.974667ms)
+✔ P2-R09 P2-R11 P2-R16 dry-run candidate executes once and stale queued construction rejects (187.07825ms)
+✔ P2-R12 replacement preserves outside objects and reports all manually edited descendants (250.926083ms)
+✔ P2-R14 P2-R25 routes preserve intentional disconnection, cycles, transformed geometry and reload (257.78425ms)
+✔ P2-R03 discovery and committed semantic inspection allocate no render-generation resources (91.113417ms)
+✔ P2-R05 generated envelopes cover actual owned geometry across the original family inventory (396.36975ms)
+✔ P2-R02 exact type versions are honored by validation, layout and actual generation (119.180042ms)
+✔ P2-R06 semantic identities survive reordering, seed variation and reparenting (296.9045ms)
+✔ P2-R01 P2-R03 catalog schemas, defaults, examples and snapshots match registered contracts (20.770542ms)
+✔ P2-R02 exact definition and template versions coexist without substitution (4.503375ms)
+✔ P2-R04 P2-R05 required semantic coverage is concrete for every existing family (20.347417ms)
+✔ P2-R10 P2-R28 template limits reject invalid combinations and excessive counts before expansion (22.84925ms)
+✔ P2-R13 P2-R14 invalid surface geometry, orientation, anchors, kinds and graph budgets reject (21.006792ms)
+✔ P2-R13 supporting surface containment and aggregate distances are verified before allocation (7.17525ms)
+✔ P2-R10 exact envelope boundary is supported and a smaller clearance combination rejects (2.720792ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2711.72475

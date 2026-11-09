@@ -1,0 +1,158 @@
+{
+  "evidence": "browser-render",
+  "sessionId": "9b9ddbb1-8460-49a6-84b9-1366fb7847b0",
+  "sceneId": "accept-lane",
+  "frames": [
+    {
+      "file": "frame-0.png",
+      "selectedView": "accept-lane:overview",
+      "weatherTime": 17,
+      "viewport": {
+        "width": 640,
+        "height": 400
+      },
+      "revision": 1,
+      "diagnostics": {
+        "ready": true,
+        "paused": true,
+        "elapsed": 17,
+        "viewMode": "accept-lane:overview",
+        "camera": [
+          76,
+          45.00000000000001,
+          68
+        ],
+        "target": [
+          0,
+          4,
+          0
+        ],
+        "snowCount": 32000,
+        "instances": 2668,
+        "drawCalls": 29,
+        "triangles": 96422,
+        "geometries": 7,
+        "width": 640,
+        "height": 400,
+        "pixelRatio": 1,
+        "frames": 9,
+        "completedDraws": 6,
+        "animationLoops": 1,
+        "proceduralMaterials": true,
+        "initialLoadMs": null,
+        "world": {
+          "revision": 1,
+          "disposed": false,
+          "generationId": 1,
+          "instances": 2668,
+          "errors": []
+        }
+      }
+    },
+    {
+      "file": "frame-1.png",
+      "selectedView": "accept-lane:ground",
+      "weatherTime": 17,
+      "viewport": {
+        "width": 640,
+        "height": 400
+      },
+      "revision": 1,
+      "diagnostics": {
+        "ready": true,
+        "paused": true,
+        "elapsed": 17,
+        "viewMode": "accept-lane:ground",
+        "camera": [
+          0,
+          1.7999999999999998,
+          20.399999999999984
+        ],
+        "target": [
+          0,
+          5,
+          -34
+        ],
+        "snowCount": 32000,
+        "instances": 2668,
+        "drawCalls": 29,
+        "triangles": 96422,
+        "geometries": 7,
+        "width": 640,
+        "height": 400,
+        "pixelRatio": 1,
+        "frames": 38,
+        "completedDraws": 35,
+        "animationLoops": 1,
+        "proceduralMaterials": true,
+        "initialLoadMs": null,
+        "world": {
+          "revision": 1,
+          "disposed": false,
+          "generationId": 1,
+          "instances": 2668,
+          "errors": []
+        }
+      }
+    },
+    {
+      "file": "frame-2.png",
+      "selectedView": {
+        "id": "rear-side",
+        "position": [
+          70,
+          24,
+          -62
+        ],
+        "target": [
+          0,
+          8,
+          -20
+        ],
+        "fov": 53
+      },
+      "weatherTime": 17,
+      "viewport": {
+        "width": 640,
+        "height": 400
+      },
+      "revision": 1,
+      "diagnostics": {
+        "ready": true,
+        "paused": true,
+        "elapsed": 17,
+        "viewMode": "rear-side",
+        "camera": [
+          69.99999999999999,
+          24,
+          -61.99999999999998
+        ],
+        "target": [
+          0,
+          7.999999999999998,
+          -20
+        ],
+        "snowCount": 32000,
+        "instances": 2668,
+        "drawCalls": 29,
+        "triangles": 96422,
+        "geometries": 7,
+        "width": 640,
+        "height": 400,
+        "pixelRatio": 1,
+        "frames": 87,
+        "completedDraws": 84,
+        "animationLoops": 1,
+        "proceduralMaterials": true,
+        "initialLoadMs": null,
+        "world": {
+          "revision": 1,
+          "disposed": false,
+          "generationId": 1,
+          "instances": 2668,
+          "errors": []
+        }
+      }
+    }
+  ]
+}

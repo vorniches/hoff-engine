@@ -1,0 +1,13 @@
+{
+  "views": [
+    "window",
+    "ground",
+    "facade"
+  ],
+  "weatherTime": 17,
+  "viewport": {
+    "width": 1815,
+    "height": 1017
+  },
+  "timeoutMs": 120000
+}

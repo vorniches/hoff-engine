@@ -1,0 +1,92 @@
+{
+  "largeShelterValidation": {
+    "valid": true,
+    "errors": [],
+    "document": {
+      "schemaVersion": 1,
+      "id": "minimal",
+      "name": "Minimal managed world",
+      "seed": 317021,
+      "environment": {
+        "profile": "winter-dusk-v1",
+        "overrides": {
+          "background": "#4e606d",
+          "fogColor": "#52636f",
+          "fogDensity": 0.0088,
+          "exposure": 0.91,
+          "hemisphereSky": "#b4c7d7",
+          "hemisphereGround": "#465965",
+          "hemisphereIntensity": 1.15,
+          "ambientColor": "#6f8595",
+          "ambientIntensity": 0.12,
+          "directionalColor": "#b3c6d6",
+          "directionalIntensity": 0.28
+        }
+      },
+      "objects": [
+        {
+          "id": "review-shelter",
+          "type": "structure.shelter",
+          "typeVersion": 1,
+          "parentId": null,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1
+          },
+          "params": {
+            "width": 100000000000000000000
+          }
+        }
+      ],
+      "views": [
+        {
+          "id": "v",
+          "position": [
+            0,
+            5,
+            10
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 53,
+          "relativeTo": null,
+          "near": 0.07,
+          "far": 500
+        }
+      ],
+      "initialViewId": "v"
+    }
+  },
+  "largeShelterGeneration": {
+    "exitCode": null,
+    "signal": "SIGKILL",
+    "out": "",
+    "error": ""
+  },
+  "overflowExposureValidation": true,
+  "syncTimeout": {
+    "accepted": false,
+    "errors": [
+      {
+        "code": "BUILD_FAILED",
+        "path": "/render",
+        "message": "Publication exceeded configured timeout"
+      }
+    ],
+    "revision": 0,
+    "disposed": 1
+  },
+  "tinyLampValidation": true
+}

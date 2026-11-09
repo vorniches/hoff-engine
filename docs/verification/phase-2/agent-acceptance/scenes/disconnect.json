@@ -1,0 +1,999 @@
+{
+  "schemaVersion": 1,
+  "id": "accept-court",
+  "name": "accept-court",
+  "seed": 19483,
+  "environment": {
+    "profile": "winter-dusk-v1",
+    "overrides": {
+      "background": "#4e606d",
+      "fogColor": "#52636f",
+      "fogDensity": 0.0088,
+      "exposure": 0.91,
+      "hemisphereSky": "#b4c7d7",
+      "hemisphereGround": "#465965",
+      "hemisphereIntensity": 1.15,
+      "ambientColor": "#6f8595",
+      "ambientIntensity": 0.12,
+      "directionalColor": "#b3c6d6",
+      "directionalIntensity": 0.28
+    }
+  },
+  "objects": [
+    {
+      "id": "accept-court",
+      "type": "assembly.group",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 266509972
+    },
+    {
+      "id": "accept-court:north",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -37
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "depth": 10,
+        "floors": 4,
+        "width": 32
+      },
+      "seed": 157880981
+    },
+    {
+      "id": "accept-court:west",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          -35,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "depth": 10,
+        "floors": 4,
+        "width": 32
+      },
+      "seed": 4116774945
+    },
+    {
+      "id": "accept-court:east",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          35,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "depth": 10,
+        "floors": 4,
+        "width": 32
+      },
+      "seed": 2704553123
+    },
+    {
+      "id": "accept-court:path-north.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          -9.366666666666667,
+          0,
+          -15.2
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 30.4,
+        "depth": 2.5
+      },
+      "seed": 2733254180
+    },
+    {
+      "id": "accept-court:path-north.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          11.966666666666665,
+          0,
+          -15.2
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 30.4,
+        "depth": 2.5
+      },
+      "seed": 2766809418
+    },
+    {
+      "id": "accept-court:path-west.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          -14.200000000000001,
+          0,
+          9.366666666666669
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 28.400000000000002,
+        "depth": 2.5
+      },
+      "seed": 2582760384
+    },
+    {
+      "id": "accept-court:path-west.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          -14.2,
+          0,
+          -11.966666666666663
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 28.4,
+        "depth": 2.5
+      },
+      "seed": 2616315622
+    },
+    {
+      "id": "accept-court:path-east.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          14.2,
+          0,
+          -9.366666666666665
+        ],
+        "rotation": [
+          0,
+          -3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 28.4,
+        "depth": 2.5
+      },
+      "seed": 4178293534
+    },
+    {
+      "id": "accept-court:path-east.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          14.200000000000001,
+          0,
+          11.966666666666667
+        ],
+        "rotation": [
+          0,
+          -3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 28.400000000000002,
+        "depth": 2.5
+      },
+      "seed": 4144738296
+    },
+    {
+      "id": "accept-court:spine-x-north.entrance-0-center",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          -4.68333335,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 9.3666667,
+        "depth": 2.5
+      },
+      "seed": 3429352943
+    },
+    {
+      "id": "accept-court:spine-x-center-north.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          5.98333335,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 11.9666667,
+        "depth": 2.5
+      },
+      "seed": 2631426507
+    },
+    {
+      "id": "accept-court:spine-z-west.entrance-2-east.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -10.6666667
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2.5999999999999996,
+        "depth": 2.5
+      },
+      "seed": 92967706
+    },
+    {
+      "id": "accept-court:spine-z-east.entrance-0-center",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -4.68333335
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 9.3666667,
+        "depth": 2.5
+      },
+      "seed": 1882942257
+    },
+    {
+      "id": "accept-court:spine-z-center-west.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          0,
+          0,
+          4.68333335
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 9.3666667,
+        "depth": 2.5
+      },
+      "seed": 1782116253
+    },
+    {
+      "id": "accept-court:spine-z-west.entrance-0-east.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          0,
+          0,
+          10.6666667
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2.5999999999999996,
+        "depth": 2.5
+      },
+      "seed": 1769699642
+    },
+    {
+      "id": "accept-court:connections",
+      "type": "network.connections",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "tolerance": 0.01,
+        "nodes": [
+          {
+            "id": "accept-court:path-north.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-court:path-north.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:path-north.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-court:path-north.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "north.entrance-0",
+            "anchor": {
+              "objectId": "accept-court:north",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "accept-court:path-north.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-court:path-north.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:path-north.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-court:path-north.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "north.entrance-2",
+            "anchor": {
+              "objectId": "accept-court:north",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "accept-court:path-west.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-court:path-west.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:path-west.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-court:path-west.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "west.entrance-0",
+            "anchor": {
+              "objectId": "accept-court:west",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "accept-court:path-west.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-court:path-west.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:path-west.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-court:path-west.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "west.entrance-2",
+            "anchor": {
+              "objectId": "accept-court:west",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "accept-court:path-east.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-court:path-east.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:path-east.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-court:path-east.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "east.entrance-0",
+            "anchor": {
+              "objectId": "accept-court:east",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "accept-court:path-east.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-court:path-east.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:path-east.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-court:path-east.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "east.entrance-2",
+            "anchor": {
+              "objectId": "accept-court:east",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "accept-court:spine-x-north.entrance-0-center.start",
+            "anchor": {
+              "objectId": "accept-court:spine-x-north.entrance-0-center",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:spine-x-north.entrance-0-center.end",
+            "anchor": {
+              "objectId": "accept-court:spine-x-north.entrance-0-center",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-court:spine-x-center-north.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-court:spine-x-center-north.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:spine-x-center-north.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-court:spine-x-center-north.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-west.entrance-2-east.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-court:spine-z-west.entrance-2-east.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-west.entrance-2-east.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-court:spine-z-west.entrance-2-east.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-east.entrance-0-center.start",
+            "anchor": {
+              "objectId": "accept-court:spine-z-east.entrance-0-center",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-east.entrance-0-center.end",
+            "anchor": {
+              "objectId": "accept-court:spine-z-east.entrance-0-center",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-center-west.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-court:spine-z-center-west.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-center-west.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-court:spine-z-center-west.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-west.entrance-0-east.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-court:spine-z-west.entrance-0-east.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-court:spine-z-west.entrance-0-east.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-court:spine-z-west.entrance-0-east.entrance-2",
+              "anchorId": "end"
+            }
+          }
+        ],
+        "links": [
+          {
+            "id": "accept-court:path-north.entrance-0.surface",
+            "from": "accept-court:path-north.entrance-0.start",
+            "to": "accept-court:path-north.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:path-north.entrance-0"
+          },
+          {
+            "id": "accept-court:path-north.entrance-2.surface",
+            "from": "accept-court:path-north.entrance-2.start",
+            "to": "accept-court:path-north.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:path-north.entrance-2"
+          },
+          {
+            "id": "approach-north.entrance-2",
+            "from": "north.entrance-2",
+            "to": "accept-court:path-north.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-court:path-west.entrance-0.surface",
+            "from": "accept-court:path-west.entrance-0.start",
+            "to": "accept-court:path-west.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:path-west.entrance-0"
+          },
+          {
+            "id": "approach-west.entrance-0",
+            "from": "west.entrance-0",
+            "to": "accept-court:path-west.entrance-0.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-court:path-west.entrance-2.surface",
+            "from": "accept-court:path-west.entrance-2.start",
+            "to": "accept-court:path-west.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:path-west.entrance-2"
+          },
+          {
+            "id": "approach-west.entrance-2",
+            "from": "west.entrance-2",
+            "to": "accept-court:path-west.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-court:path-east.entrance-0.surface",
+            "from": "accept-court:path-east.entrance-0.start",
+            "to": "accept-court:path-east.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:path-east.entrance-0"
+          },
+          {
+            "id": "approach-east.entrance-0",
+            "from": "east.entrance-0",
+            "to": "accept-court:path-east.entrance-0.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-court:path-east.entrance-2.surface",
+            "from": "accept-court:path-east.entrance-2.start",
+            "to": "accept-court:path-east.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:path-east.entrance-2"
+          },
+          {
+            "id": "approach-east.entrance-2",
+            "from": "east.entrance-2",
+            "to": "accept-court:path-east.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-court:spine-x-north.entrance-0-center.surface",
+            "from": "accept-court:spine-x-north.entrance-0-center.start",
+            "to": "accept-court:spine-x-north.entrance-0-center.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:spine-x-north.entrance-0-center"
+          },
+          {
+            "id": "accept-court:spine-x-center-north.entrance-2.surface",
+            "from": "accept-court:spine-x-center-north.entrance-2.start",
+            "to": "accept-court:spine-x-center-north.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:spine-x-center-north.entrance-2"
+          },
+          {
+            "id": "accept-court:spine-z-west.entrance-2-east.entrance-0.surface",
+            "from": "accept-court:spine-z-west.entrance-2-east.entrance-0.start",
+            "to": "accept-court:spine-z-west.entrance-2-east.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:spine-z-west.entrance-2-east.entrance-0"
+          },
+          {
+            "id": "accept-court:spine-z-east.entrance-0-center.surface",
+            "from": "accept-court:spine-z-east.entrance-0-center.start",
+            "to": "accept-court:spine-z-east.entrance-0-center.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:spine-z-east.entrance-0-center"
+          },
+          {
+            "id": "accept-court:spine-z-center-west.entrance-0.surface",
+            "from": "accept-court:spine-z-center-west.entrance-0.start",
+            "to": "accept-court:spine-z-center-west.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:spine-z-center-west.entrance-0"
+          },
+          {
+            "id": "accept-court:spine-z-west.entrance-0-east.entrance-2.surface",
+            "from": "accept-court:spine-z-west.entrance-0-east.entrance-2.start",
+            "to": "accept-court:spine-z-west.entrance-0-east.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-court:spine-z-west.entrance-0-east.entrance-2"
+          },
+          {
+            "id": "junction-0",
+            "from": "accept-court:path-north.entrance-0.end",
+            "to": "accept-court:spine-x-north.entrance-0-center.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-1",
+            "from": "accept-court:path-north.entrance-2.end",
+            "to": "accept-court:spine-x-center-north.entrance-2.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-2",
+            "from": "accept-court:path-west.entrance-0.end",
+            "to": "accept-court:spine-z-center-west.entrance-0.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-3",
+            "from": "accept-court:path-west.entrance-0.end",
+            "to": "accept-court:spine-z-west.entrance-0-east.entrance-2.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-4",
+            "from": "accept-court:path-west.entrance-2.end",
+            "to": "accept-court:spine-z-west.entrance-2-east.entrance-0.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-5",
+            "from": "accept-court:path-east.entrance-0.end",
+            "to": "accept-court:spine-z-west.entrance-2-east.entrance-0.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-6",
+            "from": "accept-court:path-east.entrance-0.end",
+            "to": "accept-court:spine-z-east.entrance-0-center.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-7",
+            "from": "accept-court:path-east.entrance-2.end",
+            "to": "accept-court:spine-z-west.entrance-0-east.entrance-2.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-8",
+            "from": "accept-court:spine-x-north.entrance-0-center.end",
+            "to": "accept-court:spine-x-center-north.entrance-2.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-9",
+            "from": "accept-court:spine-x-north.entrance-0-center.end",
+            "to": "accept-court:spine-z-east.entrance-0-center.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-10",
+            "from": "accept-court:spine-x-north.entrance-0-center.end",
+            "to": "accept-court:spine-z-center-west.entrance-0.start",
+            "kind": "junction"
+          }
+        ]
+      },
+      "seed": 39461991
+    },
+    {
+      "id": "accept-court:bench-0",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          -19.2,
+          0,
+          -25.6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3694027765
+    },
+    {
+      "id": "accept-court:lamp-0",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          -19.2,
+          0,
+          -20.48
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4,
+        "localLight": true
+      },
+      "seed": 3224549297
+    },
+    {
+      "id": "accept-court:lamp-1",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          -19.2,
+          0,
+          -15.36
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4,
+        "localLight": true
+      },
+      "seed": 3207771678
+    },
+    {
+      "id": "accept-court:tree-0",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          -9.6,
+          0,
+          5.12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 8,
+        "birch": true
+      },
+      "seed": 894494163
+    },
+    {
+      "id": "accept-court:terrain",
+      "type": "terrain.snow",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3475551547
+    },
+    {
+      "id": "accept-court:weather",
+      "type": "weather.snowfall",
+      "typeVersion": 1,
+      "parentId": "accept-court",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "exclusions": []
+      },
+      "seed": 3647760362
+    }
+  ],
+  "views": [
+    {
+      "id": "accept-court:overview",
+      "relativeTo": "accept-court",
+      "position": [
+        60,
+        45,
+        64
+      ],
+      "target": [
+        0,
+        4,
+        0
+      ],
+      "fov": 53,
+      "near": 0.07,
+      "far": 500
+    },
+    {
+      "id": "accept-court:ground",
+      "relativeTo": "accept-court",
+      "position": [
+        0,
+        1.8,
+        19.2
+      ],
+      "target": [
+        0,
+        5,
+        -32
+      ],
+      "fov": 53,
+      "near": 0.07,
+      "far": 500
+    }
+  ],
+  "initialViewId": "accept-court:overview"
+}

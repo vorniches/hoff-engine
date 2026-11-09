@@ -1,0 +1,25 @@
+[WebServer] (node:21380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:21388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/review-fixes.spec.js:4:1 › IR-02 world-up snow survives rotated/nested owners for instanced and standalone materials (689ms)
+  ✓   2 tests/browser/simulation.spec.js:19:1 › driver: independent clocks, camera observation, suspension and exact stepping (2.7s)
+  ✓   3 tests/browser/simulation.spec.js:24:1 › cleanup: reset, checkpoint restore and unload own only dynamic resources (619ms)
+  ✓   4 tests/browser/simulation.spec.js:27:51 › shaders: canvas actor failure preserves the committed checkpoint and retries (632ms)
+  ✓   5 tests/browser/simulation.spec.js:27:51 › shaders: target actor failure preserves the committed checkpoint and retries (685ms)
+  ✓   6 tests/browser/simulation.spec.js:27:51 › shaders: shadow actor failure preserves the committed checkpoint and retries (638ms)
+  ✓   7 tests/browser/simulation.spec.js:32:1 › clock: browser tick logic equals headless state under different frame schedules (1.0s)
+  ✓   8 tests/browser/simulation.spec.js:46:1 › transactions: handler failure after staged work preserves the starting tick (591ms)
+  ✓   9 tests/browser/visual.spec.js:9:1 › P3 R14 R17 R18 R23 R24 actual canvas visual state, projection and transient diagnostics (679ms)
+  ✓  10 tests/browser/visual.spec.js:22:1 › P3 R06 R25 winter canvas-only shader fault preserves renderer and generation, then recovers (1.1s)
+  ✓  11 tests/browser/visual.spec.js:36:1 › P3 R09 R10 R18 transformed winter assemblies and boundary controls produce finite canvas uniforms (3.5s)
+  ✓  12 tests/browser/visual.spec.js:54:42 › P3 R25 target-only shader fault rejects the prepared winter generation (1.4s)
+  ✓  13 tests/browser/visual.spec.js:54:42 › P3 R25 shadow-only shader fault rejects the prepared winter generation (1.4s)
+  ✓  14 tests/browser/visual.spec.js:71:1 › P3 R19 R26 winter navigation and repeated visual replacement retain bounded live resources (1.2s)
+  ✓  15 tests/browser/visual.spec.js:85:1 › P3 R06 R10 unsupported live legacy pose rejects a winter edit and valid load or view recovers (1.5s)
+  ✓  16 tests/browser/visual.spec.js:96:1 › P3 R14 controlled linear display fixture matches material, sky and weather canvas output (1.0s)
+
+  16 passed (21.2s)

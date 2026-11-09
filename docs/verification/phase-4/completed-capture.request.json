@@ -1,0 +1,25 @@
+{
+  "views": [
+    {
+      "id": "completed",
+      "position": [
+        5.3,
+        2.4,
+        -11.2
+      ],
+      "target": [
+        2.3,
+        1,
+        -15.2
+      ],
+      "fov": 53
+    },
+    "compact:overview"
+  ],
+  "weatherTime": 0,
+  "viewport": {
+    "width": 640,
+    "height": 400
+  },
+  "timeoutMs": 60000
+}

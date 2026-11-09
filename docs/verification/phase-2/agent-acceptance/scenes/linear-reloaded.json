@@ -1,0 +1,771 @@
+{
+  "schemaVersion": 1,
+  "id": "accept-lane",
+  "name": "accept-lane",
+  "seed": 72691,
+  "environment": {
+    "profile": "winter-dusk-v1",
+    "overrides": {
+      "background": "#4e606d",
+      "fogColor": "#52636f",
+      "fogDensity": 0.0088,
+      "exposure": 0.91,
+      "hemisphereSky": "#b4c7d7",
+      "hemisphereGround": "#465965",
+      "hemisphereIntensity": 1.15,
+      "ambientColor": "#6f8595",
+      "ambientIntensity": 0.12,
+      "directionalColor": "#b3c6d6",
+      "directionalIntensity": 0.28
+    }
+  },
+  "objects": [
+    {
+      "id": "accept-lane",
+      "type": "assembly.group",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 1210433559
+    },
+    {
+      "id": "accept-lane:north",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -38
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "depth": 8,
+        "floors": 3,
+        "width": 44
+      },
+      "seed": 1021804406
+    },
+    {
+      "id": "accept-lane:south",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          0,
+          0,
+          38
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "depth": 8,
+        "floors": 3,
+        "width": 44
+      },
+      "seed": 3148903176
+    },
+    {
+      "id": "accept-lane:path-north.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          -15.2,
+          0,
+          -16.2
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 32.4,
+        "depth": 3
+      },
+      "seed": 3319322723
+    },
+    {
+      "id": "accept-lane:path-north.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          6.8,
+          0,
+          -16.2
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 32.4,
+        "depth": 3
+      },
+      "seed": 3352877961
+    },
+    {
+      "id": "accept-lane:path-south.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          15.2,
+          0,
+          16.200000000000003
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 32.400000000000006,
+        "depth": 3
+      },
+      "seed": 2742650357
+    },
+    {
+      "id": "accept-lane:path-south.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          -6.799999999999999,
+          0,
+          16.2
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 32.4,
+        "depth": 3
+      },
+      "seed": 2709095119
+    },
+    {
+      "id": "accept-lane:spine-x-north.entrance-0-south.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          -11,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 8.399999999999999,
+        "depth": 3
+      },
+      "seed": 2136135697
+    },
+    {
+      "id": "accept-lane:spine-x-south.entrance-2-center",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          -3.4,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 6.8,
+        "depth": 3
+      },
+      "seed": 2086107432
+    },
+    {
+      "id": "accept-lane:spine-x-center-north.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          3.4,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 6.8,
+        "depth": 3
+      },
+      "seed": 523271844
+    },
+    {
+      "id": "accept-lane:spine-x-north.entrance-2-south.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          11,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 8.399999999999999,
+        "depth": 3
+      },
+      "seed": 2810171565
+    },
+    {
+      "id": "accept-lane:connections",
+      "type": "network.connections",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "tolerance": 0.01,
+        "nodes": [
+          {
+            "id": "accept-lane:path-north.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-lane:path-north.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-lane:path-north.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-lane:path-north.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "north.entrance-0",
+            "anchor": {
+              "objectId": "accept-lane:north",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "accept-lane:path-north.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-lane:path-north.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-lane:path-north.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-lane:path-north.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "north.entrance-2",
+            "anchor": {
+              "objectId": "accept-lane:north",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "accept-lane:path-south.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-lane:path-south.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-lane:path-south.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-lane:path-south.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "south.entrance-0",
+            "anchor": {
+              "objectId": "accept-lane:south",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "accept-lane:path-south.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-lane:path-south.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-lane:path-south.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-lane:path-south.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "south.entrance-2",
+            "anchor": {
+              "objectId": "accept-lane:south",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "accept-lane:spine-x-north.entrance-0-south.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-lane:spine-x-north.entrance-0-south.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-lane:spine-x-north.entrance-0-south.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-lane:spine-x-north.entrance-0-south.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-lane:spine-x-south.entrance-2-center.start",
+            "anchor": {
+              "objectId": "accept-lane:spine-x-south.entrance-2-center",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-lane:spine-x-south.entrance-2-center.end",
+            "anchor": {
+              "objectId": "accept-lane:spine-x-south.entrance-2-center",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-lane:spine-x-center-north.entrance-2.start",
+            "anchor": {
+              "objectId": "accept-lane:spine-x-center-north.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-lane:spine-x-center-north.entrance-2.end",
+            "anchor": {
+              "objectId": "accept-lane:spine-x-center-north.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "accept-lane:spine-x-north.entrance-2-south.entrance-0.start",
+            "anchor": {
+              "objectId": "accept-lane:spine-x-north.entrance-2-south.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "accept-lane:spine-x-north.entrance-2-south.entrance-0.end",
+            "anchor": {
+              "objectId": "accept-lane:spine-x-north.entrance-2-south.entrance-0",
+              "anchorId": "end"
+            }
+          }
+        ],
+        "links": [
+          {
+            "id": "accept-lane:path-north.entrance-0.surface",
+            "from": "accept-lane:path-north.entrance-0.start",
+            "to": "accept-lane:path-north.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-lane:path-north.entrance-0"
+          },
+          {
+            "id": "approach-north.entrance-0",
+            "from": "north.entrance-0",
+            "to": "accept-lane:path-north.entrance-0.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-lane:path-north.entrance-2.surface",
+            "from": "accept-lane:path-north.entrance-2.start",
+            "to": "accept-lane:path-north.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-lane:path-north.entrance-2"
+          },
+          {
+            "id": "approach-north.entrance-2",
+            "from": "north.entrance-2",
+            "to": "accept-lane:path-north.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-lane:path-south.entrance-0.surface",
+            "from": "accept-lane:path-south.entrance-0.start",
+            "to": "accept-lane:path-south.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-lane:path-south.entrance-0"
+          },
+          {
+            "id": "approach-south.entrance-0",
+            "from": "south.entrance-0",
+            "to": "accept-lane:path-south.entrance-0.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-lane:path-south.entrance-2.surface",
+            "from": "accept-lane:path-south.entrance-2.start",
+            "to": "accept-lane:path-south.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-lane:path-south.entrance-2"
+          },
+          {
+            "id": "approach-south.entrance-2",
+            "from": "south.entrance-2",
+            "to": "accept-lane:path-south.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "accept-lane:spine-x-north.entrance-0-south.entrance-2.surface",
+            "from": "accept-lane:spine-x-north.entrance-0-south.entrance-2.start",
+            "to": "accept-lane:spine-x-north.entrance-0-south.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-lane:spine-x-north.entrance-0-south.entrance-2"
+          },
+          {
+            "id": "accept-lane:spine-x-south.entrance-2-center.surface",
+            "from": "accept-lane:spine-x-south.entrance-2-center.start",
+            "to": "accept-lane:spine-x-south.entrance-2-center.end",
+            "kind": "surface",
+            "surfaceId": "accept-lane:spine-x-south.entrance-2-center"
+          },
+          {
+            "id": "accept-lane:spine-x-center-north.entrance-2.surface",
+            "from": "accept-lane:spine-x-center-north.entrance-2.start",
+            "to": "accept-lane:spine-x-center-north.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "accept-lane:spine-x-center-north.entrance-2"
+          },
+          {
+            "id": "accept-lane:spine-x-north.entrance-2-south.entrance-0.surface",
+            "from": "accept-lane:spine-x-north.entrance-2-south.entrance-0.start",
+            "to": "accept-lane:spine-x-north.entrance-2-south.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "accept-lane:spine-x-north.entrance-2-south.entrance-0"
+          },
+          {
+            "id": "junction-0",
+            "from": "accept-lane:path-north.entrance-0.end",
+            "to": "accept-lane:spine-x-north.entrance-0-south.entrance-2.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-1",
+            "from": "accept-lane:path-north.entrance-2.end",
+            "to": "accept-lane:spine-x-center-north.entrance-2.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-2",
+            "from": "accept-lane:path-north.entrance-2.end",
+            "to": "accept-lane:spine-x-north.entrance-2-south.entrance-0.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-3",
+            "from": "accept-lane:path-south.entrance-0.end",
+            "to": "accept-lane:spine-x-north.entrance-2-south.entrance-0.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-4",
+            "from": "accept-lane:path-south.entrance-2.end",
+            "to": "accept-lane:spine-x-north.entrance-0-south.entrance-2.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-5",
+            "from": "accept-lane:path-south.entrance-2.end",
+            "to": "accept-lane:spine-x-south.entrance-2-center.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-6",
+            "from": "accept-lane:spine-x-south.entrance-2-center.end",
+            "to": "accept-lane:spine-x-center-north.entrance-2.start",
+            "kind": "junction"
+          }
+        ]
+      },
+      "seed": 2588486804
+    },
+    {
+      "id": "accept-lane:bench-0",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          -24.32,
+          0,
+          -21.76
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3025944350
+    },
+    {
+      "id": "accept-lane:bench-1",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          -24.32,
+          0,
+          -16.32
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3042721969
+    },
+    {
+      "id": "accept-lane:lamp-0",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          -24.32,
+          0,
+          -10.88
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4,
+        "localLight": true
+      },
+      "seed": 1860330744
+    },
+    {
+      "id": "accept-lane:tree-0",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          -18.24,
+          0,
+          5.44
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 8,
+        "birch": true
+      },
+      "seed": 1612458870
+    },
+    {
+      "id": "accept-lane:tree-1",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          -18.24,
+          0,
+          10.88
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 8,
+        "birch": true
+      },
+      "seed": 1629236489
+    },
+    {
+      "id": "accept-lane:terrain",
+      "type": "terrain.snow",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 2223310848
+    },
+    {
+      "id": "accept-lane:weather",
+      "type": "weather.snowfall",
+      "typeVersion": 1,
+      "parentId": "accept-lane",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "exclusions": []
+      },
+      "seed": 4294270865
+    }
+  ],
+  "views": [
+    {
+      "id": "accept-lane:overview",
+      "relativeTo": "accept-lane",
+      "position": [
+        76,
+        45,
+        68
+      ],
+      "target": [
+        0,
+        4,
+        0
+      ],
+      "fov": 53,
+      "near": 0.07,
+      "far": 500
+    },
+    {
+      "id": "accept-lane:ground",
+      "relativeTo": "accept-lane",
+      "position": [
+        0,
+        1.8,
+        20.4
+      ],
+      "target": [
+        0,
+        5,
+        -34
+      ],
+      "fov": 53,
+      "near": 0.07,
+      "far": 500
+    }
+  ],
+  "initialViewId": "accept-lane:overview"
+}

@@ -1,0 +1,18 @@
+{
+  "actor": "fresh-context coding agent /root/phase2_acceptance",
+  "command": [
+    "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+    "scripts/scene.js",
+    "describe",
+    "--type",
+    "residential.apartment-block",
+    "--version",
+    "1"
+  ],
+  "startedAt": "2026-11-08T11:56:01.693Z",
+  "elapsedMs": 580,
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"operation\":\"describe\",\"success\":true,\"result\":{\"type\":\"residential.apartment-block\",\"typeVersion\":1,\"parameterSchema\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"width\":{\"type\":\"number\",\"minimum\":8,\"maximum\":200},\"depth\":{\"type\":\"number\",\"minimum\":4,\"maximum\":50},\"floors\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":40}},\"required\":[\"width\"]},\"defaults\":{\"depth\":12,\"floors\":7},\"references\":[],\"displayName\":\"apartment-block\",\"category\":\"residential\",\"description\":\"Apartment block with recessed windows, balconies, doors, stepped entrance approaches and roof equipment. Local positive Z is the entrance facade.\",\"parameters\":{\"width\":{\"description\":\"Local X span in meters, including the base surface or body. Protrusions are described by the generated envelope.\",\"unit\":\"meter\"},\"depth\":{\"description\":\"Local Z body span in meters.\",\"unit\":\"meter\"},\"floors\":{\"description\":\"Integral floor count. Floor elevations and window rows share the structural layout.\",\"unit\":\"count\"}},\"limits\":{\"schema\":\"parameterSchema\",\"rationale\":\"Validated dimensions bound integer construction loops and full-rebuild allocation.\"},\"semantics\":[\"anchors\",\"height\",\"front\",\"columns\",\"step\",\"floors\",\"entrances\",\"envelope\"],\"anchorKinds\":[\"floor\",\"entrance-approach\",\"entrance-landing\",\"entrance-door\",\"attachment\"],\"examples\":[{\"width\":62,\"depth\":12,\"floors\":7}],\"limitations\":[\"Materials intentionally sample world coordinates.\",\"Static structural data supports composition and future activity.\"],\"coordinates\":\"Meters, radians, right-handed Y-up; local X is width, local Z is depth.\"},\"diagnostics\":[]}\n",
+  "stderr": ""
+}

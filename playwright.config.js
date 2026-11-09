@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({testDir:'tests/browser',timeout:120000,expect:{timeout:10000},workers:1,fullyParallel:false,use:{launchOptions:{args:process.platform==='darwin'?['--use-angle=metal']:[]},baseURL:'http://localhost:5173',viewport:{width:640,height:400},deviceScaleFactor:1},webServer:{command:'npm run dev -- --port 5173',url:'http://localhost:5173',reuseExistingServer:true},reporter:[['list'],['json',{outputFile:process.env.BROWSER_RESULTS_PATH??'docs/verification/phase-2/browser-results.json'}]]});

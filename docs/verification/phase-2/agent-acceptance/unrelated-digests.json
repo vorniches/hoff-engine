@@ -1,0 +1,32 @@
+[
+  {
+    "id": "accept-court:east",
+    "before": "bb7a5b6e",
+    "after": "bb7a5b6e",
+    "unchanged": true
+  },
+  {
+    "id": "accept-court:west",
+    "before": "72bc37a0",
+    "after": "72bc37a0",
+    "unchanged": true
+  },
+  {
+    "id": "accept-court:bench-0",
+    "before": "5b5abe14",
+    "after": "5b5abe14",
+    "unchanged": true
+  },
+  {
+    "id": "accept-court:lamp-0",
+    "before": "07603d96",
+    "after": "07603d96",
+    "unchanged": true
+  },
+  {
+    "id": "accept-court:tree-0",
+    "before": "a3a922b4",
+    "after": "a3a922b4",
+    "unchanged": true
+  }
+]

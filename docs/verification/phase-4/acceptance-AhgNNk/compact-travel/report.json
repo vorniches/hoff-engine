@@ -1,0 +1,19 @@
+{
+  "evidence": "model-only",
+  "requestedTicks": 70,
+  "startingTick": 0,
+  "actualTick": 70,
+  "lifecycle": "paused",
+  "stateDigest": "c16048d8b524cba09b20ca8493f2727cdd0e4d04b6c052c1c814b11ccee7dd07",
+  "counters": {
+    "delivered": 0,
+    "rounds": 0,
+    "unreachable": 0
+  },
+  "navigation": {
+    "nodes": 39,
+    "links": 38,
+    "routes": 6,
+    "conflictPairs": 36
+  }
+}

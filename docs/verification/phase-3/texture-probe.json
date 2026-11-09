@@ -1,0 +1,1406 @@
+[
+  {
+    "phase": "before",
+    "textures": 0
+  },
+  {
+    "phase": "loaded",
+    "diagnostics": {
+      "lights": {
+        "point": 2,
+        "directional": 1,
+        "hemisphere": 1,
+        "ambient": 1,
+        "shadowCasting": 1
+      },
+      "ownedResources": {
+        "total": 94,
+        "geometries": 33,
+        "materials": 32,
+        "textures": 1
+      },
+      "visual": {
+        "authored": {
+          "profileId": "winter-courtyard",
+          "profileVersion": 1,
+          "overrides": {}
+        },
+        "effective": {
+          "materials": {
+            "wall": {
+              "family": "brick",
+              "color": "#949995",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "wallSide": {
+              "family": "brick",
+              "color": "#929992",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "concrete": {
+              "family": "concrete",
+              "color": "#747f83",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "ledge": {
+              "family": "concrete",
+              "color": "#66757d",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "panel": {
+              "family": "cladding",
+              "color": "#74838c",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "panelGrey": {
+              "family": "cladding",
+              "color": "#7b878d",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "panelFaded": {
+              "family": "cladding",
+              "color": "#818b8e",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "glass": {
+              "family": "glass",
+              "color": "#293e49",
+              "roughness": 0.38,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "glassGrey": {
+              "family": "glass",
+              "color": "#3c505a",
+              "roughness": 0.38,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "glassBlack": {
+              "family": "glass",
+              "color": "#23343d",
+              "roughness": 0.38,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "frame": {
+              "family": "plain",
+              "color": "#85979e",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "oldFrame": {
+              "family": "wood",
+              "color": "#777d77",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "recess": {
+              "family": "plain",
+              "color": "#25353c",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "curtain": {
+              "family": "wood",
+              "color": "#727e81",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "snow": {
+              "family": "snow",
+              "color": "#b3c0c7",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "road": {
+              "family": "road",
+              "color": "#637983",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "metal": {
+              "family": "metal",
+              "color": "#435964",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "wood": {
+              "family": "wood",
+              "color": "#5a6668",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "bark": {
+              "family": "bark",
+              "color": "#4b575b",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "birch": {
+              "family": "bark",
+              "color": "#7e8b8c",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "ac": {
+              "family": "concrete",
+              "color": "#919d9f",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "dark": {
+              "family": "plain",
+              "color": "#34474f",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "plinth": {
+              "family": "concrete",
+              "color": "#5d696c",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "red": {
+              "family": "metal",
+              "color": "#725b58",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "blue": {
+              "family": "metal",
+              "color": "#506f7f",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#000000",
+              "emissiveIntensity": 0
+            },
+            "warm": {
+              "family": "plain",
+              "color": "#8b8d83",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#8f927f",
+              "emissiveIntensity": 0.08
+            },
+            "lamp": {
+              "family": "emissive",
+              "color": "#e7f4f2",
+              "roughness": 0.93,
+              "relief": 1,
+              "patternScale": 1,
+              "aging": 1,
+              "snow": 0,
+              "emissive": "#d2e5ee",
+              "emissiveIntensity": 2
+            }
+          },
+          "lighting": {
+            "hemisphereSky": "#b4c7d7",
+            "hemisphereGround": "#465965",
+            "hemisphereIntensity": 1.8,
+            "ambientColor": "#81919d",
+            "ambientIntensity": 0.3,
+            "directionalColor": "#bbcbd6",
+            "directionalIntensity": 0.4,
+            "direction": [
+              -45,
+              90,
+              25
+            ],
+            "lampColor": "#d2e5ee",
+            "lampIntensity": 14,
+            "lampRange": 10
+          },
+          "sky": {
+            "horizon": "#566571",
+            "zenith": "#455360"
+          },
+          "atmosphere": {
+            "fogColor": "#52636f",
+            "fogDensity": 0.007
+          },
+          "weather": {
+            "tint": "#c9d8e2",
+            "opacity": 0.72,
+            "size": 1,
+            "nearSoftness": 0.12,
+            "farSoftness": 0.2,
+            "fadeStart": 85,
+            "fadeEnd": 155
+          },
+          "rendering": {
+            "exposure": 0.91,
+            "toneMapping": "aces-filmic",
+            "outputColorSpace": "srgb",
+            "shadowType": "pcf-soft",
+            "shadows": true
+          }
+        },
+        "profileId": "winter-courtyard",
+        "profileVersion": 1,
+        "roles": {
+          "wall": "brick",
+          "wallSide": "brick",
+          "concrete": "concrete",
+          "ledge": "concrete",
+          "panel": "cladding",
+          "panelGrey": "cladding",
+          "panelFaded": "cladding",
+          "glass": "glass",
+          "glassGrey": "glass",
+          "glassBlack": "glass",
+          "frame": "plain",
+          "oldFrame": "wood",
+          "recess": "plain",
+          "curtain": "wood",
+          "snow": "snow",
+          "road": "road",
+          "metal": "metal",
+          "wood": "wood",
+          "bark": "bark",
+          "birch": "bark",
+          "ac": "concrete",
+          "dark": "plain",
+          "plinth": "concrete",
+          "red": "metal",
+          "blue": "metal",
+          "warm": "plain",
+          "lamp": "emissive"
+        },
+        "schemaVersion": 2,
+        "revision": 1,
+        "compatibility": [
+          {
+            "objectId": "compact",
+            "type": "assembly.group",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:north",
+            "type": "residential.apartment-block",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:west",
+            "type": "residential.apartment-block",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:east",
+            "type": "residential.apartment-block",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:path-north.entrance-0",
+            "type": "surface.path",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:path-north.entrance-2",
+            "type": "surface.path",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:path-west.entrance-0",
+            "type": "surface.path",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:path-west.entrance-2",
+            "type": "surface.path",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:path-east.entrance-0",
+            "type": "surface.path",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:path-east.entrance-2",
+            "type": "surface.path",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:spine-x-north.entrance-0-center",
+            "type": "surface.path",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:spine-x-center-north.entrance-2",
+            "type": "surface.path",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:spine-z-east.entrance-0-west.entrance-2",
+            "type": "surface.path",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:spine-z-west.entrance-2-center",
+            "type": "surface.path",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:spine-z-center-east.entrance-2",
+            "type": "surface.path",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:spine-z-east.entrance-2-west.entrance-0",
+            "type": "surface.path",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:connections",
+            "type": "network.connections",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:bench-0",
+            "type": "prop.bench",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:bench-1",
+            "type": "prop.bench",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:lamp-0",
+            "type": "lighting.lamp",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:lamp-1",
+            "type": "lighting.lamp",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:tree-0",
+            "type": "vegetation.winter-tree",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:tree-1",
+            "type": "vegetation.winter-tree",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:terrain",
+            "type": "terrain.snow",
+            "typeVersion": 1,
+            "compatible": true
+          },
+          {
+            "objectId": "compact:weather",
+            "type": "weather.snowfall",
+            "typeVersion": 1,
+            "compatible": true
+          }
+        ]
+      },
+      "definitions": [
+        {
+          "id": "compact",
+          "type": "assembly.group",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:north",
+          "type": "residential.apartment-block",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:west",
+          "type": "residential.apartment-block",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:east",
+          "type": "residential.apartment-block",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:path-north.entrance-0",
+          "type": "surface.path",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:path-north.entrance-2",
+          "type": "surface.path",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:path-west.entrance-0",
+          "type": "surface.path",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:path-west.entrance-2",
+          "type": "surface.path",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:path-east.entrance-0",
+          "type": "surface.path",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:path-east.entrance-2",
+          "type": "surface.path",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:spine-x-north.entrance-0-center",
+          "type": "surface.path",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:spine-x-center-north.entrance-2",
+          "type": "surface.path",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:spine-z-east.entrance-0-west.entrance-2",
+          "type": "surface.path",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:spine-z-west.entrance-2-center",
+          "type": "surface.path",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:spine-z-center-east.entrance-2",
+          "type": "surface.path",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:spine-z-east.entrance-2-west.entrance-0",
+          "type": "surface.path",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:connections",
+          "type": "network.connections",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:bench-0",
+          "type": "prop.bench",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:bench-1",
+          "type": "prop.bench",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:lamp-0",
+          "type": "lighting.lamp",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:lamp-1",
+          "type": "lighting.lamp",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:tree-0",
+          "type": "vegetation.winter-tree",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:tree-1",
+          "type": "vegetation.winter-tree",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:terrain",
+          "type": "terrain.snow",
+          "typeVersion": 1
+        },
+        {
+          "id": "compact:weather",
+          "type": "weather.snowfall",
+          "typeVersion": 1
+        }
+      ],
+      "reviewSettings": {
+        "baseColor": false,
+        "weather": true,
+        "atmosphere": true
+      },
+      "rendering": {
+        "target": "canvas",
+        "toneMapping": 4,
+        "outputColorSpace": "srgb",
+        "exposure": 0.91,
+        "shadowEnabled": true,
+        "shadowType": 2,
+        "shadow": {
+          "region": {
+            "min": [
+              -300,
+              -0.22,
+              -300
+            ],
+            "max": [
+              300,
+              19.18,
+              300
+            ]
+          },
+          "diameter": 852.7498807069136,
+          "mapSize": 2048,
+          "worldMetersPerTexel": 0.41638177768892265,
+          "shadowMaps": 1
+        }
+      },
+      "weatherCapabilities": [
+        {
+          "count": 32000,
+          "pointSizeRange": [
+            1,
+            511
+          ],
+          "strategy": "projection-scaled-point-sprites"
+        }
+      ],
+      "textures": 3,
+      "programs": 33,
+      "ready": true,
+      "paused": true,
+      "elapsed": 0,
+      "viewMode": "compact:overview",
+      "camera": [
+        64,
+        44.99999999999999,
+        64.00000000000001
+      ],
+      "target": [
+        0,
+        4,
+        0
+      ],
+      "snowCount": 32000,
+      "instances": 5456,
+      "drawCalls": 32,
+      "triangles": 129884,
+      "geometries": 29,
+      "width": 1280,
+      "height": 720,
+      "pixelRatio": 1,
+      "frames": 2,
+      "completedDraws": 2,
+      "animationLoops": 1,
+      "proceduralMaterials": true
+    },
+    "owned": [
+      {
+        "id": 11,
+        "type": 1009,
+        "name": "",
+        "allocated": true
+      }
+    ],
+    "lights": [
+      {
+        "id": 94,
+        "map": 15,
+        "allocated": true
+      }
+    ]
+  },
+  {
+    "phase": "disposed",
+    "diagnostics": {
+      "lights": {
+        "point": 0,
+        "directional": 0,
+        "hemisphere": 0,
+        "ambient": 0,
+        "shadowCasting": 0
+      },
+      "ownedResources": {
+        "total": 0,
+        "geometries": 0,
+        "materials": 0,
+        "textures": 0
+      },
+      "visual": null,
+      "definitions": [],
+      "reviewSettings": {
+        "baseColor": false,
+        "weather": true,
+        "atmosphere": true
+      },
+      "rendering": {
+        "target": "canvas",
+        "toneMapping": 4,
+        "outputColorSpace": "srgb",
+        "exposure": 0.91,
+        "shadowEnabled": true,
+        "shadowType": 2,
+        "shadow": null
+      },
+      "weatherCapabilities": [],
+      "textures": 1,
+      "programs": 1,
+      "ready": false,
+      "paused": true,
+      "elapsed": 0,
+      "viewMode": "compact:overview",
+      "camera": [
+        64,
+        44.99999999999999,
+        64.00000000000001
+      ],
+      "target": [
+        0,
+        4,
+        0
+      ],
+      "snowCount": 0,
+      "instances": 0,
+      "drawCalls": 32,
+      "triangles": 129884,
+      "geometries": 0,
+      "width": 1280,
+      "height": 720,
+      "pixelRatio": 1,
+      "frames": 2,
+      "completedDraws": 2,
+      "animationLoops": 1,
+      "proceduralMaterials": true
+    },
+    "owned": [
+      {
+        "id": 11,
+        "type": 1009,
+        "name": "",
+        "allocated": false
+      }
+    ],
+    "lights": [
+      {
+        "id": 94,
+        "map": 15,
+        "allocated": false
+      }
+    ],
+    "disposed": [
+      {
+        "type": "MeshStandardMaterial",
+        "id": 42,
+        "name": "wall",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 43,
+        "name": "wallSide",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 44,
+        "name": "concrete",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 45,
+        "name": "ledge",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 46,
+        "name": "panel",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 47,
+        "name": "panelGrey",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 48,
+        "name": "panelFaded",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 49,
+        "name": "glass",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 50,
+        "name": "glassGrey",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 51,
+        "name": "glassBlack",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 52,
+        "name": "frame",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 53,
+        "name": "oldFrame",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 54,
+        "name": "recess",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 55,
+        "name": "curtain",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 56,
+        "name": "snow",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 57,
+        "name": "road",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 58,
+        "name": "metal",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 59,
+        "name": "wood",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 60,
+        "name": "bark",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 61,
+        "name": "birch",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 62,
+        "name": "ac",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 63,
+        "name": "dark",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 64,
+        "name": "plinth",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 65,
+        "name": "red",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 66,
+        "name": "blue",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 67,
+        "name": "warm",
+        "textures": 3
+      },
+      {
+        "type": "MeshStandardMaterial",
+        "id": 68,
+        "name": "lamp",
+        "textures": 3
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 38,
+        "name": "",
+        "textures": 3
+      },
+      {
+        "type": "CylinderGeometry",
+        "id": 39,
+        "name": "",
+        "textures": 3
+      },
+      {
+        "type": "SphereGeometry",
+        "id": 40,
+        "name": "",
+        "textures": 3
+      },
+      {
+        "type": "SphereGeometry",
+        "id": 41,
+        "name": "",
+        "textures": 2
+      },
+      {
+        "type": "ShaderMaterial",
+        "id": 69,
+        "name": "",
+        "textures": 2
+      },
+      {
+        "type": 1009,
+        "id": 11,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "SpriteMaterial",
+        "id": 70,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BufferGeometry",
+        "id": 42,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "PlaneGeometry",
+        "id": 43,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "MeshBasicMaterial",
+        "id": 71,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "PlaneGeometry",
+        "id": 44,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "MeshBasicMaterial",
+        "id": 72,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "PlaneGeometry",
+        "id": 45,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "PlaneGeometry",
+        "id": 46,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BufferGeometry",
+        "id": 47,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "ShaderMaterial",
+        "id": 73,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 48,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 135,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 49,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 136,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 50,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 137,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 51,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 138,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 52,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 139,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 53,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 140,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 54,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 141,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 55,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 142,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 56,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 143,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 57,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 144,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 58,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 145,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 59,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 146,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 60,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 147,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 61,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 148,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 62,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 149,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 63,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 150,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 64,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 151,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 65,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 152,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 66,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 153,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 67,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 154,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 68,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 155,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "BoxGeometry",
+        "id": 69,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 156,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "CylinderGeometry",
+        "id": 70,
+        "name": "",
+        "textures": 1
+      },
+      {
+        "type": "Mesh",
+        "id": 157,
+        "name": "",
+        "textures": 1
+      }
+    ]
+  },
+  {
+    "phase": "remaining",
+    "allocated": [
+      {
+        "id": 10,
+        "depth": false,
+        "image": {
+          "width": 32,
+          "height": 32
+        },
+        "allocated": true
+      },
+      {
+        "id": 11,
+        "depth": false,
+        "image": {
+          "width": 96,
+          "height": 96
+        },
+        "allocated": false
+      }
+    ]
+  }
+]

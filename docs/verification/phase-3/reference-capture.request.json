@@ -1,0 +1,18 @@
+{
+  "views": [
+    "window",
+    "ground",
+    "overview",
+    "facade",
+    "entrance",
+    "bench",
+    "roof",
+    "lamp"
+  ],
+  "weatherTime": 17,
+  "viewport": {
+    "width": 1815,
+    "height": 1017
+  },
+  "timeoutMs": 120000
+}

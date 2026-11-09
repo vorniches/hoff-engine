@@ -1,0 +1,21 @@
+
+> winter-courtyard@1.0.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 248 modules transformed.
+[plugin vite:reporter] 
+(!) /Users/vornices/videos/src/engine/simulation/navigation.js is dynamically imported by /Users/vornices/videos/src/main.js, /Users/vornices/videos/src/main.js but also statically imported by /Users/vornices/videos/src/engine/simulation/movement.js, /Users/vornices/videos/src/engine/simulation/runtime.js, dynamic import will not move module into another chunk.
+
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.89 kB │ gzip:   0.83 kB
+dist/assets/index-BdFqgjcg.css    1.57 kB │ gzip:   0.86 kB
+dist/assets/index-DWzroCAR.js   865.69 kB │ gzip: 238.38 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.14s

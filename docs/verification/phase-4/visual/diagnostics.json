@@ -1,0 +1,1775 @@
+{
+  "diagnostic": {
+    "lights": {
+      "point": 1,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "ownedResources": {
+      "total": 105,
+      "geometries": 45,
+      "materials": 31,
+      "textures": 1
+    },
+    "visual": {
+      "authored": {
+        "profileId": "winter-courtyard",
+        "profileVersion": 1,
+        "overrides": {}
+      },
+      "effective": {
+        "materials": {
+          "wall": {
+            "family": "brick",
+            "color": "#949995",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "wallSide": {
+            "family": "brick",
+            "color": "#929992",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "concrete": {
+            "family": "concrete",
+            "color": "#747f83",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "ledge": {
+            "family": "concrete",
+            "color": "#66757d",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "panel": {
+            "family": "cladding",
+            "color": "#74838c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "panelGrey": {
+            "family": "cladding",
+            "color": "#7b878d",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "panelFaded": {
+            "family": "cladding",
+            "color": "#818b8e",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "glass": {
+            "family": "glass",
+            "color": "#293e49",
+            "roughness": 0.38,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "glassGrey": {
+            "family": "glass",
+            "color": "#3c505a",
+            "roughness": 0.38,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "glassBlack": {
+            "family": "glass",
+            "color": "#23343d",
+            "roughness": 0.38,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "frame": {
+            "family": "plain",
+            "color": "#85979e",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "oldFrame": {
+            "family": "wood",
+            "color": "#777d77",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "recess": {
+            "family": "plain",
+            "color": "#25353c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "curtain": {
+            "family": "wood",
+            "color": "#727e81",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "snow": {
+            "family": "snow",
+            "color": "#b3c0c7",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "road": {
+            "family": "road",
+            "color": "#637983",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "metal": {
+            "family": "metal",
+            "color": "#435964",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "wood": {
+            "family": "wood",
+            "color": "#5a6668",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "bark": {
+            "family": "bark",
+            "color": "#4b575b",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "birch": {
+            "family": "bark",
+            "color": "#7e8b8c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "ac": {
+            "family": "concrete",
+            "color": "#919d9f",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "dark": {
+            "family": "plain",
+            "color": "#34474f",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "plinth": {
+            "family": "concrete",
+            "color": "#5d696c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "red": {
+            "family": "metal",
+            "color": "#725b58",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "blue": {
+            "family": "metal",
+            "color": "#506f7f",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "warm": {
+            "family": "plain",
+            "color": "#8b8d83",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#8f927f",
+            "emissiveIntensity": 0.08
+          },
+          "lamp": {
+            "family": "emissive",
+            "color": "#e7f4f2",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#d2e5ee",
+            "emissiveIntensity": 2
+          }
+        },
+        "lighting": {
+          "hemisphereSky": "#b4c7d7",
+          "hemisphereGround": "#465965",
+          "hemisphereIntensity": 1.8,
+          "ambientColor": "#81919d",
+          "ambientIntensity": 0.3,
+          "directionalColor": "#bbcbd6",
+          "directionalIntensity": 0.4,
+          "direction": [
+            -45,
+            90,
+            25
+          ],
+          "lampColor": "#d2e5ee",
+          "lampIntensity": 14,
+          "lampRange": 10
+        },
+        "sky": {
+          "horizon": "#566571",
+          "zenith": "#455360"
+        },
+        "atmosphere": {
+          "fogColor": "#52636f",
+          "fogDensity": 0.007
+        },
+        "weather": {
+          "tint": "#c9d8e2",
+          "opacity": 0.72,
+          "size": 1,
+          "nearSoftness": 0.12,
+          "farSoftness": 0.2,
+          "fadeStart": 85,
+          "fadeEnd": 155
+        },
+        "rendering": {
+          "exposure": 0.91,
+          "toneMapping": "aces-filmic",
+          "outputColorSpace": "srgb",
+          "shadowType": "pcf-soft",
+          "shadows": true
+        }
+      },
+      "profileId": "winter-courtyard",
+      "profileVersion": 1,
+      "roles": {
+        "wall": "brick",
+        "wallSide": "brick",
+        "concrete": "concrete",
+        "ledge": "concrete",
+        "panel": "cladding",
+        "panelGrey": "cladding",
+        "panelFaded": "cladding",
+        "glass": "glass",
+        "glassGrey": "glass",
+        "glassBlack": "glass",
+        "frame": "plain",
+        "oldFrame": "wood",
+        "recess": "plain",
+        "curtain": "wood",
+        "snow": "snow",
+        "road": "road",
+        "metal": "metal",
+        "wood": "wood",
+        "bark": "bark",
+        "birch": "bark",
+        "ac": "concrete",
+        "dark": "plain",
+        "plinth": "concrete",
+        "red": "metal",
+        "blue": "metal",
+        "warm": "plain",
+        "lamp": "emissive"
+      },
+      "schemaVersion": 2,
+      "revision": 1,
+      "compatibility": [
+        {
+          "objectId": "north-right",
+          "type": "residential.apartment-block",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "south-left",
+          "type": "residential.apartment-block",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "bench-001",
+          "type": "prop.bench",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "car-001",
+          "type": "vehicle.sedan",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "lamp-001",
+          "type": "lighting.lamp",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "ground",
+          "type": "terrain.snow",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "window-room",
+          "type": "interior.window-room",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "snowfall",
+          "type": "weather.snowfall",
+          "typeVersion": 1,
+          "compatible": true
+        }
+      ]
+    },
+    "definitions": [
+      {
+        "id": "north-right",
+        "type": "residential.apartment-block",
+        "typeVersion": 1
+      },
+      {
+        "id": "south-left",
+        "type": "residential.apartment-block",
+        "typeVersion": 1
+      },
+      {
+        "id": "bench-001",
+        "type": "prop.bench",
+        "typeVersion": 1
+      },
+      {
+        "id": "car-001",
+        "type": "vehicle.sedan",
+        "typeVersion": 1
+      },
+      {
+        "id": "lamp-001",
+        "type": "lighting.lamp",
+        "typeVersion": 1
+      },
+      {
+        "id": "ground",
+        "type": "terrain.snow",
+        "typeVersion": 1
+      },
+      {
+        "id": "window-room",
+        "type": "interior.window-room",
+        "typeVersion": 1
+      },
+      {
+        "id": "snowfall",
+        "type": "weather.snowfall",
+        "typeVersion": 1
+      }
+    ],
+    "reviewSettings": {
+      "baseColor": true,
+      "weather": false,
+      "atmosphere": false
+    },
+    "rendering": {
+      "target": "canvas",
+      "toneMapping": 4,
+      "outputColorSpace": "srgb",
+      "exposure": 0.91,
+      "shadowEnabled": true,
+      "shadowType": 2,
+      "shadow": {
+        "region": {
+          "min": [
+            -300,
+            -0.112,
+            -300
+          ],
+          "max": [
+            300,
+            29.53,
+            300
+          ]
+        },
+        "diameter": 853.045727958159,
+        "mapSize": 2048,
+        "worldMetersPerTexel": 0.4165262343545698,
+        "shadowMaps": 1
+      }
+    },
+    "weatherCapabilities": [
+      {
+        "count": 32000,
+        "pointSizeRange": [
+          1,
+          511
+        ],
+        "minimumCssPixels": 1,
+        "maximumCssPixels": 19,
+        "strategy": "projection-scaled-point-sprites"
+      }
+    ],
+    "textures": 3,
+    "programs": 48,
+    "ready": true,
+    "paused": true,
+    "elapsed": 17,
+    "viewMode": "window",
+    "camera": [
+      -3.552713678800501e-15,
+      20.5,
+      42
+    ],
+    "target": [
+      -0.7000000000000035,
+      20.099999999999987,
+      -48
+    ],
+    "snowCount": 32000,
+    "instances": 8255,
+    "drawCalls": 40,
+    "triangles": 151574,
+    "geometries": 40,
+    "width": 640,
+    "height": 400,
+    "pixelRatio": 1,
+    "frames": 5,
+    "completedDraws": 3,
+    "animationLoops": 1,
+    "proceduralMaterials": true,
+    "initialLoadMs": null,
+    "world": {
+      "revision": 1,
+      "disposed": false,
+      "generationId": 1,
+      "instances": 8255,
+      "errors": []
+    },
+    "simulation": {
+      "lifecycle": "unloaded",
+      "instanceToken": "c204144d-eebc-4c37-96e2-011d5a0c624e",
+      "controlRevision": 0,
+      "sceneDigest": null,
+      "scenarioDigest": null,
+      "activities": [],
+      "progress": {
+        "status": "unloaded",
+        "causes": []
+      },
+      "fault": null,
+      "presentation": null,
+      "driver": {
+        "speed": 1,
+        "pending": false,
+        "backlogMs": 0,
+        "diagnostic": null
+      },
+      "renderError": null
+    }
+  },
+  "restored": {
+    "lights": {
+      "point": 1,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "ownedResources": {
+      "total": 105,
+      "geometries": 45,
+      "materials": 31,
+      "textures": 1
+    },
+    "visual": {
+      "authored": {
+        "profileId": "winter-courtyard",
+        "profileVersion": 1,
+        "overrides": {}
+      },
+      "effective": {
+        "materials": {
+          "wall": {
+            "family": "brick",
+            "color": "#949995",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "wallSide": {
+            "family": "brick",
+            "color": "#929992",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "concrete": {
+            "family": "concrete",
+            "color": "#747f83",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "ledge": {
+            "family": "concrete",
+            "color": "#66757d",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "panel": {
+            "family": "cladding",
+            "color": "#74838c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "panelGrey": {
+            "family": "cladding",
+            "color": "#7b878d",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "panelFaded": {
+            "family": "cladding",
+            "color": "#818b8e",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "glass": {
+            "family": "glass",
+            "color": "#293e49",
+            "roughness": 0.38,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "glassGrey": {
+            "family": "glass",
+            "color": "#3c505a",
+            "roughness": 0.38,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "glassBlack": {
+            "family": "glass",
+            "color": "#23343d",
+            "roughness": 0.38,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "frame": {
+            "family": "plain",
+            "color": "#85979e",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "oldFrame": {
+            "family": "wood",
+            "color": "#777d77",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "recess": {
+            "family": "plain",
+            "color": "#25353c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "curtain": {
+            "family": "wood",
+            "color": "#727e81",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "snow": {
+            "family": "snow",
+            "color": "#b3c0c7",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "road": {
+            "family": "road",
+            "color": "#637983",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "metal": {
+            "family": "metal",
+            "color": "#435964",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "wood": {
+            "family": "wood",
+            "color": "#5a6668",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "bark": {
+            "family": "bark",
+            "color": "#4b575b",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "birch": {
+            "family": "bark",
+            "color": "#7e8b8c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "ac": {
+            "family": "concrete",
+            "color": "#919d9f",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "dark": {
+            "family": "plain",
+            "color": "#34474f",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "plinth": {
+            "family": "concrete",
+            "color": "#5d696c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "red": {
+            "family": "metal",
+            "color": "#725b58",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "blue": {
+            "family": "metal",
+            "color": "#506f7f",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "warm": {
+            "family": "plain",
+            "color": "#8b8d83",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#8f927f",
+            "emissiveIntensity": 0.08
+          },
+          "lamp": {
+            "family": "emissive",
+            "color": "#e7f4f2",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#d2e5ee",
+            "emissiveIntensity": 2
+          }
+        },
+        "lighting": {
+          "hemisphereSky": "#b4c7d7",
+          "hemisphereGround": "#465965",
+          "hemisphereIntensity": 1.8,
+          "ambientColor": "#81919d",
+          "ambientIntensity": 0.3,
+          "directionalColor": "#bbcbd6",
+          "directionalIntensity": 0.4,
+          "direction": [
+            -45,
+            90,
+            25
+          ],
+          "lampColor": "#d2e5ee",
+          "lampIntensity": 14,
+          "lampRange": 10
+        },
+        "sky": {
+          "horizon": "#566571",
+          "zenith": "#455360"
+        },
+        "atmosphere": {
+          "fogColor": "#52636f",
+          "fogDensity": 0.007
+        },
+        "weather": {
+          "tint": "#c9d8e2",
+          "opacity": 0.72,
+          "size": 1,
+          "nearSoftness": 0.12,
+          "farSoftness": 0.2,
+          "fadeStart": 85,
+          "fadeEnd": 155
+        },
+        "rendering": {
+          "exposure": 0.91,
+          "toneMapping": "aces-filmic",
+          "outputColorSpace": "srgb",
+          "shadowType": "pcf-soft",
+          "shadows": true
+        }
+      },
+      "profileId": "winter-courtyard",
+      "profileVersion": 1,
+      "roles": {
+        "wall": "brick",
+        "wallSide": "brick",
+        "concrete": "concrete",
+        "ledge": "concrete",
+        "panel": "cladding",
+        "panelGrey": "cladding",
+        "panelFaded": "cladding",
+        "glass": "glass",
+        "glassGrey": "glass",
+        "glassBlack": "glass",
+        "frame": "plain",
+        "oldFrame": "wood",
+        "recess": "plain",
+        "curtain": "wood",
+        "snow": "snow",
+        "road": "road",
+        "metal": "metal",
+        "wood": "wood",
+        "bark": "bark",
+        "birch": "bark",
+        "ac": "concrete",
+        "dark": "plain",
+        "plinth": "concrete",
+        "red": "metal",
+        "blue": "metal",
+        "warm": "plain",
+        "lamp": "emissive"
+      },
+      "schemaVersion": 2,
+      "revision": 1,
+      "compatibility": [
+        {
+          "objectId": "north-right",
+          "type": "residential.apartment-block",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "south-left",
+          "type": "residential.apartment-block",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "bench-001",
+          "type": "prop.bench",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "car-001",
+          "type": "vehicle.sedan",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "lamp-001",
+          "type": "lighting.lamp",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "ground",
+          "type": "terrain.snow",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "window-room",
+          "type": "interior.window-room",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "snowfall",
+          "type": "weather.snowfall",
+          "typeVersion": 1,
+          "compatible": true
+        }
+      ]
+    },
+    "definitions": [
+      {
+        "id": "north-right",
+        "type": "residential.apartment-block",
+        "typeVersion": 1
+      },
+      {
+        "id": "south-left",
+        "type": "residential.apartment-block",
+        "typeVersion": 1
+      },
+      {
+        "id": "bench-001",
+        "type": "prop.bench",
+        "typeVersion": 1
+      },
+      {
+        "id": "car-001",
+        "type": "vehicle.sedan",
+        "typeVersion": 1
+      },
+      {
+        "id": "lamp-001",
+        "type": "lighting.lamp",
+        "typeVersion": 1
+      },
+      {
+        "id": "ground",
+        "type": "terrain.snow",
+        "typeVersion": 1
+      },
+      {
+        "id": "window-room",
+        "type": "interior.window-room",
+        "typeVersion": 1
+      },
+      {
+        "id": "snowfall",
+        "type": "weather.snowfall",
+        "typeVersion": 1
+      }
+    ],
+    "reviewSettings": {
+      "baseColor": false,
+      "weather": true,
+      "atmosphere": true
+    },
+    "rendering": {
+      "target": "canvas",
+      "toneMapping": 4,
+      "outputColorSpace": "srgb",
+      "exposure": 0.91,
+      "shadowEnabled": true,
+      "shadowType": 2,
+      "shadow": {
+        "region": {
+          "min": [
+            -300,
+            -0.112,
+            -300
+          ],
+          "max": [
+            300,
+            29.53,
+            300
+          ]
+        },
+        "diameter": 853.045727958159,
+        "mapSize": 2048,
+        "worldMetersPerTexel": 0.4165262343545698,
+        "shadowMaps": 1
+      }
+    },
+    "weatherCapabilities": [
+      {
+        "count": 32000,
+        "pointSizeRange": [
+          1,
+          511
+        ],
+        "minimumCssPixels": 1,
+        "maximumCssPixels": 19,
+        "strategy": "projection-scaled-point-sprites"
+      }
+    ],
+    "textures": 3,
+    "programs": 48,
+    "ready": true,
+    "paused": true,
+    "elapsed": 17,
+    "viewMode": "window",
+    "camera": [
+      -3.552713678800501e-15,
+      20.5,
+      42
+    ],
+    "target": [
+      -0.7000000000000035,
+      20.099999999999987,
+      -48
+    ],
+    "snowCount": 32000,
+    "instances": 8255,
+    "drawCalls": 41,
+    "triangles": 151574,
+    "geometries": 40,
+    "width": 640,
+    "height": 400,
+    "pixelRatio": 1,
+    "frames": 6,
+    "completedDraws": 4,
+    "animationLoops": 1,
+    "proceduralMaterials": true,
+    "initialLoadMs": null,
+    "world": {
+      "revision": 1,
+      "disposed": false,
+      "generationId": 1,
+      "instances": 8255,
+      "errors": []
+    },
+    "simulation": {
+      "lifecycle": "unloaded",
+      "instanceToken": "c204144d-eebc-4c37-96e2-011d5a0c624e",
+      "controlRevision": 0,
+      "sceneDigest": null,
+      "scenarioDigest": null,
+      "activities": [],
+      "progress": {
+        "status": "unloaded",
+        "causes": []
+      },
+      "fault": null,
+      "presentation": null,
+      "driver": {
+        "speed": 1,
+        "pending": false,
+        "backlogMs": 0,
+        "diagnostic": null
+      },
+      "renderError": null
+    }
+  },
+  "wide": {
+    "lights": {
+      "point": 1,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "ownedResources": {
+      "total": 105,
+      "geometries": 45,
+      "materials": 31,
+      "textures": 1
+    },
+    "visual": {
+      "authored": {
+        "profileId": "winter-courtyard",
+        "profileVersion": 1,
+        "overrides": {}
+      },
+      "effective": {
+        "materials": {
+          "wall": {
+            "family": "brick",
+            "color": "#949995",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "wallSide": {
+            "family": "brick",
+            "color": "#929992",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "concrete": {
+            "family": "concrete",
+            "color": "#747f83",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "ledge": {
+            "family": "concrete",
+            "color": "#66757d",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "panel": {
+            "family": "cladding",
+            "color": "#74838c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "panelGrey": {
+            "family": "cladding",
+            "color": "#7b878d",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "panelFaded": {
+            "family": "cladding",
+            "color": "#818b8e",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "glass": {
+            "family": "glass",
+            "color": "#293e49",
+            "roughness": 0.38,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "glassGrey": {
+            "family": "glass",
+            "color": "#3c505a",
+            "roughness": 0.38,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "glassBlack": {
+            "family": "glass",
+            "color": "#23343d",
+            "roughness": 0.38,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "frame": {
+            "family": "plain",
+            "color": "#85979e",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "oldFrame": {
+            "family": "wood",
+            "color": "#777d77",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "recess": {
+            "family": "plain",
+            "color": "#25353c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "curtain": {
+            "family": "wood",
+            "color": "#727e81",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "snow": {
+            "family": "snow",
+            "color": "#b3c0c7",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "road": {
+            "family": "road",
+            "color": "#637983",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "metal": {
+            "family": "metal",
+            "color": "#435964",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "wood": {
+            "family": "wood",
+            "color": "#5a6668",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "bark": {
+            "family": "bark",
+            "color": "#4b575b",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "birch": {
+            "family": "bark",
+            "color": "#7e8b8c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "ac": {
+            "family": "concrete",
+            "color": "#919d9f",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "dark": {
+            "family": "plain",
+            "color": "#34474f",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "plinth": {
+            "family": "concrete",
+            "color": "#5d696c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "red": {
+            "family": "metal",
+            "color": "#725b58",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "blue": {
+            "family": "metal",
+            "color": "#506f7f",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "warm": {
+            "family": "plain",
+            "color": "#8b8d83",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#8f927f",
+            "emissiveIntensity": 0.08
+          },
+          "lamp": {
+            "family": "emissive",
+            "color": "#e7f4f2",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#d2e5ee",
+            "emissiveIntensity": 2
+          }
+        },
+        "lighting": {
+          "hemisphereSky": "#b4c7d7",
+          "hemisphereGround": "#465965",
+          "hemisphereIntensity": 1.8,
+          "ambientColor": "#81919d",
+          "ambientIntensity": 0.3,
+          "directionalColor": "#bbcbd6",
+          "directionalIntensity": 0.4,
+          "direction": [
+            -45,
+            90,
+            25
+          ],
+          "lampColor": "#d2e5ee",
+          "lampIntensity": 14,
+          "lampRange": 10
+        },
+        "sky": {
+          "horizon": "#566571",
+          "zenith": "#455360"
+        },
+        "atmosphere": {
+          "fogColor": "#52636f",
+          "fogDensity": 0.007
+        },
+        "weather": {
+          "tint": "#c9d8e2",
+          "opacity": 0.72,
+          "size": 1,
+          "nearSoftness": 0.12,
+          "farSoftness": 0.2,
+          "fadeStart": 85,
+          "fadeEnd": 155
+        },
+        "rendering": {
+          "exposure": 0.91,
+          "toneMapping": "aces-filmic",
+          "outputColorSpace": "srgb",
+          "shadowType": "pcf-soft",
+          "shadows": true
+        }
+      },
+      "profileId": "winter-courtyard",
+      "profileVersion": 1,
+      "roles": {
+        "wall": "brick",
+        "wallSide": "brick",
+        "concrete": "concrete",
+        "ledge": "concrete",
+        "panel": "cladding",
+        "panelGrey": "cladding",
+        "panelFaded": "cladding",
+        "glass": "glass",
+        "glassGrey": "glass",
+        "glassBlack": "glass",
+        "frame": "plain",
+        "oldFrame": "wood",
+        "recess": "plain",
+        "curtain": "wood",
+        "snow": "snow",
+        "road": "road",
+        "metal": "metal",
+        "wood": "wood",
+        "bark": "bark",
+        "birch": "bark",
+        "ac": "concrete",
+        "dark": "plain",
+        "plinth": "concrete",
+        "red": "metal",
+        "blue": "metal",
+        "warm": "plain",
+        "lamp": "emissive"
+      },
+      "schemaVersion": 2,
+      "revision": 1,
+      "compatibility": [
+        {
+          "objectId": "north-right",
+          "type": "residential.apartment-block",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "south-left",
+          "type": "residential.apartment-block",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "bench-001",
+          "type": "prop.bench",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "car-001",
+          "type": "vehicle.sedan",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "lamp-001",
+          "type": "lighting.lamp",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "ground",
+          "type": "terrain.snow",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "window-room",
+          "type": "interior.window-room",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "snowfall",
+          "type": "weather.snowfall",
+          "typeVersion": 1,
+          "compatible": true
+        }
+      ]
+    },
+    "definitions": [
+      {
+        "id": "north-right",
+        "type": "residential.apartment-block",
+        "typeVersion": 1
+      },
+      {
+        "id": "south-left",
+        "type": "residential.apartment-block",
+        "typeVersion": 1
+      },
+      {
+        "id": "bench-001",
+        "type": "prop.bench",
+        "typeVersion": 1
+      },
+      {
+        "id": "car-001",
+        "type": "vehicle.sedan",
+        "typeVersion": 1
+      },
+      {
+        "id": "lamp-001",
+        "type": "lighting.lamp",
+        "typeVersion": 1
+      },
+      {
+        "id": "ground",
+        "type": "terrain.snow",
+        "typeVersion": 1
+      },
+      {
+        "id": "window-room",
+        "type": "interior.window-room",
+        "typeVersion": 1
+      },
+      {
+        "id": "snowfall",
+        "type": "weather.snowfall",
+        "typeVersion": 1
+      }
+    ],
+    "reviewSettings": {
+      "baseColor": false,
+      "weather": true,
+      "atmosphere": true
+    },
+    "rendering": {
+      "target": "canvas",
+      "toneMapping": 4,
+      "outputColorSpace": "srgb",
+      "exposure": 0.91,
+      "shadowEnabled": true,
+      "shadowType": 2,
+      "shadow": {
+        "region": {
+          "min": [
+            -300,
+            -0.112,
+            -300
+          ],
+          "max": [
+            300,
+            29.53,
+            300
+          ]
+        },
+        "diameter": 853.045727958159,
+        "mapSize": 2048,
+        "worldMetersPerTexel": 0.4165262343545698,
+        "shadowMaps": 1
+      }
+    },
+    "weatherCapabilities": [
+      {
+        "count": 32000,
+        "pointSizeRange": [
+          1,
+          511
+        ],
+        "minimumCssPixels": 1,
+        "maximumCssPixels": 19,
+        "strategy": "projection-scaled-point-sprites"
+      }
+    ],
+    "textures": 3,
+    "programs": 48,
+    "ready": true,
+    "paused": true,
+    "elapsed": 17,
+    "viewMode": "wide",
+    "camera": [
+      0,
+      20,
+      60
+    ],
+    "target": [
+      0,
+      10,
+      -30
+    ],
+    "snowCount": 32000,
+    "instances": 8255,
+    "drawCalls": 41,
+    "triangles": 151574,
+    "geometries": 40,
+    "width": 640,
+    "height": 400,
+    "pixelRatio": 1,
+    "frames": 7,
+    "completedDraws": 5,
+    "animationLoops": 1,
+    "proceduralMaterials": true,
+    "initialLoadMs": null,
+    "world": {
+      "revision": 1,
+      "disposed": false,
+      "generationId": 1,
+      "instances": 8255,
+      "errors": []
+    },
+    "simulation": {
+      "lifecycle": "unloaded",
+      "instanceToken": "c204144d-eebc-4c37-96e2-011d5a0c624e",
+      "controlRevision": 0,
+      "sceneDigest": null,
+      "scenarioDigest": null,
+      "activities": [],
+      "progress": {
+        "status": "unloaded",
+        "causes": []
+      },
+      "fault": null,
+      "presentation": null,
+      "driver": {
+        "speed": 1,
+        "pending": false,
+        "backlogMs": 0,
+        "diagnostic": null
+      },
+      "renderError": null
+    }
+  },
+  "authoredPreserved": true,
+  "pointRange": [
+    1,
+    511
+  ],
+  "uniforms": []
+}

@@ -1,0 +1,175 @@
+{
+  "evidence": "agent command execution plus recorded automation results",
+  "engineVersion": "simulation-1",
+  "node": "v25.2.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "requirements": 36,
+  "currentSourceDigest": "1173ce060242defe4e3578aed298d26c1260a59a666550bbe684701804e5d1f7",
+  "sourceDigests": {
+    "index.html": "e7d3815200462123adac34a138b640172db583a38861cfdddd1cc502dc9a3d0c",
+    "scripts/lib/browser.js": "dd376ce6b59cec7c0aa85442c8f8aea3aa13e7cd7e84d4a0f0cb8ed67b633654",
+    "scripts/scene.js": "1a5bcebf473a728bdab56d3234f727f61612588f45e353ac89d4e232672fa0de",
+    "src/definitions/lighting/generate.js": "286943488ad60a38d68321bd5e9cc1d914c540e582f90d019e8ab50ccb5fd7ff",
+    "src/definitions/semantics.js": "f21dadaa0f9ae43a34a899625e20c16830ebeb962033d56e809cbabc1982b72f",
+    "src/definitions/vegetation/generate.js": "9f71db5fca2840944b1468fb093c638942469aa8bd3119453b92af559147b606",
+    "src/engine/runtime.js": "434a791570517574bf62c7252a91a1f8697b5ca3c15f43de86c58a6c8216567d",
+    "src/engine/simulation/activities.js": "8dca8888a867de4e1a8786fb3c9e361cb180a3a27f3bee8757e6523b39fc5227",
+    "src/engine/simulation/checkpoint.js": "cf018297d2ae1a61999d409ccf6aa40cfd5e5312f42fb82ca55fd782f9111f62",
+    "src/engine/simulation/contracts.js": "c383ca8dc43358f1b88a7759052e920b073ddae7c7e74c140b13ab3f809e58e3",
+    "src/engine/simulation/core.js": "bca9a1a396553b05b5c06d54beedacda1acbf29dff9152d380c2073597e7619c",
+    "src/engine/simulation/driver.js": "a63df3342540e6dbcf830965eeece7e5a6a3fc40be521a74166f0fe46d6294b0",
+    "src/engine/simulation/dynamic.js": "354bb6072d8d0bae416d8b76ce87e410052c2fe7b983c4227102b8fc404dfb4f",
+    "src/engine/simulation/events.js": "58b931ffb0a8799e48af63925a16604c41a519cd589f53e1304899f64510289c",
+    "src/engine/simulation/ground.js": "d13a15976b4b0bd7433dd8a71932ec111c1ad4274951f47a037937c4e60bf9ba",
+    "src/engine/simulation/identity.js": "19e6cb3b0677d4bf58edb9375566e985fbf6e063d081e3e34c834ebc481c2e13",
+    "src/engine/simulation/movement.js": "ec84e0e84d7bb824d9696bece33a49a9b9616031b759b9b9e813f7eb765df511",
+    "src/engine/simulation/navigation.js": "7f74df72b18015f2b3ae3c4b5c843876894c77263722c32d39b5e25e2c5ad70a",
+    "src/engine/simulation/registry.js": "2540e32d087c8a526631423c894c681bcc3bcf0bed3fc76a226fe8a67a9e4fc1",
+    "src/engine/simulation/reservations.js": "3d674d0eed38735b74456138a504fa3ddf597d9db85110d9a800a4cad98a8671",
+    "src/engine/simulation/runtime.js": "5ff9316731a40e2ee372ea29038973d263fadaeab1ce79d18404fb5a0fdec8a8",
+    "src/main.js": "e1f63c5b943c304b7135b3235d98bbd1e715b97857a80480e836877a5c36f67a",
+    "src/style.css": "ce9cbcb13ca13f72d46d2d0a27767101296c542e881961bdd07915a8682477ee",
+    "src/viewer.js": "7242e05f25d936cda79c6a44f6eb33dfd53a46b3fb28f33d3cc993ebacdcd292"
+  },
+  "buildAssetDigests": {
+    "dist/assets/index-CgbPHwuZ.js": "40389b837c9e0e0fd2aeed927645bfa6067a9443bf58bbe380a34745304c8a87",
+    "dist/assets/index-DWwni8jA.css": "adfade3062ddb37845edbc02c26df642145ddae69e3aa7b6d7fb193575d0edd5"
+  },
+  "resourceMeasurementSourceDigest": "b71ca479b8f4eddfc147de86713fd079a66ce725044916e4aa32f797c3218e6e",
+  "checks": [
+    {
+      "command": "npm test",
+      "passed": 91,
+      "exitCode": 0,
+      "log": "final-node.txt"
+    },
+    {
+      "command": "npm run test:cli",
+      "passed": 16,
+      "exitCode": 0,
+      "log": "final-cli.txt"
+    },
+    {
+      "command": "npm run test:browser (phase-4 evidence paths)",
+      "passed": 32,
+      "exitCode": 0,
+      "log": "final-browser.json"
+    },
+    {
+      "command": "npm run test:visual (phase-4 migration paths)",
+      "exitCode": 0,
+      "log": "final-visual.txt"
+    },
+    {
+      "command": "node --test (focused closure regressions)",
+      "passed": 5,
+      "exitCode": 0,
+      "log": "closure-recheck.txt"
+    },
+    {
+      "command": "npm run build (after closure corrections and completed-state HUD)",
+      "exitCode": 0,
+      "log": "completed-build.txt"
+    }
+  ],
+  "captures": [
+    {
+      "directory": "reviewed-frames",
+      "simulation": {
+        "engineVersion": "simulation-1",
+        "sceneDigest": "67b78546badbdecb044da6dd0178e5d40b9c3d32c520eaaeb5a7b5092c6956f3",
+        "scenarioDigest": "229b750e047314bbc757fcf594a3865e63f6f81161e6e0cbbe10c8486ccc7a4e",
+        "stateDigest": "c16048d8b524cba09b20ca8493f2727cdd0e4d04b6c052c1c814b11ccee7dd07",
+        "runId": "phase-4-compact",
+        "tick": 70,
+        "lifecycle": "paused",
+        "eventRange": {
+          "first": 1,
+          "last": 12
+        }
+      },
+      "graphics": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "pointSizeRange": [
+          1,
+          511
+        ],
+        "maxTextureSize": 16384,
+        "maxVertexAttributes": 16,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+      },
+      "frames": 3
+    },
+    {
+      "directory": "completed-frames",
+      "simulation": {
+        "engineVersion": "simulation-1",
+        "sceneDigest": "67b78546badbdecb044da6dd0178e5d40b9c3d32c520eaaeb5a7b5092c6956f3",
+        "scenarioDigest": "229b750e047314bbc757fcf594a3865e63f6f81161e6e0cbbe10c8486ccc7a4e",
+        "stateDigest": "a80d895495e1b14968013e0b75ae5e1dc0ef180230dbb3c0067474af330d7908",
+        "runId": "phase-4-compact",
+        "tick": 1376,
+        "lifecycle": "paused",
+        "eventRange": {
+          "first": 1,
+          "last": 115
+        }
+      },
+      "graphics": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "pointSizeRange": [
+          1,
+          511
+        ],
+        "maxTextureSize": 16384,
+        "maxVertexAttributes": 16,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+      },
+      "frames": 2
+    },
+    {
+      "directory": "final-linear-frames",
+      "simulation": {
+        "engineVersion": "simulation-1",
+        "sceneDigest": "cb2993515dc30671a73aa356d1e38a6f64c9a8587ea79b48db344dbcfcbe88b2",
+        "scenarioDigest": "5c02cfe098265a063d1267b53bf538275567828c62d7988135b270140c55cf58",
+        "stateDigest": "dd046a77376c4d2bdd6748cdd7d1e95e1ea4ba07e7e16aa8acf0defcae9cf2ec",
+        "runId": "phase-4-linear",
+        "tick": 70,
+        "lifecycle": "paused",
+        "eventRange": {
+          "first": 1,
+          "last": 12
+        }
+      },
+      "graphics": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "pointSizeRange": [
+          1,
+          511
+        ],
+        "maxTextureSize": 16384,
+        "maxVertexAttributes": 16,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+      },
+      "frames": 3
+    }
+  ],
+  "closureCorrections": [
+    "Current owners derive independently from saved last-attempt blockers.",
+    "Own-property lookup supports inherited JavaScript names as inert terminal IDs.",
+    "Actor-bearing components require vacant reachable terminal capacity.",
+    "Completed-state HUD exposes round status and disables completed-round start/step controls."
+  ],
+  "verificationPolicy": "Full compatibility suites ran once. Closure corrections received focused regressions and current-build capture/build; broad suites were not repeated."
+}

@@ -1,0 +1,11 @@
+
+Running 4 tests using 1 worker
+
+(node:8404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/construction.spec.js:4:1 › P2-R20 P2-R21 P2-R25 requested scenes, saved/explicit views and diagnostics use actual publication (1.6s)
+  ✓  2 tests/browser/construction.spec.js:14:1 › P2-R21 P2-R22 console failure after preparation rejects a capture frame (1.0s)
+  ✓  3 tests/browser/construction.spec.js:22:1 › P2-R21 P2-R27 broken candidate shader blocks publication in tooling and valid reload recovers (1.1s)
+  ✓  4 tests/browser/construction.spec.js:27:1 › P2-R21 invalid review camera/time preserves observer state and rejects GPU overflow (614ms)
+
+  4 passed (5.7s)

@@ -1,0 +1,14 @@
+✔ P2-R01 P2-R03 catalog schemas, defaults, examples and snapshots match registered contracts (17.28525ms)
+✔ P2-R02 exact definition and template versions coexist without substitution (3.063667ms)
+✔ P2-R04 P2-R05 required semantic coverage is concrete for every existing family (16.48075ms)
+✔ P2-R10 P2-R28 template limits reject invalid combinations and excessive counts before expansion (15.966ms)
+✔ P2-R13 P2-R14 invalid surface geometry, orientation, anchors, kinds and graph budgets reject (14.130125ms)
+✔ P2-R13 supporting surface containment and aggregate distances are verified before allocation (6.399875ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 271.541334

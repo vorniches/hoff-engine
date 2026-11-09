@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "compact",
+    "evidence": "model-only",
+    "node": "v25.2.1",
+    "loadMs": 322.82766599999997,
+    "editMs": 221.77554099999998,
+    "objects": 25,
+    "instances": 5776
+  },
+  {
+    "kind": "linear",
+    "evidence": "model-only",
+    "node": "v25.2.1",
+    "loadMs": 234.40370800000005,
+    "editMs": 195.6083749999998,
+    "objects": 26,
+    "instances": 4123
+  }
+]

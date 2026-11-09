@@ -1,0 +1,13 @@
+✔ P3 R05 R06 R08 R26 visual edits preserve identity, reject atomically and recover (1105.726625ms)
+✔ P3 R07 R09 all winter palette materials receive finite owner frame attributes (196.769542ms)
+✔ P3 R10 R16 R26 unsupported coverage, hardware and tiny GPU parts preserve the world (699.932459ms)
+✔ P3 R20 new snow definitions preserve support anchors and actual geometry envelopes (242.631917ms)
+✔ P3 R26 aggregate instance and vertex pressure reject with bounded allocation and corrected retry (1115.395917ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3658.146291

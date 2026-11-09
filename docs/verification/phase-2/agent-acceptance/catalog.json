@@ -1,0 +1,195 @@
+{
+  "definitions": [
+    {
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "displayName": "apartment-block",
+      "category": "residential"
+    },
+    {
+      "type": "interior.window-room",
+      "typeVersion": 1,
+      "displayName": "window-room",
+      "category": "interior"
+    },
+    {
+      "type": "terrain.snow",
+      "typeVersion": 1,
+      "displayName": "snow",
+      "category": "terrain"
+    },
+    {
+      "type": "surface.path",
+      "typeVersion": 1,
+      "displayName": "path",
+      "category": "surface"
+    },
+    {
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "displayName": "parking-hoop",
+      "category": "prop"
+    },
+    {
+      "type": "structure.shelter",
+      "typeVersion": 1,
+      "displayName": "shelter",
+      "category": "structure"
+    },
+    {
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "displayName": "bench",
+      "category": "prop"
+    },
+    {
+      "type": "vehicle.sedan",
+      "typeVersion": 1,
+      "displayName": "sedan",
+      "category": "vehicle"
+    },
+    {
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "displayName": "snow-bank",
+      "category": "terrain"
+    },
+    {
+      "type": "playground.swing-sandbox",
+      "typeVersion": 1,
+      "displayName": "swing-sandbox",
+      "category": "playground"
+    },
+    {
+      "type": "prop.drying-rack",
+      "typeVersion": 1,
+      "displayName": "drying-rack",
+      "category": "prop"
+    },
+    {
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "displayName": "winter-tree",
+      "category": "vegetation"
+    },
+    {
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "displayName": "lamp",
+      "category": "lighting"
+    },
+    {
+      "type": "weather.snowfall",
+      "typeVersion": 1,
+      "displayName": "snowfall",
+      "category": "weather"
+    },
+    {
+      "type": "assembly.group",
+      "typeVersion": 1,
+      "displayName": "group",
+      "category": "assembly"
+    },
+    {
+      "type": "network.connections",
+      "typeVersion": 1,
+      "displayName": "connections",
+      "category": "network"
+    }
+  ],
+  "templates": [
+    {
+      "id": "compact-courtyard",
+      "version": 1,
+      "name": "compact-courtyard",
+      "description": "Three inward-facing apartment blocks around crossing pedestrian axes."
+    },
+    {
+      "id": "linear-courtyard",
+      "version": 1,
+      "name": "linear-courtyard",
+      "description": "Two facing apartment blocks connected by a central pedestrian axis."
+    }
+  ],
+  "environment": {
+    "id": "winter-dusk-v1",
+    "version": 1,
+    "parameterSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "fogColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "fogDensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "exposure": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "hemisphereSky": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "hemisphereGround": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "hemisphereIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "ambientColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "ambientIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "directionalColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "directionalIntensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 65536
+        }
+      },
+      "required": []
+    },
+    "defaults": {
+      "background": "#4e606d",
+      "fogColor": "#52636f",
+      "fogDensity": 0.0088,
+      "exposure": 0.91,
+      "hemisphereSky": "#b4c7d7",
+      "hemisphereGround": "#465965",
+      "hemisphereIntensity": 1.15,
+      "ambientColor": "#6f8595",
+      "ambientIntensity": 0.12,
+      "directionalColor": "#b3c6d6",
+      "directionalIntensity": 0.28
+    },
+    "units": {
+      "fogDensity": "inverse meter",
+      "exposure": "linear gain",
+      "hemisphereIntensity": "linear gain",
+      "ambientIntensity": "linear gain",
+      "directionalIntensity": "linear gain"
+    },
+    "description": "Original winter dusk lighting, sky and fog. Bounds preserve finite shader arithmetic."
+  }
+}

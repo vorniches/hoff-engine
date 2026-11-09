@@ -1,0 +1,2079 @@
+{
+  "evidence": "automation-browser-render",
+  "frame": {
+    "lights": {
+      "point": 0,
+      "directional": 1,
+      "hemisphere": 1,
+      "ambient": 1,
+      "shadowCasting": 1
+    },
+    "ownedResources": {
+      "total": 79,
+      "geometries": 27,
+      "materials": 29,
+      "textures": 0
+    },
+    "visual": {
+      "authored": {
+        "profileId": "winter-courtyard",
+        "profileVersion": 1,
+        "overrides": {}
+      },
+      "effective": {
+        "materials": {
+          "wall": {
+            "family": "brick",
+            "color": "#949995",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "wallSide": {
+            "family": "brick",
+            "color": "#929992",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "concrete": {
+            "family": "concrete",
+            "color": "#747f83",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "ledge": {
+            "family": "concrete",
+            "color": "#66757d",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "panel": {
+            "family": "cladding",
+            "color": "#74838c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "panelGrey": {
+            "family": "cladding",
+            "color": "#7b878d",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "panelFaded": {
+            "family": "cladding",
+            "color": "#818b8e",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "glass": {
+            "family": "glass",
+            "color": "#293e49",
+            "roughness": 0.38,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "glassGrey": {
+            "family": "glass",
+            "color": "#3c505a",
+            "roughness": 0.38,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "glassBlack": {
+            "family": "glass",
+            "color": "#23343d",
+            "roughness": 0.38,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "frame": {
+            "family": "plain",
+            "color": "#85979e",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "oldFrame": {
+            "family": "wood",
+            "color": "#777d77",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "recess": {
+            "family": "plain",
+            "color": "#25353c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "curtain": {
+            "family": "wood",
+            "color": "#727e81",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "snow": {
+            "family": "snow",
+            "color": "#b3c0c7",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "road": {
+            "family": "road",
+            "color": "#637983",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "metal": {
+            "family": "metal",
+            "color": "#435964",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "wood": {
+            "family": "wood",
+            "color": "#5a6668",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "bark": {
+            "family": "bark",
+            "color": "#4b575b",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "birch": {
+            "family": "bark",
+            "color": "#7e8b8c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "ac": {
+            "family": "concrete",
+            "color": "#919d9f",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "dark": {
+            "family": "plain",
+            "color": "#34474f",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "plinth": {
+            "family": "concrete",
+            "color": "#5d696c",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "red": {
+            "family": "metal",
+            "color": "#725b58",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "blue": {
+            "family": "metal",
+            "color": "#506f7f",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#000000",
+            "emissiveIntensity": 0
+          },
+          "warm": {
+            "family": "plain",
+            "color": "#8b8d83",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#8f927f",
+            "emissiveIntensity": 0.08
+          },
+          "lamp": {
+            "family": "emissive",
+            "color": "#e7f4f2",
+            "roughness": 0.93,
+            "relief": 1,
+            "patternScale": 1,
+            "aging": 1,
+            "snow": 0,
+            "emissive": "#d2e5ee",
+            "emissiveIntensity": 2
+          }
+        },
+        "lighting": {
+          "hemisphereSky": "#b4c7d7",
+          "hemisphereGround": "#465965",
+          "hemisphereIntensity": 1.8,
+          "ambientColor": "#81919d",
+          "ambientIntensity": 0.3,
+          "directionalColor": "#bbcbd6",
+          "directionalIntensity": 0.4,
+          "direction": [
+            -45,
+            90,
+            25
+          ],
+          "lampColor": "#d2e5ee",
+          "lampIntensity": 14,
+          "lampRange": 10
+        },
+        "sky": {
+          "horizon": "#566571",
+          "zenith": "#455360"
+        },
+        "atmosphere": {
+          "fogColor": "#52636f",
+          "fogDensity": 0.007
+        },
+        "weather": {
+          "tint": "#c9d8e2",
+          "opacity": 0.72,
+          "size": 1,
+          "nearSoftness": 0.12,
+          "farSoftness": 0.2,
+          "fadeStart": 85,
+          "fadeEnd": 155
+        },
+        "rendering": {
+          "exposure": 0.91,
+          "toneMapping": "aces-filmic",
+          "outputColorSpace": "srgb",
+          "shadowType": "pcf-soft",
+          "shadows": true
+        }
+      },
+      "profileId": "winter-courtyard",
+      "profileVersion": 1,
+      "roles": {
+        "wall": "brick",
+        "wallSide": "brick",
+        "concrete": "concrete",
+        "ledge": "concrete",
+        "panel": "cladding",
+        "panelGrey": "cladding",
+        "panelFaded": "cladding",
+        "glass": "glass",
+        "glassGrey": "glass",
+        "glassBlack": "glass",
+        "frame": "plain",
+        "oldFrame": "wood",
+        "recess": "plain",
+        "curtain": "wood",
+        "snow": "snow",
+        "road": "road",
+        "metal": "metal",
+        "wood": "wood",
+        "bark": "bark",
+        "birch": "bark",
+        "ac": "concrete",
+        "dark": "plain",
+        "plinth": "concrete",
+        "red": "metal",
+        "blue": "metal",
+        "warm": "plain",
+        "lamp": "emissive"
+      },
+      "schemaVersion": 2,
+      "revision": 1,
+      "compatibility": [
+        {
+          "objectId": "capacity",
+          "type": "assembly.group",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:north",
+          "type": "residential.apartment-block",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:west",
+          "type": "residential.apartment-block",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:east",
+          "type": "residential.apartment-block",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:path-north.entrance-0",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:path-north.entrance-2",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:path-north.entrance-4",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:path-north.entrance-6",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:path-west.entrance-0",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:path-west.entrance-2",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:path-west.entrance-4",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:path-west.entrance-6",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:path-east.entrance-0",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:path-east.entrance-2",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:path-east.entrance-4",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:path-east.entrance-6",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:spine-x-north.entrance-0-north.entrance-2",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:spine-x-north.entrance-2-center",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:spine-x-center-north.entrance-4",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:spine-x-north.entrance-4-north.entrance-6",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:spine-z-east.entrance-0-west.entrance-6",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:spine-z-west.entrance-6-east.entrance-2",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:spine-z-east.entrance-2-west.entrance-4",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:spine-z-west.entrance-4-center",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:spine-z-center-east.entrance-4",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:spine-z-east.entrance-4-west.entrance-2",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:spine-z-west.entrance-2-east.entrance-6",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:spine-z-east.entrance-6-west.entrance-0",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:connections",
+          "type": "network.connections",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:terrain",
+          "type": "terrain.snow",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:weather",
+          "type": "weather.snowfall",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-1",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-2",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-3",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-4",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-5",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-6",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-7",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-8",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-9",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-10",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-11",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-12",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-13",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-14",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-15",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-16",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-17",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-18",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-19",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-20",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-21",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-22",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-23",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-24",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-25",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-26",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-27",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-28",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-29",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-30",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-31",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-32",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:turn-pad-33",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:holding-0",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:holding-1",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:holding-2",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:holding-3",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:holding-4",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:holding-5",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:holding-6",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        },
+        {
+          "objectId": "capacity:holding-7",
+          "type": "surface.path",
+          "typeVersion": 1,
+          "compatible": true
+        }
+      ]
+    },
+    "definitions": [
+      {
+        "id": "capacity",
+        "type": "assembly.group",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:north",
+        "type": "residential.apartment-block",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:west",
+        "type": "residential.apartment-block",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:east",
+        "type": "residential.apartment-block",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:path-north.entrance-0",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:path-north.entrance-2",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:path-north.entrance-4",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:path-north.entrance-6",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:path-west.entrance-0",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:path-west.entrance-2",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:path-west.entrance-4",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:path-west.entrance-6",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:path-east.entrance-0",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:path-east.entrance-2",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:path-east.entrance-4",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:path-east.entrance-6",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:spine-x-north.entrance-0-north.entrance-2",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:spine-x-north.entrance-2-center",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:spine-x-center-north.entrance-4",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:spine-x-north.entrance-4-north.entrance-6",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:spine-z-east.entrance-0-west.entrance-6",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:spine-z-west.entrance-6-east.entrance-2",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:spine-z-east.entrance-2-west.entrance-4",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:spine-z-west.entrance-4-center",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:spine-z-center-east.entrance-4",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:spine-z-east.entrance-4-west.entrance-2",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:spine-z-west.entrance-2-east.entrance-6",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:spine-z-east.entrance-6-west.entrance-0",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:connections",
+        "type": "network.connections",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:terrain",
+        "type": "terrain.snow",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:weather",
+        "type": "weather.snowfall",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-1",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-2",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-3",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-4",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-5",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-6",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-7",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-8",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-9",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-10",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-11",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-12",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-13",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-14",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-15",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-16",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-17",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-18",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-19",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-20",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-21",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-22",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-23",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-24",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-25",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-26",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-27",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-28",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-29",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-30",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-31",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-32",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:turn-pad-33",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:holding-0",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:holding-1",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:holding-2",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:holding-3",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:holding-4",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:holding-5",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:holding-6",
+        "type": "surface.path",
+        "typeVersion": 1
+      },
+      {
+        "id": "capacity:holding-7",
+        "type": "surface.path",
+        "typeVersion": 1
+      }
+    ],
+    "reviewSettings": {
+      "baseColor": false,
+      "weather": true,
+      "atmosphere": true
+    },
+    "rendering": {
+      "target": "canvas",
+      "toneMapping": 4,
+      "outputColorSpace": "srgb",
+      "exposure": 0.91,
+      "shadowEnabled": true,
+      "shadowType": 2,
+      "shadow": {
+        "region": {
+          "min": [
+            -300,
+            -0.112,
+            -300
+          ],
+          "max": [
+            300,
+            5.380000000000001,
+            300
+          ]
+        },
+        "diameter": 852.5459104043812,
+        "mapSize": 2048,
+        "worldMetersPerTexel": 0.41628218281463925,
+        "shadowMaps": 1
+      }
+    },
+    "weatherCapabilities": [
+      {
+        "count": 32000,
+        "pointSizeRange": [
+          1,
+          511
+        ],
+        "minimumCssPixels": 1,
+        "maximumCssPixels": 19,
+        "strategy": "projection-scaled-point-sprites"
+      }
+    ],
+    "textures": 2,
+    "programs": 32,
+    "ready": true,
+    "paused": true,
+    "elapsed": 0,
+    "viewMode": "capacity:overview",
+    "camera": [
+      160,
+      45,
+      160
+    ],
+    "target": [
+      0,
+      4,
+      0
+    ],
+    "snowCount": 32000,
+    "instances": 2118,
+    "drawCalls": 67,
+    "triangles": 77864,
+    "geometries": 67,
+    "width": 640,
+    "height": 400,
+    "pixelRatio": 1,
+    "frames": 27,
+    "completedDraws": 24,
+    "animationLoops": 1,
+    "proceduralMaterials": true,
+    "initialLoadMs": null,
+    "world": {
+      "revision": 1,
+      "disposed": false,
+      "generationId": 1,
+      "instances": 2118,
+      "errors": []
+    },
+    "simulation": {
+      "lifecycle": "paused",
+      "instanceToken": "9b8bb1f5-0d28-4546-8a5a-1f41997593a0",
+      "controlRevision": 2,
+      "sceneDigest": "2fc81228873a6f56763db216d04f46cbe5780192b6188587aaaa9cedc4b52c2a",
+      "scenarioDigest": "9046252d7a7b4eb32514078a266dd88c923c864ee7eb3cacff8d9aa348b8115a",
+      "activities": [
+        {
+          "actorId": "actor:courier-0",
+          "phase": "delivery",
+          "elapsedTicks": 9,
+          "remainingTicks": 3,
+          "remainingDistance": 0,
+          "waitingReason": null,
+          "blockers": []
+        },
+        {
+          "actorId": "actor:courier-1",
+          "phase": "pickup",
+          "elapsedTicks": 0,
+          "remainingTicks": 12,
+          "remainingDistance": 113.80000000000003,
+          "waitingReason": null,
+          "blockers": []
+        },
+        {
+          "actorId": "actor:courier-2",
+          "phase": "waiting",
+          "elapsedTicks": 0,
+          "remainingTicks": 0,
+          "remainingDistance": 119,
+          "waitingReason": "occupied",
+          "blockers": [
+            {
+              "resource": "route:station-1>station-5",
+              "owner": "actor:courier-1"
+            }
+          ]
+        },
+        {
+          "actorId": "actor:courier-3",
+          "phase": "waiting",
+          "elapsedTicks": 0,
+          "remainingTicks": 0,
+          "remainingDistance": 126.40000000000002,
+          "waitingReason": "occupied",
+          "blockers": [
+            {
+              "resource": "route:station-1>station-5",
+              "owner": "actor:courier-1"
+            }
+          ]
+        }
+      ],
+      "progress": {
+        "status": "progressing",
+        "causes": []
+      },
+      "fault": null,
+      "presentation": {
+        "authoritativeTick": 70,
+        "previousTick": 0,
+        "drawnTick": 70,
+        "interpolation": 1,
+        "policy": "previous/current world position; authoritative current activity pose",
+        "staticGenerationId": 1,
+        "actors": 4,
+        "parts": 44,
+        "poses": [
+          {
+            "actorId": "actor:courier-0",
+            "phase": "delivery",
+            "position": [
+              -39.2,
+              0.035,
+              37.7
+            ],
+            "heading": 0,
+            "arms": [
+              -0.19899494936611667,
+              -0.19899494936611667
+            ],
+            "legs": [
+              0,
+              0
+            ],
+            "parcel": {
+              "actorId": "actor:courier-0",
+              "partId": "parcel",
+              "role": "wood",
+              "jobId": "job:1",
+              "parcelId": "parcel:1",
+              "position": [
+                -39.2,
+                0.6660912703473988,
+                37.88
+              ]
+            }
+          },
+          {
+            "actorId": "actor:courier-1",
+            "phase": "pickup",
+            "position": [
+              -17.7,
+              0.035,
+              -39.2
+            ],
+            "heading": 0,
+            "arms": [
+              -0.1,
+              -0.1
+            ],
+            "legs": [
+              0,
+              0
+            ],
+            "parcel": {
+              "actorId": "actor:courier-1",
+              "partId": "parcel",
+              "role": "wood",
+              "jobId": "job:2",
+              "parcelId": "parcel:2",
+              "position": [
+                -17.7,
+                0.155,
+                -39.2
+              ]
+            }
+          },
+          {
+            "actorId": "actor:courier-2",
+            "phase": "waiting",
+            "position": [
+              2.3,
+              0.035,
+              -39.2
+            ],
+            "heading": 0,
+            "arms": [
+              0,
+              0
+            ],
+            "legs": [
+              0,
+              0
+            ],
+            "parcel": {
+              "actorId": "actor:courier-2",
+              "partId": "parcel",
+              "role": "wood",
+              "jobId": "job:3",
+              "parcelId": "parcel:3",
+              "position": [
+                2.3,
+                0.155,
+                -39.2
+              ]
+            }
+          },
+          {
+            "actorId": "actor:courier-3",
+            "phase": "waiting",
+            "position": [
+              22.3,
+              0.035,
+              -39.2
+            ],
+            "heading": 0,
+            "arms": [
+              0,
+              0
+            ],
+            "legs": [
+              0,
+              0
+            ],
+            "parcel": {
+              "actorId": "actor:courier-3",
+              "partId": "parcel",
+              "role": "wood",
+              "jobId": "job:4",
+              "parcelId": "parcel:4",
+              "position": [
+                22.3,
+                0.155,
+                -39.2
+              ]
+            }
+          }
+        ],
+        "ownedGeometries": 44,
+        "borrowedMaterials": true,
+        "cleanupErrors": []
+      },
+      "driver": {
+        "speed": 1,
+        "pending": false,
+        "backlogMs": 0,
+        "diagnostic": null
+      },
+      "renderError": null
+    }
+  },
+  "state": {
+    "lifecycle": "paused",
+    "instanceToken": "9b8bb1f5-0d28-4546-8a5a-1f41997593a0",
+    "controlRevision": 2,
+    "sceneDigest": "2fc81228873a6f56763db216d04f46cbe5780192b6188587aaaa9cedc4b52c2a",
+    "scenarioDigest": "9046252d7a7b4eb32514078a266dd88c923c864ee7eb3cacff8d9aa348b8115a",
+    "state": {
+      "runId": "capacity-browser",
+      "tick": 70,
+      "revision": 70,
+      "actors": [
+        {
+          "id": "actor:courier-0",
+          "stationId": "station-4",
+          "phase": "delivery",
+          "deadline": 73,
+          "position": [
+            -39.2,
+            0.035,
+            37.7
+          ],
+          "yaw": 0,
+          "walkDistance": 153.80000000000004,
+          "jobId": "job:1",
+          "rng": 1907645570,
+          "activityRng": 3075907775
+        },
+        {
+          "id": "actor:courier-1",
+          "stationId": "station-1",
+          "phase": "pickup",
+          "deadline": 82,
+          "position": [
+            -17.7,
+            0.035,
+            -39.2
+          ],
+          "yaw": 0,
+          "walkDistance": 0,
+          "jobId": "job:2",
+          "rng": 1924423189,
+          "activityRng": 3059130156
+        },
+        {
+          "id": "actor:courier-2",
+          "stationId": "station-2",
+          "phase": "waiting",
+          "deadline": 0,
+          "position": [
+            2.3,
+            0.035,
+            -39.2
+          ],
+          "yaw": 0,
+          "walkDistance": 0,
+          "jobId": "job:3",
+          "rng": 1874090332,
+          "activityRng": 3109463013
+        },
+        {
+          "id": "actor:courier-3",
+          "stationId": "station-3",
+          "phase": "waiting",
+          "deadline": 0,
+          "position": [
+            22.3,
+            0.035,
+            -39.2
+          ],
+          "yaw": 0,
+          "walkDistance": 0,
+          "jobId": "job:4",
+          "rng": 1890867951,
+          "activityRng": 3092685394
+        }
+      ],
+      "jobs": [
+        {
+          "id": "job:1",
+          "parcelId": "parcel:1",
+          "actorId": "actor:courier-0",
+          "from": "station-0",
+          "to": "station-4",
+          "phase": "delivery",
+          "parcelOwner": {
+            "kind": "actor",
+            "id": "actor:courier-0"
+          },
+          "routeId": "station-0>station-4",
+          "progress": 153.80000000000004,
+          "ticket": 1,
+          "createdTick": 10,
+          "interactionStart": 61,
+          "deadline": 73,
+          "nextRetry": 10,
+          "waitReason": null,
+          "blockers": []
+        },
+        {
+          "id": "job:2",
+          "parcelId": "parcel:2",
+          "actorId": "actor:courier-1",
+          "from": "station-1",
+          "to": "station-5",
+          "phase": "pickup",
+          "parcelOwner": {
+            "kind": "station",
+            "id": "station-1"
+          },
+          "routeId": "station-1>station-5",
+          "progress": 0,
+          "ticket": 2,
+          "createdTick": 10,
+          "interactionStart": 70,
+          "deadline": 82,
+          "nextRetry": 70,
+          "waitReason": null,
+          "blockers": []
+        },
+        {
+          "id": "job:3",
+          "parcelId": "parcel:3",
+          "actorId": "actor:courier-2",
+          "from": "station-2",
+          "to": "station-7",
+          "phase": "waiting",
+          "parcelOwner": {
+            "kind": "station",
+            "id": "station-2"
+          },
+          "routeId": "station-2>station-7",
+          "progress": 0,
+          "ticket": 3,
+          "createdTick": 10,
+          "interactionStart": 0,
+          "deadline": 0,
+          "nextRetry": 80,
+          "waitReason": "occupied",
+          "blockers": [
+            {
+              "resource": "route:station-1>station-5",
+              "owner": "actor:courier-1"
+            }
+          ]
+        },
+        {
+          "id": "job:4",
+          "parcelId": "parcel:4",
+          "actorId": "actor:courier-3",
+          "from": "station-3",
+          "to": "station-5",
+          "phase": "waiting",
+          "parcelOwner": {
+            "kind": "station",
+            "id": "station-3"
+          },
+          "routeId": "station-3>station-5",
+          "progress": 0,
+          "ticket": 4,
+          "createdTick": 10,
+          "interactionStart": 0,
+          "deadline": 0,
+          "nextRetry": 80,
+          "waitReason": "occupied",
+          "blockers": [
+            {
+              "resource": "route:station-1>station-5",
+              "owner": "actor:courier-1"
+            }
+          ]
+        }
+      ],
+      "reservations": [
+        {
+          "jobId": "job:2",
+          "actorId": "actor:courier-1",
+          "routeId": "station-1>station-5",
+          "source": "station-1",
+          "destination": "station-5"
+        }
+      ],
+      "occupancy": {
+        "station-1": "actor:courier-1",
+        "station-2": "actor:courier-2",
+        "station-3": "actor:courier-3",
+        "station-4": "actor:courier-0"
+      },
+      "nextJobId": 5,
+      "nextTicket": 5,
+      "dispatchRng": 3122930016,
+      "round": {
+        "index": 1,
+        "delivered": 0,
+        "completed": 0,
+        "nextTick": 0,
+        "status": "active"
+      },
+      "counters": {
+        "delivered": 0,
+        "rounds": 0,
+        "unreachable": 0
+      },
+      "events": {
+        "nextSequence": 32,
+        "records": [
+          {
+            "id": "event:1",
+            "runId": "capacity-browser",
+            "sequence": 1,
+            "tick": 10,
+            "type": "dispatch",
+            "actorId": "actor:courier-0",
+            "jobId": "job:1",
+            "from": "station-0",
+            "to": "station-4"
+          },
+          {
+            "id": "event:2",
+            "runId": "capacity-browser",
+            "sequence": 2,
+            "tick": 10,
+            "type": "dispatch",
+            "actorId": "actor:courier-1",
+            "jobId": "job:2",
+            "from": "station-1",
+            "to": "station-4"
+          },
+          {
+            "id": "event:3",
+            "runId": "capacity-browser",
+            "sequence": 3,
+            "tick": 10,
+            "type": "dispatch",
+            "actorId": "actor:courier-2",
+            "jobId": "job:3",
+            "from": "station-2",
+            "to": "station-7"
+          },
+          {
+            "id": "event:4",
+            "runId": "capacity-browser",
+            "sequence": 4,
+            "tick": 10,
+            "type": "dispatch",
+            "actorId": "actor:courier-3",
+            "jobId": "job:4",
+            "from": "station-3",
+            "to": "station-5"
+          },
+          {
+            "id": "event:5",
+            "runId": "capacity-browser",
+            "sequence": 5,
+            "tick": 10,
+            "type": "pickup-start",
+            "actorId": "actor:courier-0",
+            "jobId": "job:1",
+            "stationId": "station-0"
+          },
+          {
+            "id": "event:6",
+            "runId": "capacity-browser",
+            "sequence": 6,
+            "tick": 10,
+            "type": "waiting",
+            "actorId": "actor:courier-1",
+            "jobId": "job:2",
+            "ticket": 2,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:7",
+            "runId": "capacity-browser",
+            "sequence": 7,
+            "tick": 10,
+            "type": "waiting",
+            "actorId": "actor:courier-2",
+            "jobId": "job:3",
+            "ticket": 3,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:8",
+            "runId": "capacity-browser",
+            "sequence": 8,
+            "tick": 10,
+            "type": "waiting",
+            "actorId": "actor:courier-3",
+            "jobId": "job:4",
+            "ticket": 4,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:9",
+            "runId": "capacity-browser",
+            "sequence": 9,
+            "tick": 20,
+            "type": "waiting",
+            "actorId": "actor:courier-1",
+            "jobId": "job:2",
+            "ticket": 2,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:10",
+            "runId": "capacity-browser",
+            "sequence": 10,
+            "tick": 20,
+            "type": "waiting",
+            "actorId": "actor:courier-2",
+            "jobId": "job:3",
+            "ticket": 3,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:11",
+            "runId": "capacity-browser",
+            "sequence": 11,
+            "tick": 20,
+            "type": "waiting",
+            "actorId": "actor:courier-3",
+            "jobId": "job:4",
+            "ticket": 4,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:12",
+            "runId": "capacity-browser",
+            "sequence": 12,
+            "tick": 22,
+            "type": "pickup-complete",
+            "actorId": "actor:courier-0",
+            "jobId": "job:1"
+          },
+          {
+            "id": "event:13",
+            "runId": "capacity-browser",
+            "sequence": 13,
+            "tick": 22,
+            "type": "departure",
+            "actorId": "actor:courier-0",
+            "jobId": "job:1",
+            "stationId": "station-0"
+          },
+          {
+            "id": "event:14",
+            "runId": "capacity-browser",
+            "sequence": 14,
+            "tick": 30,
+            "type": "waiting",
+            "actorId": "actor:courier-1",
+            "jobId": "job:2",
+            "ticket": 2,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:15",
+            "runId": "capacity-browser",
+            "sequence": 15,
+            "tick": 30,
+            "type": "waiting",
+            "actorId": "actor:courier-2",
+            "jobId": "job:3",
+            "ticket": 3,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:16",
+            "runId": "capacity-browser",
+            "sequence": 16,
+            "tick": 30,
+            "type": "waiting",
+            "actorId": "actor:courier-3",
+            "jobId": "job:4",
+            "ticket": 4,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:17",
+            "runId": "capacity-browser",
+            "sequence": 17,
+            "tick": 40,
+            "type": "waiting",
+            "actorId": "actor:courier-1",
+            "jobId": "job:2",
+            "ticket": 2,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:18",
+            "runId": "capacity-browser",
+            "sequence": 18,
+            "tick": 40,
+            "type": "waiting",
+            "actorId": "actor:courier-2",
+            "jobId": "job:3",
+            "ticket": 3,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:19",
+            "runId": "capacity-browser",
+            "sequence": 19,
+            "tick": 40,
+            "type": "waiting",
+            "actorId": "actor:courier-3",
+            "jobId": "job:4",
+            "ticket": 4,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:20",
+            "runId": "capacity-browser",
+            "sequence": 20,
+            "tick": 50,
+            "type": "waiting",
+            "actorId": "actor:courier-1",
+            "jobId": "job:2",
+            "ticket": 2,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:21",
+            "runId": "capacity-browser",
+            "sequence": 21,
+            "tick": 50,
+            "type": "waiting",
+            "actorId": "actor:courier-2",
+            "jobId": "job:3",
+            "ticket": 3,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:22",
+            "runId": "capacity-browser",
+            "sequence": 22,
+            "tick": 50,
+            "type": "waiting",
+            "actorId": "actor:courier-3",
+            "jobId": "job:4",
+            "ticket": 4,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:23",
+            "runId": "capacity-browser",
+            "sequence": 23,
+            "tick": 60,
+            "type": "waiting",
+            "actorId": "actor:courier-1",
+            "jobId": "job:2",
+            "ticket": 2,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:24",
+            "runId": "capacity-browser",
+            "sequence": 24,
+            "tick": 60,
+            "type": "waiting",
+            "actorId": "actor:courier-2",
+            "jobId": "job:3",
+            "ticket": 3,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:25",
+            "runId": "capacity-browser",
+            "sequence": 25,
+            "tick": 60,
+            "type": "waiting",
+            "actorId": "actor:courier-3",
+            "jobId": "job:4",
+            "ticket": 4,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:26",
+            "runId": "capacity-browser",
+            "sequence": 26,
+            "tick": 61,
+            "type": "arrival",
+            "actorId": "actor:courier-0",
+            "jobId": "job:1",
+            "stationId": "station-4"
+          },
+          {
+            "id": "event:27",
+            "runId": "capacity-browser",
+            "sequence": 27,
+            "tick": 61,
+            "type": "delivery-start",
+            "actorId": "actor:courier-0",
+            "jobId": "job:1",
+            "stationId": "station-4"
+          },
+          {
+            "id": "event:28",
+            "runId": "capacity-browser",
+            "sequence": 28,
+            "tick": 70,
+            "type": "reroute",
+            "actorId": "actor:courier-1",
+            "jobId": "job:2",
+            "from": "station-1",
+            "to": "station-5"
+          },
+          {
+            "id": "event:29",
+            "runId": "capacity-browser",
+            "sequence": 29,
+            "tick": 70,
+            "type": "pickup-start",
+            "actorId": "actor:courier-1",
+            "jobId": "job:2",
+            "stationId": "station-1"
+          },
+          {
+            "id": "event:30",
+            "runId": "capacity-browser",
+            "sequence": 30,
+            "tick": 70,
+            "type": "waiting",
+            "actorId": "actor:courier-2",
+            "jobId": "job:3",
+            "ticket": 3,
+            "reason": "occupied"
+          },
+          {
+            "id": "event:31",
+            "runId": "capacity-browser",
+            "sequence": 31,
+            "tick": 70,
+            "type": "waiting",
+            "actorId": "actor:courier-3",
+            "jobId": "job:4",
+            "ticket": 4,
+            "reason": "occupied"
+          }
+        ]
+      }
+    },
+    "activities": [
+      {
+        "actorId": "actor:courier-0",
+        "phase": "delivery",
+        "elapsedTicks": 9,
+        "remainingTicks": 3,
+        "remainingDistance": 0,
+        "waitingReason": null,
+        "blockers": []
+      },
+      {
+        "actorId": "actor:courier-1",
+        "phase": "pickup",
+        "elapsedTicks": 0,
+        "remainingTicks": 12,
+        "remainingDistance": 113.80000000000003,
+        "waitingReason": null,
+        "blockers": []
+      },
+      {
+        "actorId": "actor:courier-2",
+        "phase": "waiting",
+        "elapsedTicks": 0,
+        "remainingTicks": 0,
+        "remainingDistance": 119,
+        "waitingReason": "occupied",
+        "blockers": [
+          {
+            "resource": "route:station-1>station-5",
+            "owner": "actor:courier-1"
+          }
+        ]
+      },
+      {
+        "actorId": "actor:courier-3",
+        "phase": "waiting",
+        "elapsedTicks": 0,
+        "remainingTicks": 0,
+        "remainingDistance": 126.40000000000002,
+        "waitingReason": "occupied",
+        "blockers": [
+          {
+            "resource": "route:station-1>station-5",
+            "owner": "actor:courier-1"
+          }
+        ]
+      }
+    ],
+    "progress": {
+      "status": "progressing",
+      "causes": []
+    },
+    "fault": null
+  },
+  "navigation": {
+    "nodes": 84,
+    "links": 83,
+    "routes": 56,
+    "conflictPairs": 2840
+  }
+}

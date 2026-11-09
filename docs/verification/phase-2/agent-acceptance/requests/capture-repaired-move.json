@@ -1,0 +1,26 @@
+{
+  "views": [
+    "accept-court:overview",
+    "accept-court:ground",
+    {
+      "id": "rear-side",
+      "position": [
+        70,
+        24,
+        -62
+      ],
+      "target": [
+        0,
+        8,
+        -20
+      ],
+      "fov": 53
+    }
+  ],
+  "weatherTime": 17,
+  "viewport": {
+    "width": 640,
+    "height": 400
+  },
+  "timeoutMs": 120000
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "kind": "instanced",
+    "pose": "identity",
+    "top": [
+      226,
+      226,
+      226,
+      255
+    ],
+    "side": [
+      250,
+      16,
+      20,
+      255
+    ]
+  },
+  {
+    "kind": "instanced",
+    "pose": "rotated",
+    "top": [
+      226,
+      226,
+      226,
+      255
+    ],
+    "side": [
+      250,
+      16,
+      20,
+      255
+    ]
+  },
+  {
+    "kind": "instanced",
+    "pose": "nested",
+    "top": [
+      226,
+      226,
+      226,
+      255
+    ],
+    "side": [
+      250,
+      16,
+      20,
+      255
+    ]
+  },
+  {
+    "kind": "standalone",
+    "pose": "identity",
+    "top": [
+      226,
+      226,
+      226,
+      255
+    ],
+    "side": [
+      250,
+      16,
+      20,
+      255
+    ]
+  },
+  {
+    "kind": "standalone",
+    "pose": "rotated",
+    "top": [
+      226,
+      226,
+      226,
+      255
+    ],
+    "side": [
+      250,
+      16,
+      20,
+      255
+    ]
+  },
+  {
+    "kind": "standalone",
+    "pose": "nested",
+    "top": [
+      226,
+      226,
+      226,
+      255
+    ],
+    "side": [
+      250,
+      16,
+      20,
+      255
+    ]
+  }
+]

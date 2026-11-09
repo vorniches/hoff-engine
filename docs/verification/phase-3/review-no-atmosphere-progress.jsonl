@@ -1,0 +1,2 @@
+{"event":"capture-server-ready","sessionId":"2ef3fd22-f8d0-4206-815e-84e92026cd07","url":"http://127.0.0.1:51233/?tooling=1&session=2ef3fd22-f8d0-4206-815e-84e92026cd07&timeoutMs=120000"}
+{"event":"capture-browser-ready","pid":97135}

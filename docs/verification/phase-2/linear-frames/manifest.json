@@ -1,0 +1,170 @@
+{
+  "graphics": {
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+    "vendor": "Google Inc. (Apple)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+  },
+  "controller": {
+    "node": "v25.2.1",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "evidence": "browser-render",
+  "sessionId": "eaf4cd87-c47b-4282-b48d-ec79f90cbad3",
+  "sceneId": "linear",
+  "frames": [
+    {
+      "file": "frame-0.png",
+      "selectedView": "linear:overview",
+      "weatherTime": 17,
+      "viewport": {
+        "width": 640,
+        "height": 400
+      },
+      "revision": 1,
+      "diagnostics": {
+        "ready": true,
+        "paused": true,
+        "elapsed": 17,
+        "viewMode": "linear:overview",
+        "camera": [
+          80,
+          44.99999999999999,
+          72
+        ],
+        "target": [
+          0,
+          4,
+          0
+        ],
+        "snowCount": 32000,
+        "instances": 3751,
+        "drawCalls": 35,
+        "triangles": 109430,
+        "geometries": 9,
+        "width": 640,
+        "height": 400,
+        "pixelRatio": 1,
+        "frames": 6,
+        "completedDraws": 4,
+        "animationLoops": 1,
+        "proceduralMaterials": true,
+        "initialLoadMs": null,
+        "world": {
+          "revision": 1,
+          "disposed": false,
+          "generationId": 1,
+          "instances": 3751,
+          "errors": []
+        }
+      }
+    },
+    {
+      "file": "frame-1.png",
+      "selectedView": "linear:ground",
+      "weatherTime": 17,
+      "viewport": {
+        "width": 640,
+        "height": 400
+      },
+      "revision": 1,
+      "diagnostics": {
+        "ready": true,
+        "paused": true,
+        "elapsed": 17,
+        "viewMode": "linear:ground",
+        "camera": [
+          0,
+          1.8000000000000025,
+          21.59999999999998
+        ],
+        "target": [
+          0,
+          5,
+          -36
+        ],
+        "snowCount": 32000,
+        "instances": 3751,
+        "drawCalls": 35,
+        "triangles": 109430,
+        "geometries": 9,
+        "width": 640,
+        "height": 400,
+        "pixelRatio": 1,
+        "frames": 16,
+        "completedDraws": 14,
+        "animationLoops": 1,
+        "proceduralMaterials": true,
+        "initialLoadMs": null,
+        "world": {
+          "revision": 1,
+          "disposed": false,
+          "generationId": 1,
+          "instances": 3751,
+          "errors": []
+        }
+      }
+    },
+    {
+      "file": "frame-2.png",
+      "selectedView": {
+        "id": "rear",
+        "position": [
+          -75,
+          24,
+          -65
+        ],
+        "target": [
+          0,
+          9,
+          -38
+        ],
+        "fov": 53
+      },
+      "weatherTime": 17,
+      "viewport": {
+        "width": 640,
+        "height": 400
+      },
+      "revision": 1,
+      "diagnostics": {
+        "ready": true,
+        "paused": true,
+        "elapsed": 17,
+        "viewMode": "rear",
+        "camera": [
+          -74.99999999999997,
+          23.999999999999993,
+          -64.99999999999999
+        ],
+        "target": [
+          0,
+          9,
+          -38
+        ],
+        "snowCount": 32000,
+        "instances": 3751,
+        "drawCalls": 35,
+        "triangles": 109430,
+        "geometries": 9,
+        "width": 640,
+        "height": 400,
+        "pixelRatio": 1,
+        "frames": 25,
+        "completedDraws": 23,
+        "animationLoops": 1,
+        "proceduralMaterials": true,
+        "initialLoadMs": null,
+        "world": {
+          "revision": 1,
+          "disposed": false,
+          "generationId": 1,
+          "instances": 3751,
+          "errors": []
+        }
+      }
+    }
+  ]
+}

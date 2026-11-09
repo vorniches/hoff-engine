@@ -1,0 +1,18 @@
+{
+  "actor": "fresh-context coding agent /root/phase2_acceptance",
+  "command": [
+    "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+    "scripts/scene.js",
+    "describe",
+    "--type",
+    "network.connections",
+    "--version",
+    "1"
+  ],
+  "startedAt": "2026-11-08T11:56:02.275Z",
+  "elapsedMs": 599,
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"operation\":\"describe\",\"success\":true,\"result\":{\"type\":\"network.connections\",\"typeVersion\":1,\"parameterSchema\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"tolerance\":{\"type\":\"number\",\"exclusiveMinimum\":0,\"maximum\":0.1},\"nodes\":{\"type\":\"array\",\"maxItems\":512,\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128},\"anchor\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"objectId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128},\"anchorId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128}},\"required\":[\"objectId\",\"anchorId\"]}},\"required\":[\"id\",\"anchor\"]}},\"links\":{\"type\":\"array\",\"maxItems\":1024,\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128},\"from\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128},\"to\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128},\"kind\":{\"enum\":[\"surface\",\"junction\",\"approach\"]},\"surfaceId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128}},\"required\":[\"id\",\"from\",\"to\",\"kind\"]}}},\"required\":[\"tolerance\",\"nodes\",\"links\"]},\"defaults\":{},\"references\":[],\"displayName\":\"connections\",\"category\":\"network\",\"description\":\"Static declared anchor connectivity with validated supporting path geometry.\",\"parameters\":{\"tolerance\":{\"description\":\"Maximum world-space gap at a declared junction, in meters.\",\"unit\":\"data\"},\"nodes\":{\"description\":\"Unique named nodes referencing current compatible object anchors.\",\"unit\":\"data\"},\"links\":{\"description\":\"Declared surface, junction or entrance-approach links between node IDs.\",\"unit\":\"data\"}},\"limits\":{\"schema\":\"parameterSchema\",\"rationale\":\"Dimensions scale a fixed part count; dynamic reference arrays have declared budgets.\"},\"semantics\":[\"anchors\",\"envelope\"],\"anchorKinds\":[\"placement\"],\"examples\":[{\"tolerance\":0.01,\"nodes\":[],\"links\":[]}],\"limitations\":[\"Materials intentionally sample world coordinates.\",\"Static structural data supports composition and future activity.\"],\"coordinates\":\"Meters, radians, right-handed Y-up; local X is width, local Z is depth.\"},\"diagnostics\":[]}\n",
+  "stderr": ""
+}

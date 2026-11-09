@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "compact-deliveries",
+  "scenarioId": "courtyard-deliveries",
+  "scenarioVersion": 1,
+  "sceneDigest": "67b78546badbdecb044da6dd0178e5d40b9c3d32c520eaaeb5a7b5092c6956f3",
+  "seed": 4721,
+  "networkId": "compact:connections",
+  "actorDefinition": {
+    "id": "courier",
+    "version": 1
+  },
+  "activities": {
+    "wait": 1,
+    "move-along-route": 1,
+    "pickup": 1,
+    "delivery": 1
+  },
+  "actors": [
+    {
+      "id": "actor:courier-0",
+      "stationId": "station-0"
+    },
+    {
+      "id": "actor:courier-1",
+      "stationId": "station-1"
+    }
+  ],
+  "stations": [
+    {
+      "id": "station-0",
+      "nodeId": "compact:holding-0.center",
+      "entrance": {
+        "objectId": "compact:north",
+        "anchorId": "entrance-0.approach"
+      }
+    },
+    {
+      "id": "station-1",
+      "nodeId": "compact:holding-1.center",
+      "entrance": {
+        "objectId": "compact:north",
+        "anchorId": "entrance-2.approach"
+      }
+    },
+    {
+      "id": "station-2",
+      "nodeId": "compact:holding-2.center",
+      "entrance": {
+        "objectId": "compact:west",
+        "anchorId": "entrance-0.approach"
+      }
+    }
+  ],
+  "rules": {
+    "tickMs": 100,
+    "speed": 1.4,
+    "pickupTicks": 12,
+    "deliveryTicks": 12,
+    "waitTicks": 10,
+    "retryTicks": 10,
+    "objective": 3,
+    "repeat": false,
+    "repeatDelayTicks": 20,
+    "eventRetention": 256
+  }
+}

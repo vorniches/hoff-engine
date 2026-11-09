@@ -1,0 +1,26 @@
+{
+  "checkedIds": [
+    "accept-court",
+    "accept-court:west",
+    "accept-court:east",
+    "accept-court:path-west.entrance-0",
+    "accept-court:path-west.entrance-2",
+    "accept-court:path-east.entrance-0",
+    "accept-court:path-east.entrance-2",
+    "accept-court:spine-x-north.entrance-0-center",
+    "accept-court:spine-x-center-north.entrance-2",
+    "accept-court:spine-z-west.entrance-2-east.entrance-0",
+    "accept-court:spine-z-east.entrance-0-center",
+    "accept-court:spine-z-center-west.entrance-0",
+    "accept-court:spine-z-west.entrance-0-east.entrance-2",
+    "accept-court:connections",
+    "accept-court:bench-0",
+    "accept-court:lamp-0",
+    "accept-court:lamp-1",
+    "accept-court:tree-0",
+    "accept-court:terrain",
+    "accept-court:weather"
+  ],
+  "allUnrelatedRecordsEqual": true,
+  "idSetsEqual": true
+}

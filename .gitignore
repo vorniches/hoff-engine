@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local experiments and browser tooling
+.verification/
+.revisions/
+.playwright-mcp/
+test-results/
+playwright-report/
+coverage/
+
+# Machine-local files and environment configuration
+.DS_Store
+.env
+.env.*
+!.env.example

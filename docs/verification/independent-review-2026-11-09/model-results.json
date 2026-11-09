@@ -1,0 +1,33 @@
+[
+  {
+    "probe": "legitimate checkpoint continuation",
+    "equal": true
+  },
+  {
+    "probe": "orphan job restore",
+    "expected": "reject before publication",
+    "restoreAccepted": true,
+    "originalActor": "actor:courier-1",
+    "unknownActor": "actor:does-not-exist",
+    "restoreError": null,
+    "publishedTick": 10,
+    "advanceError": [
+      {
+        "code": "TICK_FAILED",
+        "path": "/simulation/tick",
+        "message": "Cannot read properties of undefined (reading 'id')"
+      }
+    ],
+    "lifecycleAfterAdvance": "faulted"
+  },
+  {
+    "probe": "invalid coupled visual settings",
+    "rejected": true,
+    "statePreserved": true
+  },
+  {
+    "probe": "visual override export/reload",
+    "authoredPreserved": true,
+    "effectiveColor": "#869590"
+  }
+]

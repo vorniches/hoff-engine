@@ -1,0 +1,14 @@
+{
+  "views": [
+    "rear-review",
+    "side-review",
+    "window-outside",
+    "reverse"
+  ],
+  "weatherTime": 17,
+  "viewport": {
+    "width": 1815,
+    "height": 1017
+  },
+  "timeoutMs": 120000
+}

@@ -1,0 +1,18 @@
+{
+  "actor": "fresh-context coding agent /root/phase2_acceptance",
+  "command": [
+    "/opt/homebrew/Cellar/node/25.2.1/bin/node",
+    "scripts/scene.js",
+    "describe",
+    "--template",
+    "linear-courtyard",
+    "--version",
+    "1"
+  ],
+  "startedAt": "2026-11-08T11:56:03.542Z",
+  "elapsedMs": 670,
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"operation\":\"describe\",\"success\":true,\"result\":{\"id\":\"linear-courtyard\",\"version\":1,\"name\":\"linear-courtyard\",\"description\":\"Two facing apartment blocks connected by a central pedestrian axis.\",\"schema\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"buildingWidth\":{\"type\":\"number\",\"minimum\":8,\"maximum\":80},\"buildingDepth\":{\"type\":\"number\",\"minimum\":4,\"maximum\":20},\"floors\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":12},\"courtWidth\":{\"type\":\"number\",\"minimum\":16,\"maximum\":160},\"courtDepth\":{\"type\":\"number\",\"minimum\":16,\"maximum\":160},\"clearance\":{\"type\":\"number\",\"minimum\":2,\"maximum\":20},\"pathWidth\":{\"type\":\"number\",\"minimum\":1,\"maximum\":4},\"benches\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":8},\"lamps\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":8},\"trees\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":8}},\"required\":[]},\"defaults\":{\"buildingWidth\":40,\"buildingDepth\":12,\"floors\":5,\"courtWidth\":64,\"courtDepth\":64,\"clearance\":3,\"pathWidth\":2,\"benches\":2,\"lamps\":2,\"trees\":2},\"limits\":{\"maxObjects\":128,\"maxNodes\":512,\"maxLinks\":1024,\"rationale\":\"Bounded building count, entrance branches, and spine segments; room for the supported prop counts.\"},\"examples\":[{\"buildingWidth\":40,\"buildingDepth\":12,\"floors\":5,\"courtWidth\":64,\"courtDepth\":64,\"clearance\":3,\"pathWidth\":2,\"benches\":2,\"lamps\":2,\"trees\":2}]},\"diagnostics\":[]}\n",
+  "stderr": ""
+}

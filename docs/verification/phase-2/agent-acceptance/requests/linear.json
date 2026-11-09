@@ -1,0 +1,22 @@
+{
+  "templateId": "linear-courtyard",
+  "templateVersion": 1,
+  "namespace": "accept-lane",
+  "seed": 72691,
+  "config": {
+    "buildingWidth": 44,
+    "buildingDepth": 8,
+    "floors": 3,
+    "courtWidth": 76,
+    "courtDepth": 68,
+    "clearance": 5,
+    "pathWidth": 3,
+    "benches": 2,
+    "lamps": 1,
+    "trees": 2
+  },
+  "environment": {
+    "profile": "winter-dusk-v1",
+    "overrides": {}
+  }
+}

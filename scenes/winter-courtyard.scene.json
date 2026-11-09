@@ -1,0 +1,4424 @@
+{
+  "schemaVersion": 1,
+  "id": "winter-courtyard",
+  "name": "Winter Courtyard",
+  "seed": 317021,
+  "environment": {
+    "profile": "winter-dusk-v1",
+    "overrides": {}
+  },
+  "objects": [
+    {
+      "id": "north-left",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -51,
+          0,
+          -35
+        ],
+        "rotation": [
+          0,
+          0.015,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 48,
+        "floors": 7,
+        "depth": 12
+      },
+      "seed": 317021
+    },
+    {
+      "id": "north-right",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          29,
+          0,
+          -30
+        ],
+        "rotation": [
+          0,
+          -0.035,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 62,
+        "floors": 7,
+        "depth": 12
+      },
+      "seed": 2716800332
+    },
+    {
+      "id": "west",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -76,
+          0,
+          1
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 66,
+        "floors": 7,
+        "depth": 12
+      },
+      "seed": 4184274347
+    },
+    {
+      "id": "east",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          80,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 67,
+        "floors": 7,
+        "depth": 12
+      },
+      "seed": 3723628203
+    },
+    {
+      "id": "south-left",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -27,
+          0,
+          49
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 78,
+        "floors": 8,
+        "depth": 12
+      },
+      "seed": 3516377184
+    },
+    {
+      "id": "south-right",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          53,
+          0,
+          53
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 35,
+        "floors": 8,
+        "depth": 12
+      },
+      "seed": 4166240152
+    },
+    {
+      "id": "rear-left",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -84,
+          0,
+          -131
+        ],
+        "rotation": [
+          0,
+          0.03,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 67,
+        "floors": 8,
+        "depth": 12
+      },
+      "seed": 3767463601
+    },
+    {
+      "id": "rear-right",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          76,
+          0,
+          -142
+        ],
+        "rotation": [
+          0,
+          -0.05,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 83,
+        "floors": 9,
+        "depth": 12
+      },
+      "seed": 3459435711
+    },
+    {
+      "id": "road-001",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -1,
+          0,
+          -16
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 138,
+        "depth": 4.7
+      },
+      "seed": 205912964
+    },
+    {
+      "id": "road-002",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -0.5,
+          0,
+          29
+        ],
+        "rotation": [
+          0,
+          0.035,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 140,
+        "depth": 4.6
+      },
+      "seed": 205912964
+    },
+    {
+      "id": "road-003",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -64,
+          0,
+          1
+        ],
+        "rotation": [
+          0,
+          1.6007963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 62,
+        "depth": 4.5
+      },
+      "seed": 205912964
+    },
+    {
+      "id": "road-004",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          67,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          1.5457963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 65,
+        "depth": 4.7
+      },
+      "seed": 205912964
+    },
+    {
+      "id": "road-005",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -5,
+          0,
+          -72
+        ],
+        "rotation": [
+          0,
+          1.5457963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 87,
+        "depth": 3.2
+      },
+      "seed": 205912964
+    },
+    {
+      "id": "road-006",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          24,
+          0,
+          64
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 70,
+        "depth": 5.5
+      },
+      "seed": 205912964
+    },
+    {
+      "id": "road-007",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -19,
+          0,
+          -4
+        ],
+        "rotation": [
+          0,
+          0.2,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 42,
+        "depth": 1.65
+      },
+      "seed": 205912964
+    },
+    {
+      "id": "road-008",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          21,
+          0,
+          -4
+        ],
+        "rotation": [
+          0,
+          -0.13,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 41,
+        "depth": 1.55
+      },
+      "seed": 205912964
+    },
+    {
+      "id": "road-009",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -42,
+          0,
+          -11
+        ],
+        "rotation": [
+          0,
+          1.4707963267948965,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 27,
+        "depth": 1.6
+      },
+      "seed": 205912964
+    },
+    {
+      "id": "road-010",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          43,
+          0,
+          -9
+        ],
+        "rotation": [
+          0,
+          1.6507963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 31,
+        "depth": 1.7
+      },
+      "seed": 205912964
+    },
+    {
+      "id": "road-011",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -2,
+          0,
+          9
+        ],
+        "rotation": [
+          0,
+          1.4907963267948965,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 17,
+        "depth": 1.5
+      },
+      "seed": 205912964
+    },
+    {
+      "id": "hoop-001",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -48,
+          0,
+          -9.058487014635466
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 1310150931
+    },
+    {
+      "id": "hoop-002",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -40.3,
+          0,
+          -9.027215707255527
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 1757848406
+    },
+    {
+      "id": "hoop-003",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -32.6,
+          0,
+          -8.954299114854075
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2801763005
+    },
+    {
+      "id": "hoop-004",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -24.9,
+          0,
+          -9.063332087360322
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 1240786168
+    },
+    {
+      "id": "hoop-005",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -17.2,
+          0,
+          -8.87189304891508
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 3981534199
+    },
+    {
+      "id": "hoop-006",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -9.5,
+          0,
+          -9.00642498289235
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2055500010
+    },
+    {
+      "id": "hoop-007",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -1.7999999999999972,
+          0,
+          -9.073828495969064
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 1090513729
+    },
+    {
+      "id": "hoop-008",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          5.899999999999999,
+          0,
+          -9.006432515289635
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2055392172
+    },
+    {
+      "id": "hoop-009",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          13.600000000000001,
+          0,
+          -9.011692086956463
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 1980093211
+    },
+    {
+      "id": "hoop-010",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          21.299999999999997,
+          0,
+          -9.100220815977082
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 712666558
+    },
+    {
+      "id": "hoop-011",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          29,
+          0,
+          -8.882893859990872
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 3824040453
+    },
+    {
+      "id": "hoop-012",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          36.7,
+          0,
+          -9.031480915099383
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 1696785312
+    },
+    {
+      "id": "hoop-013",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -46.5,
+          0,
+          -3.4993854076368733
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2156282495
+    },
+    {
+      "id": "hoop-014",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -38.8,
+          0,
+          -3.4248263748828323
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 3223711186
+    },
+    {
+      "id": "hoop-015",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -31.1,
+          0,
+          -3.5508314543636517
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 1419752201
+    },
+    {
+      "id": "hoop-016",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -23.4,
+          0,
+          -3.455754265282303
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2780930260
+    },
+    {
+      "id": "hoop-017",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -15.7,
+          0,
+          -3.497598633705638
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2181862947
+    },
+    {
+      "id": "hoop-018",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -8,
+          0,
+          -3.4949484858196227
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2219803942
+    },
+    {
+      "id": "hoop-019",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -0.29999999999999716,
+          0,
+          -3.4575385159114376
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2755385933
+    },
+    {
+      "id": "hoop-020",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          7.399999999999999,
+          0,
+          -3.4273770937696098
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 3187193672
+    },
+    {
+      "id": "hoop-021",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          15.100000000000001,
+          0,
+          -3.3861864681122826
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 3776901639
+    },
+    {
+      "id": "hoop-022",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          22.799999999999997,
+          0,
+          -3.460014205100015
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2719942586
+    },
+    {
+      "id": "hoop-023",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          30.5,
+          0,
+          -3.473923710291274
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2520806353
+    },
+    {
+      "id": "hoop-024",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          38.2,
+          0,
+          -3.393052190821618
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 3678608124
+    },
+    {
+      "id": "hoop-025",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -45,
+          0,
+          2.07289303841535
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 3191061035
+    },
+    {
+      "id": "hoop-026",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -37.3,
+          0,
+          2.055588702345267
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2943322510
+    },
+    {
+      "id": "hoop-027",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -29.6,
+          0,
+          1.855591647303663
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 80053141
+    },
+    {
+      "id": "hoop-028",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -21.9,
+          0,
+          1.8575485218316317
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 108068848
+    },
+    {
+      "id": "hoop-029",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -14.2,
+          0,
+          2.0241221885429694
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2492830351
+    },
+    {
+      "id": "hoop-030",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -6.5,
+          0,
+          2.056704878201708
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2959302306
+    },
+    {
+      "id": "hoop-031",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          1.2000000000000028,
+          0,
+          1.8582090901909396
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 117525913
+    },
+    {
+      "id": "hoop-032",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          8.899999999999999,
+          0,
+          2.0566704655997454
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2958809636
+    },
+    {
+      "id": "hoop-033",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          16.6,
+          0,
+          1.8775728082517162
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 394747699
+    },
+    {
+      "id": "hoop-034",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          24.299999999999997,
+          0,
+          2.0494755797553807
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 2855803638
+    },
+    {
+      "id": "hoop-035",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          32,
+          0,
+          2.1102127169957385
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 3725350365
+    },
+    {
+      "id": "hoop-036",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          39.7,
+          0,
+          2.093577723391354
+        ],
+        "rotation": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.6
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-037",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -62,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-038",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -54.2,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-039",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -46.4,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-040",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -38.6,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-041",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -30.8,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-042",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -23,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-043",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -15.200000000000003,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-044",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -7.399999999999999,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-045",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0.3999999999999986,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-046",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          8.200000000000003,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-047",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          16,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-048",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          23.799999999999997,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-049",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          31.599999999999994,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-050",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          39.39999999999999,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-051",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          47.2,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-052",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          55,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-053",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          62.8,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 7.5
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-054",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -61,
+          0,
+          -19.2
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 10.3
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-055",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -50.4,
+          0,
+          -19.2
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 10.3
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-056",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -39.8,
+          0,
+          -19.2
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 10.3
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-057",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -29.200000000000003,
+          0,
+          -19.2
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 10.3
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-058",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -18.6,
+          0,
+          -19.2
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 10.3
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-059",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -8,
+          0,
+          -19.2
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 10.3
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-060",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          2.5999999999999943,
+          0,
+          -19.2
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 10.3
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-061",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          13.200000000000003,
+          0,
+          -19.2
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 10.3
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-062",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          23.799999999999997,
+          0,
+          -19.2
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 10.3
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-063",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          34.39999999999999,
+          0,
+          -19.2
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 10.3
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-064",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          45,
+          0,
+          -19.2
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 10.3
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "hoop-065",
+      "type": "prop.parking-hoop",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          55.599999999999994,
+          0,
+          -19.2
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 10.3
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "shelter-001",
+      "type": "structure.shelter",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -47,
+          0,
+          -23.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 39
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "shelter-002",
+      "type": "structure.shelter",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -8,
+          0,
+          -33.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 11
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "bench-001",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -35,
+          0,
+          -14
+        ],
+        "rotation": [
+          0,
+          0.15,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    },
+    {
+      "id": "bench-002",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          32,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.13,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    },
+    {
+      "id": "bench-003",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -48,
+          0,
+          -23
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    },
+    {
+      "id": "bench-004",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          48,
+          0,
+          -22
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    },
+    {
+      "id": "bench-005",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -27,
+          0,
+          3
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    },
+    {
+      "id": "bench-006",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          25,
+          0,
+          3
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    },
+    {
+      "id": "bench-007",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -44,
+          0,
+          21
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    },
+    {
+      "id": "bench-008",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          42,
+          0,
+          21
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    },
+    {
+      "id": "car-001",
+      "type": "vehicle.sedan",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -60,
+          0,
+          -39
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "color": "dark"
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "car-002",
+      "type": "vehicle.sedan",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -54,
+          0,
+          -39
+        ],
+        "rotation": [
+          0,
+          0.05,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "color": "plinth"
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "car-003",
+      "type": "vehicle.sedan",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          57,
+          0,
+          -40
+        ],
+        "rotation": [
+          0,
+          0.1,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "color": "blue"
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "car-004",
+      "type": "vehicle.sedan",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          62,
+          0,
+          -39
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "color": "plinth"
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "car-005",
+      "type": "vehicle.sedan",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -66,
+          0,
+          21
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "color": "dark"
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "car-006",
+      "type": "vehicle.sedan",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          65,
+          0,
+          16
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "color": "blue"
+      },
+      "seed": 3487194520
+    },
+    {
+      "id": "tree-001",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          14.510290116304532,
+          0,
+          -135.57212934317067
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 14.5288125439547,
+        "birch": true
+      },
+      "seed": 3957678177
+    },
+    {
+      "id": "tree-002",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          5.315349488984793,
+          0,
+          -78.93307047267444
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 10.88612556271255,
+        "birch": false
+      },
+      "seed": 1350141268
+    },
+    {
+      "id": "tree-003",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0.22348785190843046,
+          0,
+          -101.99355995934457
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 11.985101595986634,
+        "birch": false
+      },
+      "seed": 2136818955
+    },
+    {
+      "id": "tree-004",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          11.44003517832607,
+          0,
+          -126.15028049401008
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 10.765264467336237,
+        "birch": false
+      },
+      "seed": 1263625526
+    },
+    {
+      "id": "tree-005",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          5.233548722462729,
+          0,
+          -98.97325343405828
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 10.04262176854536,
+        "birch": true
+      },
+      "seed": 746337733
+    },
+    {
+      "id": "tree-006",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -10.14084063982591,
+          0,
+          -92.15260631241836
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 11.05463358387351,
+        "birch": false
+      },
+      "seed": 1470764008
+    },
+    {
+      "id": "tree-007",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -8.094471621559933,
+          0,
+          -70.24851174280047
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 12.09571304032579,
+        "birch": false
+      },
+      "seed": 2215997711
+    },
+    {
+      "id": "tree-008",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -2.6108500491827726,
+          0,
+          -94.86820194940083
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 10.908421724103391,
+        "birch": false
+      },
+      "seed": 1366101482
+    },
+    {
+      "id": "tree-009",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -17.342018546303734,
+          0,
+          -106.87333708116785
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 11.10400536423549,
+        "birch": true
+      },
+      "seed": 1506105705
+    },
+    {
+      "id": "tree-010",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          8.931440388318151,
+          0,
+          -137.19419959303923
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 10.410199547186494,
+        "birch": false
+      },
+      "seed": 1009460156
+    },
+    {
+      "id": "tree-011",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -12.041106809163466,
+          0,
+          -137.43244591820985
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 13.053047176916152,
+        "birch": false
+      },
+      "seed": 2901284179
+    },
+    {
+      "id": "tree-012",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -9.253087694756687,
+          0,
+          -136.4393537172582
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 9.196710300631821,
+        "birch": false
+      },
+      "seed": 140810718
+    },
+    {
+      "id": "tree-013",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -17.36102137970738,
+          0,
+          -110.12578170699999
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 13.072740304749459,
+        "birch": true
+      },
+      "seed": 2915381069
+    },
+    {
+      "id": "tree-014",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          10.78140936838463,
+          0,
+          -68.70084352628328
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 14.690760903060436,
+        "birch": false
+      },
+      "seed": 4073605328
+    },
+    {
+      "id": "tree-015",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -11.867909495951608,
+          0,
+          -131.16749597899616
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 14.316852750722319,
+        "birch": false
+      },
+      "seed": 3805951447
+    },
+    {
+      "id": "tree-016",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -15.988073222339153,
+          0,
+          -139.87262141960673
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 10.40293016564101,
+        "birch": false
+      },
+      "seed": 1004256530
+    },
+    {
+      "id": "tree-017",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -13.818811807548627,
+          0,
+          -113.22559411125258
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 11.853365221526474,
+        "birch": true
+      },
+      "seed": 2042518385
+    },
+    {
+      "id": "tree-018",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -0.17492689611390233,
+          0,
+          -131.43289048527367
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 13.853607824072242,
+        "birch": false
+      },
+      "seed": 3474347812
+    },
+    {
+      "id": "tree-019",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -12.312032019952312,
+          0,
+          -71.63723111804575
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 13.446266629267484,
+        "birch": false
+      },
+      "seed": 3182761627
+    },
+    {
+      "id": "tree-020",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -9.026419167406857,
+          0,
+          -118.30380184180103
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 11.555549927987158,
+        "birch": false
+      },
+      "seed": 1829333894
+    },
+    {
+      "id": "tree-021",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -14.327658516122028,
+          0,
+          -86.432494380977
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 12.599648177158087,
+        "birch": true
+      },
+      "seed": 2576728533
+    },
+    {
+      "id": "tree-022",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -18.1294908314012,
+          0,
+          -138.2297829615418
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 14.057683009654284,
+        "birch": false
+      },
+      "seed": 3620430520
+    },
+    {
+      "id": "tree-023",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -1.8180279948282987,
+          0,
+          -113.84892429411411
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 11.959555013570935,
+        "birch": false
+      },
+      "seed": 2118531999
+    },
+    {
+      "id": "tree-024",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          8.561837343499064,
+          0,
+          -115.09454092080705
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 13.158311328850687,
+        "birch": false
+      },
+      "seed": 2976635194
+    },
+    {
+      "id": "tree-025",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -11.61046022712253,
+          0,
+          -133.58250036323443
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 9.503038813825697,
+        "birch": true
+      },
+      "seed": 360089209
+    },
+    {
+      "id": "tree-026",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          1.8538888557814062,
+          0,
+          -122.70322983455844
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 14.925178365781903,
+        "birch": false
+      },
+      "seed": 4241407884
+    },
+    {
+      "id": "tree-027",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          9.473805404966697,
+          0,
+          -121.56085936073214
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 11.262214024085552,
+        "birch": false
+      },
+      "seed": 1619355875
+    },
+    {
+      "id": "tree-028",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -58,
+          0,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 10,
+        "birch": false
+      },
+      "seed": 4124265116
+    },
+    {
+      "id": "tree-029",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -37,
+          0,
+          -17
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 8,
+        "birch": false
+      },
+      "seed": 2449919257
+    },
+    {
+      "id": "tree-030",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          36,
+          0,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 9,
+        "birch": true
+      },
+      "seed": 864714474
+    },
+    {
+      "id": "tree-031",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          58,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 11,
+        "birch": false
+      },
+      "seed": 1791059679
+    },
+    {
+      "id": "tree-032",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -29,
+          0,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 8,
+        "birch": false
+      },
+      "seed": 2062032136
+    },
+    {
+      "id": "tree-033",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          28,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 9,
+        "birch": false
+      },
+      "seed": 1963468725
+    },
+    {
+      "id": "tree-034",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -56,
+          0,
+          15
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 10,
+        "birch": false
+      },
+      "seed": 1889676406
+    },
+    {
+      "id": "tree-035",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          56,
+          0,
+          15
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 10,
+        "birch": false
+      },
+      "seed": 1707328795
+    },
+    {
+      "id": "tree-036",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -61,
+          0,
+          -44
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 10,
+        "birch": false
+      },
+      "seed": 4039575732
+    },
+    {
+      "id": "tree-037",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          68,
+          0,
+          -51
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 12,
+        "birch": false
+      },
+      "seed": 2227181713
+    },
+    {
+      "id": "mound-001",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          -0.0035057950974441976,
+          -6.739250324200839
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.0146049808710815,
+        "height": 0.22415766674559562,
+        "depth": 1.7585990061517807
+      },
+      "seed": 1516689302
+    },
+    {
+      "id": "mound-002",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.04290646569803358,
+          18.956596936332062
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.1618097220547496,
+        "height": 0.29372419868828725,
+        "depth": 2.3163271245546637
+      },
+      "seed": 2939479681
+    },
+    {
+      "id": "mound-003",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.10489751179935414,
+          12.325708995573223
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.5299041265621782,
+        "height": 0.1845433708280325,
+        "depth": 1.024321215460077
+      },
+      "seed": 706488800
+    },
+    {
+      "id": "mound-004",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.03262948218267414,
+          10.577087852871045
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.1939224923960865,
+        "height": 0.16573047585552558,
+        "depth": 1.8799057448282839
+      },
+      "seed": 321723235
+    },
+    {
+      "id": "mound-005",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          -0.034967303716111925,
+          18.976128370966762
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.873537077754736,
+        "height": 0.3288070961879566,
+        "depth": 1.9814469038974494
+      },
+      "seed": 3657003002
+    },
+    {
+      "id": "mound-006",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.0759628143999726,
+          7.64985765540041
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.9123944819904863,
+        "height": 0.31221482960740105,
+        "depth": 2.462625172641128
+      },
+      "seed": 3317654229
+    },
+    {
+      "id": "mound-007",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.013771100717131057,
+          -13.940475512295961
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.8146510278806091,
+        "height": 0.3501432873029262,
+        "depth": 1.8281968072522432
+      },
+      "seed": 4093375588
+    },
+    {
+      "id": "mound-008",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.010593035318888722,
+          20.13684141705744
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.4601949534378948,
+        "height": 0.1828246832708828,
+        "depth": 1.232229168340564
+      },
+      "seed": 671337815
+    },
+    {
+      "id": "mound-009",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.07932521726703273,
+          17.94900612020865
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.9414528284221888,
+        "height": 0.2854723965888843,
+        "depth": 2.3787665167357774
+      },
+      "seed": 2770711966
+    },
+    {
+      "id": "mound-010",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.07662407964468004,
+          -4.215176383731887
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.8526460555382074,
+        "height": 0.30044983125524594,
+        "depth": 1.9383144528605045
+      },
+      "seed": 3077033833
+    },
+    {
+      "id": "mound-011",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.029932140514720262,
+          -14.846303733997047
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.2528036849573256,
+        "height": 0.16855323867872357,
+        "depth": 2.505477739358321
+      },
+      "seed": 379455016
+    },
+    {
+      "id": "mound-012",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.10097427369561052,
+          23.476727885892615
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.9066670554690064,
+        "height": 0.3366479494585656,
+        "depth": 1.4956791726872325
+      },
+      "seed": 3817365899
+    },
+    {
+      "id": "mound-013",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.008519533488433817,
+          9.11758506624028
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.0951202496886254,
+        "height": 0.2803757707262412,
+        "depth": 1.8753417897503823
+      },
+      "seed": 2666474626
+    },
+    {
+      "id": "mound-014",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.04533461405895653,
+          23.513219872722402
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.8710134440101683,
+        "height": 0.3194622260355391,
+        "depth": 1.0042588892392814
+      },
+      "seed": 3465879613
+    },
+    {
+      "id": "mound-015",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.07700523017207161,
+          -8.68124801106751
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.5292989073321226,
+        "height": 0.3460835663136095,
+        "depth": 1.920512852491811
+      },
+      "seed": 4010345260
+    },
+    {
+      "id": "mound-016",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.10474273838568482,
+          -9.515098472358659
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.9361730231903493,
+        "height": 0.18631299729226156,
+        "depth": 1.2270612254738809
+      },
+      "seed": 742681599
+    },
+    {
+      "id": "mound-017",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.053793706910219063,
+          -8.67515893606469
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.043239426240325,
+        "height": 0.23034126616548745,
+        "depth": 1.6838663665112108
+      },
+      "seed": 1643157670
+    },
+    {
+      "id": "mound-018",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.06565320355817678,
+          24.9822892092634
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.8725029607303441,
+        "height": 0.2825847265985794,
+        "depth": 1.2109868650324644
+      },
+      "seed": 2711652689
+    },
+    {
+      "id": "mound-019",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.10786663950653752,
+          17.043680771254003
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.4282785216346383,
+        "height": 0.23143142949789763,
+        "depth": 2.2842581956181673
+      },
+      "seed": 1665453936
+    },
+    {
+      "id": "mound-020",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.10694523334037515,
+          23.610494546359405
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.7994886706583202,
+        "height": 0.27485974233364685,
+        "depth": 2.54421366173774
+      },
+      "seed": 2553659571
+    },
+    {
+      "id": "mound-021",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.006995622187387196,
+          -13.157489503268152
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.587453252822161,
+        "height": 0.20906247545499354,
+        "depth": 2.1634030617307873
+      },
+      "seed": 1207959050
+    },
+    {
+      "id": "mound-022",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.0014790194947272572,
+          11.190566066885367
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.6026772544719279,
+        "height": 0.3545958540053107,
+        "depth": 2.3604221797548233
+      },
+      "seed": 4184440485
+    },
+    {
+      "id": "mound-023",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.015407858977559974,
+          -8.192091718316078
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.6149985512718558,
+        "height": 0.20751979471184312,
+        "depth": 2.220256029861048
+      },
+      "seed": 1176407796
+    },
+    {
+      "id": "mound-024",
+      "type": "terrain.snow-bank",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.07146595722530041,
+          22.702301163924858
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.062885112222284,
+        "height": 0.31653129380894823,
+        "depth": 0.9870550472289324
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-001",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -16,
+          0,
+          -59
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 3.4,
+        "localLight": true
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-002",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -7,
+          0,
+          -65
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 3.4,
+        "localLight": true
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-003",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          6,
+          0,
+          -60
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 3.4,
+        "localLight": true
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-004",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -18,
+          0,
+          -78
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 3.4,
+        "localLight": true
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-005",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -4,
+          0,
+          -82
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 3.4,
+        "localLight": true
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-006",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          12,
+          0,
+          -91
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 3.4,
+        "localLight": true
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-007",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -12,
+          0,
+          -108
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 3.4,
+        "localLight": true
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-008",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          8,
+          0,
+          -112
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 3.4,
+        "localLight": true
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-009",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -58,
+          0,
+          -26
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4.1,
+        "localLight": false
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-010",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -30,
+          0,
+          -26
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4.1,
+        "localLight": true
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-011",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          22,
+          0,
+          -26
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4.1,
+        "localLight": true
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-012",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          56,
+          0,
+          -27
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4.1,
+        "localLight": false
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-013",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -54,
+          0,
+          28
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4.1,
+        "localLight": false
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-014",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          30
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4.1,
+        "localLight": false
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "lamp-015",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          53,
+          0,
+          28
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4.1,
+        "localLight": false
+      },
+      "seed": 3405935527
+    },
+    {
+      "id": "ground",
+      "type": "terrain.snow",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {}
+    },
+    {
+      "id": "playground",
+      "type": "playground.swing-sandbox",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -47,
+          0,
+          -9
+        ],
+        "rotation": [
+          0,
+          0.1,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {}
+    },
+    {
+      "id": "drying-rack-40-16",
+      "type": "prop.drying-rack",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          40,
+          0,
+          -16
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {}
+    },
+    {
+      "id": "drying-rack-40-12",
+      "type": "prop.drying-rack",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          40,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {}
+    },
+    {
+      "id": "drying-rack-44-16",
+      "type": "prop.drying-rack",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          44,
+          0,
+          -16
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {}
+    },
+    {
+      "id": "drying-rack-44-12",
+      "type": "prop.drying-rack",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          44,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {}
+    },
+    {
+      "id": "drying-rack-48-16",
+      "type": "prop.drying-rack",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          48,
+          0,
+          -16
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {}
+    },
+    {
+      "id": "drying-rack-48-12",
+      "type": "prop.drying-rack",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          48,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {}
+    },
+    {
+      "id": "window-room",
+      "type": "interior.window-room",
+      "typeVersion": 1,
+      "parentId": "south-left",
+      "transform": {
+        "position": [
+          -26.999999999999996,
+          20.5,
+          7
+        ],
+        "rotation": [
+          -3.141592653589793,
+          -1.2246467991473532e-16,
+          -3.141592653589793
+        ],
+        "scale": 1
+      },
+      "params": {}
+    },
+    {
+      "id": "snowfall",
+      "type": "weather.snowfall",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "exclusions": [
+          "window-room"
+        ]
+      },
+      "seed": 3405935527
+    }
+  ],
+  "views": [
+    {
+      "id": "window",
+      "relativeTo": "window-room",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "target": [
+        -0.7,
+        -0.4,
+        -90
+      ],
+      "fov": 53
+    },
+    {
+      "id": "overview",
+      "relativeTo": null,
+      "position": [
+        105,
+        69,
+        110
+      ],
+      "target": [
+        0,
+        3,
+        -15
+      ],
+      "fov": 53
+    },
+    {
+      "id": "ground",
+      "relativeTo": null,
+      "position": [
+        -47,
+        1.8,
+        -18
+      ],
+      "target": [
+        -5,
+        5,
+        -45
+      ],
+      "fov": 53
+    }
+  ],
+  "initialViewId": "window"
+}

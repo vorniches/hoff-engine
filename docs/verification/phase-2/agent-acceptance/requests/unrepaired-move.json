@@ -1,0 +1,26 @@
+[
+  {
+    "op": "update",
+    "id": "accept-court:north",
+    "changes": {
+      "transform": {
+        "position": [
+          0,
+          0,
+          -39
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "depth": 10,
+        "floors": 6,
+        "width": 32
+      }
+    }
+  }
+]

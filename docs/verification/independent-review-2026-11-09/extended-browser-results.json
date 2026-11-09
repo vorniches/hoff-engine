@@ -1,0 +1,35 @@
+[
+  {
+    "probe": "canvas-only fault and corrected retry",
+    "rejected": true,
+    "error": [
+      {
+        "code": "BUILD_FAILED",
+        "path": "/render/shaders",
+        "message": "Canvas program failed to link: Fragment shader is not compiled.\n\nERROR: 0:1964: 'INDEPENDENT_CANVAS_FAULT' : undeclared identifier\nERROR: 0:1967: 'pc_fragColor' : syntax error\n"
+      }
+    ],
+    "preserved": true,
+    "recovered": true,
+    "drawCompleted": true
+  },
+  {
+    "probe": "explicit legacy migration canvas equivalence",
+    "originalPixel": [
+      32,
+      26,
+      29,
+      255
+    ],
+    "migratedPixel": [
+      32,
+      26,
+      29,
+      255
+    ],
+    "identical": true,
+    "objectsPreserved": true,
+    "profile": "legacy-courtyard",
+    "glError": 0
+  }
+]

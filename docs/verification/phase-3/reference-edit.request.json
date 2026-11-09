@@ -1,0 +1,1586 @@
+[
+  {
+    "op": "replaceVisual",
+    "visual": {
+      "profileId": "winter-courtyard",
+      "profileVersion": 1,
+      "overrides": {}
+    }
+  },
+  {
+    "op": "remove",
+    "id": "road-001"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "road-001",
+      "type": "surface.path",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -1,
+          0,
+          -16
+        ],
+        "rotation": [
+          0,
+          -0.018,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 138,
+        "depth": 4.7
+      },
+      "seed": 205912964
+    }
+  },
+  {
+    "op": "remove",
+    "id": "road-002"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "road-002",
+      "type": "surface.path",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -0.5,
+          0,
+          29
+        ],
+        "rotation": [
+          0,
+          0.035,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 140,
+        "depth": 4.6
+      },
+      "seed": 205912964
+    }
+  },
+  {
+    "op": "remove",
+    "id": "road-003"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "road-003",
+      "type": "surface.path",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -64,
+          0,
+          1
+        ],
+        "rotation": [
+          0,
+          1.6007963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 62,
+        "depth": 4.5
+      },
+      "seed": 205912964
+    }
+  },
+  {
+    "op": "remove",
+    "id": "road-004"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "road-004",
+      "type": "surface.path",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          67,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          1.5457963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 65,
+        "depth": 4.7
+      },
+      "seed": 205912964
+    }
+  },
+  {
+    "op": "remove",
+    "id": "road-005"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "road-005",
+      "type": "surface.path",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -5,
+          0,
+          -72
+        ],
+        "rotation": [
+          0,
+          1.5457963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 87,
+        "depth": 3.2
+      },
+      "seed": 205912964
+    }
+  },
+  {
+    "op": "remove",
+    "id": "road-006"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "road-006",
+      "type": "surface.path",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          24,
+          0,
+          64
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 70,
+        "depth": 5.5
+      },
+      "seed": 205912964
+    }
+  },
+  {
+    "op": "remove",
+    "id": "road-007"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "road-007",
+      "type": "surface.path",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -19,
+          0,
+          -4
+        ],
+        "rotation": [
+          0,
+          0.2,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 42,
+        "depth": 1.65
+      },
+      "seed": 205912964
+    }
+  },
+  {
+    "op": "remove",
+    "id": "road-008"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "road-008",
+      "type": "surface.path",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          21,
+          0,
+          -4
+        ],
+        "rotation": [
+          0,
+          -0.13,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 41,
+        "depth": 1.55
+      },
+      "seed": 205912964
+    }
+  },
+  {
+    "op": "remove",
+    "id": "road-009"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "road-009",
+      "type": "surface.path",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -42,
+          0,
+          -11
+        ],
+        "rotation": [
+          0,
+          1.4707963267948965,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 27,
+        "depth": 1.6
+      },
+      "seed": 205912964
+    }
+  },
+  {
+    "op": "remove",
+    "id": "road-010"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "road-010",
+      "type": "surface.path",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          43,
+          0,
+          -9
+        ],
+        "rotation": [
+          0,
+          1.6507963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 31,
+        "depth": 1.7
+      },
+      "seed": 205912964
+    }
+  },
+  {
+    "op": "remove",
+    "id": "road-011"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "road-011",
+      "type": "surface.path",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -2,
+          0,
+          9
+        ],
+        "rotation": [
+          0,
+          1.4907963267948965,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 17,
+        "depth": 1.5
+      },
+      "seed": 205912964
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-001"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-001",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          -0.0035057950974441976,
+          -6.739250324200839
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.0146049808710815,
+        "height": 0.22415766674559562,
+        "depth": 1.7585990061517807
+      },
+      "seed": 1516689302
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-002"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-002",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.04290646569803358,
+          18.956596936332062
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.1618097220547496,
+        "height": 0.29372419868828725,
+        "depth": 2.3163271245546637
+      },
+      "seed": 2939479681
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-003"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-003",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.10489751179935414,
+          12.325708995573223
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.5299041265621782,
+        "height": 0.1845433708280325,
+        "depth": 1.024321215460077
+      },
+      "seed": 706488800
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-004"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-004",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.03262948218267414,
+          10.577087852871045
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.1939224923960865,
+        "height": 0.16573047585552558,
+        "depth": 1.8799057448282839
+      },
+      "seed": 321723235
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-005"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-005",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          -0.034967303716111925,
+          18.976128370966762
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.873537077754736,
+        "height": 0.3288070961879566,
+        "depth": 1.9814469038974494
+      },
+      "seed": 3657003002
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-006"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-006",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.0759628143999726,
+          7.64985765540041
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.9123944819904863,
+        "height": 0.31221482960740105,
+        "depth": 2.462625172641128
+      },
+      "seed": 3317654229
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-007"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-007",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.013771100717131057,
+          -13.940475512295961
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.8146510278806091,
+        "height": 0.3501432873029262,
+        "depth": 1.8281968072522432
+      },
+      "seed": 4093375588
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-008"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-008",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.010593035318888722,
+          20.13684141705744
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.4601949534378948,
+        "height": 0.1828246832708828,
+        "depth": 1.232229168340564
+      },
+      "seed": 671337815
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-009"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-009",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.07932521726703273,
+          17.94900612020865
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.9414528284221888,
+        "height": 0.2854723965888843,
+        "depth": 2.3787665167357774
+      },
+      "seed": 2770711966
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-010"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-010",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.07662407964468004,
+          -4.215176383731887
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.8526460555382074,
+        "height": 0.30044983125524594,
+        "depth": 1.9383144528605045
+      },
+      "seed": 3077033833
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-011"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-011",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.029932140514720262,
+          -14.846303733997047
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.2528036849573256,
+        "height": 0.16855323867872357,
+        "depth": 2.505477739358321
+      },
+      "seed": 379455016
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-012"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-012",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.10097427369561052,
+          23.476727885892615
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.9066670554690064,
+        "height": 0.3366479494585656,
+        "depth": 1.4956791726872325
+      },
+      "seed": 3817365899
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-013"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-013",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.008519533488433817,
+          9.11758506624028
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.0951202496886254,
+        "height": 0.2803757707262412,
+        "depth": 1.8753417897503823
+      },
+      "seed": 2666474626
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-014"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-014",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.04533461405895653,
+          23.513219872722402
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.8710134440101683,
+        "height": 0.3194622260355391,
+        "depth": 1.0042588892392814
+      },
+      "seed": 3465879613
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-015"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-015",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.07700523017207161,
+          -8.68124801106751
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.5292989073321226,
+        "height": 0.3460835663136095,
+        "depth": 1.920512852491811
+      },
+      "seed": 4010345260
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-016"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-016",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.10474273838568482,
+          -9.515098472358659
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.9361730231903493,
+        "height": 0.18631299729226156,
+        "depth": 1.2270612254738809
+      },
+      "seed": 742681599
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-017"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-017",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.053793706910219063,
+          -8.67515893606469
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.043239426240325,
+        "height": 0.23034126616548745,
+        "depth": 1.6838663665112108
+      },
+      "seed": 1643157670
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-018"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-018",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.06565320355817678,
+          24.9822892092634
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.8725029607303441,
+        "height": 0.2825847265985794,
+        "depth": 1.2109868650324644
+      },
+      "seed": 2711652689
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-019"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-019",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.10786663950653752,
+          17.043680771254003
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.4282785216346383,
+        "height": 0.23143142949789763,
+        "depth": 2.2842581956181673
+      },
+      "seed": 1665453936
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-020"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-020",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.10694523334037515,
+          23.610494546359405
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.7994886706583202,
+        "height": 0.27485974233364685,
+        "depth": 2.54421366173774
+      },
+      "seed": 2553659571
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-021"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-021",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.006995622187387196,
+          -13.157489503268152
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.587453252822161,
+        "height": 0.20906247545499354,
+        "depth": 2.1634030617307873
+      },
+      "seed": 1207959050
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-022"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-022",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.0014790194947272572,
+          11.190566066885367
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.6026772544719279,
+        "height": 0.3545958540053107,
+        "depth": 2.3604221797548233
+      },
+      "seed": 4184440485
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-023"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-023",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          60,
+          0.015407858977559974,
+          -8.192091718316078
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 0.6149985512718558,
+        "height": 0.20751979471184312,
+        "depth": 2.220256029861048
+      },
+      "seed": 1176407796
+    }
+  },
+  {
+    "op": "remove",
+    "id": "mound-024"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "mound-024",
+      "type": "terrain.snow-bank",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -59,
+          0.07146595722530041,
+          22.702301163924858
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.062885112222284,
+        "height": 0.31653129380894823,
+        "depth": 0.9870550472289324
+      },
+      "seed": 3405935527
+    }
+  },
+  {
+    "op": "remove",
+    "id": "shelter-001"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "shelter-001",
+      "type": "structure.shelter",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -47,
+          0,
+          -23.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 39
+      },
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "shelter-002"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "shelter-002",
+      "type": "structure.shelter",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -8,
+          0,
+          -33.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 11
+      },
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-001"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-001",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -35,
+          0,
+          -14
+        ],
+        "rotation": [
+          0,
+          0.15,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-002"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-002",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          32,
+          0,
+          -12
+        ],
+        "rotation": [
+          0,
+          -0.13,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-003"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-003",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -48,
+          0,
+          -23
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-004"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-004",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          48,
+          0,
+          -22
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-005"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-005",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -27,
+          0,
+          3
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-006"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-006",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          25,
+          0,
+          3
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-007"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-007",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          -44,
+          0,
+          21
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "remove",
+    "id": "bench-008"
+  },
+  {
+    "op": "create",
+    "object": {
+      "id": "bench-008",
+      "type": "prop.bench",
+      "typeVersion": 2,
+      "parentId": null,
+      "transform": {
+        "position": [
+          42,
+          0,
+          21
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3487194520
+    }
+  },
+  {
+    "op": "replaceViews",
+    "views": [
+      {
+        "id": "window",
+        "relativeTo": "window-room",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "target": [
+          -0.7,
+          -0.4,
+          -90
+        ],
+        "fov": 53,
+        "near": 0.07,
+        "far": 500
+      },
+      {
+        "id": "overview",
+        "relativeTo": null,
+        "position": [
+          105,
+          69,
+          110
+        ],
+        "target": [
+          0,
+          3,
+          -15
+        ],
+        "fov": 53,
+        "near": 0.07,
+        "far": 500
+      },
+      {
+        "id": "ground",
+        "relativeTo": null,
+        "position": [
+          -47,
+          1.8,
+          -18
+        ],
+        "target": [
+          -5,
+          5,
+          -45
+        ],
+        "fov": 53,
+        "near": 0.07,
+        "far": 500
+      },
+      {
+        "id": "rear-review",
+        "position": [
+          0,
+          30,
+          -85
+        ],
+        "target": [
+          0,
+          12,
+          -30
+        ],
+        "fov": 53
+      },
+      {
+        "id": "side-review",
+        "position": [
+          110,
+          32,
+          -65
+        ],
+        "target": [
+          20,
+          12,
+          -30
+        ],
+        "fov": 53
+      },
+      {
+        "id": "window-outside",
+        "position": [
+          4,
+          21,
+          32
+        ],
+        "target": [
+          0,
+          21,
+          42
+        ],
+        "fov": 53
+      },
+      {
+        "id": "reverse",
+        "position": [
+          0,
+          18,
+          -5
+        ],
+        "target": [
+          0,
+          22,
+          43
+        ],
+        "fov": 53
+      },
+      {
+        "id": "facade",
+        "position": [
+          48,
+          8,
+          -7
+        ],
+        "target": [
+          26,
+          10,
+          -24
+        ],
+        "fov": 53
+      },
+      {
+        "id": "bench",
+        "position": [
+          36,
+          1.6,
+          -8
+        ],
+        "target": [
+          32,
+          0.7,
+          -12
+        ],
+        "fov": 53
+      },
+      {
+        "id": "roof",
+        "position": [
+          28,
+          36,
+          -12
+        ],
+        "target": [
+          28,
+          24,
+          -30
+        ],
+        "fov": 53
+      },
+      {
+        "id": "entrance",
+        "position": [
+          5,
+          1.6,
+          -16
+        ],
+        "target": [
+          5,
+          1.2,
+          -23
+        ],
+        "fov": 53
+      },
+      {
+        "id": "lamp",
+        "position": [
+          -12,
+          2,
+          -54
+        ],
+        "target": [
+          -16,
+          2,
+          -59
+        ],
+        "fov": 53
+      }
+    ],
+    "initialViewId": "window"
+  }
+]

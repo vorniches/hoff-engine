@@ -1,0 +1,10 @@
+[WebServer] (node:22163) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:22164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/world.spec.js:98:1 › R25 fixed-time migration frames and spatial review views (1.6s)
+
+  1 passed (3.0s)

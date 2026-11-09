@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "simulation-1",
+  "sceneDigest": "cb2993515dc30671a73aa356d1e38a6f64c9a8587ea79b48db344dbcfcbe88b2",
+  "scenarioDigest": "5c02cfe098265a063d1267b53bf538275567828c62d7988135b270140c55cf58",
+  "stateDigest": "9905aa4d536a11f681aa9be4dd679d7dae309b062b4d3c202906dc7690331df4",
+  "state": {
+    "runId": "phase-4-linear",
+    "tick": 15,
+    "revision": 15,
+    "actors": [
+      {
+        "id": "actor:courier-0",
+        "stationId": "station-0",
+        "phase": "pickup",
+        "deadline": 22,
+        "position": [
+          -22.7,
+          0.035,
+          -17.2
+        ],
+        "yaw": 0,
+        "walkDistance": 0,
+        "jobId": "job:1",
+        "rng": 3420158717,
+        "activityRng": 25022902
+      },
+      {
+        "id": "actor:courier-1",
+        "stationId": "station-1",
+        "phase": "waiting",
+        "deadline": 0,
+        "position": [
+          -2.7,
+          0.035,
+          -17.2
+        ],
+        "yaw": 0,
+        "walkDistance": 0,
+        "jobId": "job:2",
+        "rng": 3403381098,
+        "activityRng": 41800521
+      }
+    ],
+    "jobs": [
+      {
+        "id": "job:1",
+        "parcelId": "parcel:1",
+        "actorId": "actor:courier-0",
+        "from": "station-0",
+        "to": "station-2",
+        "phase": "pickup",
+        "parcelOwner": {
+          "kind": "station",
+          "id": "station-0"
+        },
+        "routeId": "station-0>station-2",
+        "progress": 0,
+        "ticket": 1,
+        "createdTick": 10,
+        "interactionStart": 10,
+        "deadline": 22,
+        "nextRetry": 10,
+        "waitReason": null,
+        "blockers": []
+      },
+      {
+        "id": "job:2",
+        "parcelId": "parcel:2",
+        "actorId": "actor:courier-1",
+        "from": "station-1",
+        "to": "station-2",
+        "phase": "waiting",
+        "parcelOwner": {
+          "kind": "station",
+          "id": "station-1"
+        },
+        "routeId": "station-1>station-2",
+        "progress": 0,
+        "ticket": 2,
+        "createdTick": 10,
+        "interactionStart": 0,
+        "deadline": 0,
+        "nextRetry": 20,
+        "waitReason": "occupied",
+        "blockers": [
+          {
+            "resource": "route:station-0>station-2",
+            "owner": "actor:courier-0"
+          }
+        ]
+      }
+    ],
+    "reservations": [
+      {
+        "jobId": "job:1",
+        "actorId": "actor:courier-0",
+        "routeId": "station-0>station-2",
+        "source": "station-0",
+        "destination": "station-2"
+      }
+    ],
+    "occupancy": {
+      "station-0": "actor:courier-0",
+      "station-1": "actor:courier-1"
+    },
+    "nextJobId": 3,
+    "nextTicket": 3,
+    "dispatchRng": 3853075188,
+    "round": {
+      "index": 1,
+      "delivered": 0,
+      "completed": 0,
+      "nextTick": 0,
+      "status": "active"
+    },
+    "counters": {
+      "delivered": 0,
+      "rounds": 0,
+      "unreachable": 0
+    },
+    "events": {
+      "nextSequence": 5,
+      "records": [
+        {
+          "id": "event:1",
+          "runId": "phase-4-linear",
+          "sequence": 1,
+          "tick": 10,
+          "type": "dispatch",
+          "actorId": "actor:courier-0",
+          "jobId": "job:1",
+          "from": "station-0",
+          "to": "station-2"
+        },
+        {
+          "id": "event:2",
+          "runId": "phase-4-linear",
+          "sequence": 2,
+          "tick": 10,
+          "type": "dispatch",
+          "actorId": "actor:courier-1",
+          "jobId": "job:2",
+          "from": "station-1",
+          "to": "station-2"
+        },
+        {
+          "id": "event:3",
+          "runId": "phase-4-linear",
+          "sequence": 3,
+          "tick": 10,
+          "type": "pickup-start",
+          "actorId": "actor:courier-0",
+          "jobId": "job:1",
+          "stationId": "station-0"
+        },
+        {
+          "id": "event:4",
+          "runId": "phase-4-linear",
+          "sequence": 4,
+          "tick": 10,
+          "type": "waiting",
+          "actorId": "actor:courier-1",
+          "jobId": "job:2",
+          "ticket": 2,
+          "reason": "occupied"
+        }
+      ]
+    }
+  }
+}

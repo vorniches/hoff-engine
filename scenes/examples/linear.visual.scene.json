@@ -1,0 +1,1059 @@
+{
+  "schemaVersion": 2,
+  "id": "linear",
+  "name": "linear",
+  "seed": 8302,
+  "objects": [
+    {
+      "id": "linear",
+      "type": "assembly.group",
+      "typeVersion": 1,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 2154529313
+    },
+    {
+      "id": "linear:north",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -41
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "depth": 10,
+        "floors": 4,
+        "width": 50
+      },
+      "seed": 3809268448
+    },
+    {
+      "id": "linear:south",
+      "type": "residential.apartment-block",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          0,
+          0,
+          41
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "depth": 10,
+        "floors": 4,
+        "width": 50
+      },
+      "seed": 982165398
+    },
+    {
+      "id": "linear:path-north.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -18.7,
+          0,
+          -17.2
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 34.4,
+        "depth": 2.5
+      },
+      "seed": 1468289825
+    },
+    {
+      "id": "linear:path-north.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          1.3,
+          0,
+          -17.2
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 34.4,
+        "depth": 2.5
+      },
+      "seed": 1434734587
+    },
+    {
+      "id": "linear:path-north.entrance-4",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          21.3,
+          0,
+          -17.2
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 34.4,
+        "depth": 2.5
+      },
+      "seed": 1535400301
+    },
+    {
+      "id": "linear:path-south.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          18.7,
+          0,
+          17.200000000000003
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 34.400000000000006,
+        "depth": 2.5
+      },
+      "seed": 14429703
+    },
+    {
+      "id": "linear:path-south.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -1.2999999999999992,
+          0,
+          17.2
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 34.4,
+        "depth": 2.5
+      },
+      "seed": 47984941
+    },
+    {
+      "id": "linear:path-south.entrance-4",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -21.3,
+          0,
+          17.2
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 34.4,
+        "depth": 2.5
+      },
+      "seed": 4242286523
+    },
+    {
+      "id": "linear:spine-x-south.entrance-4-north.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -20,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2.6000000000000014,
+        "depth": 2.5
+      },
+      "seed": 1680851649
+    },
+    {
+      "id": "linear:spine-x-north.entrance-0-south.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -10,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 17.4,
+        "depth": 2.5
+      },
+      "seed": 608733311
+    },
+    {
+      "id": "linear:spine-x-south.entrance-2-center",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -0.65,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.3,
+        "depth": 2.5
+      },
+      "seed": 1650636434
+    },
+    {
+      "id": "linear:spine-x-center-north.entrance-2",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          0.65,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 1.3,
+        "depth": 2.5
+      },
+      "seed": 2073496130
+    },
+    {
+      "id": "linear:spine-x-north.entrance-2-south.entrance-0",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          10,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 17.4,
+        "depth": 2.5
+      },
+      "seed": 3539068803
+    },
+    {
+      "id": "linear:spine-x-south.entrance-0-north.entrance-4",
+      "type": "surface.path",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          20,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "width": 2.6000000000000014,
+        "depth": 2.5
+      },
+      "seed": 1054910585
+    },
+    {
+      "id": "linear:connections",
+      "type": "network.connections",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "tolerance": 0.01,
+        "nodes": [
+          {
+            "id": "linear:path-north.entrance-0.start",
+            "anchor": {
+              "objectId": "linear:path-north.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "linear:path-north.entrance-0.end",
+            "anchor": {
+              "objectId": "linear:path-north.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "north.entrance-0",
+            "anchor": {
+              "objectId": "linear:north",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "linear:path-north.entrance-2.start",
+            "anchor": {
+              "objectId": "linear:path-north.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "linear:path-north.entrance-2.end",
+            "anchor": {
+              "objectId": "linear:path-north.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "north.entrance-2",
+            "anchor": {
+              "objectId": "linear:north",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "linear:path-north.entrance-4.start",
+            "anchor": {
+              "objectId": "linear:path-north.entrance-4",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "linear:path-north.entrance-4.end",
+            "anchor": {
+              "objectId": "linear:path-north.entrance-4",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "north.entrance-4",
+            "anchor": {
+              "objectId": "linear:north",
+              "anchorId": "entrance-4.approach"
+            }
+          },
+          {
+            "id": "linear:path-south.entrance-0.start",
+            "anchor": {
+              "objectId": "linear:path-south.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "linear:path-south.entrance-0.end",
+            "anchor": {
+              "objectId": "linear:path-south.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "south.entrance-0",
+            "anchor": {
+              "objectId": "linear:south",
+              "anchorId": "entrance-0.approach"
+            }
+          },
+          {
+            "id": "linear:path-south.entrance-2.start",
+            "anchor": {
+              "objectId": "linear:path-south.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "linear:path-south.entrance-2.end",
+            "anchor": {
+              "objectId": "linear:path-south.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "south.entrance-2",
+            "anchor": {
+              "objectId": "linear:south",
+              "anchorId": "entrance-2.approach"
+            }
+          },
+          {
+            "id": "linear:path-south.entrance-4.start",
+            "anchor": {
+              "objectId": "linear:path-south.entrance-4",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "linear:path-south.entrance-4.end",
+            "anchor": {
+              "objectId": "linear:path-south.entrance-4",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "south.entrance-4",
+            "anchor": {
+              "objectId": "linear:south",
+              "anchorId": "entrance-4.approach"
+            }
+          },
+          {
+            "id": "linear:spine-x-south.entrance-4-north.entrance-0.start",
+            "anchor": {
+              "objectId": "linear:spine-x-south.entrance-4-north.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "linear:spine-x-south.entrance-4-north.entrance-0.end",
+            "anchor": {
+              "objectId": "linear:spine-x-south.entrance-4-north.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "linear:spine-x-north.entrance-0-south.entrance-2.start",
+            "anchor": {
+              "objectId": "linear:spine-x-north.entrance-0-south.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "linear:spine-x-north.entrance-0-south.entrance-2.end",
+            "anchor": {
+              "objectId": "linear:spine-x-north.entrance-0-south.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "linear:spine-x-south.entrance-2-center.start",
+            "anchor": {
+              "objectId": "linear:spine-x-south.entrance-2-center",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "linear:spine-x-south.entrance-2-center.end",
+            "anchor": {
+              "objectId": "linear:spine-x-south.entrance-2-center",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "linear:spine-x-center-north.entrance-2.start",
+            "anchor": {
+              "objectId": "linear:spine-x-center-north.entrance-2",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "linear:spine-x-center-north.entrance-2.end",
+            "anchor": {
+              "objectId": "linear:spine-x-center-north.entrance-2",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "linear:spine-x-north.entrance-2-south.entrance-0.start",
+            "anchor": {
+              "objectId": "linear:spine-x-north.entrance-2-south.entrance-0",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "linear:spine-x-north.entrance-2-south.entrance-0.end",
+            "anchor": {
+              "objectId": "linear:spine-x-north.entrance-2-south.entrance-0",
+              "anchorId": "end"
+            }
+          },
+          {
+            "id": "linear:spine-x-south.entrance-0-north.entrance-4.start",
+            "anchor": {
+              "objectId": "linear:spine-x-south.entrance-0-north.entrance-4",
+              "anchorId": "start"
+            }
+          },
+          {
+            "id": "linear:spine-x-south.entrance-0-north.entrance-4.end",
+            "anchor": {
+              "objectId": "linear:spine-x-south.entrance-0-north.entrance-4",
+              "anchorId": "end"
+            }
+          }
+        ],
+        "links": [
+          {
+            "id": "linear:path-north.entrance-0.surface",
+            "from": "linear:path-north.entrance-0.start",
+            "to": "linear:path-north.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "linear:path-north.entrance-0"
+          },
+          {
+            "id": "approach-north.entrance-0",
+            "from": "north.entrance-0",
+            "to": "linear:path-north.entrance-0.start",
+            "kind": "approach"
+          },
+          {
+            "id": "linear:path-north.entrance-2.surface",
+            "from": "linear:path-north.entrance-2.start",
+            "to": "linear:path-north.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "linear:path-north.entrance-2"
+          },
+          {
+            "id": "approach-north.entrance-2",
+            "from": "north.entrance-2",
+            "to": "linear:path-north.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "linear:path-north.entrance-4.surface",
+            "from": "linear:path-north.entrance-4.start",
+            "to": "linear:path-north.entrance-4.end",
+            "kind": "surface",
+            "surfaceId": "linear:path-north.entrance-4"
+          },
+          {
+            "id": "approach-north.entrance-4",
+            "from": "north.entrance-4",
+            "to": "linear:path-north.entrance-4.start",
+            "kind": "approach"
+          },
+          {
+            "id": "linear:path-south.entrance-0.surface",
+            "from": "linear:path-south.entrance-0.start",
+            "to": "linear:path-south.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "linear:path-south.entrance-0"
+          },
+          {
+            "id": "approach-south.entrance-0",
+            "from": "south.entrance-0",
+            "to": "linear:path-south.entrance-0.start",
+            "kind": "approach"
+          },
+          {
+            "id": "linear:path-south.entrance-2.surface",
+            "from": "linear:path-south.entrance-2.start",
+            "to": "linear:path-south.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "linear:path-south.entrance-2"
+          },
+          {
+            "id": "approach-south.entrance-2",
+            "from": "south.entrance-2",
+            "to": "linear:path-south.entrance-2.start",
+            "kind": "approach"
+          },
+          {
+            "id": "linear:path-south.entrance-4.surface",
+            "from": "linear:path-south.entrance-4.start",
+            "to": "linear:path-south.entrance-4.end",
+            "kind": "surface",
+            "surfaceId": "linear:path-south.entrance-4"
+          },
+          {
+            "id": "approach-south.entrance-4",
+            "from": "south.entrance-4",
+            "to": "linear:path-south.entrance-4.start",
+            "kind": "approach"
+          },
+          {
+            "id": "linear:spine-x-south.entrance-4-north.entrance-0.surface",
+            "from": "linear:spine-x-south.entrance-4-north.entrance-0.start",
+            "to": "linear:spine-x-south.entrance-4-north.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "linear:spine-x-south.entrance-4-north.entrance-0"
+          },
+          {
+            "id": "linear:spine-x-north.entrance-0-south.entrance-2.surface",
+            "from": "linear:spine-x-north.entrance-0-south.entrance-2.start",
+            "to": "linear:spine-x-north.entrance-0-south.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "linear:spine-x-north.entrance-0-south.entrance-2"
+          },
+          {
+            "id": "linear:spine-x-south.entrance-2-center.surface",
+            "from": "linear:spine-x-south.entrance-2-center.start",
+            "to": "linear:spine-x-south.entrance-2-center.end",
+            "kind": "surface",
+            "surfaceId": "linear:spine-x-south.entrance-2-center"
+          },
+          {
+            "id": "linear:spine-x-center-north.entrance-2.surface",
+            "from": "linear:spine-x-center-north.entrance-2.start",
+            "to": "linear:spine-x-center-north.entrance-2.end",
+            "kind": "surface",
+            "surfaceId": "linear:spine-x-center-north.entrance-2"
+          },
+          {
+            "id": "linear:spine-x-north.entrance-2-south.entrance-0.surface",
+            "from": "linear:spine-x-north.entrance-2-south.entrance-0.start",
+            "to": "linear:spine-x-north.entrance-2-south.entrance-0.end",
+            "kind": "surface",
+            "surfaceId": "linear:spine-x-north.entrance-2-south.entrance-0"
+          },
+          {
+            "id": "linear:spine-x-south.entrance-0-north.entrance-4.surface",
+            "from": "linear:spine-x-south.entrance-0-north.entrance-4.start",
+            "to": "linear:spine-x-south.entrance-0-north.entrance-4.end",
+            "kind": "surface",
+            "surfaceId": "linear:spine-x-south.entrance-0-north.entrance-4"
+          },
+          {
+            "id": "junction-0",
+            "from": "linear:path-north.entrance-0.end",
+            "to": "linear:spine-x-south.entrance-4-north.entrance-0.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-1",
+            "from": "linear:path-north.entrance-0.end",
+            "to": "linear:spine-x-north.entrance-0-south.entrance-2.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-2",
+            "from": "linear:path-north.entrance-2.end",
+            "to": "linear:spine-x-center-north.entrance-2.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-3",
+            "from": "linear:path-north.entrance-2.end",
+            "to": "linear:spine-x-north.entrance-2-south.entrance-0.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-4",
+            "from": "linear:path-north.entrance-4.end",
+            "to": "linear:spine-x-south.entrance-0-north.entrance-4.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-5",
+            "from": "linear:path-south.entrance-0.end",
+            "to": "linear:spine-x-north.entrance-2-south.entrance-0.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-6",
+            "from": "linear:path-south.entrance-0.end",
+            "to": "linear:spine-x-south.entrance-0-north.entrance-4.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-7",
+            "from": "linear:path-south.entrance-2.end",
+            "to": "linear:spine-x-north.entrance-0-south.entrance-2.end",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-8",
+            "from": "linear:path-south.entrance-2.end",
+            "to": "linear:spine-x-south.entrance-2-center.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-9",
+            "from": "linear:path-south.entrance-4.end",
+            "to": "linear:spine-x-south.entrance-4-north.entrance-0.start",
+            "kind": "junction"
+          },
+          {
+            "id": "junction-10",
+            "from": "linear:spine-x-south.entrance-2-center.end",
+            "to": "linear:spine-x-center-north.entrance-2.start",
+            "kind": "junction"
+          }
+        ]
+      },
+      "seed": 4106725354
+    },
+    {
+      "id": "linear:bench-0",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -32,
+          0,
+          -28.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3969746480
+    },
+    {
+      "id": "linear:bench-1",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -32,
+          0,
+          -23.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 3986524099
+    },
+    {
+      "id": "linear:bench-2",
+      "type": "prop.bench",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -32,
+          0,
+          -17.28
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 4003301718
+    },
+    {
+      "id": "linear:lamp-0",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -25.6,
+          0,
+          -23.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4,
+        "localLight": true
+      },
+      "seed": 284847290
+    },
+    {
+      "id": "linear:lamp-1",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -25.6,
+          0,
+          -17.28
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4,
+        "localLight": true
+      },
+      "seed": 301624909
+    },
+    {
+      "id": "linear:lamp-2",
+      "type": "lighting.lamp",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -25.6,
+          0,
+          -11.52
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 4,
+        "localLight": true
+      },
+      "seed": 251292052
+    },
+    {
+      "id": "linear:tree-0",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -12.8,
+          0,
+          -17.28
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 8,
+        "birch": true
+      },
+      "seed": 343275364
+    },
+    {
+      "id": "linear:tree-1",
+      "type": "vegetation.winter-tree",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          -12.8,
+          0,
+          -11.52
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "height": 8,
+        "birch": true
+      },
+      "seed": 360052983
+    },
+    {
+      "id": "linear:terrain",
+      "type": "terrain.snow",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {},
+      "seed": 2967345018
+    },
+    {
+      "id": "linear:weather",
+      "type": "weather.snowfall",
+      "typeVersion": 1,
+      "parentId": "linear",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "params": {
+        "exclusions": []
+      },
+      "seed": 3302490039
+    }
+  ],
+  "views": [
+    {
+      "id": "linear:overview",
+      "relativeTo": "linear",
+      "position": [
+        80,
+        45,
+        72
+      ],
+      "target": [
+        0,
+        4,
+        0
+      ],
+      "fov": 53,
+      "near": 0.07,
+      "far": 500
+    },
+    {
+      "id": "linear:ground",
+      "relativeTo": "linear",
+      "position": [
+        0,
+        1.8,
+        21.599999999999998
+      ],
+      "target": [
+        0,
+        5,
+        -36
+      ],
+      "fov": 53,
+      "near": 0.07,
+      "far": 500
+    }
+  ],
+  "initialViewId": "linear:overview",
+  "visual": {
+    "profileId": "winter-courtyard",
+    "profileVersion": 1,
+    "overrides": {}
+  }
+}

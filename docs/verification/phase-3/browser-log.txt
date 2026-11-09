@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 tests/browser/visual.spec.js:7:1 › P3 R14 R17 R18 R23 R24 actual canvas visual state, projection and transient diagnostics (3.7s)
+  ✓  2 tests/browser/visual.spec.js:21:1 › P3 R06 R25 winter canvas-only shader fault preserves renderer and generation, then recovers (1.3s)
+  ✓  3 tests/browser/visual.spec.js:35:1 › P3 R09 R10 R18 transformed winter assemblies and boundary controls produce finite canvas uniforms (3.7s)
+
+  3 passed (10.1s)

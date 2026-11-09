@@ -1,0 +1,63 @@
+
+> winter-courtyard@1.0.0 test
+> node --test tests/unit/*.test.js tests/integration/*.test.js
+
+✔ P2-R04 P2-R05 semantics match actual generated doors, floors, seats and lamp locations (199.018708ms)
+✔ P2-R06 P2-R07 anchor placement uses snapshot, offset and parent space with explicit re-placement (532.500291ms)
+✔ P2-R08 P2-R13 P2-R15 failed structural edits preserve committed semantics; repaired batch succeeds (187.724334ms)
+✔ P2-R09 P2-R11 P2-R16 dry-run candidate executes once and stale queued construction rejects (181.116917ms)
+✔ P2-R12 replacement preserves outside objects and reports all manually edited descendants (249.209292ms)
+✔ P2-R14 P2-R25 routes preserve intentional disconnection, cycles, transformed geometry and reload (264.890792ms)
+✔ P2-R03 discovery and committed semantic inspection allocate no render-generation resources (88.819834ms)
+✔ P2-R05 generated envelopes cover actual owned geometry across the original family inventory (402.043166ms)
+✔ P2-R02 exact type versions are honored by validation, layout and actual generation (97.762708ms)
+✔ P2-R06 semantic identities survive reordering, seed variation and reparenting (264.780417ms)
+✔ P2-R15 P2-R16 construction cannot mutate validated authored or shared structural inputs (312.9285ms)
+✔ P2-R14 cyclic authored links terminate and return detached route geometry (172.851459ms)
+✔ P2-R15 staged publication exposes semantics from one committed revision (191.396166ms)
+✔ P2-R05 lamp effect descriptor matches its actual world-range light under scaled parents (88.785375ms)
+✔ P2-R06 P2-R27 snowfall wrapping uses observer coordinates in its transformed owner space (182.522042ms)
+✔ R08 R09 R10 R24 public acceptance exercise and final-state reference repair (523.163ms)
+✔ R12 deterministic local parts across reorder, unrelated edit/removal, parents and reload (489.068334ms)
+✔ R13 R14 ownership maps, nested rotated parts and generation-stale locations (208.045583ms)
+✔ R15 standalone lamp, terrain, room, vehicle and weather follow owners and disappear (617.062833ms)
+✔ R16 generator failure preserves authored state, revision, ownership and visible root (279.017125ms)
+✔ R18 staged preparation publishes model and render together at one frame boundary (636.441667ms)
+✔ R19 allocations dispose exactly once on replacement, generator failure and disposal (255.899625ms)
+✔ R20 serialized latest-revision commands, failure recovery, disposal during preparation (292.388625ms)
+✔ R20 bounded asynchronous preparation and late-result cleanup (14.793625ms)
+✔ R22 complete authored inventory and every generated part has an owner (377.144667ms)
+✔ R23 reference-derived room exclusion tracks movement, rotation, scale and reparenting (242.500709ms)
+✔ R27 invalid initial load recovers through the same public runtime (83.134708ms)
+✔ R19 all real generation resources and light shadows release exactly once (165.7785ms)
+✔ R20 publication timeout cancels the viewer and preserves committed state (85.775917ms)
+✔ F1 F3 R16 R20 R26 invalid construction and environment edits preserve state and recover (172.874459ms)
+✔ P2-R01 P2-R03 catalog schemas, defaults, examples and snapshots match registered contracts (18.497542ms)
+✔ P2-R02 exact definition and template versions coexist without substitution (5.066459ms)
+✔ P2-R04 P2-R05 required semantic coverage is concrete for every existing family (24.493792ms)
+✔ P2-R10 P2-R28 template limits reject invalid combinations and excessive counts before expansion (41.573167ms)
+✔ P2-R13 P2-R14 invalid surface geometry, orientation, anchors, kinds and graph budgets reject (23.273833ms)
+✔ P2-R13 supporting surface containment and aggregate distances are verified before allocation (10.953ms)
+✔ P2-R10 exact envelope boundary is supported and a smaller clearance combination rejects (3.981042ms)
+✔ P2-R03 P2-R28 derived semantic envelopes reject non-finite construction data (5.363875ms)
+✔ P2-R01 P2-R03 validation snapshots cannot mutate declared defaults through array aliases (10.41775ms)
+✔ R01 strict schema, definition, profile and version contracts (14.550958ms)
+✔ R02 finite JSON, geometry requirements and camera validation (4.6025ms)
+✔ R03 unique identity-safe IDs and detached snapshots (4.799125ms)
+✔ R04 nested translation, rotation, scale and invalid hierarchy (2.222583ms)
+✔ R05 typed weather references and saved views (0.848333ms)
+✔ R06 full field replacement, create and immutable definition identity (4.904667ms)
+✔ R07 explicit cascade, surviving references, and supplied local reparent pose (2.840333ms)
+✔ R10 normalization is copied, idempotent and JSON round-trips (6.912167ms)
+✔ R12 stable seed fixtures and prototype-compatible LCG (0.239458ms)
+✔ R27 structured diagnostics carry object and path context (0.367208ms)
+✔ F1 R02 dimension-driven construction rejects oversized shelters and bounds integer loops (113.682125ms)
+✔ F3 R02 finite shader arithmetic envelope validates every environment numeric input (8.534584ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4670.456708

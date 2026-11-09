@@ -1,0 +1,48 @@
+{
+  "results": {
+    "shaderGate": {
+      "accepted": true,
+      "revision": 2,
+      "before": 1
+    },
+    "failedProgramCount": 1,
+    "exposureValidation": true,
+    "exposure": {
+      "accepted": true,
+      "exposure": 1e+100,
+      "gpuUniforms": [
+        {
+          "value": "Infinity",
+          "finite": false
+        },
+        {
+          "value": "Infinity",
+          "finite": false
+        },
+        {
+          "value": "Infinity",
+          "finite": false
+        },
+        {
+          "value": "Infinity",
+          "finite": false
+        },
+        {
+          "value": "Infinity",
+          "finite": false
+        },
+        {
+          "value": "Infinity",
+          "finite": false
+        },
+        {
+          "value": "Infinity",
+          "finite": false
+        }
+      ]
+    }
+  },
+  "consoleErrors": [
+    "THREE.THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshBasicMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:536: 'INVALID_ONSCREEN_SHADER_TOKEN' : undeclared identifier\nERROR: 0:539: 'pc_fragColor' : syntax error\n\n  531: #ifdef USE_TRANSMISSION\n  532: diffuseColor.a *= material.transmissionAlpha;\n  533: #endif\n  534: gl_FragColor = vec4( outgoingLight, diffuseColor.a );\n  535: \t#ifdef TONE_MAPPING\n> 536: INVALID_ONSCREEN_SHADER_TOKEN\n  537: #endif\n  538: #if defined( TONE_MAPPING )\n  539: \tgl_FragColor.rgb = toneMapping( gl_FragColor.rgb );\n  540: #endif\n  541: gl_FragColor = linearToOutputTexel( gl_FragColor );\n  542: #ifdef USE_FOG"
+  ]
+}

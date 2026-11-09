@@ -1,0 +1,21 @@
+✔ P3 R05 R06 R08 R26 visual edits preserve identity, reject atomically and recover (1122.556875ms)
+✔ P3 R07 R09 all winter palette materials receive finite owner frame attributes (202.347625ms)
+✔ P3 R10 R16 R26 unsupported coverage, hardware and tiny GPU parts preserve the world (798.732291ms)
+✔ P3 R20 new snow definitions preserve support anchors and actual geometry envelopes (192.190291ms)
+✔ P3 R26 aggregate instance and vertex pressure reject with bounded allocation and corrected retry (921.697458ms)
+✔ P3 R06 ordered queued visual replacements use the latest committed revision (707.120625ms)
+✔ P3 R08 standalone structural digests survive owner movement and object reorder (696.915584ms)
+✔ P3 R13 snow caps contact actual bench and shelter support geometry and path shoulders face upward (207.107167ms)
+✔ P3 R02 R03 exact discovery and strict recursive authored overrides (361.943708ms)
+✔ P3 R04 migration is explicit, detached and legacy-equivalent (13.539875ms)
+✔ P3 R09 metric frames retain world meters and follow translated rotated scaled owners (0.65975ms)
+✔ P3 R10 R16 limits reject oversized transforms and lamp budgets before preparation (63.731541ms)
+✔ P3 R03 array replacement and new snow contact layout remain exact (28.096333ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5070.20175

@@ -1,0 +1,13 @@
+[
+  {
+    "op": "update",
+    "id": "accept-court:north",
+    "changes": {
+      "params": {
+        "depth": 10,
+        "floors": 0,
+        "width": 32
+      }
+    }
+  }
+]
