@@ -15,3 +15,6 @@ coverage/
 .env
 .env.*
 !.env.example
+
+# Story exports and voice takes
+shorts/out/

@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import { buildWorld, createTimeline } from '../../src/story/build.js';
+import { capsuleBoxDepth, limbIssues, reachMisses } from '../../src/story/contacts.js';
+import { checkStory } from '../../src/story/check.js';
+import { createPackage } from '../../src/story/props.js';
+
+/** Flat ground as the only location support. */
+function flatLocation(){
+  const scene=new THREE.Scene();
+  const ground=new THREE.Mesh(new THREE.BoxGeometry(40,.1,40),new THREE.MeshBasicMaterial());
+  ground.position.y=-.05;ground.userData.surface='ground';scene.add(ground);
+  return {scene,anchors:{}};
+}
+const PI=Math.PI;
+const story=(actions,extra={})=>({
+  id:'probe',title:'probe',location:'flat',duration:6,beats:[],overlays:[],camera:[{t:0,from:{p:[0,2,5],l:[0,0,0]}}],
+  cast:{a:{},b:{}},props:{box:{kind:'package'},far:{kind:'package'}},actions,...extra,
+});
+const world=s=>buildWorld(s,{location:flatLocation(),propKinds:{package:createPackage}});
+const base={
+  box:[{do:'place',p:[0,0],ry:0}],
+  far:[{do:'place',p:[6,0],ry:0}],
+  b:[{do:'place',p:[-6,3],ry:0}],
+};
+
+test('a capsule reports overlap depth against an oriented box and clearance outside it', () => {
+  const solid={box:new THREE.Box3(new THREE.Vector3(-.5,-.5,-.5),new THREE.Vector3(.5,.5,.5)),matrix:new THREE.Matrix4(),inverse:new THREE.Matrix4()};
+  const through=capsuleBoxDepth(new THREE.Vector3(-1,0,0),new THREE.Vector3(1,0,0),.1,solid);
+  assert.ok(Math.abs(through-.6)<1e-6);
+  const beside=capsuleBoxDepth(new THREE.Vector3(-1,0,.8),new THREE.Vector3(1,0,.8),.1,solid);
+  assert.ok(Math.abs(beside+.2)<1e-6);
+  const rotated=new THREE.Matrix4().makeRotationY(PI/4);
+  const turned=capsuleBoxDepth(new THREE.Vector3(.65,0,0),new THREE.Vector3(.9,0,0),.05,{...solid,matrix:rotated,inverse:rotated.clone().invert()});
+  assert.ok(turned>0,'a corner turned towards the capsule reaches it');
+});
+
+test('approach solves a stand-off where the knees clear the box and the hand reaches the lid', () => {
+  const s=story({...base,a:[{do:'place',p:[0,3],ry:PI},{at:.5,do:'approach',to:'box',pose:'crouch',reach:{R:'box.lidEdge',L:'a.kneeL'},ry:PI}]});
+  const w=world(s),timeline=createTimeline(s,w);
+  const [solved]=timeline.approaches;
+  assert.ok(solved.standoff>.3&&solved.standoff<1.2,`stand-off ${solved.standoff}`);
+  for(let t=3;t<6;t+=.25){
+    timeline.evaluate(t);
+    assert.deepEqual(limbIssues(timeline,'a',t),[],`limbs clear at ${t}`);
+    assert.deepEqual(reachMisses(timeline,'a',t),[],`hand on the lid at ${t}`);
+  }
+  assert.deepEqual(checkStory(timeline,{from:3}),[]);
+});
+
+test('a hand-placed stop next to the box is caught by the check', () => {
+  const s=story({...base,a:[{do:'place',p:[0,.35],ry:PI,pose:'crouch'}]});
+  const timeline=createTimeline(s,world(s));
+  const issues=checkStory(timeline,{to:1});
+  assert.ok(issues.some(i=>i.entity==='a'&&i.kind==='limb inside prop'&&i.against.endsWith('/box')),JSON.stringify(issues));
+});
+
+test('approach rejects a pose whose hand cannot reach without the limbs entering the box', () => {
+  const s=story({...base,a:[{do:'place',p:[0,3],ry:PI},{at:.5,do:'approach',to:'box',pose:'stand',reach:{R:'far.top'},ry:PI}]});
+  assert.throws(()=>createTimeline(s,world(s)),/approach a -> box.*misses/);
+});
+
+test('a handed-over item moves continuously through the swap', () => {
+  const s=story({...base,
+    a:[{do:'place',p:[0,.75],ry:PI},{at:.2,do:'pickUp',item:'box',hands:'R',grip:'gripR',low:false,rotation:[0,0,0],dur:1},{do:'give',item:'box',to:'b',grip:'gripR',rotation:[0,0,0],dur:1}],
+    b:[{do:'place',p:[-.4,-.1],ry:0}],
+  });
+  const timeline=createTimeline(s,world(s)),box=timeline.world.props.box.root;
+  for(let t=1.6;t<1.7;t+=.02){timeline.evaluate(t);assert.deepEqual(reachMisses(timeline,'b',t),[],`receiver's hand on the grip at ${t}`);}
+  let last=null,jump=0;
+  for(let t=1.2;t<2.6;t+=1/60){timeline.evaluate(t);const p=box.getWorldPosition(new THREE.Vector3());if(last)jump=Math.max(jump,p.distanceTo(last));last=p;}
+  assert.ok(jump<.06,`largest step between frames ${jump.toFixed(3)} m`);
+});

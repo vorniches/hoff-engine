@@ -1,0 +1,41 @@
+{
+ "story": "moxie",
+ "beats": [
+  {
+   "id": "claim",
+   "vo": "The year was 2020. Cellebrite, an Israeli phone-hacking company, announces it can now crack Signal – supposedly the most secure messenger on Earth."
+  },
+  {
+   "id": "buyers",
+   "vo": "The hacking kits are sold to police and governments around the world – and get used on journalists and dissidents."
+  },
+  {
+   "id": "moxie",
+   "vo": "Signal's creator, Moxie Marlinspike, reads the news and decides to look into it himself."
+  },
+  {
+   "id": "truck",
+   "vo": "A few months later he posts the story. He was just out for a walk, – when a small package fell off a truck ahead of him."
+  },
+  {
+   "id": "kit",
+   "vo": "Inside: a complete Cellebrite phone-cracking kit."
+  },
+  {
+   "id": "code",
+   "vo": "He takes it home and digs into the software. Ancient code, weak protection, holes everywhere."
+  },
+  {
+   "id": "exploit",
+   "vo": "Any app on a phone could plant a file that takes over Cellebrite's machine the moment it scans that phone."
+  },
+  {
+   "id": "publish",
+   "vo": "Moxie publishes his findings. Cellebrite dropped Signal from its list of supported apps, and its stock price went down."
+  },
+  {
+   "id": "moral",
+   "vo": "Moral of the story: never leave your spy gear lying around in the street."
+  }
+ ]
+}

@@ -1,118 +1,51 @@
-# Hoff Engine
+# Video assistant
 
-An agent-accessible browser engine for building procedural 3D environments and running autonomous activities, built on Three.js.
+Production workspace for YouTube videos and shorts about IT stories.
 
-Coding agents discover construction definitions, author scenes as validated JSON, run simulations, inspect state, and capture rendered results through public APIs and a local CLI. People can explore the same worlds with a free camera and observe their activities.
+| Package | Path | Role |
+|---|---|---|
+| `hoff-engine` | [engine/](engine/) | Standalone 3D engine: procedural places, autonomous simulation, and the directed story player. Self-contained; other packages use it as a dependency or call its CLI. |
+| `shorts` | [shorts/](shorts/) | Animated story shorts. Each story is `stories/<id>/story.js` (timeline) plus `stories/<id>/script.md` (voice-over). |
+| `crt-avatar` | [avatar/](avatar/) | Video avatar: a CSS 3D CRT monitor running a Claude Code session. Used in shorts and as a cutaway. Independent of the engine. |
 
-The first environment family is Soviet residential courtyards. The winter courtyard and courier-delivery scenario demonstrate the current engine capabilities; the [master plan](docs/master-plan.md) describes the broader direction.
+## Setup
 
-## Current capabilities
-
-- Reusable construction families and courtyard templates with discoverable schemas, parameters, anchors, and connection networks.
-- Persistent object IDs, hierarchy, deterministic construction, atomic edits, scene export, and reload.
-- Shared procedural materials, versioned visual profiles, lighting, atmosphere, and snowfall.
-- Autonomous courier deliveries with fixed simulation ticks, route clearance, occupancy reservations, timed interactions, and observable events.
-- Independent simulation and camera controls, full checkpoints, and verified checkpoint continuation.
-- Local preview, headless simulation, and actual browser-frame capture with diagnostics.
-
-Authoring currently uses the CLI and programmatic APIs. The browser provides observation, navigation, and simulation controls.
-
-## Run the visual demo
-
-Use Node.js supported by the locked Vite release (`^20.19.0 || >=22.12.0`), npm, and a browser with WebGL2. The current verification environment uses Node.js 25.
-
-From the repository root:
+Node.js `^20.19.0 || >=22.12.0`, then from the repository root:
 
 ```sh
 npm install
-npm run --silent scene -- preview --input scenes/winter-reference.scene.json
 ```
 
-Open the URL printed by the command. This loads the current winter visual example. Use **Window view**, **Courtyard**, and **Overview** to explore it. Stop the preview session with Ctrl+C.
-
-`npm run dev` starts the original courtyard compatibility scene. Use an explicit `scene preview --input ...` command to choose another authored world.
-
-## Run autonomous deliveries
+## Run
 
 ```sh
-npm run --silent scene -- preview --input scenes/simulation/compact.scene.json --scenario scenes/simulation/compact.scenario.json --run-id hoff-demo
+npm run shorts   # story player with all shorts: open the printed URL, ?story=<id> selects one
+npm run avatar   # CRT avatar: ?format=9x16, ?green=1, ?angle=front|low|high|mirror, ?ui=0
+npm run engine   # engine's own pages (courtyard viewer, story demo at /story.html)
 ```
 
-Open the printed URL and click **Start simulation**. Couriers pick up parcels, walk between outdoor entrance stations, and complete deliveries. **Pause simulation** freezes logical time; **Step simulation** advances a paused simulation by a tick. **Courtyard** selects a ground-level view.
+In both the story player and the avatar, **H** hides the controls for clean screen recording.
 
-The camera remains usable while simulation is running or paused. **Pause snow** and Space control snowfall separately. See the [simulation guide](docs/simulation.md) for headless execution, inspection, checkpoints, and continuation.
+## From voice to a finished short
 
-## Build with an agent
+1. `npm run shorts`, open `http://localhost:5180/?story=<id>`. The beats in the panel are the script: edit their text in place (saved to `shorts/stories/<id>/script.json`; `[text in brackets]` is a note for the reader). **Record whole script** records everything in one go; each beat's **Record** records that beat again, as many takes as you like. A teleprompter shows the line while recording. Every take is transcribed by itself; under each beat its takes appear with how many of its words were heard; clicking one puts it in use, also while the short plays, and its × takes it off the beat. **Recorded takes** below the beats lists every take with where it is used: listen to it alone or delete it for good. Takes land in `shorts/out/<id>/vo/`.
+2. `npm run short <id>` (add `-- --fps 60` for 60 fps): transcribes and aligns the voice to the beats, retimes the picture to it, exports `video.mp4` and sound stems, mixes to -14 LUFS / -1 dBTP, creates a Cut/Storm project with subtitles from the voice and prints its URL.
+3. In Cut/Storm, check the subtitles and export.
 
-Give a coding agent the repository and [AGENTS.md](AGENTS.md). The [agent guide](docs/agent-guide.md) provides the discover, construct, inspect, edit, and render workflow.
+Cut/Storm runs from its own checkout (`CUTSTORM_DIR`, default `~/localsub`) at `CUTSTORM_URL` (default `http://localhost:8000`); the command starts it when it is not answering (natively with its `scripts/run-native.sh`, otherwise with Docker). Subtitles in the project are the script as written, timed by the voice. The full contract: [shorts/PIPELINE.md](shorts/PIPELINE.md). Everything is written to `shorts/out/<id>/` (git-ignored); `short.mp4` there is the picture with the final mix for a quick look.
 
-Start with discovery:
+## Engine as a program
 
 ```sh
-npm run --silent scene -- catalog
-npm run --silent scene -- describe --template compact-courtyard --version 1
-npm run --silent scene -- describe --type residential.apartment-block --version 1
-npm run --silent scene -- describe --scenario courtyard-deliveries --version 1
+npx hoff-scene catalog
+npx hoff-scene preview --input engine/scenes/winter-reference.scene.json
 ```
 
-Assemble a scene from a checked-in request and save it to a fresh output path:
+See [engine/README.md](engine/README.md) for the engine's own workflow, tests and documentation.
+
+## Tests
 
 ```sh
-npm run --silent scene -- assemble --request scenes/examples/compact.request.json --output my-courtyard.scene.json
-npm run --silent scene -- validate --input my-courtyard.scene.json
-npm run --silent scene -- preview --input my-courtyard.scene.json
+npm test                                   # engine unit and CLI suites
+npm run test:browser --workspace hoff-engine
 ```
-
-The catalog supplies accepted parameters, defaults, units, versions, and limits. Expanded scenes contain individually addressable objects. The [construction library](docs/construction-library.md) defines placement, entrances, anchors, and static connections; the [CLI reference](docs/scene-cli.md) documents commands and output handling.
-
-Scene JSON stores the authored world. Scenario JSON describes initial actors and activity rules. Checkpoints store progressed simulation state. Browser APIs expose these responsibilities through `window.world` and `window.simulation`.
-
-## Examples
-
-| Example | Files |
-| --- | --- |
-| Winter visual reference | [Scene](scenes/winter-reference.scene.json) |
-| Compact courtyard | [Request](scenes/examples/compact.request.json), [scene](scenes/examples/compact.scene.json), [winter profile example](scenes/examples/compact.visual.scene.json) |
-| Linear courtyard | [Request](scenes/examples/linear.request.json), [scene](scenes/examples/linear.scene.json), [winter profile example](scenes/examples/linear.visual.scene.json) |
-| Compact deliveries | [Scene](scenes/simulation/compact.scene.json), [scenario](scenes/simulation/compact.scenario.json) |
-| Linear deliveries | [Scene](scenes/simulation/linear.scene.json), [scenario](scenes/simulation/linear.scenario.json) |
-
-Camera controls: drag to orbit, right-drag to pan, scroll to zoom, WASD to move, Q/E to change height, and Shift to move faster.
-
-## Development status
-
-Hoff Engine is a local development preview. Its current construction library and autonomous scenario focus on residential courtyards. Visual refinement remains under review.
-
-Event replay, activity-following cameras, and built-in MP4 export are specified in the [Phase 5 plan](docs/implementation-plans/phase-5.md). Distribution packaging and real-world/geospatial inputs are later roadmap work. Live broadcasting uses external tools such as OBS to capture the running viewport.
-
-Current implementation status is tracked in the [implementation plans](docs/implementation-plans/README.md). The [independent review corrections](docs/verification/independent-review-2026-11-09/fixes.md) record the latest reproduced defects, fixes, and verification evidence.
-
-## Documentation
-
-- [Agent workflow](docs/agent-guide.md)
-- [Construction library](docs/construction-library.md)
-- [Scene format](docs/scene-format.md)
-- [World API](docs/world-api.md)
-- [Visual and simulation CLI](docs/scene-cli.md)
-- [Simulation and checkpoints](docs/simulation.md)
-- [Project master plan](docs/master-plan.md)
-
-## Build and verify
-
-```sh
-npm run build
-npm run preview
-```
-
-For automated browser capture and verification, install Playwright Chromium:
-
-```sh
-npx playwright install chromium
-npm run validate:scenes
-npm test
-npm run test:cli
-npm run test:browser
-npm run test:visual
-```
-
-Node tests cover model and integration behavior. CLI tests exercise public process workflows. Playwright checks actual WebGL, controls, failure handling, and captured views. Visual comparisons use matched browser/GPU and viewport settings; detailed results and execution environments are recorded under [verification](docs/verification/).

@@ -1,0 +1,51 @@
+{
+  "evidence": "automation-model-only",
+  "runtime": {
+    "node": "v25.2.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1"
+  },
+  "engineSourceDigest": "78473d6035e4dbf70f0f5aed55d56a96fbcd3ffb8b1c8b9cfd84c87b24405321",
+  "tickBudget": 12000,
+  "actors": 4,
+  "stations": 8,
+  "navigation": {
+    "nodes": 128,
+    "links": 256,
+    "routes": 56,
+    "conflictPairs": 2840
+  },
+  "preparationMs": 170.37324999999964,
+  "totalMs": 14331.853750000002,
+  "maxTickMs": 10.582707999999911,
+  "maxJobs": 4,
+  "maxReservations": 3,
+  "maxEvents": 1024,
+  "credits": {
+    "actor:courier-0": 88,
+    "actor:courier-1": 78,
+    "actor:courier-2": 60,
+    "actor:courier-3": 43
+  },
+  "counters": {
+    "delivered": 269,
+    "rounds": 33,
+    "unreachable": 0
+  },
+  "checkpointBytes": 173563,
+  "memoryBefore": {
+    "rss": 252854272,
+    "heapTotal": 194101248,
+    "heapUsed": 93687920,
+    "external": 28661675,
+    "arrayBuffers": 26169132
+  },
+  "memoryAfter": {
+    "rss": 225296384,
+    "heapTotal": 197361664,
+    "heapUsed": 87541768,
+    "external": 28907411,
+    "arrayBuffers": 26418976
+  }
+}

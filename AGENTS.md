@@ -1,21 +1,15 @@
 # Agent entry
 
-This is a JavaScript ESM courtyard construction engine. Start with [the agent guide](docs/agent-guide.md), [construction contracts](docs/construction-library.md), and [CLI reference](docs/scene-cli.md). Use the registered catalog and public tools to author scenes. Scene JSON is the saved source of truth.
+This repository is a video production workspace with three npm workspaces:
 
-Use English for code, identifiers, comments, documents, logs, and all technical artifacts. Reply in the user's language. Use U+2013 when a typographic dash is needed. Keep new work within the requested implementation plan. Preserve valid authored state and output artifacts on rejected operations.
+- `engine/` – the Hoff engine, a standalone package. Read [engine/AGENTS.md](engine/AGENTS.md) before changing it. Keep it free of video-specific content: stories, scripts and channel assets belong outside it.
+- `shorts/` – story shorts that use `hoff-engine/story`. One folder per story with `story.js` (beats, staging), `script.json` (voice-over text, edited in the player) and `script.md` (what each beat shows, fact notes).
+- `avatar/` – the CRT monitor avatar (React, Vite). Independent of the engine.
 
-Read the containing section and central document argument before editing text. For implementation plans, maintain requirement traceability, verify negative cases and resource bounds, and report partial work honestly. Phase 1's generator bounds, finite GPU inputs, canvas shader gate, cancellation, ownership, and visual fixtures are compatibility requirements.
+Use English for code, identifiers, comments, documents, logs and commit messages. Reply in the user's language.
 
-```sh
-npm install
-npm run --silent scene -- catalog
-npm run --silent scene -- describe --template compact-courtyard --version 1
-npm run --silent scene -- validate --input scenes/examples/compact.scene.json
-npm test
-npm run test:cli
-npm run test:browser
-npm run test:visual
-npm run build
-```
+Story staging: show, don't label. No captions, name tags or explanatory cards over the picture; words appear only where they exist in the world (screens, displays). Each story gets a location that fits where it happens.
 
-Use temporary output files or fresh directories for experiments. Authored file replacement requires `--overwrite`; artifact bundle replacement requires `--replace`. A preview session owns its server and responds to SIGINT/SIGTERM. Capture starts and stops its own server and browser. Existing development servers belong to their existing owners.
+The path from a story to a finished short, including the Cut/Storm contract, is in [shorts/PIPELINE.md](shorts/PIPELINE.md).
+
+Install once from the root with `npm install`. Run `npm run shorts`, `npm run avatar` or `npm run engine`.

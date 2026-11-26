@@ -1,0 +1,80 @@
+# Production pipeline: story to finished short
+
+This is the contract between the story player (`hoff-engine/story`), the shorts tooling in this folder and
+Cut/Storm, the subtitle editor and exporter. Everything here can be driven from a terminal by a person or
+an agent; the browser is only needed to record the voice and to review.
+
+## Stages
+
+| # | Stage | Where | Command or action | Output |
+|---|---|---|---|---|
+| 1 | Script | `stories/<id>/script.json` | Edit beat texts on the beat cards in the player (saved through the dev server) | One `vo` text per beat id. `[text in brackets]` is a note for the reader |
+| 2 | Voice | Player, `npm run shorts` → `http://localhost:5180/?story=<id>` | **Record whole script** or a beat's **Record**; choose a take per beat; trim in **Recorded takes** | `out/<id>/vo/*.wav` with `.json` metadata (`trim` optional), `.words.json` transcripts, `selection.json` |
+| 3 | Align | `npm run short <id>` step 1, `story.align()` | Transcribes missing takes, lays the lines out, fits the picture to the voice | `out/<id>/vo/plan.json`, warp report per beat |
+| 4 | Export | step 2, `story.export({fps})` | Renders 1080×1920 H.264 and the sound stems in the browser | `out/<id>/video.mp4`, `fx.wav`, `ambience.wav`, `voice.wav`, `cues.json`, `export.json` |
+| 5 | Mix | step 3, `scripts/lib/mix.js` | Voice clean-up, ducking under the voice, -14 LUFS, true peak ≤ -1 dBTP | `out/<id>/mix/{voice,fx,ambience,mix}.wav`, `short.mp4` (picture + mix) |
+| 6 | Cut/Storm project | step 4, `scripts/lib/cutstorm.js` | `POST /api/projects` with the video, the three processed stems and the script subtitles | A project URL printed as `Open: …/?project=<video_id>`; `out/<id>/short.json` |
+| 7 | Subtitles and final export | Cut/Storm editor | Check the subtitles, export | Final file from Cut/Storm |
+
+`npm run short <id> [-- --fps 60 --keep-plan --no-project]` runs stages 3 to 6 in one go. It starts the
+shorts dev server and Cut/Storm when they are not answering, opens the story in headless Chromium and
+drives it through `window.story`.
+
+## Cut/Storm contract
+
+Cut/Storm lives in its own checkout (`CUTSTORM_DIR`, default `~/localsub`) and answers at `CUTSTORM_URL`
+(default `http://localhost:8000`).
+
+**Starting it.** `ensureCutStorm()` starts it natively with `scripts/run-native.sh` when the checkout has
+its `.venv` (data in `data/`, the curated fonts fetched once into `data/fonts/`, frontend from
+`frontend/dist`, log in `data/cutstorm-native.log`), otherwise with `docker compose up -d app`. The fonts
+matter: without them the editor and the export fall back to a default serif.
+
+**Endpoints this pipeline uses.**
+
+| Call | Purpose |
+|---|---|
+| `GET /health` | Is it up |
+| `POST /api/extra-audio`, then `POST /api/transcribe-extra` (via `transcribeAudio`) | Words with timestamps for a voice take (WhisperX); cached by the dev server as `<take>.words.json` |
+| `GET /api/presets` | Named project presets; `shorts`: 9:16, karaoke in chunks of 3 words, Anton 78 bold, no watermark |
+| `POST /api/projects` | Multipart: `video`, `tracks[]`, `manifest` (JSON, below). Returns `{video_id, url, tracks, subtitle_track, segments, words}` |
+| `GET /?project=<video_id>` | Opens the project in the editor |
+
+**Manifest** of `POST /api/projects`:
+
+```json
+{
+  "name": "moxie",
+  "preset": "shorts",
+  "language": "en",
+  "subtitles": "voice",
+  "tracks": [{"role": "voice", "volume": 1}, {"role": "fx", "volume": 1}, {"role": "ambience", "volume": 1}],
+  "segments": [{"start": 0.31, "end": 8.12, "text": "2020. Cellebrite, …", "words": [{"start": 0.31, "end": 0.9, "text": "2020."}]}]
+}
+```
+
+- `tracks` lists the uploaded files in order. The processed stems sum exactly to the final mix, and
+  Cut/Storm sums extra tracks at their volume without normalising, so the project sounds like `mix.wav`.
+- `subtitles` names the track the subtitles belong to (`"source"` for the video's own audio, `null` for
+  none).
+- `segments` are ready subtitles: the script as written in `script.json`, one segment per beat, each word
+  timed by the transcribed voice (`scriptSubtitles` in `engine/src/story/align.js`, `story.subtitles()`).
+  Without `segments` Cut/Storm transcribes the track itself, with the recogniser's spelling.
+
+The project state is stored server-side and autosaved by the editor; a failed save is retried until it
+lands.
+
+## Driving it without the browser UI
+
+`window.story` in the player page exposes every step: `takes()`, `selection()`, `select(beat, file)`,
+`setText(beat, text)`, `align()`, `subtitles()`, `export({fps})`, `warp()`, `check()`. `scripts/short.js` is
+the reference for using them headlessly (`scripts/lib/player.js` opens the page).
+
+## Not built yet
+
+- **Final export from the terminal.** Cut/Storm's `POST /api/export` takes the full render request that
+  the editor assembles from the project state. A call that exports a saved project by id (and a step
+  after it that publishes the file) is the next piece; until then stage 7 is done in the editor.
+- **Cut/Storm changes are on a branch.** Projects API, presets, ready segments, native start script,
+  wrapping subtitle editor and autosave retry are committed on `projects-api` in `~/localsub`, not merged
+  into `master`. The older `cutstorm-github-uncommitted.patch` there is still to be settled.

@@ -1,28 +1,19 @@
 {
-  "name": "winter-courtyard",
-  "version": "1.0.0",
+  "name": "video-assistant",
   "private": true,
+  "description": "Production workspace for YouTube videos and shorts: the Hoff engine, the CRT avatar, and story shorts built on them.",
   "type": "module",
+  "workspaces": [
+    "engine",
+    "avatar",
+    "shorts"
+  ],
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0",
-    "test": "node --test tests/unit/*.test.js tests/integration/*.test.js",
-    "test:unit": "node --test tests/unit/*.test.js",
-    "test:integration": "node --test tests/integration/*.test.js",
-    "test:browser": "playwright test",
-    "validate:scenes": "node scripts/validate-scene.js",
-    "test:visual": "node scripts/review-migration.js",
-    "scene": "node scripts/scene.js",
-    "test:cli": "node --test tests/cli/*.test.js"
-  },
-  "dependencies": {
-    "ajv": "^8.20.0",
-    "three": "^0.181.0"
-  },
-  "devDependencies": {
-    "@playwright/test": "^1.65.0",
-    "pngjs": "^7.0.0",
-    "vite": "^7.2.0"
+    "shorts": "npm run dev --workspace shorts",
+    "avatar": "npm run dev --workspace avatar",
+    "engine": "npm run dev --workspace hoff-engine",
+    "build": "npm run build --workspaces",
+    "test": "npm test --workspace hoff-engine && npm run test:cli --workspace hoff-engine",
+    "short": "npm run short --workspace shorts --"
   }
 }
