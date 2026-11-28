@@ -94,7 +94,32 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  const light=applyLight(scene,renderer,world.lightPreset,world.lightOverrides);
  if(story.exposure!==undefined&&story.light?.exposure===undefined)renderer.toneMappingExposure=story.exposure;
  const camera=new THREE.PerspectiveCamera(40,9/16,.05,900);
+ // Orthographic shots (`ortho` in a shot: frame height in metres) render through this one.
+ const flatCamera=new THREE.OrthographicCamera(-1,1,1,-1,.05,900);
  const post=new PostChain(renderer,{...light.post,...(story.post??{})});
+ /**
+  * Several sets in one world (`story.sets`): only the set the camera is in keeps its lamps on. Three.js
+  * shades every pixel with every visible light, however far, so lamps of the other sets would cost in
+  * every frame without showing. The sun's shadow map follows the set's size. Shaders for each set's
+  * lights are compiled once up front, so cutting between sets does not stall.
+  */
+ const sets=Object.entries(world.location.sets??{});
+ const setLamps=[];scene.traverse(n=>{if(n.isPointLight||n.isSpotLight)setLamps.push(n);});
+ const _lp=new THREE.Vector3();
+ const setAt=p=>{let best=null,d=Infinity;for(const [name,s] of sets){const k=Math.hypot(p.x-s.at[0],p.z-s.at[1]);if(k<d){d=k;best=name;}}return best;};
+ let litSet=null;
+ function setLights(p,{shadow=true}={}){
+  if(!sets.length)return;const name=setAt(p);
+  if(name!==litSet){litSet=name;for(const l of setLamps)l.visible=setAt(l.getWorldPosition(_lp))===name;}
+  // A monitor's feed borrows another set's lamps for a moment; the shadow map stays the frame's own.
+  if(!shadow)return;
+  const size=world.location.sets[name].shadowMap??4096,sun=light.sun;
+  if(sun.shadow.mapSize.x!==size){sun.shadow.mapSize.set(size,size);sun.shadow.map?.dispose();sun.shadow.map=null;}
+ }
+ if(sets.length){
+  timeline.evaluate(0);
+  for(const [,s] of sets){camera.position.set(s.at[0],1.5,s.at[1]+3);camera.lookAt(s.at[0],1,s.at[1]);camera.updateMatrixWorld();setLights(camera.position);renderer.compile(scene,camera);}
+ }
  const controls=new OrbitControls(camera,renderer.domElement);controls.enabled=false;controls.enableDamping=true;
  let exporting=false;
  function resize(){if(exporting)return;const r=frame.getBoundingClientRect();renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();post.resize();}
@@ -214,7 +239,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
    activeBeat=beat?.id;
    for(const [bid,el] of beatEls)el.li.classList.toggle('active',bid===activeBeat);
    // Keep the beat being played in view, unless its text is being edited.
-   if(playing&&beat&&!document.activeElement?.closest?.('#beats'))beatEls.get(beat.id)?.li.scrollIntoView({block:'nearest'});
+   if(playing&&!recording&&beat&&!document.activeElement?.closest?.('#beats'))beatEls.get(beat.id)?.li.scrollIntoView({block:'nearest'});
   }
   updatePrompter(beat);
  }
@@ -226,10 +251,41 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  function drawAt(time,cam=null){
   const st=warp.toStory(time);
   const shot=cam??timeline.evaluate(st);if(cam)timeline.evaluate(st);
+  applyLook(st);
   camera.position.copy(shot.p);camera.lookAt(shot.l);if(camera.fov!==shot.fov){camera.fov=shot.fov;camera.updateProjectionMatrix();}
-  light.fit(camera,shot.p.distanceTo(shot.l));
-  post.render(scene,camera,time);
+  let view=camera;
+  if(shot.ortho){
+   const h=shot.ortho/2,w=h*camera.aspect;
+   if(flatCamera.top!==h||flatCamera.right!==w){Object.assign(flatCamera,{left:-w,right:w,top:h,bottom:-h});flatCamera.updateProjectionMatrix();}
+   flatCamera.position.copy(shot.p);flatCamera.lookAt(shot.l);view=flatCamera;
+  }
+  renderFeeds(view);
+  setLights(view.position);
+  light.fit(view,shot.p.distanceTo(shot.l));
+  post.render(scene,view,time);
   return st;
+ }
+ /**
+  * `story.looks`: [{t, light:{preset, ...overrides}, post:{...}}] in story time. From each cue on, its light
+  * preset and post settings hold until the next cue, so a story that cuts between sets gives each shot
+  * the light of its place. Without looks the story keeps its single light.
+  */
+ const looks=[...(story.looks??[])].sort((a,b)=>a.t-b.t);let lookAt=-1;
+ function applyLook(st){
+  if(!looks.length)return;
+  let i=0;while(i<looks.length-1&&looks[i+1].t<=st)i++;
+  if(i===lookAt)return;lookAt=i;
+  const cue=looks[i],{preset,...overrides}=cue.light??{};
+  applyLight(scene,renderer,preset??world.lightPreset,preset?overrides:world.lightOverrides);
+  post.configure({...light.post,...(story.post??{}),...(cue.post??{})});
+  renderer.toneMappingExposure=cue.exposure??light.exposure;
+ }
+ // Props that show a live picture of another part of the world (a monitor's feed) render it first.
+ const feeds=Object.values(world.props).filter(p=>p.renderFeed);
+ // A feed renders only while its screen is in the frame; it lights the set its own camera looks into.
+ function renderFeeds(view){
+  view.updateMatrixWorld();
+  for(const p of feeds)if(p.root.visible)p.renderFeed(renderer,scene,(cam,d)=>light.fit(cam,d),{view,lightsAt:p=>setLights(p,{shadow:false})});
  }
 
  let clockSource=null;
@@ -254,7 +310,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
    if(now-Math.max(recording.overAt,recording.lastVoice)>=QUIET_STOP*1000||now-recording.overAt>=STOP_AFTER*1000){recording.stopping=true;stopRecording();}
   }
   let st;
-  if(controls.enabled){st=warp.toStory(t);timeline.evaluate(st);controls.update();light.fit(camera,camera.position.distanceTo(controls.target));post.render(scene,camera,t);}
+  if(controls.enabled){st=warp.toStory(t);timeline.evaluate(st);applyLook(st);controls.update();renderFeeds(camera);setLights(camera.position);light.fit(camera,camera.position.distanceTo(controls.target));post.render(scene,camera,t);}
   else st=drawAt(t,probe);
   audio?.update(t,playing,camera);
   updateOverlays(st);
@@ -262,6 +318,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
   if(document.activeElement!==scrub)scrub.value=String(Math.round(t/duration()*1000));
   clock.textContent=`${t.toFixed(1)} / ${duration().toFixed(1)}`;
  }
+ for(const id of ['#record-status','#voice-status']){const el=$(id);new MutationObserver(()=>{el.title=el.textContent;}).observe(el,{childList:true,characterData:true,subtree:true});}
  const issueList=$('#issues'),checkStatus=$('#check-status');
  function runCheck(){
   const resume=playing,keep=t;setPlaying(false);
@@ -406,22 +463,25 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
    // Takes that can voice this beat: its own takes and every whole-script take, oldest first.
    const options=takeList.filter(tk=>tk.mode==='full'||tk.beat===b.id).sort((x,y)=>x.recordedAt-y.recordedAt);
    el.takes.replaceChildren(...options.map(tk=>{
-    const sp=voiceState.spans[tk.file]?.[i],on=tk===src,chip=document.createElement('button');
-    chip.type='button';chip.className=`chip${on?' on':''}`;
-    chip.textContent=sp?`${takeName(tk)} ${Math.round(sp.matched/sp.total*100)}%`:takeName(tk);
-    chip.title=on?`${tk.file}: in use`:`${tk.file}: use for this beat`;chip.setAttribute('aria-pressed',String(on));
-    chip.addEventListener('click',()=>selectTake(b.id,tk.file));
-    if(!on)return chip;
-    // The take in use comes off the beat with its cross; the beat then stays silent until another is chosen.
+    const sp=voiceState.spans[tk.file]?.[i],on=tk===src,status=takeStatus(tk),chip=document.createElement('button');
+    chip.type='button';chip.className=`chip${on?' on':''} ${status}`;
+    chip.textContent=status==='done'?(sp?`${takeName(tk)} ${Math.round(sp.matched/sp.total*100)}%`:takeName(tk)):`${takeName(tk)} · ${STATUS_LABEL[status]}`;
+    chip.title=`${tk.file}: ${status==='failed'?`could not transcribe (${transcribeErrors.get(tk.file)})`:STATUS_LABEL[status]??'transcribed'} · ${on?'in use, click to take it off this beat':'click to use it for this beat'}`;
+    chip.setAttribute('aria-pressed',String(on));
+    chip.addEventListener('click',()=>on?clearTake(b.id):selectTake(b.id,tk.file));
+    // Every take has its cross: it deletes the take, and stops its transcription if it is queued or running.
     const x=document.createElement('button');x.type='button';x.className='chip-x';x.textContent='×';
-    x.title='Take off this beat';x.setAttribute('aria-label',`Take ${takeName(tk)} off beat ${i+1}`);
-    x.addEventListener('click',()=>clearTake(b.id));
+    x.title='Delete this take (stops its transcription)';x.setAttribute('aria-label',`Delete take ${takeName(tk)} of beat ${i+1}`);
+    x.addEventListener('click',()=>deleteTake(tk,{ask:false}));
     const group=document.createElement('span');group.className='chip-group';group.append(chip,x);return group;
    }));
   });
   renderTakes();
   updateRecordButtons();
  }
+ // Transcription state of a take: queued, transcribing, failed or done.
+ const STATUS_LABEL={queued:'queued',transcribing:'transcribing…',failed:'failed'};
+ const takeStatus=tk=>transcribing.has(tk.file)?'transcribing':transcribeErrors.has(tk.file)?'failed':words.has(tk.file)?'done':'queued';
  // Every take on disk, with where it is used; listen to it alone or delete it for good.
  const takesBox=$('#takes'),takesList=takesBox.querySelector('ol');let listening=null;
  function renderTakes(){
@@ -433,7 +493,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
    const li=document.createElement('li');
    const name=tk.mode==='full'?`Whole script ${tk.n}`:`Beat ${beatIndex(tk.beat)+1} take ${tk.n}`;
    const when=new Date(tk.recordedAt).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-   const info=[`${tk.duration.toFixed(1)} s`,when,transcribing.has(tk.file)?'transcribing':of?`${Math.round(heard/of*100)}% heard`:'',used.length?`in beat${used.length>1?'s':''} ${used.join(', ')}`:'not used'].filter(Boolean).join(' · ');
+   const status=takeStatus(tk),info=[`${tk.duration.toFixed(1)} s`,when,status==='done'?(of?`${Math.round(heard/of*100)}% heard`:''):STATUS_LABEL[status],used.length?`in beat${used.length>1?'s':''} ${used.join(', ')}`:'not used'].filter(Boolean).join(' · ');
    li.innerHTML='<span class="name"></span><span class="info"></span><button type="button" class="listen"></button><button type="button" class="delete">Delete</button><div class="trim"></div>';
    // Start and end of what plays from this take: automatic (cut by the sound) until moved by hand.
    const e=takeEdges(tk),trim=li.querySelector('.trim');
@@ -482,9 +542,10 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  async function saveSelection(){
   await output?.save('vo/selection.json',new Blob([JSON.stringify(selection,null,1)],{type:'application/json'})).catch(e=>console.warn('selection',e));
  }
- async function deleteTake(tk){
+ async function deleteTake(tk,{ask=true}={}){
   const where=tk.mode==='full'?`whole-script take ${tk.n}`:`take ${tk.n} of beat ${beatIndex(tk.beat)+1}`;
-  if(!confirm(`Delete ${where} for good? The file ${tk.file} is removed.`))return;
+  if(ask&&!confirm(`Delete ${where} for good? The file ${tk.file} is removed.`))return;
+  transcribeErrors.delete(tk.file);
   if(listening?.file===tk.file){listening.audio.pause();listening=null;}
   for(const f of [tk.file,tk.file.replace(/\.wav$/,'.json'),wordsFile(tk.file)])await output.remove(f).catch(()=>{});
   takeList=takeList.filter(x=>x!==tk);words.delete(tk.file);envelopes.delete(tk.file);
@@ -498,8 +559,10 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
   return transcribeJob??=(async()=>{
    for(let tk;(tk=takeList.find(x=>!words.has(x.file)&&!transcribeErrors.has(x.file)&&!transcribing.has(x.file)));){
     transcribing.add(tk.file);updateBeats();updateVoiceStatus();
-    try{words.set(tk.file,await output.transcribe(tk.file));}
-    catch(e){transcribeErrors.set(tk.file,String(e.message).split('\n')[0].slice(0,120));console.warn('transcribe',tk.file,e);}
+    try{const w=await output.transcribe(tk.file);
+     // Deleted while it was transcribing: drop the result and the cache the host wrote for it.
+     if(takeList.includes(tk))words.set(tk.file,w);else await output.remove(wordsFile(tk.file)).catch(()=>{});}
+    catch(e){if(takeList.includes(tk)){transcribeErrors.set(tk.file,String(e.message).split('\n')[0].slice(0,120));console.warn('transcribe',tk.file,e);}}
     finally{transcribing.delete(tk.file);}
     if(!recording)refreshVoice();
    }
@@ -530,6 +593,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  const marked=text=>escapeHtml(text).replace(/\[[^\]]*\]/g,m=>`<span class="note">${m}</span>`);
  function updatePrompter(beat){
   prompter.hidden=!recording;if(!recording)return;
+  if(recording.rollAt>performance.now()-1000)updateRecordButtons();
   const focus=recording.mode==='beat'?beats.find(b=>b.id===recording.beat):beat??beats[0],i=beats.indexOf(focus);
   const html=marked(focus?.vo);
   if(prompter.dataset.now!==html){prompter.dataset.now=html;prompter.querySelector('.now').innerHTML=html;}
@@ -565,8 +629,11 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  $('#record-full').addEventListener('click',()=>recording?stopRecording():startRecording('full'));
  function updateRecordButtons(){
   const full=$('#record-full');
-  full.textContent=recording?.mode==='full'?'Stop':'Record whole script';full.classList.toggle('live',recording?.mode==='full');full.disabled=Boolean(recording&&recording.mode!=='full');
-  for(const [bid,el] of beatEls){const mine=recording?.beat===bid;el.rec.textContent=mine?'Stop':'Record';el.rec.classList.toggle('live',mine);el.rec.disabled=Boolean(recording&&!mine);}
+  // During the countdown the button that started the take counts down too, where the cursor already is.
+  const left=recording?Math.ceil((recording.rollAt-performance.now())/1000):0,stop=left>0?`Stop · ${left}`:'Stop';
+  const set=(btn,text)=>{if(btn.textContent!==text)btn.textContent=text;};
+  set(full,recording?.mode==='full'?stop:'Record whole script');full.classList.toggle('live',recording?.mode==='full');full.disabled=Boolean(recording&&recording.mode!=='full');
+  for(const [bid,el] of beatEls){const mine=recording?.beat===bid;set(el.rec,mine?stop:'Record');el.rec.classList.toggle('live',mine);el.rec.disabled=Boolean(recording&&!mine);}
  }
  /** Record the whole script (mode 'full') or one beat: a short countdown, then the story plays from the start. */
  async function startRecording(mode,bid=null){
@@ -651,7 +718,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  }
  /** Supports under a point, highest first: what the engine thinks is there. */
  function supportsAt(x,z){surfaces.refresh();return surfaces.all().filter(s=>!s.box.isEmpty()&&x>=s.box.min.x&&x<=s.box.max.x&&z>=s.box.min.z&&z<=s.box.max.z).map(s=>({name:s.name,owner:s.owner??null,top:+s.box.max.y.toFixed(3),bottom:+s.box.min.y.toFixed(3)})).sort((a,b)=>b.top-a.top);}
- window.story=Object.freeze({id,check:runCheck,inspect,supportsAt,
+ window.story=Object.freeze({id,recording:()=>Boolean(recording),check:runCheck,inspect,supportsAt,
   sounds:(t0=0,t1=duration())=>sheet.events.filter(e=>e.t>=t0&&e.t<=t1).map(e=>({...e,t:+e.t.toFixed(2)})),soundLoops:()=>sheet.loops.map(l=>({...l,t0:+l.t0.toFixed(2),t1:+l.t1.toFixed(2)})),audioState:()=>audio?.ctx.state??'unavailable',audioLevel:()=>audio?.level()??-Infinity,bedGain:()=>audio?.bedGain()??1,
   view:(p,l,fov)=>{probe=p?{p:new THREE.Vector3(...p),l:new THREE.Vector3(...l),fov:fov??40}:null;},approaches:()=>timeline.approaches,
   get duration(){return duration();},get beats(){return beats.map(({id,t,end,vo,story:s})=>({id,t:+t.toFixed(3),end:+end.toFixed(3),vo,story:s??[t,end]}));},

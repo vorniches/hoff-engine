@@ -299,8 +299,12 @@ export class Timeline {
   const target=x=>typeof x==='string'?this.socketWorld(x):v3(x);
   let p=v3(from.p).lerp(v3(to.p),e),l=target(from.l).lerp(target(to.l),e);
   const fov=lerp(from.fov??40,to.fov??from.fov??40,e);
-  if(s.follow){const base=this.entityPosition(s.follow,t);p.add(base);l.add(base);}
+  // `ortho`: the frame height in metres for an orthographic shot (no perspective, a flat 2D-game view).
+  const ortho=from.ortho?lerp(from.ortho,to.ortho??from.ortho,e):0;
+  // `follow` adds an entity's position to p and l; with `track: 'x'` only its x, so a side view scrolls
+  // along with a walker while keeping its own height and distance.
+  if(s.follow){const base=this.entityPosition(s.follow,t).clone();if(s.track)for(const k of ['x','y','z'])if(!s.track.includes(k))base[k]=0;p.add(base);l.add(base);}
   if(s.shake){p.x+=Math.sin(t*37)*s.shake;p.y+=Math.sin(t*41+1)*s.shake;}
-  return {p,l,fov,shot:i};
+  return {p,l,fov,ortho,shot:i};
  }
 }

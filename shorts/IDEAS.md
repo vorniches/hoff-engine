@@ -6,6 +6,76 @@ Each entry: the story, why it works as a short, where it happens (every story ge
 
 ---
 
+## Online gaming in 1986: a shared world on a Commodore 64 (Lucasfilm's Habitat)
+
+**Story.** In 1986 thousands of people could walk around one shared graphical world, chat and trade, from an 8-bit Commodore 64 over a 300-baud phone line, about 30 bytes a second with up to 5 seconds of delay per packet. A line that slow cannot carry pictures, so it did not: every image, animation and sound of every object came on the player's floppy and was loaded as needed. Only short messages crossed the wire, and each C64 drew the scene itself. On the other end, QuantumLink's pair of Stratus fault-tolerant minicomputers kept the whole world's state in a database. The world was split into screens ("regions"; about 20,000 in the prototype), and you walked off the edge of one into the next; what you typed appeared in a comic balloon over your avatar's head. The pilot ran from 1986 to 1988; it lived on as Club Caribe and Fujitsu Habitat in Japan, and in 2016 the source code was published on GitHub.
+
+**Why a short.** A "did you know" with a strong surprise: an MMO-like world on a home computer with 64 KB of memory, decades before broadband. The engineering answer (pictures on the disk, only messages on the wire, the server keeps the truth) is the same split every online game still uses.
+
+**Location.** A 1986 bedroom with a Commodore 64, a floppy drive and an acoustic modem with the phone handset in its cups; the phone line runs out of the window to a cold machine room with two big fault-tolerant cabinets; back on the screen, avatars with word balloons.
+
+**Sources.** Chip Morningstar and F. Randall Farmer, [The Lessons of Lucasfilm's Habitat](https://www.crockford.com/ec/lessons.html) · [Habitat (video game), Wikipedia](https://en.wikipedia.org/wiki/Habitat_(video_game)). The doll money story from the same paper is already made as `stories/habitat`.
+
+**Status.** Architecture, baud rate, latency, disk-resident graphics, regions and word balloons are in the developers' paper. Dates, Club Caribe, Fujitsu Habitat and the 2016 source release are from Wikipedia, which gives two dates for Club Caribe (1988 in the text, 1989 in the infobox); check them against a primary source. "Thousands of users" is the paper's design figure; the actual pilot population is not stated in the parts read so far.
+
+---
+
+## Morrowind secretly rebooted your Xbox (Bethesda, 2002)
+
+**Story.** The original Xbox had 64 MB of memory shared by the CPU and the GPU, and Morrowind kept running out of it. Bethesda's fix, which Todd Howard calls his favourite trick in the game: during some long loading screens the game rebooted the whole console and came back to the loading screen, so the player never noticed. Howard says Microsoft itself suggested it as an official workaround. In 2021 Modern Vintage Gamer confirmed it on an Xbox development kit, and the game's INI file has settings for rebooting on a new game and on loading a save.
+
+**Why a short.** The most extreme "turn it off and on again" in game history, done to millions of players without them knowing. A clear programming punchline: memory leaks you cannot fix, so you restart the machine and hide it behind a loading bar.
+
+**Location.** A living room in 2002 with an Xbox under a CRT TV; inside the console, memory slots filling up like shelves, then the lights go out and come back while the loading screen keeps spinning.
+
+**Sources.** [GameSpot, Todd Howard shares the trick](https://gamespot.com/articles/bethesdas-todd-howard-shares-wild-trick-that-let-morrowind-run-on-xbox/1100-6482559/) · [GamesRadar](https://www.gamesradar.com/the-elder-scrolls-3-morrowind-restarts-your-xbox-and-microsoft-showed-bethesda-how-to-do-it) · [Hackaday, the dev kit test](https://hackaday.com/2021/04/14/morrowind-rebooted-the-original-xbox-without-you-ever-noticing/) · [Kotaku](https://kotaku.com/morrowind-completely-rebooted-your-xbox-during-some-loa-1845158550).
+
+**Status.** Howard's account is from the Official Xbox Podcast (2020); the reboot is confirmed independently on a dev kit. Link the podcast episode itself before scripting.
+
+---
+
+## A bucket on the head beats Skyrim's guards (2011)
+
+**Story.** A day after Skyrim came out, players found that putting a bucket over a shopkeeper's head lets you empty the shop in front of them. NPCs see along a line drawn from the centre of the head to what they look at (developer Jeff Gardiner); a bucket breaks that line, and only sound is left, at 0.3 of its weight. Former lead Bruce Nesmith: "I don't think we even tried to put a bucket on anybody's head during development." Starfield later counts lifting an item in view as theft.
+
+**Why a short.** A one-line model of vision ("a ray from the head") and the cheapest object in the game that breaks it. Physics, AI and the gap between what designers test and what players try.
+
+**Location.** A Nordic general store with a counter, shelves of goods and a wooden bucket by the door.
+
+**Sources.** [GamesRadar, Bruce Nesmith on the bucket](https://www.gamesradar.com/games/the-elder-scrolls/ex-skyrim-lead-says-bethesda-never-even-tried-to-put-a-bucket-on-anyones-head-during-development-setting-players-up-for-one-of-the-most-iconic-exploits-in-rpg-history) · [UESP, Sneak (fSneakSoundLosMult)](https://en.uesp.net/wiki/Skyrim:Sneak) · [PC Gamer, Starfield](https://pcgamer.com/tragic-skyrims-ultra-sneaky-bucket-trick-doesnt-work-in-starfield).
+
+**Status.** Nesmith's quote and the detection numbers are sourced. Find the original source of Gardiner's "line drawn from the center of the head" before quoting it.
+
+---
+
+## Fallout 3's train is a sleeve you wear (Bethesda, 2009)
+
+**Story.** Bethesda's engine of the time had no vehicles. In the Broken Steel add-on the player rides the Presidential Metro, and in the editor the moving metro car turns out to be a piece of arm armour, 'DLC03MetroCarArmor': the player is equipped with the train and runs along the tunnel inside it. The first internet version said it was a hat on an NPC; PC Gamer checked the editor and corrected it.
+
+**Why a short.** The best-known hack of its kind: when the engine cannot do a thing, dress the character up as the thing. Also a lesson in how a story mutates online (hat, NPC) before someone opens the file.
+
+**Location.** A ruined Washington metro tunnel; the metro car runs along the rails, then the same shot from the side with the walls see-through: legs under the car.
+
+**Sources.** [PC Gamer, what's really inside the train](https://pcgamer.com/heres-whats-happening-inside-fallout-3s-metro-train) · [PC Gamer, the first report and its update](https://pcgamer.com/fallout-3-metro-trains-were-powered-by-running-npcs-apparently) · [Kotaku](https://kotaku.com/turns-out-fallout-3s-trains-were-actually-equipped-to-1719572837).
+
+**Status.** The item name and the correction come from PC Gamer's look at the editor (GECK). Bethesda has not commented. Not an Elder Scrolls game, but the same studio and engine family.
+
+---
+
+## Oblivion's NPCs killed their skooma dealer (Bethesda, 2006)
+
+**Story.** Oblivion's Radiant AI gave every NPC needs and let them pick ways to meet them. In testing, addicted NPCs visited their skooma dealer and killed him when he ran out, and a character needed for a Dark Brotherhood quest turned up dead the same way. The system was toned down before release; programmer Steve Meister confirmed they had to stop some NPCs attacking each other.
+
+**Why a short.** Emergent behaviour as a crime story: give agents goals and freedom, and they find the shortest path, which is murder.
+
+**Location.** A dim skooma den in a medieval city; the dealer behind a table, customers getting restless.
+
+**Sources.** [GameStar, Radiant AI](https://www.gamestar.de/artikel/oblivion-npcs-radiant-ai,3452109.html) · [GamesBeat, Dimming the Radiant AI in Oblivion](https://gamesbeat.com/dimming-the-radiant-ai-in-oblivion/) · [The Escapist](https://escapistmagazine.com/?p=44251).
+
+**Status.** Second-hand: the accounts go back to Emil Pagliarulo and Steve Meister, and the Escapist advises some caution. Find the original interview before scripting.
+
+---
+
 ## Llama on a £118 Windows 98 machine (EXO Labs, 2024)
 
 **Story.** EXO Labs bought a yellowed Pentium II with 128 MB of RAM on eBay for £118.88 to run a language model on it. No USB keyboard or mouse worked, so they went back to PS/2, mouse in port 1, keyboard in port 2. Their 4 TB USB drive was too big for FAT32, so files went over FTP, and executables ran only after someone typed `binary`. mingw failed, Borland C++ 5.02 from 1997 compiled Karpathy's llama2.c after fixes for old C, and a 260K-parameter model wrote a story about Sleepy Joe.

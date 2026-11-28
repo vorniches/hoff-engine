@@ -370,7 +370,7 @@ export function createMegaphone(){
  */
 const SPARKS=56,SPARK_CYCLE=.32;
 function hash(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
-export function createCable({radius=.006,color='#e4e6e9',pulse='#8fd8ff'}={}){
+export function createCable({radius=.006,color='#e4e6e9',pulse='#8fd8ff',sound='sparks'}={}){
  const root=new THREE.Group(),hot=new THREE.Color(pulse);
  const uniforms={uHead:{value:-1},uLen:{value:1},uTime:{value:0},uPulse:{value:hot}};
  const material=new THREE.MeshStandardMaterial({color,roughness:.5});
@@ -412,7 +412,7 @@ export function createCable({radius=.006,color='#e4e6e9',pulse='#8fd8ff'}={}){
   return p.clone().addScaledVector(dir,len*1.55);
  };
  const hotWhite=new THREE.Color('#fff6e0');
- return {root,skipCheck:true,sounds:{packet:'sparks',packetGain:.35,connect:'click'},update(state,t=0){
+ return {root,skipCheck:true,sounds:{...(sound?{packet:sound,packetGain:.35}:{}),connect:'click'},update(state,t=0){
   if(state.from&&state.to){
    // Rebuild when an end moves or the support under the cable changes (a case set down, a lid opened).
    const under=state.ground?[.25,.5,.75].map(u=>state.ground(state.from[0]+(state.to[0]-state.from[0])*u,state.from[2]+(state.to[2]-state.from[2])*u,Math.max(state.from[1],state.to[1])+.02)):[];

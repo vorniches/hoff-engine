@@ -14,8 +14,11 @@ import { alignWords, tokens } from './align.js';
 /** Words of a take that belong to one beat's text, by alignment against that text alone. */
 function speechSpan(beat,words){
  const {beats:[span]}=alignWords([beat],words);
- if(span.matched===0)return words.length?{start:words[0].start,end:words.at(-1).end,matched:0,total:tokens(beat.vo).length}:null;
- return span;
+ if(!words.length)return null;
+ // A beat take holds one line: it is everything the reader said, from the first heard word to the last.
+ // Words that do not match the text (a misheard word, a line read in other words) are still the line,
+ // so they are never cut off; the match count only says how close the reading is to the text.
+ return {start:words[0].start,end:words.at(-1).end,matched:span.matched,total:span.total||tokens(beat.vo).length};
 }
 
 /**
@@ -57,14 +60,23 @@ export function levelEnvelope(samples,sampleRate,rate=100){
  */
 export function lineEdges(take,span,env,{pre=.3,post=.35,drop=26,tailDrop=30}={}){
  let from=Math.max(0,span.start-pre),to=Math.min(take.duration,span.end+post);
+ // A beat recording contains a single line. Keep its ending even when transcription misses it.
+ if(take.mode==='beat')to=take.duration;
  if(env?.db.length){
+  // The recogniser often ends the last word before its sound does: look for the decay up to 0.8 s on.
+  to=take.mode==='beat'?take.duration:Math.min(take.duration,span.end+Math.max(post,.8));
   const {rate,db}=env,i=s=>Math.max(0,Math.min(db.length-1,Math.round(s*rate)));
   let peak=-Infinity;for(let k=i(span.start);k<=i(span.end);k++)peak=Math.max(peak,db[k]);
   // Speech is what stands clearly above the take's own noise, whatever the microphone gain.
   const floor=env.floor??-120,head=Math.max(peak-drop,floor+10),tail=Math.max(peak-tailDrop,floor+6);
   let a=i(span.start);while(a>i(from)&&db[a-1]>=head)a--;
-  let z=i(span.end);while(z<i(to)&&db[z+1]>=tail)z++;
-  from=Math.max(from,a/rate-.05);to=Math.min(to,z/rate+.1);
+  let z=i(span.end);
+  if(take.mode==='beat'){
+   // Search back from the end: a quiet consonant or a pause can precede the final word.
+   let k=i(to);while(k>z&&db[k]<tail)k--;z=k;
+  }else while(z<i(to)&&db[z+1]>=tail)z++;
+  // Never closer than 0.15 s to the last heard word: its decay is part of it.
+  from=Math.max(from,a/rate-.05);to=Math.min(to,Math.max(z/rate+.1,span.end+.15));
  }
  // A beat take holds one line: its trim is where that line starts and ends. A whole-script take holds them
  // all: its trim only bounds the usable part (the first line starts no earlier, the last ends no later).
@@ -144,7 +156,8 @@ export function planVoice(beats,sources,transcripts,{pre=.3,post=.35,maxStretch=
    clip={file:take.file,at:start-(span.start-from),story:take.storyStart+from,from,to:edge.to};
    clips.push(clip);
   }
-  const voiceEnd=start+speech;
+  // The picture and following line must leave room for sound beyond the recognised last word.
+  const voiceEnd=start+Math.max(speech,take.mode==='beat'?edge.to-span.start:0);
   voice.push({id:b.id,start,end:voiceEnd,matched:span.matched,total:span.total});
   for(const w of transcripts[take.file])if(w.start>=span.start-1e-3&&w.end<=span.end+1e-3)words.push({...w,start:w.start-span.start+start,end:w.end-span.start+start});
   const minNext=start-pre+story*(1-maxStretch);

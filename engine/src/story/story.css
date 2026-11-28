@@ -20,7 +20,7 @@ button:hover { background: #313944; }
 #beats li[data-state=warn] { border-left-color: #e0a63a; }
 #beats li[data-state=busy] { border-left-color: #4f8cff; }
 #beats .head { display: flex; gap: 8px; align-items: center; }
-#beats .state { flex: 1; color: #aab3bf; font-size: 11px; }
+#beats .state { flex: 1; min-width: 0; color: #aab3bf; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #beats li[data-state=none] .state { color: #6d7785; }
 #beats li[data-state=warn] .state { color: #f0c069; }
 #beats textarea { width: 100%; resize: none; overflow: hidden; background: #11151a; color: #e6e9ee; border: 1px solid #2a3139; border-radius: 4px; padding: 6px 7px; font: inherit; line-height: 1.4; cursor: text; }
@@ -29,9 +29,14 @@ button:hover { background: #313944; }
 #beats .takes:empty { display: none; }
 .chip { padding: 2px 9px; font-size: 11px; border-radius: 10px; background: #222830; }
 .chip.on { background: #2f6fdf; border-color: #4f8cff; color: #fff; }
+.chip.queued { color: #8b96a5; font-style: italic; }
+.chip.transcribing { color: #9cc3ff; animation: chip-pulse 1.2s ease-in-out infinite; }
+.chip.failed { color: #ff8a80; }
+@keyframes chip-pulse { 50% { opacity: .55; } }
 .chip-group { display: inline-flex; }
 .chip-group .chip { border-radius: 10px 0 0 10px; }
-.chip-x { padding: 0 8px 0 6px; font-size: 13px; line-height: 1; border-radius: 0 10px 10px 0; background: #2f6fdf; border-color: #4f8cff; border-left-color: #2a5cbc; color: #fff; }
+.chip-x { padding: 0 8px 0 6px; font-size: 13px; line-height: 1; border-radius: 0 10px 10px 0; background: #222830; border-left-color: #333b46; color: #aab3bf; }
+.chip.on + .chip-x { background: #2f6fdf; border-color: #4f8cff; border-left-color: #2a5cbc; color: #fff; }
 .chip-x:hover { background: #b3261e; border-color: #e0483d; }
 #takes { display: flex; flex-direction: column; gap: 6px; padding: 9px; border-radius: 6px; background: #1a1f25; }
 #takes h2 { margin: 0; font-size: 12px; font-weight: 600; color: #aab3bf; text-transform: uppercase; letter-spacing: .05em; }
@@ -50,7 +55,9 @@ button:hover { background: #313944; }
 #takes .edge .auto { font-size: 10px; color: #aab3bf; }
 #takes .edge output { min-width: 46px; text-align: center; font-variant-numeric: tabular-nums; font-size: 11px; color: #aab3bf; }
 #takes .edge output.manual { color: #f5c451; }
-button.rec { padding: 2px 10px; font-size: 11px; }
+/* Fixed width: Record, Stop and the countdown never move the button from under the cursor. */
+button.rec { padding: 2px 10px; font-size: 11px; min-width: 76px; text-align: center; flex: none; }
+#record-full { min-width: 150px; }
 button.live { background: #b3261e; border-color: #e0483d; color: #fff; }
 button.live:hover { background: #c62f26; }
 button:disabled { opacity: .35; cursor: default; }
@@ -106,4 +113,8 @@ body.nocaptions #caption { display: none; }
 #meter { flex: 1; height: 14px; }
 #meter-db, #export-status, #record-status { color: #aab3bf; font-variant-numeric: tabular-nums; }
 select { color: #e6e9ee; background: #252b33; border: 1px solid #3a424d; border-radius: 5px; padding: 6px 8px; font: inherit; }
-#voice-status { display: block; }
+/* Status lines above the beats keep one line of fixed height: a longer message is cut with an ellipsis
+   instead of wrapping, so the beat list (and its Stop button) never moves while a take starts or stops. */
+#voice-status { display: block; height: 1.45em; line-height: 1.45em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#vo .row:has(#record-full) { flex-wrap: nowrap; }
+#record-status { flex: 1; min-width: 0; height: 1.45em; line-height: 1.45em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

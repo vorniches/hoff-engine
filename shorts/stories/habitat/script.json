@@ -1,0 +1,81 @@
+{
+ "story": "habitat",
+ "beats": [
+  {
+   "id": "night",
+   "vo": "One night in the 1980s, a bunch of players got rich in an online game."
+  },
+  {
+   "id": "world",
+   "vo": "It was Lucasfilm's Habitat, one of the first online worlds."
+  },
+  {
+   "id": "modem",
+   "vo": "It ran on a Commodore 64, over a phone line at 300 baud."
+  },
+  {
+   "id": "disk",
+   "vo": "Connection was too slow for pictures, so every image was the player's disk."
+  },
+  {
+   "id": "wire",
+   "vo": "Down the line went only short messages: walk here, say this."
+  },
+  {
+   "id": "doll",
+   "vo": "So, a machine on one side of town sold dolls for 75 tokens."
+  },
+  {
+   "id": "pawn",
+   "vo": "A pawn machine across town bought them back for 100."
+  },
+  {
+   "id": "walk",
+   "vo": "So they took all their money and bought every doll they could."
+  },
+  {
+   "id": "loop",
+   "vo": "Buy, walk, pawn, back. For hours."
+  },
+  {
+   "id": "crystal",
+   "vo": "Then crystal balls: 18,000 to buy, 30,000 to pawn."
+  },
+  {
+   "id": "rich",
+   "vo": "By morning, three avatars had hundreds of thousands of tokens."
+  },
+  {
+   "id": "report",
+   "vo": "The developers' morning report: the money supply had quintupled overnight."
+  },
+  {
+   "id": "mail",
+   "vo": "The developers asked the two richest: where's this money from?"
+  },
+  {
+   "id": "reply",
+   "vo": "The players answered: \"We got it fair and square!\""
+  },
+  {
+   "id": "refuse",
+   "vo": "But how they did it, they wouldn't say."
+  },
+  {
+   "id": "plead",
+   "vo": "The developers kept writing. Again and again."
+  },
+  {
+   "id": "told",
+   "vo": "Finally the players gave in and explained the trick."
+  },
+  {
+   "id": "fix",
+   "vo": "Two prices in the wrong order. The developers fixed them."
+  },
+  {
+   "id": "hunt",
+   "vo": "And the new rich spent it on treasure hunts for everyone else."
+  }
+ ]
+}

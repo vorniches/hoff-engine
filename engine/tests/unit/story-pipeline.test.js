@@ -132,6 +132,31 @@ test('a line is cut where its sound starts and ends, and manual trims win', () =
   assert.equal(lineEdges({...take,mode:'full',trim:{in:1.2}},{start:1.75,end:2.8},env).from,auto.from);
 });
 
+test('beat endings survive quiet gaps and words missing from the transcript', () => {
+  const sr=48000,x=new Float32Array(sr*6);
+  // Recognised speech ends at 2 s; the missed final word follows a pause beyond the old search limit.
+  for(let i=0;i<x.length;i++){
+    const t=i/sr;
+    if((t>=1&&t<2)||(t>=3.1&&t<4.5))x[i]=.3*Math.sin(i*.07);
+  }
+  const env=levelEnvelope(x,sr),take={file:'vo/a.wav',mode:'beat',beat:'a',duration:6};
+  const span={start:1,end:2};
+  const edge=lineEdges(take,span,env);
+  assert.ok(edge.to>=4.5&&edge.to<4.7,`keeps the missed word and trims trailing silence: ${edge.to}`);
+  assert.equal(lineEdges(take,span).to,6,'keeps the ending while the envelope is loading');
+  assert.equal(lineEdges({...take,trim:{out:3.5}},span,env).to,3.5,'explicit end trim wins');
+  assert.ok(lineEdges({...take,mode:'full'},span,env).to<3,'whole-script lines retain separate boundaries');
+
+  const bs=[{id:'a',t:0,end:2,vo:'Hello world'},{id:'b',t:2,end:4,vo:'Next line'}];
+  const next={file:'vo/b.wav',mode:'beat',beat:'b',duration:2};
+  const plan=planVoice(bs,[take,next],{[take.file]:say('Hello world',1),[next.file]:say('Next line',.3)},{envelopes:{[take.file]:env}});
+  const [first,second]=plan.clips,clipEnd=first.at+first.to-first.from;
+  assert.ok(plan.voice[0].end>=clipEnd,'picture timing includes the audible ending');
+  assert.ok(second.at>=clipEnd,'the following take starts after the ending');
+  const {warp}=fitWarp(bs,plan.voice);
+  assert.ok(warp.toOutput(2)>=clipEnd,'the next picture waits for the ending');
+});
+
 test('subtitles keep the script as written and take their timing from the voice', () => {
   const bs=[{id:'a',vo:'2020. Cellebrite, a phone-hacking company [slow] – cracks Signal.'},{id:'b',vo:'Nobody heard this.'}];
   const heard=[{text:'Twenty',start:0,end:.3},{text:'twenty.',start:.3,end:.6},{text:'Celebrite,',start:1,end:1.5},{text:'a',start:1.6,end:1.7},{text:'phone',start:1.8,end:2},{text:'hacking',start:2,end:2.3},{text:'company',start:2.4,end:2.9},{text:'cracks',start:3.1,end:3.4},{text:'signal.',start:3.5,end:3.9}];

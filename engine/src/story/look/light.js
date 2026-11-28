@@ -30,6 +30,78 @@ export const LIGHT_PRESETS=Object.freeze({
   exposure:1.0,
   post:{saturation:1.04,contrast:1.06},
  }),
+ // A room at night: cold moonlight through the window is the "sun", a faint blue fill; screens and lamps
+ // in the set bring the rest.
+ 'room-night':Object.freeze({
+  sun:{elevation:24,azimuth:200,color:'#8fa8d8',intensity:1.5},
+  sky:{color:'#3a4870',ground:'#1a1612',intensity:.5},
+  haze:{color:'#0b0f18',density:.002},
+  dome:{top:'#05070d',horizon:'#0d1424',glow:'#0d1424',glowSize:0},
+  environment:0,
+  exposure:1.0,
+  post:{saturation:1.0,contrast:1.06},
+ }),
+ // The same room at first light: low pink-grey dawn through the window, a little more fill.
+ 'room-dawn':Object.freeze({
+  sun:{elevation:10,azimuth:200,color:'#f0c0a0',intensity:2.8},
+  sky:{color:'#8f9cc0',ground:'#4a3e34',intensity:1.0},
+  haze:{color:'#3a3a48',density:.002},
+  dome:{top:'#4a5a80',horizon:'#d8a890',glow:'#ffd0a0',glowSize:.1},
+  environment:0,
+  exposure:1.0,
+  post:{saturation:1.0,contrast:1.05},
+ }),
+ // Indoors on a clear morning: warm low sun through the windows, soft daylight fill.
+ 'office-morning':Object.freeze({
+  sun:{elevation:22,azimuth:70,color:'#ffe0b0',intensity:3.2},
+  sky:{color:'#d0dcef',ground:'#8a7a66',intensity:1.0},
+  haze:{color:'#d8d0c0',density:.002},
+  dome:{top:'#7aa8e0',horizon:'#e8e4da',glow:'#fff0d0',glowSize:.12},
+  environment:.2,
+  exposure:1.0,
+  post:{saturation:1.04,contrast:1.05},
+ }),
+ // Game presets keep the sun on the +Z side, where side views look from, so street fronts are lit.
+ // An online world drawn in the colours of an old home computer: deep blue night with lamp pools.
+ 'game-night':Object.freeze({
+  sun:{elevation:38,azimuth:230,color:'#8f9cff',intensity:2.6},
+  sky:{color:'#5868c8',ground:'#303858',intensity:1.6},
+  haze:{color:'#1a2250',density:.01},
+  dome:{top:'#0a0c2a',horizon:'#28307a',glow:'#5060c0',glowSize:.06},
+  environment:0,
+  exposure:1.2,
+  post:{saturation:1.15,contrast:1.08},
+ }),
+ // The same world at sunset: low orange sun, pink and violet sky, everything bright and saturated.
+ 'game-dusk':Object.freeze({
+  sun:{elevation:16,azimuth:290,color:'#ffb070',intensity:3.4},
+  sky:{color:'#a890e0',ground:'#6a5040',intensity:1.4},
+  haze:{color:'#e09080',density:.006},
+  dome:{top:'#3a4ab0',horizon:'#ff9070',glow:'#ffd080',glowSize:.25},
+  environment:.2,
+  exposure:1.05,
+  post:{saturation:1.2,contrast:1.06},
+ }),
+ // The same world at sunrise: violet sky, orange horizon, long shadows.
+ 'game-dawn':Object.freeze({
+  sun:{elevation:12,azimuth:240,color:'#ffb080',intensity:3.0},
+  sky:{color:'#a090d0',ground:'#605060',intensity:1.4},
+  haze:{color:'#c07a80',density:.01},
+  dome:{top:'#3a3a90',horizon:'#ff9a70',glow:'#ffd080',glowSize:.22},
+  environment:0,
+  exposure:1.0,
+  post:{saturation:1.15,contrast:1.06},
+ }),
+ // Full day: saturated blue sky, hard bright sun, strong colours.
+ 'game-day':Object.freeze({
+  sun:{elevation:48,azimuth:250,color:'#fff4dc',intensity:3.0},
+  sky:{color:'#9cc4ff',ground:'#6a7a4a',intensity:1.3},
+  haze:{color:'#a8c8f0',density:.008},
+  dome:{top:'#2a6ae0',horizon:'#b8d8ff',glow:'#fff8e0',glowSize:.1},
+  environment:.3,
+  exposure:1.0,
+  post:{saturation:1.18,contrast:1.06},
+ }),
  // Low warm sun from the south-west across the street, cool sky fill, warm grey haze down the street.
  'late-afternoon':Object.freeze({
   sun:{elevation:27,azimuth:125,color:'#ffd3a3',intensity:3.3},

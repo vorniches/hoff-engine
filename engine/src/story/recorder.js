@@ -3,10 +3,23 @@
  * AudioContext that plays the story, so every take knows the context time of its first sample.
  */
 
+// The capture worklet collects samples into blocks of BLOCK frames (fewer messages for a busy page) and,
+// when told to stop, sends what it holds and then 'done'. Messages on a port arrive in order, so once
+// 'done' is in, every sample of the take is too, however far behind the page's main thread is.
+const BLOCK=4096;
 const WORKLET=`class Capture extends AudioWorkletProcessor{
- constructor(){super();this.on=false;this.port.onmessage=e=>{this.on=e.data==='start';if(this.on)this.first=true;};}
- process(inputs){const ch=inputs[0];if(this.on&&ch&&ch.length){
-  const msg={frame:currentFrame,data:ch.map(c=>c.slice())};this.port.postMessage(msg);}
+ constructor(){super();this.on=false;this.buf=new Float32Array(${BLOCK});this.n=0;this.frame=0;
+  this.port.onmessage=e=>{
+   if(e.data==='start'){this.on=true;this.n=0;}
+   else if(e.data==='stop'){if(this.on)this.flush();this.on=false;this.port.postMessage({done:true});}
+  };}
+ flush(){if(this.n){this.port.postMessage({frame:this.frame,data:this.buf.slice(0,this.n)});this.n=0;}}
+ process(inputs){const c=inputs[0]&&inputs[0][0];if(this.on&&c){
+  let i=0;while(i<c.length){
+   if(this.n===0)this.frame=currentFrame+i;
+   const k=Math.min(c.length-i,${BLOCK}-this.n);this.buf.set(c.subarray(i,i+k),this.n);this.n+=k;i+=k;
+   if(this.n===${BLOCK})this.flush();
+  }}
   return true;}
 }
 registerProcessor('story-capture',Capture);`;
@@ -37,8 +50,11 @@ export async function openInput(ctx,deviceId=rememberedInput()){
  // A silent path to the output keeps the analyser pulled by the graph; the microphone is never heard.
  const sink=ctx.createGain();sink.gain.value=0;meter.connect(sink).connect(ctx.destination);
  const buf=new Float32Array(meter.fftSize);
- let chunks=[],firstFrame=null;
- node.port.onmessage=e=>{if(firstFrame===null)firstFrame=e.data.frame;chunks.push(e.data.data[0]);};
+ let chunks=[],firstFrame=null,stopped=null;
+ node.port.onmessage=e=>{
+  if(e.data.done){stopped?.();stopped=null;return;}
+  if(firstFrame===null)firstFrame=e.data.frame;chunks.push(e.data.data);
+ };
  const latency=Number(settings.latency)||0;
  return {
   device:{id:settings.deviceId,label:track.label},latency,sampleRate:ctx.sampleRate,
@@ -47,7 +63,9 @@ export async function openInput(ctx,deviceId=rememberedInput()){
   start(){chunks=[];firstFrame=null;node.port.postMessage('start');},
   /** Stop capturing. Returns {samples, sampleRate, startTime}: startTime is the context time of the first sample, corrected for input latency. */
   async stop(){
-   node.port.postMessage('stop');await new Promise(r=>setTimeout(r,60));
+   // Wait for the worklet's 'done': the last samples are on their way behind it. The timeout only guards
+   // against a worklet that is gone.
+   await new Promise(r=>{stopped=r;node.port.postMessage('stop');setTimeout(()=>{if(stopped===r){stopped=null;r();}},5000);});
    const n=chunks.reduce((s,c)=>s+c.length,0),samples=new Float32Array(n);let o=0;for(const c of chunks){samples.set(c,o);o+=c.length;}
    return {samples,sampleRate:ctx.sampleRate,startTime:(firstFrame??0)/ctx.sampleRate-latency};
   },

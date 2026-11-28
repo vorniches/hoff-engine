@@ -3,6 +3,10 @@ import { createActor } from './actors.js';
 import * as PROPS from './props.js';
 import { createUsStreet } from './locations/us-street.js';
 import { createOffice } from './locations/office.js';
+import { createBedroom } from './locations/bedroom.js';
+import { createToyTown } from './locations/toy-town.js';
+import { createStudio } from './locations/studio.js';
+import * as RETRO from './retro-props.js';
 import { createMonkey } from './monkey.js';
 import { createServerRack, createCeilingHatch, createPacket } from './office-props.js';
 import { createCore } from './core.js';
@@ -12,9 +16,36 @@ import { compileStory } from './actions.js';
 import { limbIssues, reachMisses } from './contacts.js';
 import { applyLight } from './look/light.js';
 
-export const LOCATIONS={'us-street':createUsStreet,office:createOffice};
+export const LOCATIONS={'us-street':createUsStreet,office:createOffice,bedroom:createBedroom,'toy-town':createToyTown,studio:createStudio};
 export const PROP_KINDS={truck:PROPS.createTruck,suv:PROPS.createSUV,package:PROPS.createPackage,case:PROPS.createForensicCase,laptop:PROPS.createLaptop,phone:PROPS.createPhone,megaphone:PROPS.createMegaphone,cable:PROPS.createCable,sedan:PROPS.createSedan,table:PROPS.createFoldingTable,
- monkey:createMonkey,rack:createServerRack,hatch:createCeilingHatch,packet:createPacket,core:createCore};
+ monkey:createMonkey,rack:createServerRack,hatch:createCeilingHatch,packet:createPacket,core:createCore,
+ homeComputer:RETRO.createHomeComputer,crt:RETRO.createCrt,keyboard:RETRO.createKeyboard,modem:RETRO.createModem,printer:RETRO.createDotPrinter,
+ kiosk:RETRO.createKiosk,doll:RETRO.createDoll,wallJack:RETRO.createWallJack,diskDrive:RETRO.createDiskDrive,balloon:RETRO.createBalloon,dolls:RETRO.createDollBundle,crystalBall:RETRO.createCrystalBall,chest:RETRO.createChest,mug:RETRO.createMug};
+
+/**
+ * Several locations in one world, for a story that cuts between places. `sets` maps a set name to
+ * {location, at:[x, z], options}; each set is built by its location builder and moved to `at`, far
+ * enough from the others that their lights and shadows do not reach each other. Anchors keep their
+ * names (they must be unique across sets) and move with their set. The light of the first set is the
+ * default; stories switch light per shot with `looks`. The player lights only the set the camera is in
+ * (see `setLights` in player.js); a location may name its sun's `shadowMap` size.
+ */
+export function composeSets(sets,locations=LOCATIONS){
+ const scene=new THREE.Scene(),anchors={},parts={};let light=null;
+ for(const [name,spec] of Object.entries(sets)){
+  const build=locations[spec.location];if(!build)throw new Error(`Unknown location "${spec.location}" for set "${name}"`);
+  const loc=build(spec.options??{}),[ax,az]=spec.at??[0,0];
+  const group=new THREE.Group();group.name=name;group.position.set(ax,0,az);
+  for(const child of [...loc.scene.children])group.add(child);
+  scene.add(group);
+  for(const [key,a] of Object.entries(loc.anchors??{})){
+   if(anchors[key])throw new Error(`Anchor "${key}" of set "${name}" is already defined by another set`);
+   anchors[key]={...a,p:[a.p[0]+ax,a.p[1]+az]};
+  }
+  parts[name]={...loc,at:[ax,az],group};light??=loc.light;
+ }
+ return {scene,light,anchors,sets:parts,ambience:{beds:[],extras:[]}};
+}
 
 /** World box of visible meshes, ignoring the drawn outline shells. */
 export function preciseBox(root){root.updateMatrixWorld(true);const b=new THREE.Box3(),v=new THREE.Vector3();root.traverse(n=>{if(!n.isMesh||n.userData.outline)return;const pos=n.geometry.attributes.position;for(let i=0;i<pos.count;i++)b.expandByPoint(n.getVertexPosition(i,v).applyMatrix4(n.matrixWorld));});return b;}
@@ -22,7 +53,7 @@ export function preciseBox(root){root.updateMatrixWorld(true);const b=new THREE.
 /** Build the location, cast and props of a story into one world. */
 export function buildWorld(story,{locations=LOCATIONS,propKinds=PROP_KINDS,location=null}={}){
  // `story.locationOptions` go to the location builder (for example the office's `back`).
- location??=locations[story.location]?.(story.locationOptions??{});
+ location??=story.sets?composeSets(story.sets,locations):locations[story.location]?.(story.locationOptions??{});
  if(!location)throw new Error(`Unknown location "${story.location}"`);
  const scene=location.scene;
  // Light: the location names its default hour; a story may pick another preset and override parts of it.

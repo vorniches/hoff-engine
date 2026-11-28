@@ -30,11 +30,18 @@ export const POSES={
  // Seated at a desk: slumped forward with the head hanging over the desk, and a seated shrug.
  sitSlump:P({seated:true,hipsY:.5,torso:.55,head:[.55,0],aL:[-.9,.25,-.4],aR:[-.9,-.25,-.4],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
  sitShrug:P({seated:true,hipsY:.5,torso:-.05,head:[0,.18],aL:[-.2,.55,-1.5],aR:[-.2,-.55,-1.5],lL:[-1.5,1.45],lR:[-1.5,1.45],brow:.02}),
+ // Seated, palms pressed together in front of the chest, head tipped up: begging.
+ sitPlead:P({seated:true,hipsY:.5,torso:.12,head:[-.25,0],aL:[-.95,-.35,-1.95],aR:[-.95,.35,-1.95],lL:[-1.5,1.45],lR:[-1.5,1.45],brow:.025}),
+ // Seated, the right palm against the forehead: "oh no".
+ sitFacepalm:P({seated:true,hipsY:.5,torso:.25,head:[.35,0],aL:[-.45,.12,-.6],aR:[-1.2,.35,-2.25],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
+ // Seated, leaning back with the arms crossed: pleased with oneself.
+ sitSmug:P({seated:true,hipsY:.5,torso:-.22,head:[-.08,.12],aL:[-.6,-.6,-1.9],aR:[-.6,.6,-1.9],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
 };
 
 const FACE_GESTURES = {
  sitThink: [.056,-.117,.10],
  facepalm: [.02,.065,.175],   // palm against the forehead, in front of it rather than inside
+ sitFacepalm: [.02,.065,.175],
  megaphone: [.039,-.139,.155],
 };
 // A hand raised to the face keeps its elbow out to the side instead of folding it into the chest.

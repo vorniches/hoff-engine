@@ -42,7 +42,7 @@ Each story gets its own location. The winter courtyard is one location of the en
 
 ## Story look
 
-The art direction (early-2000s game look, mitten hands, the chimp, rejected approaches) is in [story-art-direction.md](../story-art-direction.md).
+The art direction (early-2000s game look, mitten hands, the chimp, rejected approaches) is in [story-art-direction.md](../story-art-direction.md). Every location and prop kind, with its options, state, sockets and review status, is in [story-catalog.md](../story-catalog.md).
 
 Light and surface materials are two layers under `src/story/look/` (plan: [street-look.md](street-look.md)).
 
@@ -70,6 +70,13 @@ Interaction is resolved by the engine, not by hand-tuned coordinates:
 ### Keyframes (low level)
 
 Verbs compile into track keyframes: `{t, p, seat, ry, pose, blend, reach, reachBlend, look, attach, release, pfrom, set, dur, arc, airborne, ease, cut, face, visible}`. `p` accepts `[x,y,z]`, `[x,z]` or `'@anchor'`. A `cut` changes position, heading and placement state instantly.
+
+### Several sets, light per shot, flat shots
+
+- `sets: {name: {location, at: [x, z], options}}` builds several locations into one world, each moved to its `at`, far enough apart that light and shadow do not cross. Anchor names must be unique across sets. Stories that cut between places use it instead of `location`.
+- `looks: [{t, light: {preset, ...overrides}, post: {...}, exposure}]` switches the light preset, the post settings and the exposure from each cue on, so every set keeps its own hour.
+- A shot with `ortho: h` renders through an orthographic camera `h` metres high: a flat, 2D-game view. `follow` with `track: 'x'` follows an entity along one axis only.
+- Post settings `pixel` (pixel size at 1920 px height, averaged per cell) and `palette` (up to 16 colours) give a low-resolution screen look.
 
 ### Shots and overlays
 

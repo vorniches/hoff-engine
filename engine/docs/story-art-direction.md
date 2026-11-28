@@ -21,6 +21,7 @@ The reference implementation is the machine core, `src/story/core.js`, with `src
 - **Few polygons, flat shading.** Facets stay visible (`flatShading: true`). Octagons and boxes rather than smooth cylinders and spheres.
 - **Small photo textures with hard texels.** Real photo textures (CC0, ambientCG) are downsampled to 128 px, given more contrast and reduced to a 32–48 colour palette without dithering. They are tiled at a fixed world scale through UVs (`tileUV`, `tileBoxUV`) and magnified with nearest-neighbour filtering, so the banding and texels of an 8-bit texture of the time show. Sources and processing: `src/story/textures/SOURCES.md`.
 - **Take textures, do not paint them.** Characters and props use real textures or atlases sampled from a reference image, not hand-drawn canvas detail.
+- **Devices from reference photos.** A device is a few boxes whose faces are cut from a public-domain photo of the real thing: the face is rectified, brand marks are painted out, the result is reduced like every photo texture (`scripts/device-textures.py`). Small parts get textures too; canvas is only for words that exist in the world (screens, displays, printouts).
 - **Light as geometry.** Glows, beams, halos and coronas are additive meshes, not modern lighting tricks.
 
 The street look of the first story (`look/materials.js`, procedural surfaces; plan in `implementation-plans/street-look.md`) came before this direction. New locations use the photo-texture approach.
@@ -40,6 +41,8 @@ The chimp prop (`src/story/monkey.js`) follows the reference image `src/story/te
 - Rejected, do not repeat: spheres and sticks (cartoon), thin limbs, fine painted detail on the face, a photo face pasted onto the head.
 
 ## Related rules outside this document
+
+- What already exists, how to drive it and whether it may be reused (status per location and prop): [story-catalog.md](story-catalog.md).
 
 - Staging (show, don't label; one sentence and one picture per beat; a location per story): root `AGENTS.md`.
 - How the picture is fitted to the voice (it stretches by 20 % at most, then freezes): root `AGENTS.md`, short beats.

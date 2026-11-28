@@ -40,3 +40,13 @@ const script = (id) => ({
 });
 
 mountStoryPlayer({ fallback: 'moxie', load, output, script });
+
+// A page reload in the middle of a take throws the take away. Vite waits for its 'beforeFullReload'
+// listeners, so while a take is being recorded the reload (a source file changed) is held until the take
+// is saved, then it goes ahead.
+if (import.meta.hot) {
+  import.meta.hot.on('vite:beforeFullReload', () => new Promise((resume) => {
+    if (!window.story?.recording?.()) return resume();
+    const wait = setInterval(() => { if (!window.story.recording()) { clearInterval(wait); setTimeout(resume, 1500); } }, 300);
+  }));
+}
