@@ -1,0 +1,45 @@
+{
+ "story": "monkey-patch",
+ "beats": [
+  {
+   "id": "real",
+   "vo": "Do you know what monkey patching is? And why do we even need it?"
+  },
+  {
+   "id": "calls",
+   "vo": "When you're testing your app, you don't always want to make real API calls."
+  },
+  {
+   "id": "cost",
+   "vo": "They're slow, they cost money, and the API might cut you off."
+  },
+  {
+   "id": "request",
+   "vo": "Here is a normal API request."
+  },
+  {
+   "id": "down",
+   "vo": "But what if you hit the rate limit? Your tests fail."
+  },
+  {
+   "id": "monkey",
+   "vo": "And here is where the monkey comes in. We replace the real function."
+  },
+  {
+   "id": "swap",
+   "vo": "We're basically hijacking the library's behavior."
+  },
+  {
+   "id": "pass",
+   "vo": "And now the tests work without the real API."
+  },
+  {
+   "id": "global",
+   "vo": "Just be careful: the patch is global and it can hit everyone in the process."
+  },
+  {
+   "id": "sneaky",
+   "vo": "That's why it's called monkey patching. Because it's sneaky. Like a monkey."
+  }
+ ]
+}
