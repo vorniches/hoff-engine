@@ -42,6 +42,8 @@ Each story gets its own location. The winter courtyard is one location of the en
 
 ## Story look
 
+The art direction (early-2000s game look, mitten hands, the chimp, rejected approaches) is in [story-art-direction.md](../story-art-direction.md).
+
 Light and surface materials are two layers under `src/story/look/` (plan: [street-look.md](street-look.md)).
 
 - `light.js`: time-of-day presets (`late-afternoon`, `midday`). `applyLight(scene, renderer, preset, overrides)` creates or updates the sun, sky fill, haze, sky dome and an environment map, and returns post settings plus `fit(camera, distance)`, which fits the sun's shadow frustum to the current shot. Locations name a default preset (`location.light`); stories override with `story.light = {preset, ...overrides}`.

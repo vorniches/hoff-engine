@@ -8,7 +8,7 @@ an agent; the browser is only needed to record the voice and to review.
 
 | # | Stage | Where | Command or action | Output |
 |---|---|---|---|---|
-| 1 | Script | `stories/<id>/script.json` | Edit beat texts on the beat cards in the player (saved through the dev server) | One `vo` text per beat id. `[text in brackets]` is a note for the reader |
+| 1 | Script | `stories/<id>/script.json` | Edit beat texts on the beat cards in the player (saved through the dev server) | One `vo` text per beat id, one sentence of about 4 s at most (see the short-beats rule in the root AGENTS.md). `[text in brackets]` is a note for the reader |
 | 2 | Voice | Player, `npm run shorts` → `http://localhost:5180/?story=<id>` | **Record whole script** or a beat's **Record**; choose a take per beat; trim in **Recorded takes** | `out/<id>/vo/*.wav` with `.json` metadata (`trim` optional), `.words.json` transcripts, `selection.json` |
 | 3 | Align | `npm run short <id>` step 1, `story.align()` | Transcribes missing takes, lays the lines out, fits the picture to the voice | `out/<id>/vo/plan.json`, warp report per beat |
 | 4 | Export | step 2, `story.export({fps})` | Renders 1080×1920 H.264 and the sound stems in the browser | `out/<id>/video.mp4`, `fx.wav`, `ambience.wav`, `voice.wav`, `cues.json`, `export.json` |
@@ -19,6 +19,12 @@ an agent; the browser is only needed to record the voice and to review.
 `npm run short <id> [-- --fps 60 --keep-plan --no-project]` runs stages 3 to 6 in one go. It starts the
 shorts dev server and Cut/Storm when they are not answering, opens the story in headless Chromium and
 drives it through `window.story`.
+
+## Voice takes and effects
+
+- **Recorded takes are the author's material.** Never delete, overwrite or re-cut a recorded take. A beat that no longer fits its picture is fixed by restaging the picture or by splitting the line across beats, not by asking for a new recording.
+- **An effect is a new take.** A processed version is written next to the source as the next take of the same beat (`down.1.wav` → `down.2.wav`), selected in the player, so the author can switch back and compare. Everything outside the processed span stays sample-identical to the source.
+- **An emphasised word** (a word hit hard, as in YouTube commentary videos) means the word itself becomes bigger: louder, denser and heavier (compression, low boost, a deeper layer), with an echo and reverb tail after it. Reverb added to an unchanged word is not emphasis. The tail must finish before the next beat's take starts, or the take is lengthened to hold it, so it is never cut at the join.
 
 ## Cut/Storm contract
 

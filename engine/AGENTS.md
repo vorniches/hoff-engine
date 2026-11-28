@@ -1,6 +1,6 @@
 # Agent entry
 
-This is a JavaScript ESM courtyard construction engine. Start with [the agent guide](docs/agent-guide.md), [construction contracts](docs/construction-library.md), and [CLI reference](docs/scene-cli.md). Use the registered catalog and public tools to author scenes. Scene JSON is the saved source of truth.
+This is a JavaScript ESM courtyard construction engine. Start with [the agent guide](docs/agent-guide.md), [construction contracts](docs/construction-library.md), and [CLI reference](docs/scene-cli.md). Before any visible work in story mode (locations, props, characters, materials, light), read [story art direction](docs/story-art-direction.md): the current early-2000s look and what has been rejected. Use the registered catalog and public tools to author scenes. Scene JSON is the saved source of truth.
 
 Use English for code, identifiers, comments, documents, logs, and all technical artifacts. Reply in the user's language. Use U+2013 when a typographic dash is needed. Keep new work within the requested implementation plan. Preserve valid authored state and output artifacts on rejected operations.
 
