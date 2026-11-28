@@ -289,7 +289,23 @@ function drawStocks(ctx,frame,w,h){
 }
 
 /** Open laptop. Screen content comes from a canvas texture keyed by state. */
-export function createLaptop(){
+/**
+ * Terminal screen drawn from authored lines. `screen` = {bg, lines:[[text, color], ...]}; `typed` reveals
+ * that many characters of the whole text (all of it when undefined) with a block cursor at the end.
+ */
+function drawTerminal(ctx,screen,typed,w,h){
+ ctx.fillStyle=screen.bg??'#14171c';ctx.fillRect(0,0,w,h);
+ const size=screen.size??24,lh=size*1.45;ctx.font=`bold ${size}px ui-monospace, monospace`;ctx.textBaseline='alphabetic';ctx.textAlign='left';
+ let left=typed??Infinity,y=size+12,end=14,endY=y;
+ for(const [text,color] of screen.lines){
+  if(left<=0)break;
+  const shown=text.slice(0,left);left-=text.length+1;
+  ctx.fillStyle=color??'#c9d1d9';ctx.fillText(shown,14,y);end=14+ctx.measureText(shown).width;endY=y;y+=lh;
+ }
+ if(typed!==undefined){ctx.fillStyle='#c9d1d9';ctx.fillRect(end+3,endY-size*.8,size*.55,size*.95);}
+}
+
+export function createLaptop({screens=null}={}){
  // Smooth anodised aluminium: one broad soft highlight across the lid.
  const root=new THREE.Group(),shell=surface('aluminium',{...OBJ,color:'#c3c7cc',rough:.34,metal:.85});
  box(.36,.018,.25,shell,{parent:root,y:.009,line:.012});
@@ -298,6 +314,8 @@ export function createLaptop(){
  const lid=box(.36,.24,.012,shell,{parent:hinge,y:.12,line:.012});
  const screen=canvasTexture(384,256,(ctx,state,w,h)=>{
   ctx.fillStyle='#f5f6f8';ctx.fillRect(0,0,w,h);ctx.fillStyle='#1b1e24';
+  const [key,typed]=String(state).split('|');
+  if(screens?.[key]){drawTerminal(ctx,screens[key],typed===undefined?undefined:Number(typed),w,h);return;}
   if(state==='code'){ctx.fillStyle='#14171c';ctx.fillRect(0,0,w,h);const lines=['$ unzip ufed.zip','> ffmpeg.dll  (2012)','> 0 updates since','> parser: trusts input','$ ./poc --target ufed'];ctx.font='18px ui-monospace, monospace';lines.forEach((l,i)=>{ctx.fillStyle=i%2?'#7ee787':'#c9d1d9';ctx.fillText(l,14,36+i*40);});}
   else if(state==='post'){ctx.fillStyle='#3a76f0';ctx.fillRect(0,0,w,46);ctx.fillStyle='#fff';ctx.font='bold 22px system-ui';ctx.fillText('Signal Blog',14,31);ctx.fillStyle='#1b1e24';ctx.font='bold 20px system-ui';ctx.fillText('Exploiting vulnerabilities',14,90);ctx.fillText('in Cellebrite UFED',14,118);ctx.fillStyle='#8a9099';for(let i=0;i<4;i++)ctx.fillRect(14,150+i*22,w-40-i*30,9);ctx.fillStyle='#3a76f0';ctx.fillRect(w-120,h-46,100,30);ctx.fillStyle='#fff';ctx.font='bold 16px system-ui';ctx.fillText('Publish',w-102,h-25);}
   else{ctx.fillStyle='#e4e7eb';ctx.fillRect(0,0,w,40);ctx.fillStyle='#1b1e24';ctx.font='bold 21px system-ui';ctx.fillText('TECH NEWS',14,28);ctx.font='bold 24px system-ui';ctx.fillText('Cellebrite says it can',14,90);ctx.fillText('now decode Signal',14,122);ctx.fillStyle='#9aa0a8';for(let i=0;i<4;i++)ctx.fillRect(14,152+i*22,w-40-i*25,9);}
@@ -308,7 +326,10 @@ export function createLaptop(){
  // The operator sits on the +Z side of the keyboard, facing the hinge.
  const palm = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2, Math.PI, 0, 'YXZ'));
  return {root,screen,sounds:{screen:{post:{sound:'click',gain:.6}}},palmOrientations:{keysL:palm,keysR:palm},
-  sockets:{base:[0,0,0],keysL:[.085,.045,-.025],keysR:[-.085,.045,-.025]},update(state){screen.set(state.screen??'news');hinge.rotation.x=-(state.open??1)*.25-(1-(state.open??1))*1.57;}};
+  sockets:{base:[0,0,0],keysL:[.085,.045,-.025],keysR:[-.085,.045,-.025],side:[-.2,.03,-.05]},
+  // USB port on the left side; a cable plugs in along -X.
+  ports:{port:{p:[-.18,.009,-.05],dir:[-1,0,0],size:[.012,.006]}},
+  update(state){const name=state.screen??(screens?Object.keys(screens)[0]:'news');screen.set(state.typed===undefined?name:`${name}|${Math.floor(state.typed)}`);hinge.rotation.x=-(state.open??1)*.25-(1-(state.open??1))*1.57;}};
 }
 
 /** Smartphone lying flat. */

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { ease as EASE } from './kit.js';
-import { applyPose, actorSocket, soleWorld, solveLeg, solveArm, fitReach, hangHair, lookAt, POSES, RIG } from './actors.js';
+import { applyPose, actorSocket, soleWorld, solveLeg, solveArm, fitReach, hangHair, lookAt, POSES, RIG, typingMotion, typingSeed } from './actors.js';
 
 const STRIDE=4.8; // walk-cycle radians per meter
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -172,8 +172,10 @@ export class Timeline {
   for(const side of ['L','R']){
    const now=k.reach?.[side],before=k.prevReach?.[side];
    const a=now&&!held(now)?now:null,b=before&&!held(before)?before:null;
-   if(a)this.reachSocket(actor,side,a,b?1:w);
-   else if(b&&w<1)this.reachSocket(actor,side,b,1-w);
+   // Typing hands rise before each strike and come down on it.
+   const lift=POSES[k.pose]?.cycle==='type'?typingMotion(t,side,typingSeed(id)).lift:0;
+   if(a)this.reachSocket(actor,side,a,b?1:w,lift);
+   else if(b&&w<1)this.reachSocket(actor,side,b,1-w,lift);
   }
   const lw=Math.min(1,(t-k.lookT)/.4);
   if(k.look){const target=this.lookTarget(k.look);if(target)lookAt(actor,target,k.prevLook?1:lw);}
@@ -220,8 +222,8 @@ export class Timeline {
    if(gap<-.002||(seated&&gap<.3)){solveLeg(actor,side,new THREE.Vector3(sole.x,g,sole.z),1);}
   }
  }
- reachSocket(actor, side, ref, weight) {
-  const target = this.socketWorld(ref);
+ reachSocket(actor, side, ref, weight, lift = 0) {
+  const target = this.socketWorld(ref);target.y += lift;
   if (typeof ref !== 'string') return solveArm(actor, side, target, weight);
   const [id, socket] = ref.split('.');
   const prop = this.world.props[id];

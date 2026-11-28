@@ -2,21 +2,27 @@ import * as THREE from 'three';
 import { createActor } from './actors.js';
 import * as PROPS from './props.js';
 import { createUsStreet } from './locations/us-street.js';
+import { createOffice } from './locations/office.js';
+import { createMonkey } from './monkey.js';
+import { createServerRack, createCeilingHatch, createPacket } from './office-props.js';
+import { createCore } from './core.js';
 import { Timeline } from './timeline.js';
 import { SurfaceMap } from './surfaces.js';
 import { compileStory } from './actions.js';
 import { limbIssues, reachMisses } from './contacts.js';
 import { applyLight } from './look/light.js';
 
-export const LOCATIONS={'us-street':createUsStreet};
-export const PROP_KINDS={truck:PROPS.createTruck,suv:PROPS.createSUV,package:PROPS.createPackage,case:PROPS.createForensicCase,laptop:PROPS.createLaptop,phone:PROPS.createPhone,megaphone:PROPS.createMegaphone,cable:PROPS.createCable,sedan:PROPS.createSedan,table:PROPS.createFoldingTable};
+export const LOCATIONS={'us-street':createUsStreet,office:createOffice};
+export const PROP_KINDS={truck:PROPS.createTruck,suv:PROPS.createSUV,package:PROPS.createPackage,case:PROPS.createForensicCase,laptop:PROPS.createLaptop,phone:PROPS.createPhone,megaphone:PROPS.createMegaphone,cable:PROPS.createCable,sedan:PROPS.createSedan,table:PROPS.createFoldingTable,
+ monkey:createMonkey,rack:createServerRack,hatch:createCeilingHatch,packet:createPacket,core:createCore};
 
 /** World box of visible meshes, ignoring the drawn outline shells. */
 export function preciseBox(root){root.updateMatrixWorld(true);const b=new THREE.Box3(),v=new THREE.Vector3();root.traverse(n=>{if(!n.isMesh||n.userData.outline)return;const pos=n.geometry.attributes.position;for(let i=0;i<pos.count;i++)b.expandByPoint(n.getVertexPosition(i,v).applyMatrix4(n.matrixWorld));});return b;}
 
 /** Build the location, cast and props of a story into one world. */
 export function buildWorld(story,{locations=LOCATIONS,propKinds=PROP_KINDS,location=null}={}){
- location??=locations[story.location]?.({});
+ // `story.locationOptions` go to the location builder (for example the office's `back`).
+ location??=locations[story.location]?.(story.locationOptions??{});
  if(!location)throw new Error(`Unknown location "${story.location}"`);
  const scene=location.scene;
  // Light: the location names its default hour; a story may pick another preset and override parts of it.

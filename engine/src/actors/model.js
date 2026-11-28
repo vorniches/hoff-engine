@@ -394,12 +394,19 @@ export function createActor(spec) {
     } else {
       garment(shoulder, elbow, fabric(coat.color), sleeve, CLOTH.sleeve, body.limb);
     }
-    solid(hand, fabric(look.skin), [[-.049,.026,.011,-.017],[-.027,.042,.018,-.021],
-      [.017,.042,.025,-.024],[.065,.03,.022,-.024]], [], DETAIL.hand);
-    const thumb = pivot(hand, -side*.03,.006,.012);
+    // A mitten hand in the manner of 2000-era game characters: a palm, the four fingers as one plate in
+    // two segments that curl at the knuckle and the middle joint, and a separate thumb. The finger
+    // divisions come from the skin texture, not from geometry.
+    const skin = fabric(look.skin);
+    solid(hand, skin, [[-.025,.041,.016,-.016],[-.005,.043,.02,-.02],[.03,.04,.022,-.022],[.06,.03,.018,-.02]], [], DETAIL.hand);
+    const knuckle = pivot(hand, 0, -.022, 0);
+    solid(knuckle, skin, [[-.036,.038,.011,-.011],[0,.041,.014,-.013]], [], DETAIL.hand);
+    const middle = pivot(knuckle, 0, -.034, 0);
+    solid(middle, skin, [[-.044,.024,.006,-.007],[-.03,.034,.009,-.009],[0,.037,.011,-.011]], [], DETAIL.hand);
+    const thumb = pivot(hand, -side*.036,.008,-.008);
     thumb.rotation.z = -side*.48;
-    solid(thumb, skinMat, [[-.035,.013,.013,-.011],[-.012,.019,.019,-.014],[.024,.016,.012,-.012]]);
-    arms[key] = { shoulder, elbow, wrist, hand };
+    solid(thumb, skinMat, [[-.04,.012,.011,-.01],[-.014,.018,.017,-.013],[.024,.016,.012,-.012]]);
+    arms[key] = { shoulder, elbow, wrist, hand, fingers: [knuckle, middle], thumb };
   }
   const neck = pivot(torso, 0,.598*look.torsoLength,.002);
   // The neck narrows into the head behind the jaw: narrower than the chin and set back from it, so it

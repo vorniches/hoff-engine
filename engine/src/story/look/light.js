@@ -20,6 +20,16 @@ export const LIGHT_PRESETS=Object.freeze({
   exposure:1.05,
   post:{saturation:1.06,contrast:1.04},
  }),
+ // Indoors after dark: the "sun" is the ceiling panels straight above, a cool even fill from the room.
+ 'office-night':Object.freeze({
+  sun:{elevation:72,azimuth:30,color:'#fff4e6',intensity:1.9},
+  sky:{color:'#e6ecf5',ground:'#6f6a62',intensity:1.25},
+  haze:{color:'#1b2130',density:.002},
+  dome:{top:'#10141d',horizon:'#1b2130',glow:'#1b2130',glowSize:0},
+  environment:.25,
+  exposure:1.0,
+  post:{saturation:1.04,contrast:1.06},
+ }),
  // Low warm sun from the south-west across the street, cool sky fill, warm grey haze down the street.
  'late-afternoon':Object.freeze({
   sun:{elevation:27,azimuth:125,color:'#ffd3a3',intensity:3.3},

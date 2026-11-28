@@ -27,6 +27,9 @@ export const POSES={
  celebrate:P({hipsY:.94,torso:-.1,head:[-.25,0],aL:[0,2.6,0],aR:[0,-2.6,0],lL:[0,0],lR:[0,0],cycle:'bounce'}),
  facepalm:P({hipsY:.94,torso:.2,head:[.35,0],aL:[.05,.08,-.08],aR:[-1.2,.35,-2.25],lL:[0,0],lR:[0,0]}),
  armsCrossed:P({hipsY:.94,torso:-.05,head:[-.05,0],aL:[-.6,-.6,-1.9],aR:[-.6,.6,-1.9],lL:[0,0],lR:[0,0]}),
+ // Seated at a desk: slumped forward with the head hanging over the desk, and a seated shrug.
+ sitSlump:P({seated:true,hipsY:.5,torso:.55,head:[.55,0],aL:[-.9,.25,-.4],aR:[-.9,-.25,-.4],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
+ sitShrug:P({seated:true,hipsY:.5,torso:-.05,head:[0,.18],aL:[-.2,.55,-1.5],aR:[-.2,-.55,-1.5],lL:[-1.5,1.45],lR:[-1.5,1.45],brow:.02}),
 };
 
 const FACE_GESTURES = {
@@ -43,6 +46,42 @@ function blendPose(a,b,t){
  if(a.brow!==undefined&&b.brow===undefined)out.brow=lerp(a.brow,0,t);
  return out;
 }
+
+/**
+ * Typing rhythm: deterministic key strikes for each hand. A hand gets a slot every SLOT seconds (the right
+ * hand half a slot later), jittered, with about one slot in six left empty as a short pause; together the
+ * hands strike about seven keys a second. Picture and sound both read these times: the fingers snap down
+ * on a strike and the cue sheet puts a keystroke there.
+ */
+const SLOT=.28,STRIKE_LEAD=.05;
+const frac=x=>x-Math.floor(x);
+function slotStrike(k,side,seed){
+ const h=frac(Math.sin(k*12.9898+(side==='L'?3.17:7.71)+seed*1.37)*43758.5453);
+ if(h<.17)return null;
+ return k*SLOT+(side==='L'?0:SLOT/2)+frac(seed*.618)*SLOT+(h-.5)*.1;
+}
+/** Typist seed from an actor id, so two people at their keyboards do not strike in step. */
+export function typingSeed(id=''){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%9973;return h;}
+/** Strike times of one hand ('L' or 'R') of the typist `seed` in [t0, t1). */
+export function typingStrikes(t0,t1,side,seed=0){
+ const out=[];
+ for(let k=Math.floor(t0/SLOT)-1;k<=Math.ceil(t1/SLOT)+1;k++){const s=slotStrike(k,side,seed);if(s!==null&&s>=t0&&s<t1)out.push(s);}
+ return out;
+}
+const bump=(d,c,w)=>Math.max(0,1-((d-c)/w)**2);
+/** Finger curl added to the typing curl (radians) and hand lift (m) at time t: up before a strike, down on it. */
+export function typingMotion(t,side,seed=0){
+ let curl=0,lift=0;
+ for(const s of typingStrikes(t-.25,t+.1,side,seed)){
+  const d=t-s;
+  curl+=-.3*bump(d,-STRIKE_LEAD*.6,STRIKE_LEAD)+(d>=0&&d<.2?.5*Math.exp(-d/.045):0);
+  lift+=.006*bump(d,-STRIKE_LEAD*.6,STRIKE_LEAD)-(d>=0&&d<.08?.003*(1-d/.08):0);
+ }
+ // The hand hovers a little over the keys, so the curled fingers land on them rather than in them.
+ return {curl,lift:lift+.012};
+}
+// Finger curl at the knuckle and the middle joint: relaxed, and over the keys while typing.
+const CURL={rest:[.3,.4],type:[.05,.12]};
 
 /** Apply a pose blend to the rig. phase drives locomotion cycles; time drives idle cycles. */
 export function applyPose(actor,{from,to,blend,phase=0,time=0}){
@@ -66,6 +105,12 @@ export function applyPose(actor,{from,to,blend,phase=0,time=0}){
  orientHead(actor,head[0],head[1]);
  for(const [key,v] of [['L',aL],['R',aR]]){const arm=actor.arms[key];arm.shoulder.rotation.set(v[0],0,-v[1]);arm.elbow.rotation.x=v[2];arm.wrist.quaternion.identity();}
  for(const [key,v] of [['L',lL],['R',lR]]){const leg=actor.legs[key];leg.thigh.rotation.x=v[0];leg.knee.rotation.x=v[1];}
+ // Fingers: the mitten plate curls towards the palm; typing adds the strikes.
+ for(const key of ['L','R']){
+  const f=actor.arms[key].fingers;if(!f)continue;
+  const typing=cycle==='type',[k0,k1]=typing?CURL.type:CURL.rest,tap=typing?typingMotion(time,key,typingSeed(actor.root.name)).curl:0;
+  f[0].rotation.x=k0+tap*.7;f[1].rotation.x=k1+tap*.5;
+ }
  // Body-relative gestures follow the animated head at every point in the blend.
  for (const [name, offset] of Object.entries(FACE_GESTURES)) {
   const weight = (from === name ? 1 - blend : 0) + (to === name ? blend : 0);

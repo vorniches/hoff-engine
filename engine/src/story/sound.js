@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { POSES } from './actors.js';
+import { POSES, typingStrikes, typingSeed } from './actors.js';
 
 /**
  * Story sound: a cue sheet derived from the world, played back in sync with story time.
@@ -7,7 +7,7 @@ import { POSES } from './actors.js';
  * Nothing here is placed by hand. `buildCueSheet(timeline)` walks the whole story once and derives:
  *  - footsteps from each actor's walk phase (one step per half cycle);
  *  - pose sounds (a megaphone squeal when it goes up, a slap on a facepalm);
- *  - typing while an actor is in a typing pose;
+ *  - a keystroke for every finger strike while an actor types;
  *  - prop sounds from the prop's own `sounds` description: landing after a fall, opening a lid,
  *    screen states, a cable carrying a packet, a vehicle passing the camera or pulling up;
  *  - location ambience beds and sparse background extras (`location.ambience`);
@@ -41,7 +41,8 @@ export function buildCueSheet(timeline,{rate=30,library={}}={}){
      events.push({t:p.t+(t-p.t)*u,sound:'footstep',variant:hash(id,k),at:id,gain:cycle==='run'?.9:.6});
     }
    }
-   loopOn(`type:${id}`,visible&&TYPING_CYCLES.has(cycle),t,{sound:'typing',at:id,gain:.35});
+   // Typing: one keystroke per finger strike, at the strike times the hands use.
+   if(visible&&TYPING_CYCLES.has(cycle)&&i>0)for(const side of ['L','R'])for(const s of typingStrikes(t-step,t,side,typingSeed(id)))events.push({t:s,sound:'keystroke',variant:hash(`${id}${side}`,Math.round(s*1000)),at:id,gain:.32});
    const ps=POSE_SOUNDS[tr.pose];
    if(visible&&ps&&p.pose!==undefined&&p.pose!==tr.pose)events.push({t:t+ps.delay,sound:ps.sound,at:id,gain:ps.gain});
    Object.assign(p,{t,phase:tr.phase,pose:tr.pose});

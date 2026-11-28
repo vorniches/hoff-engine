@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PostChain } from '../engine/visual/post.js';
 import { loadActorTextures } from '../actors/materials.js';
+import { loadMonkeyTexture } from './monkey.js';
+import { photoTexturesReady } from './look/photo.js';
 import { soleWorld } from './actors.js';
 import { checkStory } from './check.js';
 import { LOCATIONS, PROP_KINDS, buildWorld, createTimeline, preciseBox } from './build.js';
@@ -74,7 +76,9 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  const output=outputFor?.(id)??null,scriptStore=scriptFor?.(id)??null;
  document.title=`${story.title} – Hoff Story Player`;$('#title').textContent=story.title;
  if(Object.keys(story.cast).length)await loadActorTextures();
+ if(Object.values(story.props??{}).some(p=>p.kind==='monkey'))await loadMonkeyTexture();
  const world=buildWorld(story),{scene,surfaces}=world;
+ await photoTexturesReady();
  const timeline=createTimeline(story,world);
  // Sound follows the world: the cue sheet is derived once from the whole story (story time), then
  // moved to output time through the warp and played in sync.
@@ -281,7 +285,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  async function frameAt(time,type='image/png'){
   exporting=true;const {width,height}=EXPORT_SIZE;
   renderer.setPixelRatio(1);renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();post.resize();
-  try{drawAt(time);return renderer.domElement.toDataURL(type);}finally{exporting=false;resize();}
+  try{drawAt(time,probe);return renderer.domElement.toDataURL(type);}finally{exporting=false;resize();}
  }
  /**
   * Export picture and sound: `video.mp4` (H.264, exactly duration × fps frames), stems `fx.wav` and
