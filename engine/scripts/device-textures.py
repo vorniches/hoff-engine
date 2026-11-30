@@ -5,7 +5,7 @@ seen on the object). It is rectified to a flat rectangle, brand marks are painte
 surrounding plastic, and the result is reduced like every photo texture of the engine: small size,
 more contrast, a fixed palette without dithering (see docs/story-art-direction.md).
 
-Usage: python3 scripts/device-textures.py REFS_DIR [OUT_DIR]
+Usage: python3 scripts/device-textures.py REFS_DIR [OUT_DIR] [--only NAME,NAME]
 REFS_DIR holds the reference photos under the file names below (downloaded at 1600-1920 px width from
 the Wikimedia Commons pages listed in src/story/textures/SOURCES.md).
 """
@@ -17,6 +17,22 @@ from PIL import Image, ImageEnhance, ImageFilter
 # name: (photo, corners UL UR LR LL, output size, colours, boxes to paint over in output pixels)
 # A box is (x0, y0, x1, y1) or (x0, y0, x1, y1, sx, sy): the fill colour is sampled at (sx, sy), else around the box.
 FACES = {
+    'notebook-deck': ('IBM_ThinkPad_Laptop.JPG', [(181, 679), (690, 547), (1050, 719), (503, 957)], (192, 128), 40, [(161, 102, 187, 125, 146, 99)]),
+    'notebook-rim': ('IBM_ThinkPad_Laptop.JPG', [(68, 79), (635, 49), (688, 534), (161, 666)], (128, 96), 40, []),
+    'notebook-shell': ('IBM_ThinkPad_Laptop.JPG', [(446, 849), (525, 816), (589, 865), (507, 907)], (64, 48), 40, []),
+    'phone-face': ('IPhone_4_-_front.jpg', [(487, 249), (1590, 261), (1549, 2498), (451, 2456)], (64, 128), 40, []),
+    'lightbox-trim': ('Light_table_in_command_center.jpg', [(1290, 2957), (3763, 2301), (3763, 2473), (1301, 3183)], (128, 24), 40, []),
+    'lightbox-switch': ('Light_table_in_command_center.jpg', [(441, 2580), (1118, 2903), (1129, 3097), (441, 2763)], (96, 32), 40, []),
+    'copier-feeder': ('The_Closest_Photocopier_(3594209596).jpg', [(422, 145), (739, 145), (723, 232), (419, 220)], (128, 48), 40, []),
+    'copier-feed-track': ('The_Closest_Photocopier_(3594209596).jpg', [(306, 271), (575, 285), (574, 565), (309, 524)], (128, 128), 40, []),
+    'copier-cassette': ('The_Closest_Photocopier_(3594209596).jpg', [(167, 560), (452, 607), (429, 655), (148, 605)], (128, 32), 40, []),
+    'copier-service': ('The_Closest_Photocopier_(3594209596).jpg', [(803, 413), (902, 369), (870, 608), (795, 711)], (96, 128), 40, []),
+    'copier-rollers': ('The_Closest_Photocopier_(3594209596).jpg', [(369, 230), (645, 245), (645, 262), (369, 245)], (128, 16), 40, []),
+    'copier-vent': ('The_Closest_Photocopier_(3594209596).jpg', [(798, 467), (821, 465), (812, 532), (791, 532)], (48, 64), 40, []),
+    'copier-keys': ('Impresora_Multifuncional_Canon.jpg', [(1477, 1040), (1930, 1036), (1922, 1197), (1477, 1209)], (96, 40), 40, []),
+    'copier-options': ('Impresora_Multifuncional_Canon.jpg', [(559, 1040), (969, 1052), (969, 1209), (559, 1197)], (96, 40), 40, []),
+    'copier-shell': ('Impresora_Multifuncional_Canon.jpg', [(488, 654), (1044, 654), (1052, 957), (390, 957)], (128, 32), 40, []),
+    'copier-guide': ('Impresora_Multifuncional_Canon.jpg', [(823, 351), (1906, 347), (1906, 484), (811, 488)], (128, 32), 40, []),
     # Commodore 64, Evan-Amos, public domain (1920 x 1085)
     'c64-top': ('Commodore-64-Computer-FL.jpg', [(468, 113), (1803, 437), (1508, 798), (152, 447)], (256, 136), 40, [(0, 0, 124, 30, 128, 32)]),
     'c64-front': ('Commodore-64-Computer-FL.jpg', [(152, 449), (1508, 801), (1500, 972), (113, 550)], (256, 32), 24, []),
@@ -40,6 +56,19 @@ FACES = {
     'clock-face': ('Round_analog_clock.jpg', [(812, 786), (1108, 786), (1108, 1082), (812, 1082)], (128, 128), 24, [(53, 27, 78, 39, 50, 40)]),
     # IBM PC keyboard, public domain (1280 x 960)
     'ibm-keyboard': ('Ibm_5150_keyboard.jpg', [(40, 235), (1245, 235), (1255, 702), (30, 705)], (256, 96), 32, [(16, 6, 40, 30)]),
+    # Western Electric 2500 push-button desk phones, public domain (3072 x 2304); the beige one, top right.
+    'desk-phone-keys': ('Western_Electric_2500.jpg', [(2090, 905), (2462, 905), (2462, 1205), (2090, 1205)], (96, 80), 32, []),
+    'desk-phone-shell': ('Western_Electric_2500.jpg', [(2010, 930), (2075, 930), (2075, 1180), (2010, 1180)], (32, 64), 16, []),
+    'desk-phone-handset': ('Western_Electric_2500.jpg', [(1945, 675), (2565, 675), (2585, 760), (1920, 760)], (128, 24), 24, []),
+    # Sun SPARCstation 1 with its monitor and keyboard, public domain (448 x 496).
+    'sparc-monitor-front': ('SPARCstation_1.jpg', [(3, 8), (350, 8), (343, 287), (5, 287)], (128, 104), 32, []),
+    'sparc-box-front': ('SPARCstation_1.jpg', [(25, 331), (345, 331), (345, 362), (25, 362)], (128, 16), 24, []),
+    'sparc-keyboard': ('SPARCstation_1.jpg', [(45, 388), (412, 358), (437, 468), (42, 485)], (256, 80), 32, []),
+    # Red-light enforcement camera, its sign and signal heads, Springfield, Ohio, public domain (1920 x 1638).
+    'enforcement-camera-back': ('Red-light-camera-springfield-ohio.jpg', [(1250, 155), (1550, 145), (1540, 455), (1280, 465)], (64, 64), 24, []),
+    'enforcement-camera-side': ('Red-light-camera-springfield-ohio.jpg', [(1555, 150), (1635, 245), (1590, 525), (1545, 455)], (32, 64), 24, []),
+    'enforcement-sign': ('Red-light-camera-springfield-ohio.jpg', [(1208, 852), (1622, 802), (1625, 1302), (1210, 1336)], (96, 128), 40, []),
+    'signal-head': ('Red-light-camera-springfield-ohio.jpg', [(642, 1088), (758, 1088), (758, 1196), (642, 1196)], (48, 48), 24, []),
 }
 
 
@@ -73,9 +102,17 @@ def face(src, corners, size, colours, boxes):
 
 
 def main():
-    refs = sys.argv[1]
-    out_dir = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), '..', 'src', 'story', 'textures')
+    args = sys.argv[1:]
+    only = None
+    if '--only' in args:
+        i = args.index('--only')
+        only = set(args[i + 1].split(','))
+        del args[i:i + 2]
+    refs = args[0]
+    out_dir = args[1] if len(args) > 1 else os.path.join(os.path.dirname(__file__), '..', 'src', 'story', 'textures')
     for name, (photo, corners, size, colours, boxes) in FACES.items():
+        if only and name not in only:
+            continue
         face(os.path.join(refs, photo), corners, size, colours, boxes).save(os.path.join(out_dir, f'{name}.png'), optimize=True)
         print(name, size)
 

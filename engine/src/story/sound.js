@@ -27,6 +27,19 @@ export function buildCueSheet(timeline,{rate=30,library={}}={}){
  const {world}=timeline,events=[],loops=[],step=1/rate,duration=timeline.duration;
  const open=new Map();
  const loopOn=(key,on,t,spec)=>{const cur=open.get(key);if(on&&!cur)open.set(key,{...spec,t0:t});else if(!on&&cur){loops.push({...cur,t1:t});open.delete(key);}};
+ // Planted walks land at the exact subdivisions used by the leg solver, including
+ // its final landing. These events also cover segments shorter than a sampling tick.
+ for(const id of Object.keys(world.actors)){
+  const keys=timeline.tracks[id]??[];
+  for(let i=1;i<keys.length;i++){
+   const a=keys[i-1],b=keys[i];
+   if(!b.stepCount||!a.visible)continue;
+   for(let k=1;k<=b.stepCount;k++){
+    const t=a.t+(b.t-a.t)*k/b.stepCount;
+    if(t<=duration)events.push({t,sound:'footstep',variant:hash(id,k),at:id,gain:.6});
+   }
+  }
+ }
  const prev={};
  for(let i=0;i<=Math.ceil(duration*rate);i++){
   const t=Math.min(duration,i*step);
@@ -35,7 +48,7 @@ export function buildCueSheet(timeline,{rate=30,library={}}={}){
    const tr=timeline.transformAt(id,t);if(!tr)continue;
    const p=prev[id]??={};
    const pose=POSES[tr.pose],cycle=pose?.cycle,visible=tr.visible!==false;
-   if(visible&&WALK_CYCLES.has(cycle)&&p.phase!==undefined&&tr.phase>p.phase){
+   if(visible&&!tr.step&&!p.planted&&WALK_CYCLES.has(cycle)&&p.phase!==undefined&&tr.phase>p.phase){
     for(let k=Math.floor(p.phase/STEP_HALF)+1;k<=Math.floor(tr.phase/STEP_HALF);k++){
      const u=(k*STEP_HALF-p.phase)/(tr.phase-p.phase);
      events.push({t:p.t+(t-p.t)*u,sound:'footstep',variant:hash(id,k),at:id,gain:cycle==='run'?.9:.6});
@@ -45,7 +58,7 @@ export function buildCueSheet(timeline,{rate=30,library={}}={}){
    if(visible&&TYPING_CYCLES.has(cycle)&&i>0)for(const side of ['L','R'])for(const s of typingStrikes(t-step,t,side,typingSeed(id)))events.push({t:s,sound:'keystroke',variant:hash(`${id}${side}`,Math.round(s*1000)),at:id,gain:.32});
    const ps=POSE_SOUNDS[tr.pose];
    if(visible&&ps&&p.pose!==undefined&&p.pose!==tr.pose)events.push({t:t+ps.delay,sound:ps.sound,at:id,gain:ps.gain});
-   Object.assign(p,{t,phase:tr.phase,pose:tr.pose});
+   Object.assign(p,{t,phase:tr.phase,pose:tr.pose,planted:Boolean(tr.step)});
   }
   // Props: evaluate state and motion.
   for(const [id,prop] of Object.entries(world.props)){
@@ -84,10 +97,24 @@ export function buildCueSheet(timeline,{rate=30,library={}}={}){
   }
  }
  for(const [,cur] of open)loops.push({...cur,t1:duration});
- // Location ambience and its sparse extras, deterministic per story.
- const amb=world.location?.ambience;
- for(const bed of amb?.beds??[])loops.push({sound:bed.sound,gain:bed.gain,t0:0,t1:duration,bed:true,stem:'ambience'});
- for(const extra of amb?.extras??[]){for(let t=extra.first??5,k=0;t<duration;k++,t+=extra.every*(.7+.6*frac(Math.sin(k*91.7+extra.every)*4375.5)))events.push({t,sound:extra.sound,gain:extra.gain,variant:k,stem:'ambience'});}
+ // Location ambience and its sparse extras, deterministic per story. A story of several sets plays
+ // the ambience of the set the camera is in; `story.ambience` replaces a location's ambience, keyed
+ // by set name (or `{beds, extras}` for a single location).
+ const extrasOf=(amb,active)=>{for(const extra of amb?.extras??[]){for(let t=extra.first??5,k=0;t<duration;k++,t+=extra.every*(.7+.6*frac(Math.sin(k*91.7+extra.every)*4375.5)))if(active(t))events.push({t,sound:extra.sound,gain:extra.gain,variant:k,stem:'ambience'});}};
+ const own=timeline.story?.ambience,sets=world.location?.sets;
+ if(sets){
+  const names=Object.keys(sets),ambOf=name=>own?.[name]??sets[name].ambience;
+  const setAt=t=>{const c=timeline.cameraAt(t).p;let best=null,d=Infinity;for(const name of names){const [x,z]=sets[name].at;const e=Math.hypot(c.x-x,c.z-z);if(e<d){d=e;best=name;}}return best;};
+  const runs=[];let cur=null;
+  for(let t=0;t<=duration+1e-9;t+=step){const name=setAt(t);if(!cur||cur.name!==name){if(cur)cur.t1=t;cur={name,t0:t};runs.push(cur);}}
+  if(cur)cur.t1=duration;
+  for(const run of runs)for(const bed of ambOf(run.name)?.beds??[])loops.push({sound:bed.sound,gain:bed.gain,t0:run.t0,t1:run.t1,bed:true,stem:'ambience'});
+  for(const name of names)extrasOf(ambOf(name),t=>runs.some(r=>r.name===name&&t>=r.t0&&t<r.t1));
+ }else{
+  const amb=own?.beds||own?.extras?own:world.location?.ambience;
+  for(const bed of amb?.beds??[])loops.push({sound:bed.sound,gain:bed.gain,t0:0,t1:duration,bed:true,stem:'ambience'});
+  extrasOf(amb,()=>true);
+ }
  for(const cue of timeline.story?.sounds??[])events.push({...cue,gain:cue.gain??.7});
  events.sort((a,b)=>a.t-b.t);
  return {events:events.filter(e=>e.t>=0&&e.t<=duration),loops:loops.sort((a,b)=>a.t0-b.t0)};

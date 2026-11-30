@@ -63,12 +63,14 @@ export function compileStory(story,location,resolved={}){
      if(a.pose){k.pose=a.pose;k.blend=a.blend??.001;} // a placement is a cut: the pose switches instantly
      if(a.visible!==undefined)k.visible=a.visible;else k.visible=true;
      if(a.attach)k.attach=a.attach;else k.release=true;if(a.set){k.set=a.set;k.dur=.001;} // a placement is a cut: state changes instantly
+     // A held item set down: `travel` carries it from the hand to its place instead of a cut.
+     if(a.travel){k.travel=a.travel;k.travelArc=a.arc;delete k.cut;}
      s.ry=k.ry??s.ry;push(id,clearReach(k));s.t+=a.dur??0;break;
     }
     case 'walk':{
      const points=[...(a.via??[]),a.to].map(pos);let tt=t;
      push(id,clearReach({t:tt,pose:a.pose??'walk',blend:.25}));
-     for(const p of points){const q=xz(p),d=Math.hypot(q[0]-s.at[0],q[1]-s.at[1]);tt+=d/(a.speed??WALK_SPEED);s.ry=Math.atan2(q[0]-s.at[0],q[1]-s.at[1]);push(id,{t:tt,p,ease:'linear'});s.at=q;}
+     for(const p of points){const q=xz(p),d=Math.hypot(q[0]-s.at[0],q[1]-s.at[1]);tt+=d/(a.speed??WALK_SPEED);s.ry=Math.atan2(q[0]-s.at[0],q[1]-s.at[1]);push(id,{t:tt,p,ease:'linear',planted:a.planted===true});s.at=q;}
      push(id,{t:tt,pose:a.endPose??'stand',blend:.3});
      if(a.ry!==undefined){push(id,{t:tt+.01,ry:a.ry});s.ry=a.ry;}
      s.t=tt+(a.settle??.15);break;
@@ -175,7 +177,8 @@ export function compileStory(story,location,resolved={}){
      push(id,{t:t+dur,p:to,arc:(a.arc??.6)*.45,face:false});
      s.at=to;s.t=t+dur;break;
     }
-    case 'attach':push(id,{t,attach:{to:a.to,socket:a.socket,by:a.by,offset:a.offset,rotation:a.rotation},visible:a.visible??true});s.t+=a.dur??0;break;
+    // `orient` turns the item with the bone of an actor socket; `travel` moves it there over that time.
+    case 'attach':push(id,{t,attach:{to:a.to,socket:a.socket,by:a.by,offset:a.offset,rotation:a.rotation,...(a.orient?{orient:true}:{})},visible:a.visible??true,...(a.travel?{travel:a.travel,travelArc:a.arc}:{})});s.t+=a.dur??0;break;
     case 'set':push(id,{t,set:a.state,dur:a.dur});s.t+=a.dur??0;break;
     case 'open':push(id,{t,set:{open:a.amount??1},dur:a.dur??.6});s.t+=a.dur??.6;break;
     case 'close':push(id,{t,set:{open:0},dur:a.dur??.6});s.t+=a.dur??.6;break;

@@ -79,7 +79,7 @@ export function createStudio(){
  clock.rotation.set(-PI2,0,0);clock.rotateY(-PI2);clock.position.set(.4,2.05,Z1-.02);scene.add(clock);
  scene.traverse(n=>{if(n.isMesh)n.receiveShadow=true;});
  const anchors={'studio.chair':{p:S.chair,ry:Math.PI,kind:'seat',support:'studio.chair'},'studio.reader':{p:S.reader,ry:Math.PI,kind:'spot'}};
- return {scene,light:'office-morning',shadowMap:2048,ambience:{beds:[],extras:[]},anchors,layout:{...STUDIO}};
+ return {scene,light:'office-morning',shadowMap:2048,ambience:{beds:[{sound:'amb-office-hall',gain:.3}],extras:[]},anchors,layout:{...STUDIO}};
 }
 
 function chair(scene,[x,z],fabric,metal){

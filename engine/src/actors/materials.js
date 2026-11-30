@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 
-// Atlas rows hold portraits, then garment fronts. Each tile has edge padding.
-export const CLOTH = Object.freeze({ hoodie: 6, workshirt: 7, tee: 8, denim: 9, pressed: 10, sleeve: 11 });
+// Atlas rows hold portraits, then garment fronts, details, and plain suiting wool (a tailored jacket's
+// body and sleeves). Each tile has edge padding.
+export const CLOTH = Object.freeze({ hoodie: 6, workshirt: 7, tee: 8, denim: 9, pressed: 10, sleeve: 11, suit: 16 });
 export const DETAIL = Object.freeze({ hair: 12, locks: 13, hand: 14, sneaker: 15 });
-const columns = 4, rows = 4, tileSize = 128, padding = 4;
+const columns = 4, rows = 5, tileSize = 128, padding = 4;
 const atlas = new THREE.Texture();
 atlas.name = 'Pedestrian diffuse atlas';
 atlas.colorSpace = THREE.SRGBColorSpace;

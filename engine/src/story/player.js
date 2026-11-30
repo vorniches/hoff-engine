@@ -12,7 +12,7 @@ import { buildCueSheet, createStoryAudio } from './sound.js';
 import { decodeWav, encodeVideo, encodeWav, frameCount, renderStems, soundSample, soundingEntities, streamFrames, videoConfig } from './export.js';
 import { fitWarp, identityWarp, warpBeats, warpSheet } from './warp.js';
 import { listInputs, openInput } from './recorder.js';
-import { levelEnvelope, planVoice, selectTakes, takeSpans } from './voice.js';
+import { fitWords, levelEnvelope, planVoice, selectTakes, takeSpans } from './voice.js';
 import { scriptSubtitles, spoken } from './align.js';
 import { SOUND_LIBRARY } from '../../assets/sounds/index.js';
 import './story.css';
@@ -175,7 +175,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
 
  // Overlay elements are created once and driven by time.
  const overlayRoot=$('#overlay');
- const overlays=story.overlays.map(o=>{const el=document.createElement('div');el.className=`ov ${o.at??'center'}`;el.innerHTML=o.html;el.style.opacity=0;overlayRoot.append(el);return {...o,el,timed:[...el.querySelectorAll('[data-at]')]};});
+ const overlays=(story.overlays??[]).map(o=>{const el=document.createElement('div');el.className=`ov ${o.at??'center'}`;el.innerHTML=o.html;el.style.opacity=0;overlayRoot.append(el);return {...o,el,timed:[...el.querySelectorAll('[data-at]')]};});
  const caption=$('#caption');let activeBeat=null;
  // Beats are the script: each one shows its text (editable), its takes and the take in use.
  const beatList=$('#beats'),beatEls=new Map();
@@ -424,11 +424,11 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
 
  /** Recompute which take voices each beat and the plan from them; the playhead keeps its story moment. */
  function refreshVoice(opts){
-  const spans={};
-  for(const tk of takeList)if(words.has(tk.file))spans[tk.file]=takeSpans(tk,story.beats,words.get(tk.file));
+  const spans={},fitted={};
+  for(const tk of takeList)if(words.has(tk.file)){fitted[tk.file]=fitWords(words.get(tk.file),tk.duration);spans[tk.file]=takeSpans(tk,story.beats,fitted[tk.file]);}
   const sources=selectTakes(takeList,story.beats,selection,spans);
   voiceState={sources,spans};
-  applyPlan(sources.some(Boolean)?planVoice(story.beats,sources,Object.fromEntries(words),{envelopes:Object.fromEntries(envelopes)}):null,opts);
+  applyPlan(sources.some(Boolean)?planVoice(story.beats,sources,fitted,{envelopes:Object.fromEntries(envelopes)}):null,opts);
   updateVoiceStatus();
  }
  function updateVoiceStatus(){

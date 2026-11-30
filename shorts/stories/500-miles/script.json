@@ -1,0 +1,24 @@
+{
+ "story": "500-miles",
+ "beats": [
+  {"id": "call", "vo": "In the nineties, a statistics professor called his campus email admin"},
+  {"id": "claim", "vo": "to say their email couldn't go farther than five hundred miles."},
+  {"id": "latte", "vo": "The admin, Trey Harris, nearly choked on his latte,"},
+  {"id": "serious", "vo": "but the professor was dead serious."},
+  {"id": "map", "vo": "One of his geostatisticians had already drawn the map."},
+  {"id": "radius", "vo": "\"Call it five hundred and twenty miles. But no farther.\""},
+  {"id": "test", "vo": "So Trey logged in and sent some test mail himself."},
+  {"id": "near", "vo": "New York and Washington went through,"},
+  {"id": "far", "vo": "but Boston and Memphis just failed."},
+  {"id": "patch", "vo": "It turned out a consultant had patched the server,"},
+  {"id": "old", "vo": "and the patch quietly put back a much older mail program."},
+  {"id": "settings", "vo": "The old one couldn't read Trey's settings,"},
+  {"id": "zero", "vo": "so whatever it didn't understand, it set to zero,"},
+  {"id": "wait", "vo": "including how long to wait for the other server to answer."},
+  {"id": "ms", "vo": "On that machine, zero meant about three milliseconds."},
+  {"id": "light", "vo": "And in three milliseconds, light travels"},
+  {"id": "miles", "vo": "about five hundred and fifty-eight miles."},
+  {"id": "time", "vo": "Anything farther simply couldn't answer in time."},
+  {"id": "end", "vo": "Five hundred miles, or a little bit more."}
+ ]
+}

@@ -1,0 +1,158 @@
+import * as THREE from 'three';
+import { canvasTexture, rng } from './kit.js';
+import { photoMat, flat, block, prism, panel, glow, coronaSprite } from './look/blocks.js';
+
+/**
+ * Street enforcement props of the 2010s in the engine's 2000-era look: the red-light camera on a
+ * signal mast arm, a parking ticket with the camera's photo printed on it, a pile of envelopes.
+ * Faces from a public-domain photo of a red-light camera in Springfield, Ohio (scripts/device-textures.py).
+ */
+const PI=Math.PI;
+const _sphere=new THREE.Sphere(),_frustum=new THREE.Frustum(),_m4=new THREE.Matrix4();
+
+/**
+ * Signal mast with a red-light camera. The pole stands at the origin on the kerb; the arm reaches
+ * `span` metres along -Z over the road at `height`; signal heads hang over the lanes. The camera box
+ * sits on the arm at `cameraAt` (distance along the arm) and looks along +X, down at the oncoming lane.
+ * State `flash` 0..1 fires the strobe. Sockets: `lens` (front of the camera), `sign`, `top`.
+ */
+export function createEnforcementCamera({span=6.2,height=5.6,cameraAt=3.2,tilt=.42,signals=[1.6,4.6]}={}){
+ const root=new THREE.Group();
+ const green=photoMat('metal-grime',{color:'#3f8a64',rough:.6,metal:.3});
+ const steel=photoMat('metal-panels',{color:'#b8bcc0',rough:.5,metal:.4});
+ // Pole, base plate and the arm with its end cap.
+ prism(.13,.16,height+.4,green,{parent:root,y:(height+.4)/2,sides:8,tile:.6});
+ block(.5,.08,.5,steel,{parent:root,y:.04});
+ const arm=prism(.075,.09,span,green,{parent:root,y:height,z:-span/2,rx:PI/2,sides:8,tile:.6});arm.rotation.x=PI/2;
+ prism(.09,.09,.06,green,{parent:root,y:height,z:-span,rx:PI/2,sides:8});
+ // The sign on the pole, facing traffic (+X).
+ const sign=panel(.6,.8,photoMat('enforcement-sign',{rough:.7}),{parent:root,x:.17,y:2.9,ry:PI/2,shadow:true});
+ block(.02,.84,.64,steel,{parent:root,x:.155,y:2.9});
+ // Signal heads: the photo's yellow housings, three lenses facing traffic as light geometry.
+ const heads=[];
+ for(const z of signals){
+  const g=new THREE.Group();g.position.set(0,height-.55,-z);root.add(g);
+  block(.04,.18,.04,green,{parent:g,y:.48});
+  block(.28,.92,.32,photoMat('signal-head',{color:'#f0c040',rough:.5}),{parent:g,tile:.3});
+  const lenses=['#ff2a1a','#ffb020','#3aff7a'].map((c,i)=>{
+   block(.12,.04,.26,photoMat('signal-head',{color:'#e0a830'}),{parent:g,x:.2,y:.3-i*.3+.12});
+   return prism(.1,.1,.02,flat(c,{emissive:c,emissiveIntensity:0}),{parent:g,x:.145,y:.3-i*.3,rz:PI/2,sides:10});
+  });
+  heads.push(lenses);
+ }
+ // Camera: a white box on a short post under the arm, tilted down at the lane; the lens window in front.
+ const cam=new THREE.Group();cam.position.set(0,height-.12,-cameraAt);root.add(cam);
+ block(.08,.25,.08,steel,{parent:cam,y:-.1});
+ const box=new THREE.Group();box.position.y=-.38;box.rotation.z=-tilt;cam.add(box);
+ const shell={px:'enforcement-camera-back',nx:'enforcement-camera-back',py:'enforcement-camera-side',ny:'enforcement-camera-side',pz:'enforcement-camera-side',nz:'enforcement-camera-side'};
+ block(.62,.4,.42,['px','nx','py','ny','pz','nz'].map(k=>photoMat(shell[k],{rough:.5})),{parent:box,tile:.5});
+ block(.02,.24,.3,flat('#101418',{rough:.15,metal:.5}),{parent:box,x:.315});
+ prism(.07,.07,.03,flat('#22303a',{rough:.1,metal:.6}),{parent:box,x:.33,rz:PI/2,sides:10});
+ // Strobe beside the camera: a second, smaller box with a frosted window.
+ const strobe=new THREE.Group();strobe.position.set(0,height-.5,-cameraAt+.55);strobe.rotation.z=-tilt;root.add(strobe);
+ block(.34,.24,.26,photoMat('enforcement-camera-side',{rough:.5}),{parent:strobe,tile:.4});
+ const lamp=block(.02,.16,.2,flat('#d8dee6',{emissive:'#ffffff',emissiveIntensity:0}),{parent:strobe,x:.18,shadow:false});
+ const halo=coronaSprite('#e8f0ff',0,{parent:strobe,x:.3});
+ const light=new THREE.PointLight('#eef4ff',0,40,1.2);light.position.set(.6,-.2,0);strobe.add(light);
+ // The lens socket in world-local coordinates.
+ box.updateMatrix();cam.updateMatrix();
+ const lensLocal=new THREE.Vector3(.34,0,0).applyMatrix4(box.matrix).applyMatrix4(cam.matrix);
+ return {root,skipCheck:true,
+  sockets:{lens:lensLocal.toArray(),sign:[.18,2.9,0],top:[0,height+.4,0]},
+  update(state){
+   const f=state.flash??0;
+   lamp.material.emissiveIntensity=f*6;halo.scale.setScalar(f*3.2);halo.material.opacity=f;light.intensity=f*900;
+   // Signals: `light` 0 red, 1 amber, 2 green.
+   const on=state.light??0;
+   for(const lenses of heads)lenses.forEach((m,i)=>{m.material.emissiveIntensity=i===on?3:0;});
+  }};
+}
+
+/**
+ * A parking ticket notice: a sheet of paper with print from `drawPage(ctx, state, w, h)` and a photo
+ * window that shows a live black-and-white picture of the world from `state.feedP` towards
+ * `state.feedL` (`state.feedFov`), like the photo of a traffic camera printed on the notice. The window
+ * is `photo` = [u, v, w, h] in fractions of the page (from the top left). Lies flat in XZ, the page's top
+ * edge towards -Z, printed side up. Sockets: `center`, `photo` (centre of the picture), `gripL`, `gripR`.
+ */
+export function createTicket({drawPage,drawRecord,width=.216,depth=.28,photo=[.08,.2,.84,.42],feed=[192,108],pixels=512}={}){
+ if(typeof drawPage!=='function')throw new TypeError('A ticket requires a drawPage callback');
+ const root=new THREE.Group();
+ const art=canvasTexture(pixels,Math.round(pixels*depth/width),drawPage);art.set('default');art.texture.magFilter=THREE.NearestFilter;
+ block(width,.0015,depth,photoMat('paper',{color:'#f0ece2'}),{parent:root,y:.00075,shadow:false});
+ const face=panel(width,depth,new THREE.MeshStandardMaterial({map:art.texture,roughness:1}),{parent:root,y:.0016,rx:-PI/2});face.receiveShadow=false;
+ const [pu,pv,pw,ph]=photo,PW=pw*width,PH=ph*depth,px=(pu+pw/2-.5)*width,pz=(pv+ph/2-.5)*depth;
+ const uniforms={map:{value:null},has:{value:0},grain:{value:0},color:{value:0},flash:{value:0}};
+ const print=new THREE.ShaderMaterial({uniforms,
+  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  // A laser print of a camera still: grey, hard contrast, a little toner noise, paper white highlights.
+  fragmentShader:`uniform sampler2D map;uniform float has,grain,color,flash;varying vec2 vUv;
+   float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+   void main(){
+    vec3 c=has>.5?texture2D(map,vUv).rgb:vec3(.5);
+    c=1.-exp(-c*1.5);
+    float g=dot(c,vec3(.3,.59,.11));
+    g=clamp((g-.5)*1.45+.52,0.,1.);
+    g+= (h(floor(vUv*vec2(${feed[0]}.,${feed[1]}.))+grain)-.5)*.06;
+    g=floor(g*10.+.5)/10.;
+    vec3 ink=mix(vec3(.08,.08,.09),vec3(.93,.92,.88),g);
+    gl_FragColor=vec4(mix(mix(ink,c,color),vec3(1.),flash),1.);
+    #include <colorspace_fragment>
+   }`});
+ const pic=panel(PW,PH,print,{parent:root,x:px,y:.0018,z:pz,rx:-PI/2});pic.receiveShadow=false;
+ let record=null;
+ if(drawRecord){
+  const recordArt=canvasTexture(512,80,drawRecord);recordArt.set('record');
+  record=panel(PW,PH*.12,new THREE.MeshBasicMaterial({map:recordArt.texture,transparent:true,toneMapped:false}),{
+   parent:root,x:px,y:.002,z:pz+PH*.44,rx:-PI/2});
+ }
+ let target=null,cam=null,live=false;
+ return {root,skipCheck:true,
+  sockets:{center:[0,.0016,0],photo:[px,.0018,pz],gripL:[-width/2+.025,.002,depth/2-.03],gripR:[width/2-.025,.002,depth/2-.03]},
+  renderFeed(renderer,scene,fit,{view=null,lightsAt=null}={}){
+   if(!live||!cam)return;
+   if(view){pic.updateWorldMatrix(true,false);_sphere.copy(pic.geometry.boundingSphere??(pic.geometry.computeBoundingSphere(),pic.geometry.boundingSphere)).applyMatrix4(pic.matrixWorld);
+    _frustum.setFromProjectionMatrix(_m4.multiplyMatrices(view.projectionMatrix,view.matrixWorldInverse));if(!_frustum.intersectsSphere(_sphere))return;}
+   lightsAt?.(cam.position);
+   target??=new THREE.WebGLRenderTarget(feed[0],feed[1],{type:THREE.HalfFloatType,magFilter:THREE.NearestFilter,minFilter:THREE.NearestFilter,depthBuffer:true});
+   uniforms.map.value=target.texture;uniforms.has.value=1;
+   fit?.(cam,cam.userData.distance);
+   root.visible=false;const before=renderer.getRenderTarget();
+   renderer.setRenderTarget(target);renderer.render(scene,cam);renderer.setRenderTarget(before);
+   root.visible=true;
+  },
+  update(state){
+   art.set(state.page??'default');
+   uniforms.color.value=state.color??0;uniforms.flash.value=state.flash??0;
+   if(record)record.visible=Boolean(state.record);
+   live=!!state.feedP;
+   if(!live)return;
+   cam??=new THREE.PerspectiveCamera(30,feed[0]/feed[1],.1,400);
+   const p=state.feedP,l=state.feedL??[0,0,0];
+   cam.position.set(...p);cam.lookAt(...l);cam.fov=state.feedFov??30;cam.updateProjectionMatrix();cam.updateMatrixWorld();
+   cam.userData.distance=Math.hypot(p[0]-l[0],p[1]-l[1],p[2]-l[2]);
+  }};
+}
+
+/**
+ * Envelopes piling up on the ground: `max` window envelopes in a loose heap; state `count` shows the
+ * first `count` of them (fractions grow the last one in). Seeded, so the heap is the same on every seek.
+ * The heap spreads over `radius` and rises toward the middle.
+ */
+export function createEnvelopes({max=60,radius=.55,seed=11}={}){
+ const root=new THREE.Group(),random=rng(seed),paper=photoMat('paper',{color:'#f2efe6',rough:.9}),manila=photoMat('paper',{color:'#d9c49a',rough:.9});
+ const windowMat=flat('#cfd6da',{rough:.4}),list=[];
+ for(let i=0;i<max;i++){
+  const g=new THREE.Group(),a=random()*PI*2,r=Math.sqrt(random())*radius*(1-i/max*.5);
+  const y=.004+i*.0042*(1-.65*r/radius);
+  g.position.set(Math.cos(a)*r,y,Math.sin(a)*r);g.rotation.set((random()-.5)*.12,random()*PI*2,(random()-.5)*.12);
+  const m=random()<.4?manila:paper;
+  block(.24,.004,.105,m,{parent:g,shadow:true});
+  block(.09,.001,.032,windowMat,{parent:g,x:-.04,y:.0025,z:.01,shadow:false});
+  root.add(g);list.push(g);
+ }
+ return {root,skipCheck:true,sockets:{top:[0,.01+max*.0042,0]},update(state){
+  const c=state.count??0;
+  list.forEach((g,i)=>{const k=Math.min(1,Math.max(0,c-i));g.visible=k>0;g.scale.setScalar(k>0?.6+.4*k:1);});
+ }};
+}

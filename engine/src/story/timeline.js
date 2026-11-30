@@ -1,12 +1,15 @@
 import * as THREE from 'three';
 import { ease as EASE } from './kit.js';
-import { applyPose, actorSocket, soleWorld, solveLeg, solveArm, fitReach, hangHair, lookAt, POSES, RIG, typingMotion, typingSeed } from './actors.js';
+import { clearArm } from './arm-clearance.js';
+import { applyPose, actorSocket, actorSocketFrame, gripFingers, soleWorld, solveLeg, solveArm, fitReach, hangHair, lookAt, POSES, RIG, typingMotion, typingSeed } from './actors.js';
 
 const STRIDE=4.8; // walk-cycle radians per meter
 const lerp=(a,b,t)=>a+(b-a)*t;
 const lerpAngle=(a,b,t)=>{let d=((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;return a+d*t;};
 const v3=a=>new THREE.Vector3(...a);
 const SEATED=new Set(Object.entries(POSES).filter(([,p])=>p.seated).map(([k])=>k));
+// How high a hand rises over the straight path when it reaches out from the pose or lets go back to it.
+const REACH_ARC=.1;
 
 /**
  * Keyframe fields (all optional except t):
@@ -16,16 +19,21 @@ const SEATED=new Set(Object.entries(POSES).filter(([,p])=>p.seated).map(([k])=>k
  *  pose     named pose; blends in over `blend` seconds
  *  reach    {R?, L?} hand targets as 'entity.socket' strings, or null to release
  *  look     'entity', 'entity.socket', [x,y,z] or null
- *  attach   {to, socket?, by?, rotation?}; release: true detaches
+ *  attach   {to, socket?, by?, rotation?, orient?}; release: true detaches. With `orient` an item attached
+ *           to an actor turns with the bone of that socket (hand, head for earR/earL/mouth, torso for
+ *           restR/restL) and `rotation` is in the bone's frame; otherwise it only follows the actor's heading.
+ *  travel   seconds: when this key changes the attachment (attach or release), the item moves there
+ *           from where it was over that time instead of jumping (`arc` metres of lift on the way)
  *  set      prop state channels; numbers tween over `dur`, strings switch
  *  arc      vertical arc height for a thrown/falling segment; airborne: true marks it in flight
  *  ease, cut, face, visible
  */
 function compileTrack(keys){
  const ks=[...keys].sort((a,b)=>a.t-b.t),out=[];
- let seat=null,p=null,ry=0,pose='stand',prevPose='stand',dist=0,attach=null,visible=true,reach=null,prevReach=null,reachT=-1e9,reachBlend=.35,look=null,lookT=-1e9,prevLook=null;
+ let seat=null,p=null,ry=0,pose='stand',prevPose='stand',dist=0,attach=null,travel=null,visible=true,reach=null,prevReach=null,reachT=-1e9,reachBlend=.35,look=null,lookT=-1e9,prevLook=null;
  for(let i=0;i<ks.length;i++){
   const k=ks[i],prev=out[i-1];
+  if(k.attach!==undefined||k.release)travel=k.travel?{t:k.t,dur:k.travel,arc:k.travelArc??.04}:null;
   if(k.attach!==undefined)attach=k.attach;
   if(k.release)attach=null;
   let turnFrom=ry;
@@ -39,7 +47,7 @@ function compileTrack(keys){
   if(k.visible!==undefined)visible=k.visible;
   if(k.reach!==undefined){prevReach=reach;reach=k.reach;reachT=k.t;reachBlend=k.reachBlend??.35;}
   if(k.look!==undefined){prevLook=look;look=k.look;lookT=k.t;}
-  out.push({...k,seat,start:{ry:turnFrom},p,ry,pose,prevPose:changed?prevPose:prev?.prevPose??'stand',poseT:changed?k.t:prev?.poseT??-1e9,poseBlend:changed?(k.blend??.3):prev?.poseBlend??.3,dist,attach,visible,release:Boolean(k.release),reach,prevReach,reachT,reachBlend,look,prevLook,lookT});
+  out.push({...k,seat,start:{ry:turnFrom},p,ry,pose,prevPose:changed?prevPose:prev?.prevPose??'stand',poseT:changed?k.t:prev?.poseT??-1e9,poseBlend:changed?(k.blend??.3):prev?.poseBlend??.3,dist,attach,travel,visible,release:Boolean(k.release),reach,prevReach,reachT,reachBlend,look,prevLook,lookT});
  }
  return out;
 }
@@ -48,6 +56,8 @@ function compileTrack(keys){
 export class Timeline {
  constructor(story,world){
   this.story=story;this.world=world;this.duration=story.duration;this.surfaces=world.surfaces;
+  // Where each hand is in its pose, before arm IK, at the time being evaluated (actor id + side).
+  this.restHands=new Map();
   this.tracks=Object.fromEntries(Object.entries(story.tracks).map(([id,keys])=>[id,compileTrack(keys)]));
   this.shots=[...story.camera].sort((a,b)=>a.t-b.t);
   this.resolveActorPositions();
@@ -67,6 +77,12 @@ export class Timeline {
     if(k.rp)lastY=k.rp[1];
    }
    let carry=null;for(const k of ks){if(k.rp)carry=k.rp;else k.rp=carry;}
+   for(let i=1;i<ks.length;i++){
+    const a=ks[i-1],b=ks[i];
+    if(!b.planted||b.cut||!a.rp||!b.rp||b.t<=a.t)continue;
+    const distance=Math.hypot(b.rp[0]-a.rp[0],b.rp[2]-a.rp[2]);
+    if(distance>.05)b.stepCount=Math.max(2,Math.ceil(distance/.42));
+   }
   }
  }
  anchor(name){const a=this.world.location.anchors?.[name];if(!a)throw new Error(`Unknown anchor "${name}"`);return a;}
@@ -85,7 +101,11 @@ export class Timeline {
  }
  segment(id,t){
   const ks=this.tracks[id];if(!ks?.length)return null;
-  let i=0;while(i<ks.length-1&&ks[i+1].t<=t)i++;
+  let i=0,end=ks.length;
+  while(i+1<end){
+   const mid=Math.floor((i+end)/2);
+   if(ks[mid].t<=t)i=mid;else end=mid;
+  }
   return {ks,i,a:ks[i],b:ks[i+1]??null};
  }
  /** Position, heading, pose and walk phase for an entity at time t. */
@@ -110,7 +130,7 @@ export class Timeline {
   else if(a.cut)ry=a.ry; // a cut changes heading instantly
   else ry=lerpAngle(a.start.ry,a.ry,Math.min(1,(t-a.t)/.35));
   const blendDur=a.poseBlend??.3,blend=blendDur<.01?1:Math.min(1,(t-a.poseT)/blendDur);
-  return {p,ry,pose:a.pose,prevPose:a.prevPose,blend,phase,attach:a.attach,visible:a.visible,airborne,k:a,isActor};
+  return {p,ry,pose:a.pose,prevPose:a.prevPose,blend,phase,attach:a.attach,visible:a.visible,airborne,k:a,isActor,step:b?.stepCount&&moving?{a,b}:null};
  }
  /** Numeric state channels tween from the previous value; strings switch instantly. */
  stateAt(id,t){
@@ -131,13 +151,17 @@ export class Timeline {
    const tr=this.transformAt(id,t);if(!tr)continue;
    actor.root.visible=tr.visible;if(tr.p)actor.root.position.copy(tr.p);actor.root.rotation.y=tr.ry;
    applyPose(actor,{from:tr.prevPose,to:tr.pose,blend:tr.blend,phase:tr.phase,time:t});
-   this.groundFeet(actor,tr);
+   if(tr.step)this.plantSteps(actor,tr,t);
+   else this.groundFeet(actor,tr);
   }
   // 2. Props not held in hands (free, on laps, on vehicles, on other props).
-  const handHeld=[];
+  const handHeld=[],bodyHeld=[];
   for(const [id,prop] of Object.entries(props)){
    const tr=this.transformAt(id,t);
    if(tr?.attach&&actors[tr.attach.to]&&/^hand/.test(tr.attach.socket??'')){handHeld.push([id,prop,tr]);continue;}
+   // Held against the body with its bone's orientation (a handset at the ear): placed now for the hands
+   // to find, and again once the body has bent to reach.
+   if(tr?.attach&&actors[tr.attach.to]&&tr.attach.orient)bodyHeld.push([id,prop,tr]);
    this.placeProp(id,prop,tr,t);
   }
   // 3–4. Arms reach for sockets, then props held in hands follow the solved arms. A hand reaching
@@ -152,6 +176,13 @@ export class Timeline {
   for(const entry of handHeld)if(!later.has(holderOf[entry[0]]))this.placeProp(entry[0],entry[1],entry[2],t);
   for(const id of ids)if(later.has(id))this.solveUpperBody(id,actors[id],t,holderOf);
   for(const entry of handHeld)if(later.has(holderOf[entry[0]]))this.placeProp(entry[0],entry[1],entry[2],t);
+  if(bodyHeld.length){
+   for(const [pid,prop,tr] of bodyHeld)this.placeProp(pid,prop,tr,t);
+   const ids=new Set(bodyHeld.map(([pid])=>pid));
+   for(const [id,actor] of Object.entries(actors))this.solveArms(id,actor,t,holderOf,ref=>ids.has(entity(ref)));
+   // An item in a hand that holds another item against the body follows the corrected hand.
+   for(const entry of handHeld)this.placeProp(entry[0],entry[1],entry[2],t);
+  }
   this.story.effects?.(t,this.world,this);
   return this.cameraAt(t);
  }
@@ -169,18 +200,52 @@ export class Timeline {
    targets.push({side,point:this.socketWorld(ref)});tw=Math.max(tw,now?(before?1:w):1-w);
   }
   fitReach(actor,targets,tw,{seated:SEATED.has(k.pose)});
-  for(const side of ['L','R']){
-   const now=k.reach?.[side],before=k.prevReach?.[side];
-   const a=now&&!held(now)?now:null,b=before&&!held(before)?before:null;
-   // Typing hands rise before each strike and come down on it.
-   const lift=POSES[k.pose]?.cycle==='type'?typingMotion(t,side,typingSeed(id)).lift:0;
-   if(a)this.reachSocket(actor,side,a,b?1:w,lift);
-   else if(b&&w<1)this.reachSocket(actor,side,b,1-w,lift);
-  }
+  this.solveArms(id,actor,t,holderOf);
   const lw=Math.min(1,(t-k.lookT)/.4);
   if(k.look){const target=this.lookTarget(k.look);if(target)lookAt(actor,target,k.prevLook?1:lw);}
   else if(k.prevLook&&lw<1){const target=this.lookTarget(k.prevLook);if(target)lookAt(actor,target,1-lw);}
   hangHair(actor); // after the final body and head pose
+ }
+ /** Arm IK toward this actor's reach targets (only those `only` accepts, when given). */
+ solveArms(id,actor,t,holderOf={},only=null){
+  const seg=this.segment(id,t);if(!seg||t<seg.a.t)return;const k=seg.a;
+  const w=k.reachBlend<.01?1:Math.min(1,(t-k.reachT)/k.reachBlend);
+  const held=ref=>typeof ref==='string'&&holderOf[ref.split('.')[0]]===id;
+  for(const side of ['L','R']){
+   const now=k.reach?.[side],before=k.prevReach?.[side];
+   const a=now&&!held(now)?now:null,b=before&&!held(before)?before:null;
+   if(only&&!(a&&only(a))&&!(b&&w<1&&only(b)))continue;
+   // Typing hands rise before each strike and come down on it.
+   const lift=POSES[k.pose]?.cycle==='type'?typingMotion(t,side,typingSeed(id)).lift:0;
+   // From one socket to another the target slides between them. Coming in from the pose (or letting go
+   // back to it) the hand travels from where the pose has it to the socket on an arc, so it clears what
+   // stands in between; the arm takes over from the pose early, the palm turns over the whole move.
+   const key=id+side,slabs=this.armSlabs(id,actor,holderOf,[k.reach?.L,k.reach?.R,k.prevReach?.L,k.prevReach?.R]);
+   // The pose's arm is first taken out of any desk it sinks into, so a reach starts from where the hand rests.
+   if(!only){clearArm(actor,side,slabs);this.restHands.set(key,actor.arms[side].hand.getWorldPosition(new THREE.Vector3()));}
+   const rest=this.restHands.get(key);
+   if(a&&b&&w<1&&a!==b)this.reachSocket(actor,side,a,1,lift,{from:b,u:EASE.inOut(w)});
+   else if(a&&!b&&w<1&&rest)this.reachSocket(actor,side,a,EASE.inOut(Math.min(1,w*2)),lift+REACH_ARC*Math.sin(Math.PI*w),{from:rest,u:EASE.inOut(w),turn:w,grip:w});
+   else if(a)this.reachSocket(actor,side,a,1,lift);
+   else if(b&&w<1&&rest)this.reachSocket(actor,side,b,EASE.inOut(Math.min(1,(1-w)*2)),lift+REACH_ARC*Math.sin(Math.PI*w),{from:rest,u:EASE.inOut(1-w),turn:1-w,grip:1-w});
+   if(a||b)clearArm(actor,side,slabs);
+  }
+ }
+ /**
+  * Tops of the supports near an actor that its arms must not pass through: desks, tables, counters. The
+  * floor is left to the feet, and a support riding on an item someone holds moves with that hand.
+  */
+ armSlabs(id,actor,holderOf={},reached=[]){
+  if(this._slabFrame!==this.frame){this.surfaces.refresh();this._slabFrame=this.frame;}
+  // What the hands hold or take is gripped, not leaned on: its top is not a slab for this actor.
+  const gripped=new Set(reached.filter(r=>typeof r==='string').map(r=>r.split('.')[0]));
+  const here=actor.root.getWorldPosition(new THREE.Vector3()),out=[];
+  for(const s of this.surfaces.all()){
+   const b=s.box;if(b.isEmpty()||(!s.owner&&b.max.y<.2)||(s.owner&&(this.flags[s.owner]?.attached||holderOf[s.owner]||gripped.has(s.owner))))continue;
+   if(here.x<b.min.x-1.2||here.x>b.max.x+1.2||here.z<b.min.z-1.2||here.z>b.max.z+1.2)continue;
+   out.push(b);
+  }
+  return out;
  }
  placeProp(id,prop,tr,t){
   const st=this.stateAt(id,t);
@@ -197,13 +262,66 @@ export class Timeline {
    // An item held by an actor who is out of the picture leaves with them.
    const holder=tr.attach&&this.world.actors[tr.attach.to.split('.')[0]];
    prop.root.visible=tr.visible&&(!holder||holder.root.visible);
-   if(tr.attach)this.placeAttached(prop,tr.attach,id,t);
-   else{if(tr.p)prop.root.position.copy(tr.p);prop.root.rotation.order='YXZ';prop.root.rotation.set(0,tr.ry,0);}
+   this.placeAt(prop,tr,id,t);
+   // Travelling from the previous placement: blend from there to here, with a little lift on the way.
+   const tv=tr.k?.travel;
+   if(tv&&t<tv.t+tv.dur){
+    const to={p:prop.root.position.clone(),q:prop.root.quaternion.clone()};
+    const before=this.transformAt(id,tv.t-1e-4);
+    if(before){
+     this.placeAt(prop,before,id,t);
+     const u=EASE.inOut(Math.max(0,(t-tv.t)/tv.dur));
+     prop.root.position.lerp(to.p,u);prop.root.position.y+=tv.arc*4*u*(1-u);
+     prop.root.quaternion.slerp(to.q,u);
+    }
+   }
    st.distance=tr.phase/STRIDE;
    this.flags[id]={airborne:tr.airborne,attached:Boolean(tr.attach)};
   }
   prop.update?.(st,t);
   prop.root.updateMatrixWorld(true);
+ }
+ placeAt(prop,tr,id,t){
+  if(tr.attach)this.placeAttached(prop,tr.attach,id,t);
+  else{if(tr.p)prop.root.position.copy(tr.p);prop.root.rotation.order='YXZ';prop.root.rotation.set(0,tr.ry,0);}
+ }
+ /** Alternate support and swing along this linear path segment. Both feet meet the
+  * endpoint before a new heading or action starts. Seeking needs only this segment. */
+ plantSteps(actor,tr,t){
+  const {a,b}=tr.step,start=v3(a.rp),end=v3(b.rp);
+  const span=b.t-a.t,u=Math.min(1,Math.max(0,(t-a.t)/span));
+  const count=b.stepCount;
+  const phase=u*count,index=Math.min(count-1,Math.floor(phase)),f=phase-index;
+  const anchor=(side,k)=>{
+   const v=Math.min(1,Math.max(0,k/count));
+   const heading=lerpAngle(a.ry,b.ry,Math.min(1,v*span/Math.min(.35,span)));
+   const lateral=actor.legs[side].thigh.position.x;
+   const p=start.clone().lerp(end,v);
+   p.x+=Math.cos(heading)*lateral+Math.sin(heading)*RIG.soleZ;
+   p.z+=-Math.sin(heading)*lateral+Math.cos(heading)*RIG.soleZ;
+   // Path heights are compiled against static supports; use the same support
+   // set for a sought landing before animated props have been placed.
+   p.y=this.surfaces.heightAt(p.x,p.z,p.y+.3,surface=>Boolean(surface.owner)).y;
+   return p;
+  };
+  const targets={};
+  for(const side of ['L','R']){
+   const swing=(index%2===0)===(side==='L');
+   const target=swing?anchor(side,index<=1?0:index-.5):anchor(side,index===0?0:(index===count-1?count:index+.5));
+   if(swing){
+    const next=anchor(side,index>=count-2?count:index+1.5);
+    target.lerp(next,f*f*(3-2*f));
+    target.y+=.075*Math.sin(Math.PI*f)**2;
+   }
+   const local=actor.root.worldToLocal(target.clone());
+   const thigh=actor.legs[side].thigh.position;
+   const horizontal=Math.hypot(local.x-thigh.x,local.z-thigh.z);
+   const length=RIG.thigh+Math.hypot(RIG.shin,RIG.soleZ)-.001;
+   const maxHeight=local.y-thigh.y+Math.sqrt(Math.max(0,length*length-horizontal*horizontal));
+   actor.hips.position.y=Math.min(actor.hips.position.y,maxHeight);
+   targets[side]=target;
+  }
+  for(const side of ['L','R'])solveLeg(actor,side,targets[side],1,true);
  }
  /** Keep soles on the support beneath them; seated figures plant their feet on the step below. */
  groundFeet(actor,tr){
@@ -222,14 +340,19 @@ export class Timeline {
    if(gap<-.002||(seated&&gap<.3)){solveLeg(actor,side,new THREE.Vector3(sole.x,g,sole.z),1);}
   }
  }
- reachSocket(actor, side, ref, weight, lift = 0) {
-  const target = this.socketWorld(ref);target.y += lift;
+ reachSocket(actor, side, ref, weight, lift = 0, {from = null, u = 1, turn = 1, grip = weight} = {}) {
+  const target = this.socketWorld(ref);
+  if (from) target.lerpVectors(from.isVector3 ? from : this.socketWorld(from), target, u);
+  target.y += lift;
   if (typeof ref !== 'string') return solveArm(actor, side, target, weight);
   const [id, socket] = ref.split('.');
   const prop = this.world.props[id];
   const palm = prop?.palmOrientations?.[socket];
   const orientation = palm ? prop.root.getWorldQuaternion(new THREE.Quaternion()).multiply(palm) : null;
-  solveArm(actor, side, target, weight, orientation);
+  // A prop may say which way the elbow goes for a socket (torso frame, mirrored for the left arm).
+  solveArm(actor, side, target, weight, orientation, prop?.elbowHints?.[socket] ?? null, turn);
+  // A hand on a handle closes round it.
+  gripFingers(actor, side, prop?.gripCurl?.[socket], grip);
  }
  /** 'entity.socket' or 'entity' to a world point. */
  socketWorld(ref){
@@ -257,6 +380,17 @@ export class Timeline {
   const targetRoot=(actor??host).root;
   const target=attach.socket?this.socketWorld(`${toId}.${attach.socket}`):new THREE.Vector3(...(attach.offset??[0,0,0])).applyMatrix4(targetRoot.matrixWorld);
   const r=attach.rotation??[0,0,0];
+  if(actor&&attach.orient&&attach.socket){
+   // Oriented hold: the item turns with the bone of the socket; `rotation` is in that bone's frame.
+   const frame=actorSocketFrame(actor,attach.socket);
+   prop.root.quaternion.copy(frame.q).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(r[0],r[1],r[2],'XYZ')));
+   prop.root.position.set(0,0,0);prop.root.updateMatrixWorld(true);
+   const local=attach.by?prop.sockets?.[attach.by]:null;
+   // The offset is measured before the move: localToWorld refreshes the world matrix.
+   const offset=local?prop.root.localToWorld(v3(local)):new THREE.Vector3();
+   prop.root.position.copy(frame.p).sub(offset);
+   return;
+  }
   prop.root.rotation.order='YXZ';prop.root.rotation.set(r[0],targetRoot.rotation.y+(id?this.heldYaw(id,attach):r[1]),r[2]);
   // Settling: right after a pick-up the item still has the orientation it rested in, easing into the hold.
   const st=attach.settle;

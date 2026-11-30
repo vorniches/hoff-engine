@@ -10,13 +10,14 @@ import { createStreetTree } from '../look/trees.js';
  * Light comes from the story light rig (default preset `late-afternoon`); surfaces use the
  * world-space materials of `look/materials.js`.
  *
+ * Option `parked: false` leaves out the parked sedans on the south curb (they are legacy models).
  * Coordinates: road z in [-4.5, 4.5]; north sidewalk z in [4.5, 8.5]; north facades at z = 8.5 facing -Z.
  */
 export const STREET={roadHalf:4.5,sidewalk:5,curb:.15,stoopX:0};
 const FACADE=STREET.roadHalf+STREET.sidewalk;
 const PALETTE=[['#e9c46a','#fdf6e3'],['#8ecae6','#ffffff'],['#f4a7b9','#fff7f0'],['#a7c957','#f9f7ef'],['#f6bd60','#fefae0'],['#cdb4db','#ffffff'],['#90be6d','#fbfbf2'],['#f28482','#fff5ee'],['#84a59d','#f7ede2'],['#ffd6a5','#ffffff']];
 
-export function createUsStreet({seed=7}={}){
+export function createUsStreet({seed=7,parked=true}={}){
  const scene=new THREE.Scene(),random=rng(seed),windows=[];
  ground(scene);
  // North side: row houses. Moxie's house sits at the origin.
@@ -29,7 +30,7 @@ export function createUsStreet({seed=7}={}){
  // South side: brick commercial block and more houses.
  southSide(scene,random,windows);
  streaks(scene,windows,seed);
- dressing(scene,random);
+ dressing(scene,random,parked);
  hills(scene,random);
  scene.traverse(n=>{if(n.isMesh&&!n.userData.outline){n.receiveShadow=true;}});
  // Named anchors: seats face the street (heading PI = -Z). Heights come from the support map at runtime.
@@ -206,7 +207,7 @@ function shopFront(parent,x,i){
  box(2.4,.05,.06,frame,{parent,x,y:2.35,z:.31});
 }
 
-function dressing(scene,random){
+function dressing(scene,random,parked=true){
  const pole=surface('metal',{color:'#3d4348',seed:13});
  const soil=surface('concrete',{color:'#4b4036',seed:15}),edging=surface('concrete',{color:'#a39d92',seed:16,edge:.02,edgeAmount:.2});
  for(const side of [-1,1])for(let x=-58+(side>0?3:0);x<60;x+=11){
@@ -231,7 +232,9 @@ function dressing(scene,random){
  const colors=['#c0392b','#2e86de','#dfe4ea','#2f3542','#e1b12c','#7f8fa6'];
  for(let x=-46,i=0;x<50;x+=8.5+random()*4,i++){
   if(x>-26&&x<-2)continue;
-  const car=createSedan(colors[i%colors.length]);car.root.position.set(x,0,-3.45);car.root.rotation.y=random()<.5?0:Math.PI;scene.add(car.root);
+  const flip=random()<.5;
+  if(!parked)continue;
+  const car=createSedan(colors[i%colors.length]);car.root.position.set(x,0,-3.45);car.root.rotation.y=flip?0:Math.PI;scene.add(car.root);
  }
  // Hydrant and bins near the hero stoop.
  hydrant(scene,-3.6,5.1);

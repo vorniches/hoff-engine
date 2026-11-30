@@ -163,6 +163,7 @@ export function limbIssues(timeline,id,t,{tolerance=LIMB_TOLERANCE}={}){
    if(depth>tolerance)out.push({t,entity:id,kind:'limb inside prop',against:`${c.name}/${pid}`,amount:depth});
   }
  }
+ out.push(...armSupportIssues(timeline,id,t,capsules,tolerance));
  // Fixed location geometry (railings, walls): nothing may pass through it.
  const center=actor.root.getWorldPosition(new THREE.Vector3());
  for(const solid of staticSolids(timeline.world)){
@@ -174,6 +175,33 @@ export function limbIssues(timeline,id,t,{tolerance=LIMB_TOLERANCE}={}){
  }
  return out;
 }
+
+/**
+ * Arms passing through support tops (desks, tables, counters). A hand may rest on a top or pick something
+ * up from it, so reaching for an item on the desk allows touching the desk, never sinking into it. The top
+ * is the support's box; a capsule deeper than the tolerance below its upper face, while above its lower
+ * face, is inside the slab.
+ */
+export function armSupportIssues(timeline,id,t,capsules,tolerance=LIMB_TOLERANCE){
+ const out=[],here=timeline.world.actors[id].root.getWorldPosition(new THREE.Vector3());
+ // An item the hands take or hold is gripped, not leaned on; what it rests on still counts.
+ const gripped=new Set(),seg=timeline.segment(id,t);
+ if(seg&&t>=seg.a.t)for(const reach of [seg.a.reach,seg.a.prevReach])for(const side of ['L','R']){const ref=reach?.[side];if(typeof ref==='string')gripped.add(ref.split('.')[0]);}
+ for(const pid of Object.keys(timeline.world.props))if(timeline.transformAt(pid,t)?.attach)gripped.add(pid);
+ for(const s of timeline.surfaces.all()){
+  const b=s.box;if(b.isEmpty()||!s.owner&&b.max.y<.2||s.owner&&gripped.has(s.owner))continue; // the floor is the feet's business
+  if(here.x<b.min.x-1.2||here.x>b.max.x+1.2||here.z<b.min.z-1.2||here.z>b.max.z+1.2)continue;
+  const solid=SLAB(b);
+  for(const c of capsules){
+   if(!c.arm)continue;
+   const depth=capsuleBoxDepth(c.a,c.b,c.radius,solid);
+   if(depth>tolerance)out.push({t,entity:id,kind:'limb inside prop',against:`${c.name}/${s.name}`,amount:depth});
+  }
+ }
+ return out;
+}
+const IDENTITY=new THREE.Matrix4();
+const SLAB=box=>({box,matrix:IDENTITY,inverse:IDENTITY});
 
 /** Props passing through fixed location geometry, in the last evaluated state. */
 export function propLocationIssues(timeline,t,{tolerance=LIMB_TOLERANCE}={}){

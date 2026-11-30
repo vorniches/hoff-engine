@@ -1,0 +1,69 @@
+{
+ "story": "null-plate",
+ "beats": [
+  {
+   "id": "pick",
+   "vo": "In 2016, a security researcher in California picks the nerdiest licence plate he can think of:"
+  },
+  {
+   "id": "plate",
+   "vo": "NULL."
+  },
+  {
+   "id": "joke",
+   "vo": "In a database, null means \"nothing here\". That was the joke."
+  },
+  {
+   "id": "quiet",
+   "vo": "For a while, nothing happens."
+  },
+  {
+   "id": "pay",
+   "vo": "Then he pays an ordinary parking ticket online –"
+  },
+  {
+   "id": "link",
+   "vo": "and the system ties the plate NULL to his name and address."
+  },
+  {
+   "id": "mail",
+   "vo": "The envelopes start coming."
+  },
+  {
+   "id": "strangers",
+   "vo": "Tickets for cars he has never driven, from towns he has never been to."
+  },
+  {
+   "id": "why",
+   "vo": "Here's why. When a ticket is written for a car with no readable plate,"
+  },
+  {
+   "id": "blank",
+   "vo": "the plate field stays empty."
+  },
+  {
+   "id": "null",
+   "vo": "And the processing system files that empty field under one word – NULL."
+  },
+  {
+   "id": "every",
+   "vo": "Every one of those tickets now lands on him."
+  },
+  {
+   "id": "total",
+   "vo": "More than twelve thousand dollars."
+  },
+  {
+   "id": "dmv",
+   "vo": "The DMV clears most of it in the end."
+  },
+  {
+   "id": "keep",
+   "vo": "He keeps the plate."
+  },
+  {
+   "id": "moral",
+   "vo": "Turns out, nothing is very expensive thing to put on a car."
+  }
+ ]
+}

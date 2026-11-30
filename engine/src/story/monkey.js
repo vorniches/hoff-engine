@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mat } from './kit.js';
+import { photoMat } from './look/blocks.js';
 
 /**
  * Chimpanzee, a prop with its own rig. Origin at the feet, facing +Z, sitting on its haunches with its
@@ -16,10 +17,20 @@ import { mat } from './kit.js';
  *   grin   bared teeth
  *   glow   eyes glow in the dark
  *   look   head turn, radians (positive: to its left)
+ * Options `shades` (dark glasses) and `coat` (a colour that tints worn leather: a long coat with a raised
+ * collar, its skirt spread on the ground around the sitting chimp) dress it up; without them it is the accepted chimp.
  * Story time drives the typing, bouncing and breathing, so seeking shows the same picture.
- * Sockets `handR`, `handL` and `head` follow the animated body.
+ * Sockets `handR`, `handL` and `head` follow the animated body; `holdR` is a point just in front of
+ * the right fist, where a held flat thing shows instead of hiding in the hand.
  */
 const SEGS=7,COLS=4;
+
+/** Replace the UVs of a coat piece with a wrap around its Y axis at a fixed world scale (`tile` metres per repeat). */
+function wrapUV(g,tile=.12){
+ const p=g.attributes.position,uv=[];
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),r=Math.hypot(x,z);uv.push(Math.atan2(x,z)*Math.max(r,.05)/tile,y/tile);}
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));return g;
+}
 
 /** Loft through horizontal sections [y, halfWidth, front, back, zShift]; seam at the back, a flat panel at the front. */
 function loft(rows,tile){
@@ -102,7 +113,7 @@ export function loadMonkeyTexture(){
  return loading;
 }
 
-export function createMonkey({tint='#ffffff',skin='#ffffff',hands='#ffffff',scale=.85,seed=0}={}){
+export function createMonkey({tint='#ffffff',skin='#ffffff',hands='#ffffff',scale=.85,seed=0,shades=false,coat=null}={}){
  const root=new THREE.Group(),rig=new THREE.Group();root.add(rig);rig.scale.setScalar(scale);
  if(typeof document!=='undefined')loadMonkeyTexture();
  const F=new THREE.MeshStandardMaterial({map:atlas,color:tint,roughness:1,flatShading:true});
@@ -179,7 +190,33 @@ export function createMonkey({tint='#ffffff',skin='#ffffff',hands='#ffffff',scal
  };
  const arms={L:arm(1),R:arm(-1)},legs={L:leg(1),R:leg(-1)};
 
- const sockets={handR:[0,.3,.2],handL:[0,.3,.2],head:[0,.7,0],seat:[0,.12,0]};
+
+ if(shades){
+  // Narrow dark lenses over the brow line, a bridge and two arms back to the ears.
+  const lens=photoMat('plastic',{color:'#0b0d0e',rough:.18,metal:.6});
+  for(const s of [-1,1]){
+   const l=part(head,new THREE.BoxGeometry(.068,.032,.012),lens);l.position.set(s*.047,.138,.104);l.rotation.y=s*.18;
+   const a=part(head,new THREE.BoxGeometry(.008,.008,.11),lens);a.position.set(s*.098,.142,.05);
+  }
+  const bridge=part(head,new THREE.BoxGeometry(.03,.008,.01),lens);bridge.position.set(0,.146,.11);
+ }
+ if(coat){
+  // Worn black leather (photo texture, creases and scuffs) tinted by `coat`; matte, a faint sheen only.
+  const hide=photoMat('leather',{color:coat,rough:.5});
+  const twoSided=photoMat('leather',{color:coat,rough:.5,side:THREE.DoubleSide});
+  const piece=(parent,g,m=hide)=>part(parent,wrapUV(g),m);
+  // Body: the torso section a little larger; collar: a raised open ring round the neck.
+  piece(hips,loft([[-.05,.135,.115,.115],[.12,.185,.165,.155],[.31,.23,.175,.165,-.02],[.39,.215,.15,.155,-.016]],0));
+  piece(hips,new THREE.CylinderGeometry(.13,.105,.11,8,1,true),twoSided).position.set(0,.43,-.01);
+  // Skirt: from the waist down to the ground, flaring over the folded legs.
+  piece(hips,new THREE.CylinderGeometry(.15,.33,.22,8,1,true),twoSided).position.set(0,-.1,.02);
+  // Sleeves over the upper and lower arms.
+  for(const a of [arms.L,arms.R]){
+   piece(a.shoulder,loft([[-.2,.07,.07,.07],[.02,.088,.088,.088]],0));
+   piece(a.elbow,loft([[-.17,.06,.06,.06],[.01,.072,.072,.072]],0));
+  }
+ }
+ const sockets={handR:[0,.3,.2],handL:[0,.3,.2],holdR:[0,.3,.3],head:[0,.7,0],seat:[0,.12,0]};
  const tmp=new THREE.Vector3(),tmp2=new THREE.Vector3();
  const W=(st,k)=>Math.min(1,Math.max(0,st[k]??0));
 
@@ -223,6 +260,7 @@ export function createMonkey({tint='#ffffff',skin='#ffffff',hands='#ffffff',scal
   const glow=(st.glow??0)>.5;for(const m of glowEyes)m.visible=glow;
   root.updateMatrixWorld(true);
   for(const s of ['L','R']){arms[s].hand.getWorldPosition(tmp);root.worldToLocal(tmp);sockets[`hand${s}`]=tmp.toArray();}
+  {const [x,y,z]=sockets.handR;sockets.holdR=[x,y+.03,z+.1];}
   head.getWorldPosition(tmp);root.worldToLocal(tmp);sockets.head=tmp.toArray();
  }
  update({},0);

@@ -26,9 +26,22 @@ function speechSpan(beat,words){
  * an array parallel to `beats` with {start, end, matched, total} or null where the take does not voice the beat.
  */
 export function takeSpans(take,beats,words){
+ words=fitWords(words,take.duration);
  if(take.mode==='beat')return beats.map(b=>b.id===take.beat?speechSpan(b,words):null);
  const {beats:spans}=alignWords(beats,words);
  return spans.map(s=>s.matched>0?{start:s.start,end:s.end,matched:s.matched,total:s.total}:null);
+}
+
+/**
+ * The recogniser sometimes stretches word times past the end of the recording (a 5.9 s take transcribed
+ * up to 12.5 s). Speech never outlasts its take, so such a transcript is squeezed linearly from its first
+ * word to the end of the take; a transcript that fits is returned as it is.
+ */
+export function fitWords(words,duration){
+ const last=words.at(-1)?.end??0;
+ if(!(duration>0)||last<=duration)return words;
+ const a=Math.min(words[0].start,duration),k=(duration-a)/Math.max(1e-6,last-a),f=t=>a+Math.max(0,t-a)*k;
+ return words.map(w=>({...w,start:f(w.start),end:f(w.end)}));
 }
 
 /**

@@ -1,0 +1,65 @@
+{
+ "story": "xerox",
+ "beats": [
+  {
+   "id": "plan",
+   "vo": "In 2013, David Kriesel and his colleagues copied a building plan on a Xerox,"
+  },
+  {
+   "id": "rooms",
+   "vo": "and on the copy, the little room was suddenly bigger than the big one."
+  },
+  {
+   "id": "suspect",
+   "vo": "The paper original was fine, so Kriesel printed a page full of numbers"
+  },
+  {
+   "id": "test",
+   "vo": "and ran it through the machine to catch it in the act."
+  },
+  {
+   "id": "dent",
+   "vo": "On the scan, some of the sixes had turned into eights,"
+  },
+  {
+   "id": "stamp",
+   "vo": "and every one of those eights had the very same dent on its left side."
+  },
+  {
+   "id": "inside",
+   "vo": "That's because, to save space, the copier cuts the page into tiny pictures of digits"
+  },
+  {
+   "id": "keep",
+   "vo": "and keeps just one picture for every digit that looks the same."
+  },
+  {
+   "id": "six",
+   "vo": "So when a blurry six came along that looked close enough to an eight,"
+  },
+  {
+   "id": "swap",
+   "vo": "the copier simply stamped the eight right where the six had been."
+  },
+  {
+   "id": "higher",
+   "vo": "Xerox said this couldn't happen on the higher quality setting."
+  },
+  {
+   "id": "still",
+   "vo": "Kriesel tried it, and the eights were still there."
+  },
+  {
+   "id": "years",
+   "vo": "In the end, Xerox admitted the bug that had been in its copiers for eight years, and shipped a fix."
+  },
+  {
+   "id": "out",
+   "vo": "But the copies made in those years are still out there,"
+  },
+  {
+   "id": "end",
+   "vo": "and if the paper's gone, how would you know?"
+  }
+ ]
+}

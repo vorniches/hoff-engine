@@ -18,6 +18,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
+        dispatch: resolve(import.meta.dirname, 'dispatch.html'),
         story: resolve(import.meta.dirname, 'story.html'),
       },
     },

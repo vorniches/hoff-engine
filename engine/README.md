@@ -32,6 +32,12 @@ Open the URL printed by the command. This loads the current winter visual exampl
 
 `npm run dev` starts the original courtyard compatibility scene. Use an explicit `scene preview --input ...` command to choose another authored world.
 
+### Walk through Night Dispatch
+
+Run `npm run engine` from the workspace root and open `/dispatch.html` on the printed host. Click **Enter station**. Move with WASD, look with the mouse or arrow keys, hold Shift to run or C to crouch, and press L for the inspection lamp. The dispatch door opens as you approach the platform.
+
+Press F to review the actor pose library at the staff mirror. **Field equipment** switches the raised collar, coat panels, boots, protective pads and accessories on the same rig. **Return to shift** resumes walking.
+
 ## Play a story short
 
 ```sh
@@ -74,7 +80,7 @@ applyPose(actor, { from: 'stand', to: 'walk', blend: 1, phase: stridePhase, time
 | `face` | `angular`, `lined`, `round`, `sculpted`, `oval`, `tapered` |
 | `outfit` | `tee`, `hoodie`, `workshirt`, `jacket` |
 
-The same fields work in a story's `cast`. Existing `skin`, `top`, `bottom`, `shoes`, `hairColor` and `style` fields control colors and accessories. Hair options include `short`, `buzz`, `ponytail`, `dreads` and `bald`. A face selects a head shape and its matching texture. The build changes the chest, waist, shoulders and limbs. Each outfit supplies its own cut and diffuse texture. Faces, hair, clothes and footwear share one bundled texture atlas across characters.
+The same fields work in a story's `cast`. Existing `skin`, `top`, `bottom`, `shoes`, `hairColor` and `style` fields control colors and accessories. Hair options include `short`, `buzz`, `ponytail`, `dreads` and `bald`. A face selects a head shape and its matching texture. The build changes the chest, waist, shoulders and limbs. Each outfit supplies its own cut and diffuse texture. Faces, hair, clothes and footwear share one bundled texture atlas across characters (`src/actors/textures/pedestrians.png`). A `jacket` is a tailored suit: plain suiting wool on the body and sleeves (from ambientCG Fabric031, CC0), lapels, a shirt front with collar and cuffs, and a tie when `style.tie` is set. The garment tiles keep their printed detail on the front only; sides and back are plain cloth.
 
 ## Run autonomous deliveries
 

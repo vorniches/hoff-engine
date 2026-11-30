@@ -4,7 +4,8 @@
   "description": "Animated story shorts played in the Hoff engine story player.",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5181 --strictPort",
+    "record": "vite --config vite.record.config.js",
     "build": "vite build",
     "short": "node scripts/short.js"
   },

@@ -6,18 +6,28 @@ import { createOffice } from './locations/office.js';
 import { createBedroom } from './locations/bedroom.js';
 import { createToyTown } from './locations/toy-town.js';
 import { createStudio } from './locations/studio.js';
+import { createPrintRoom } from './locations/print-room.js';
+import { createCopierInterior } from './locations/copier-interior.js';
+import { createFacultyOffice } from './locations/faculty-office.js';
+import { createBackOffice, createBoulevard, createBungalow, createKitchen, createServiceCounter } from './locations/california.js';
+import { createCopier, createLightbox, createGlowCard, createGlyphRain, createMarker, createPaperStack, createScanBar, createSheet, createStamp, createTypeCase, createWallMap } from './document-props.js';
 import * as RETRO from './retro-props.js';
 import { createMonkey } from './monkey.js';
 import { createServerRack, createCeilingHatch, createPacket } from './office-props.js';
 import { createCore } from './core.js';
+import { createCar, createLicensePlate } from './vehicles.js';
+import { createEnforcementCamera, createTicket, createEnvelopes } from './street-props.js';
+import { createDeliveryVan, createHingedDoor, createMailbox, createPaperEnvelope, createPrintingCalculator, createScrewdriver, createSprinkler } from './hand-props.js';
 import { Timeline } from './timeline.js';
 import { SurfaceMap } from './surfaces.js';
 import { compileStory } from './actions.js';
 import { limbIssues, reachMisses } from './contacts.js';
 import { applyLight } from './look/light.js';
 
-export const LOCATIONS={'us-street':createUsStreet,office:createOffice,bedroom:createBedroom,'toy-town':createToyTown,studio:createStudio};
-export const PROP_KINDS={truck:PROPS.createTruck,suv:PROPS.createSUV,package:PROPS.createPackage,case:PROPS.createForensicCase,laptop:PROPS.createLaptop,phone:PROPS.createPhone,megaphone:PROPS.createMegaphone,cable:PROPS.createCable,sedan:PROPS.createSedan,table:PROPS.createFoldingTable,
+export const LOCATIONS={'faculty-office':createFacultyOffice,'print-room':createPrintRoom,'copier-interior':createCopierInterior,'us-street':createUsStreet,office:createOffice,bedroom:createBedroom,'toy-town':createToyTown,studio:createStudio,
+ bungalow:createBungalow,boulevard:createBoulevard,kitchen:createKitchen,'service-counter':createServiceCounter,'back-office':createBackOffice};
+export const PROP_KINDS={wallMap:createWallMap,marker:createMarker,deskPhone:RETRO.createDeskPhone,handset:RETRO.createHandset,workstation:RETRO.createWorkstation,spray:RETRO.createSpray,copier:createCopier,lightbox:createLightbox,sheet:createSheet,stamp:createStamp,typeCase:createTypeCase,scanBar:createScanBar,paperStack:createPaperStack,glyphRain:createGlyphRain,glowCard:createGlowCard,truck:PROPS.createTruck,suv:PROPS.createSUV,package:PROPS.createPackage,case:PROPS.createForensicCase,laptop:PROPS.createLaptop,phone:PROPS.createPhone,megaphone:PROPS.createMegaphone,cable:PROPS.createCable,sedan:PROPS.createSedan,car:createCar,enforcementCamera:createEnforcementCamera,ticket:createTicket,envelopes:createEnvelopes,table:PROPS.createFoldingTable,
+ deliveryVan:createDeliveryVan,hingedDoor:createHingedDoor,mailbox:createMailbox,paperEnvelope:createPaperEnvelope,printingCalculator:createPrintingCalculator,screwdriver:createScrewdriver,sprinkler:createSprinkler,licensePlate:createLicensePlate,
  monkey:createMonkey,rack:createServerRack,hatch:createCeilingHatch,packet:createPacket,core:createCore,
  homeComputer:RETRO.createHomeComputer,crt:RETRO.createCrt,keyboard:RETRO.createKeyboard,modem:RETRO.createModem,printer:RETRO.createDotPrinter,
  kiosk:RETRO.createKiosk,doll:RETRO.createDoll,wallJack:RETRO.createWallJack,diskDrive:RETRO.createDiskDrive,balloon:RETRO.createBalloon,dolls:RETRO.createDollBundle,crystalBall:RETRO.createCrystalBall,chest:RETRO.createChest,mug:RETRO.createMug};
@@ -28,7 +38,8 @@ export const PROP_KINDS={truck:PROPS.createTruck,suv:PROPS.createSUV,package:PRO
  * enough from the others that their lights and shadows do not reach each other. Anchors keep their
  * names (they must be unique across sets) and move with their set. The light of the first set is the
  * default; stories switch light per shot with `looks`. The player lights only the set the camera is in
- * (see `setLights` in player.js); a location may name its sun's `shadowMap` size.
+ * (see `setLights` in player.js); a location may name its sun's `shadowMap` size. Each set keeps its own
+ * ambience (`sets[name].ambience`); the cue sheet plays it while the camera is in that set.
  */
 export function composeSets(sets,locations=LOCATIONS){
  const scene=new THREE.Scene(),anchors={},parts={};let light=null;

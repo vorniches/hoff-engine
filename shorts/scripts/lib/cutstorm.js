@@ -83,6 +83,12 @@ export async function transcribeAudio(path, { language = 'en', model = process.e
  * Create a Cut/Storm project. `segments` ([{start, end, text, words}]) are ready subtitles for the `subtitles`
  * track; without them Cut/Storm transcribes that track.
  */
+/** Remove a project (its video, transcript and extra tracks). A project that is already gone is fine. */
+export async function deleteProject(videoId) {
+  const r = await fetch(`${CUTSTORM_URL}/api/transcripts/${encodeURIComponent(videoId)}`, { method: 'DELETE' });
+  if (!r.ok && r.status !== 404) throw new Error(`Cut/Storm: deleting project ${videoId} failed (${r.status})`);
+}
+
 export async function createProject({ video, tracks = [], subtitles = 'voice', segments, preset = 'shorts', language = 'en', name, sourceVolume = 1 }) {
   const form = new FormData();
   form.append('video', new Blob([await readFile(video)]), basename(video));

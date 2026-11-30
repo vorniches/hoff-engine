@@ -30,6 +30,7 @@ const output = (id) => {
 async function load(id) {
   const story = (await stories[id]?.())?.default;
   if (!story) return null;
+  await story.prepare?.();
   const text = await fetch(`/__script/${id}`).then(ok).then((r) => r.json());
   const vo = new Map(text.beats.map((b) => [b.id, b.vo]));
   return { ...story, beats: story.beats.map((b) => ({ ...b, vo: vo.get(b.id) ?? b.vo ?? '' })) };

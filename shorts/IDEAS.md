@@ -6,6 +6,146 @@ Each entry: the story, why it works as a short, where it happens (every story ge
 
 ---
 
+## The xz backdoor caught by half a second (Andres Freund, 2024)
+
+**Story.** An engineer at Microsoft notices that ssh logins on his Debian test machine take about half a second longer than before and that sshd uses odd amounts of CPU. He digs in and finds a backdoor in xz/liblzma, a compression library present on almost every Linux system, planted over about two years by a maintainer known as "Jia Tan" who had earned the project's trust.
+
+**Why a short.** The Moxie pattern: one curious engineer, a trivial oddity, a world-sized payoff. Reads as a plain story on LinkedIn.
+
+**Location.** A home office at night: a terminal with a login timer that ticks a little too long; then the open-source project as a small workshop where a friendly stranger keeps helping until he holds the keys.
+
+**Sources.** Andres Freund's report to oss-security (March 2024); press coverage of CVE-2024-3094.
+
+**Status.** From memory; check the timeline, the 500 ms figure and the maintainer handover against the primary report.
+
+---
+
+## The email that could not go farther than 500 miles
+
+**Story.** A university sysadmin is told that email stops being delivered to anything farther than about 500 miles. He does not believe it, tests, and draws the circle on a map. The cause: a downgraded sendmail config left a connect timeout of a few milliseconds, and in that time light travels about 500 miles.
+
+**Why a short.** A famous sysadmin tale with a physics punchline; the absurd claim is the hook, the speed of light is the payoff.
+
+**Location.** A campus server room in the 1990s and a big wall map with pins, a circle drawn around the campus.
+
+**Sources.** Trey Harris, ["The case of the 500-mile email"](https://www.ibiblio.org/harris/500milemail.html) (sage-members list, 24 November 2002) and his [FAQ](https://www.ibiblio.org/harris/500milemail-faq.html).
+
+**Status.** Checked against Harris's text and FAQ; made as `stories/500-miles` (fact notes in its script.md).
+
+---
+
+## The Pentium that could not divide (Thomas Nicely, 1994)
+
+**Story.** A mathematics professor computing sums of reciprocals of primes finds that his new Pentium gives wrong results for certain divisions. Intel first plays it down as rare; after public pressure it replaces the chips and takes a charge of about 475 million dollars.
+
+**Why a short.** The Xerox pattern: a machine that is wrong with numbers and a person who catches it. A clear villain arc for the company.
+
+**Location.** A professor's office with a beige PC and stacks of printouts; a chip factory clean room.
+
+**Sources.** Thomas Nicely's own pages on the FDIV bug; Intel's statements of 1994.
+
+**Status.** From memory; check figures and dates.
+
+---
+
+## A licence plate that reads NULL
+
+**Story.** A security researcher registers the vanity plate "NULL" as a joke. The citation system starts matching him to every ticket issued to a car with no plate recorded, and he receives thousands of dollars in fines.
+
+**Why a short.** Funny, physical and understandable without any technical background; the plate and the pile of tickets carry the picture.
+
+**Location.** A Los Angeles street, a parking officer's handheld, a mailbox overflowing with tickets.
+
+**Sources.** Joseph Tartaro ("droogie"), DEF CON 27 talk, 2019, and press coverage.
+
+**Status.** From memory; check the amounts and the outcome.
+
+---
+
+## 75 cents that led to a KGB hacker (Cliff Stoll, 1986)
+
+**Story.** An astronomer working as a sysadmin at Lawrence Berkeley Lab is asked to explain a 75-cent discrepancy in computer accounting. Following it, he finds an intruder using the lab as a stepping stone into military networks, and ends up catching a hacker selling data to the KGB.
+
+**Why a short.** The Xerox pattern again: a tiny wrong number unravels into a spy story.
+
+**Location.** A 1980s lab with terminals and printers; Stoll sleeping under his desk next to a teleprinter that logs every keystroke.
+
+**Sources.** Clifford Stoll, The Cuckoo's Egg (1989).
+
+**Status.** From memory; check details against the book.
+
+---
+
+## Toy Story 2 deleted by one command, saved by a home backup (Pixar, 1998)
+
+**Story.** A stray rm -rf deletes most of the Toy Story 2 files and the backups turn out to be broken. The film survives because the supervising technical director had a copy at home while working remotely after having a baby.
+
+**Why a short.** Everyone knows the film; the rescue is a human detail.
+
+**Location.** A render farm room where folders vanish; a house with a workstation wrapped in blankets driven carefully to the studio.
+
+**Sources.** Interviews with Oren Jacob and Galyn Susman.
+
+**Status.** From memory; check names and the order of events.
+
+---
+
+## The magic / more magic switch (MIT AI Lab)
+
+**Story.** A switch on a lab computer is labelled magic and more magic, connected to the machine by a single wire. Flipping it crashes the machine.
+
+**Why a short.** A tiny mystery with a physical object and a shrug at the end.
+
+**Location.** A 1970s machine room, a hand-labelled toggle on a cabinet.
+
+**Sources.** The Jargon File, "A Story About 'Magic'" (Guy Steele).
+
+**Status.** From memory; check the wording.
+
+---
+
+## A million friends in a day (Samy, MySpace, 2005)
+
+**Story.** A teenager writes a script into his MySpace profile that adds him as a friend and copies itself to everyone who views it, with the line "but most of all, samy is my hero". About a million profiles in roughly a day; MySpace goes down to clean it up.
+
+**Why a short.** Recognisable platform, comic line, exponential spread that is easy to show.
+
+**Location.** A teenager's bedroom with a CRT; profile pages multiplying.
+
+**Sources.** Samy Kamkar's write-up; court records.
+
+**Status.** From memory; check the numbers.
+
+---
+
+## 440 million dollars in 45 minutes (Knight Capital, 2012)
+
+**Story.** A deployment misses one of eight servers. On it, a reused flag wakes up long-dead trading code, which buys and sells wildly for 45 minutes and loses the firm about 440 million dollars.
+
+**Why a short.** Old code, one forgotten server, a stopwatch; a strong engineering lesson for a LinkedIn post.
+
+**Location.** A trading floor at market open; one server rack with a different light.
+
+**Sources.** SEC order against Knight Capital (2013).
+
+**Status.** From memory; check the figures.
+
+---
+
+## Pounds against newtons (Mars Climate Orbiter, 1999)
+
+**Story.** One team's software reports thruster impulse in pound-force seconds, the navigation team expects newton-seconds. The error accumulates over months and the probe enters the Martian atmosphere too low and is lost.
+
+**Why a short.** A unit mix-up everyone understands; a 125-million-dollar ending.
+
+**Location.** Two offices with two rulers; mission control watching the signal disappear.
+
+**Sources.** NASA Mishap Investigation Board report (1999).
+
+**Status.** From memory; check figures.
+
+---
+
 ## Online gaming in 1986: a shared world on a Commodore 64 (Lucasfilm's Habitat)
 
 **Story.** In 1986 thousands of people could walk around one shared graphical world, chat and trade, from an 8-bit Commodore 64 over a 300-baud phone line, about 30 bytes a second with up to 5 seconds of delay per packet. A line that slow cannot carry pictures, so it did not: every image, animation and sound of every object came on the player's floppy and was loaded as needed. Only short messages crossed the wire, and each C64 drew the scene itself. On the other end, QuantumLink's pair of Stratus fault-tolerant minicomputers kept the whole world's state in a database. The world was split into screens ("regions"; about 20,000 in the prototype), and you walked off the edge of one into the next; what you typed appeared in a comic balloon over your avatar's head. The pilot ran from 1986 to 1988; it lived on as Club Caribe and Fujitsu Habitat in Japan, and in 2016 the source code was published on GitHub.

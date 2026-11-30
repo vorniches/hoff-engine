@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { canvasTexture, rng } from './kit.js';
-import { photoMat, flat, block, prism, gem, panel, glow, coronaSprite } from './look/blocks.js';
+import { photoMat, flat, block, prism, gem, panel, glow, coronaSprite, coronaTexture } from './look/blocks.js';
 import { photoTexture } from './look/photo.js';
 
 /**
@@ -14,6 +14,9 @@ const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)
 const plastic=color=>photoMat('plastic',{color,rough:.6});
 // The operator sits on the +Z side of a keyboard, facing -Z (the laptop's convention).
 const PALM=new THREE.Quaternion().setFromEuler(new THREE.Euler(-PI/2,PI,0,'YXZ'));
+/** Hand orientation from where its axes point in the prop's frame: fingers (hand -Y) and palm (hand -Z). */
+const handBasis=(fingers,palm)=>{const y=new THREE.Vector3(...fingers).negate(),z=new THREE.Vector3(...palm).negate(),x=new THREE.Vector3().crossVectors(y,z);
+ return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));};
 
 /**
  * Box whose faces carry photo textures cut from a reference (scripts/device-textures.py), the way games
@@ -44,10 +47,14 @@ export function createHomeComputer(){
   ports:{port:{p:[w*.35,.04,-d/2],dir:[0,0,-1],size:[.012,.006]}}};
 }
 
-/** A terminal keyboard: a low wedge with the top cut from a public-domain photo of an IBM PC keyboard. */
-export function createKeyboard(){
- const root=new THREE.Group(),w=.5,d=.2,hF=.028,hB=.05;
- deviceBox(w,hF,d,{py:'ibm-keyboard'},{parent:root,hBack:hB,fill:plastic('#d2c9b4')});
+/**
+ * A terminal keyboard: a low wedge with the top cut from a public-domain photo. `model` 'ibm' is an
+ * IBM PC keyboard, 'sparc' the Sun keyboard of a SPARCstation 1.
+ */
+const KEYBOARDS={ibm:{face:'ibm-keyboard',w:.5,d:.2,fill:'#d2c9b4'},sparc:{face:'sparc-keyboard',w:.46,d:.16,fill:'#d4d0c6'}};
+export function createKeyboard({model='ibm'}={}){
+ const K=KEYBOARDS[model]??KEYBOARDS.ibm,root=new THREE.Group(),w=K.w,d=K.d,hF=.028,hB=.05;
+ deviceBox(w,hF,d,{py:K.face},{parent:root,hBack:hB,fill:plastic(K.fill)});
  const y=hF+(d/2)*(hB-hF)/d+.008;
  return {root,palmOrientations:{keysL:PALM,keysR:PALM},sockets:{base:[0,0,0],keysL:[.09,y,.0],keysR:[-.09,y,.0]}};
 }
@@ -57,6 +64,15 @@ const STYLES={
  home:{bg:'#3e31a2',border:'#7c70da',text:'#a8a0ff',light:'#7a80ff',power:.35},
  green:{bg:'#04140a',border:'#04140a',text:'#39ff7a',light:'#40ff90',power:.03},
  amber:{bg:'#160c00',border:'#160c00',text:'#ffb000',light:'#ffa040',power:.35},
+ // A workstation console of the early 1990s: black text on a white screen.
+ paper:{bg:'#ecebe4',border:'#ecebe4',text:'#16161a',light:'#e8eeff',power:.12},
+};
+// Monitor housings cut from public-domain photos: size in metres, the faces, and where the tube sits
+// on the front photo (centre and size as fractions of the face, measured on the photo).
+const HOUSINGS={
+ // `bezel` is the depth of the front box as a fraction of D; the tube's back follows it, `back` times smaller.
+ apple:{W:.38,H:.31,D:.2,front:'monitor-front',side:'monitor-side',screen:{u:.4115,v:.435,w:.58656,h:1},bezel:1,back:.72,backD:.8,backY:.92,fill:'#cdbf9f'},
+ sparc:{W:.46,H:.37,D:.42,front:'sparc-monitor-front',side:null,screen:{u:.5115,v:.541,w:.833,h:.753},bezel:.3,back:.66,backD:.7,backY:.95,fill:'#d6d3ca'},
 };
 const fmt=n=>Math.floor(n).toLocaleString('en-US');
 const _sphere=new THREE.Sphere(),_frustum=new THREE.Frustum(),_m4=new THREE.Matrix4();
@@ -69,22 +85,26 @@ const _sphere=new THREE.Sphere(),_frustum=new THREE.Frustum(),_m4=new THREE.Matr
  * `state.feedOrtho` for an orthographic view that many metres high),
  * rendered at `feed` pixels: an old monitor showing a game. 'off' is a dark tube.
  * `align: 'center'` centres every line, so a vertical close-up that crops the sides of the 4:3 glass
- * still shows whole lines. `style` picks the palette: 'home' (blue home computer), 'green' or 'amber' (terminals).
+ * still shows whole lines. `style` picks the palette: 'home' (blue home computer), 'green' or 'amber' (terminals),
+ * 'paper' (black on white, a 1990s workstation console). `housing` picks the case: 'apple' (Apple Monitor III)
+ * or 'sparc' (the big monitor of a Sun SPARCstation 1).
  * `feedPalette` (up to 16 colours) and `feedGain` make the live picture match how the same place looks
  * when the story cuts inside it (the set's own light may differ from the monitor's room).
  * `state.reveal` 0..1 draws the live picture from the top down, like an image loading from disk.
  * Socket `display` is the centre of the glass, for close-ups and push-ins.
  */
-export function createCrt({screens={},style='home',color='#cdbf9f',feed=[160,120],feedPalette=null,feedGain=1,size=1}={}){
- const root=new THREE.Group(),S=STYLES[style]??STYLES.home;
- // Housing from a public-domain photo of an Apple Monitor III (marks painted out): the tube sits left of
- // centre, the controls on the right. The glass plane covers the photo's tube.
- const W=.38*size,H=.31*size,D=.2*size,cy=H/2;
- deviceBox(W,H,D,{pz:'monitor-front',px:'monitor-side',nx:'monitor-side',py:'monitor-side'},{parent:root,y:cy,z:-D/2,fill:plastic(color)});
- deviceBox(W*.72,H*.72,D*.8,{px:'monitor-side',nx:'monitor-side',py:'monitor-side'},{parent:root,y:cy*.92,z:-D-D*.4,fill:plastic(color)});
- const SW=.611*W*.96,SH=SW*.75,sx=-.0885*W,sy=cy+.065*H;
- const text=canvasTexture(320,240,(ctx,state,w,h)=>{
+export function createCrt({screens={},drawScreen=null,style='home',color=null,housing='apple',feed=[160,120],feedPalette=null,feedGain=1,size=1}={}){
+ const root=new THREE.Group(),S=STYLES[style]??STYLES.home,C=HOUSINGS[housing]??HOUSINGS.apple;
+ // Housing from a public-domain photo (marks painted out). The glass plane covers the photo's tube.
+ const W=C.W*size,H=C.H*size,D=C.D*size,cy=H/2,fill=plastic(color??C.fill),sides=C.side?{px:C.side,nx:C.side,py:C.side}:{};
+ const B=D*C.bezel;
+ deviceBox(W,H,B,{pz:C.front,...sides},{parent:root,y:cy,z:-B/2,fill});
+ // The tube's back: a smaller block behind the bezel.
+ deviceBox(W*C.back,H*C.back,D*C.backD,sides,{parent:root,y:cy*C.backY,z:-B-D*C.backD/2,fill});
+ const SW=C.screen.w*W,SH=Math.min(SW*.75,C.screen.h*H),sx=(C.screen.u-.5)*W,sy=cy+(.5-C.screen.v)*H;
+ const text=canvasTexture(drawScreen?640:320,drawScreen?480:240,(ctx,state,w,h)=>{
   const [name,typed,value]=String(state).split('|'),sc=screens[name];
+  if(drawScreen){drawScreen(ctx,name,w,h);return;}
   ctx.fillStyle=S.border;ctx.fillRect(0,0,w,h);const m=style==='home'?22:6;ctx.fillStyle=S.bg;ctx.fillRect(m,m,w-m*2,h-m*2);
   if(!sc)return;
   const size=sc.size??18,lh=size*1.35,v=fmt(Number(value)||0);ctx.font=`bold ${size}px ui-monospace, monospace`;ctx.textBaseline='alphabetic';
@@ -97,7 +117,7 @@ export function createCrt({screens={},style='home',color='#cdbf9f',feed=[160,120
   }
   if(sc.big){ctx.font=`bold ${sc.bigSize??40}px ui-monospace, monospace`;ctx.fillStyle=sc.bigColor??'#ffffff';ctx.textAlign='center';ctx.fillText(sc.big.replace('{value}',v),w/2,h*.68);ctx.textAlign='left';}
   if(typed!==''&&Math.floor(Number(value??0))>=0){ctx.fillStyle=S.text;ctx.fillRect(end+2,endY-size*.8,size*.55,size*.9);}
- },{pixel:2});
+ },{pixel:drawScreen?1:2});
  text.set('');
  const pal=(feedPalette??[]).slice(0,16),rgb={r:0,g:0,b:0};
  const uniforms={map:{value:text.texture},feed:{value:0},power:{value:1},flicker:{value:0},lines:{value:feed[1]},gain:{value:feedGain},reveal:{value:1},bg:{value:new THREE.Color(S.bg)},
@@ -122,7 +142,9 @@ export function createCrt({screens={},style='home',color='#cdbf9f',feed=[160,120
     #include <colorspace_fragment>
    }`});
  const screen=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),glass);screen.position.set(sx,sy,.003);root.add(screen);
- const light=new THREE.PointLight(S.light,S.power,2.2,1.6);light.position.set(sx,sy+.12*size,.55*size);root.add(light);
+ // The glass lights the room as a broad source: the light sits back inside the tube, so a face or chest
+ // leaning close to the screen gets a soft wash instead of a hot spot. GLOW makes up for the distance.
+ const GLOW=2.1,light=new THREE.PointLight(S.light,S.power*GLOW,2.6,1.6);light.position.set(sx,sy+.06*size,-.15*size);root.add(light);
  let target=null,current='',cam=null;
  return {root,skipCheck:true,sockets:{display:[sx,sy,.003],top:[0,H,-D/2]},
   renderFeed(renderer,scene,fit,{view=null,lightsAt=null}={}){
@@ -142,7 +164,7 @@ export function createCrt({screens={},style='home',color='#cdbf9f',feed=[160,120
    current=state.screen??'off';
    const power=current==='off'?0:(state.power??1);uniforms.power.value=power;
    uniforms.flicker.value=hash(Math.floor(t*30))*.04;
-   light.intensity=S.power*power;
+   light.intensity=S.power*GLOW*power;
    if(current==='feed'){
     uniforms.feed.value=1;uniforms.reveal.value=state.reveal??1;
     // `feedOrtho` (frame height in metres) gives a flat orthographic view, like a 2D game screen.
@@ -402,11 +424,183 @@ export function createBalloon({width=.9}={}){
  }};
 }
 
-/** Coffee mug, held by its handle: glazed ceramic (a plaster photo texture, tinted), coffee inside. */
+/**
+ * Coffee mug, held by its handle: glazed ceramic (a plaster photo texture, tinted), coffee inside. The
+ * handle is on +X; a hand takes it from that side with the fingers through it. Socket `rim` is the
+ * centre of the rim, `lip` its edge on the -Z side, which goes to the drinker's mouth.
+ */
 export function createMug({color='#e8e2d4'}={}){
  const root=new THREE.Group(),m=photoMat('painted-plaster',{color,rough:.35});
  prism(.042,.038,.1,m,{parent:root,sides:8,y:.05,tile:.1});
  block(.012,.06,.04,m,{parent:root,x:.05,y:.05,tile:.1});
  prism(.036,.036,.004,photoMat('wood',{color:'#3a2414',rough:.2}),{parent:root,sides:8,y:.096,tile:.1});
- return {root,sockets:{handle:[.055,.05,0],center:[0,.05,0]}};
+ return {root,sockets:{handle:[.062,.05,0],center:[0,.05,0],rim:[0,.1,0],lip:[0,.1,-.04]},
+  palmOrientations:{handle:handBasis([-1,0,0],[0,0,1])},gripCurl:{handle:[1.25,1.15]},elbowHints:{handle:[-.4,.9,-.3]}};
+}
+
+/**
+ * Push-button desk phone after the Western Electric 2500 (public-domain photo): one moulded body that
+ * slopes from a low front up to the cradle at the back, the keypad (cut from the photo) inset in the
+ * slope, two cradle horns on top. Faces +Z (the keypad towards the caller). The handset rests across the
+ * horns with its cups on the body (socket `cradle` takes the handset's `grip`); the coiled cord leaves
+ * the left side (port `port`).
+ */
+const PHONE={W:.19,top:.092,horn:.126,cradleZ:-.045};
+export function createDeskPhone({color='#d8c2ae'}={}){
+ const root=new THREE.Group(),body=new THREE.Group();root.add(body);
+ const fill=photoMat('plastic',{color,rough:.45}),dark=photoMat('plastic',{color:new THREE.Color(color).multiplyScalar(.72),rough:.5});
+ const {W,top,horn,cradleZ}=PHONE;
+ // Side profile (z forward, y up), extruded across the width with a small bevel for the moulded edges.
+ const profile=[[.105,0],[.105,.03],[.005,.074],[-.03,.088],[-.085,top],[-.103,.082],[-.112,.055],[-.112,0]];
+ const shape=new THREE.Shape(profile.map(([z,y])=>new THREE.Vector2(-z,y)));
+ const g=new THREE.ExtrudeGeometry(shape,{depth:W-.012,bevelEnabled:true,bevelThickness:.006,bevelSize:.005,bevelSegments:1,curveSegments:1});
+ g.rotateY(PI/2);g.translate(-(W-.012)/2,0,0);g.computeVertexNormals();
+ block(1,1,1,fill,{parent:body,geometry:g});
+ // Keypad in the slope: the photo of the buttons on a slightly darker bezel.
+ const slope=Math.atan2(.074-.03,.105-.005),kz=.056,ky=.03+(.105-kz)*Math.tan(slope)+.0075,rx=slope-PI/2;
+ panel(.112,.09,dark,{parent:body,x:0,y:ky,z:kz,rx});
+ panel(.096,.078,photoMat('desk-phone-keys',{rough:.5}),{parent:body,x:0,y:ky+.0008*Math.cos(slope),z:kz+.0008*Math.sin(slope),rx});
+ // Cradle: two horns the handle rests on, the switch plungers between them.
+ for(const x of [-.05,.05]){
+  block(.024,horn-top+.006,.034,fill,{parent:body,x,y:(horn+top-.006)/2,z:cradleZ});
+  block(.028,.006,.038,fill,{parent:body,x,y:horn-.003,z:cradleZ});
+ }
+ for(const x of [-.022,.022])block(.012,.012,.012,dark,{parent:body,x,y:top+.004,z:cradleZ});
+ // Rubber feet.
+ for(const [x,z] of [[-.075,.085],[.075,.085],[-.075,-.09],[.075,-.09]])block(.015,.004,.015,flat('#2a2622'),{parent:body,x,y:.002,z});
+ const n=new THREE.Vector3(0,Math.cos(slope),Math.sin(slope)),key=d=>[0,ky+n.y*d,kz+n.z*d];
+ return {root,sockets:{cradle:[0,top+HANDSET.grip,cradleZ],keys:key(.022),keysUp:key(.05),top:[0,top,cradleZ]},
+  // Dialling: the hand comes over the keypad from the front, palm down.
+  palmOrientations:{keys:PALM,keysUp:PALM},gripCurl:{keys:[.25,.35],keysUp:[.25,.35]},
+  ports:{port:{p:[-W/2-.004,.025,.05],dir:[-1,0,0],size:[.006,.006]}},
+  update(state,t=0){
+   const r=state.ring??0;
+   // A bell rattles the whole case: a fast, small, irregular shake.
+   body.position.set(r?Math.sin(t*97)*.0012*r:0,0,r?Math.sin(t*131+1)*.0008*r:0);
+   body.rotation.z=r?Math.sin(t*113)*.012*r:0;
+  }};
+}
+
+/**
+ * Telephone handset of the same phone: two cups joined by a handle with swollen ends. Lies along X with
+ * the cups facing down; the origin is between the cup faces. Sockets: `grip` (on top of the handle, for
+ * a hand), `over` (a hand's width above it), `ear` and `mouth` (the cup faces); port `port` (the coiled
+ * cord, out of the mouthpiece end).
+ */
+const HANDSET={cup:.078,grip:.064};
+export function createHandset({color='#d8c2ae'}={}){
+ const root=new THREE.Group(),fill=photoMat('plastic',{color,rough:.45}),{cup}=HANDSET;
+ // Cups: the earpiece a little wider than the mouthpiece, both flaring towards the face.
+ prism(.021,.026,.03,fill,{parent:root,x:cup,y:.015,sides:10});
+ prism(.019,.024,.03,fill,{parent:root,x:-cup,y:.015,sides:10});
+ // Handle: a slimmer middle between swollen ends that sit on the cups.
+ block(.1,.02,.03,fill,{parent:root,y:.046});
+ for(const x of [-1,1]){
+  block(.052,.026,.04,fill,{parent:root,x:x*(cup-.004),y:.041});
+  block(.03,.022,.034,fill,{parent:root,x:x*.05,y:.043,rz:x*.18});
+ }
+ // The hand closes over the back of the handle (its +Y side), fingers across it, palm towards the cups.
+ const hold=handBasis([0,0,-1],[0,-1,0]);
+ return {root,sockets:{grip:[0,HANDSET.grip,0],over:[0,.19,0],ear:[cup,0,0],mouth:[-cup,0,0]},
+  palmOrientations:{grip:hold,over:hold},gripCurl:{grip:[1.2,1.3],over:[.4,.5]},elbowHints:{grip:[-.4,.9,-.3],over:[-.4,.9,-.3]},
+  ports:{port:{p:[-cup-.026,.03,0],dir:[-1,-.4,0],size:[.005,.005]}}};
+}
+
+/**
+ * Desktop workstation case of the early 1990s (a Sun SPARCstation 1 "pizza box"): a flat beige box, its
+ * front face cut from a public-domain photo. The monitor stands on it (socket `top`).
+ */
+export function createWorkstation(){
+ const root=new THREE.Group(),W=.41,H=.075,D=.41;
+ deviceBox(W,H,D,{pz:'sparc-box-front'},{parent:root,y:H/2,fill:plastic('#d6d3ca')});
+ // Power light.
+ block(.008,.004,.002,flat('#40ff60',{emissive:'#40ff60',emissiveIntensity:2}),{parent:root,x:.16,y:H*.55,z:D/2+.001,shadow:false});
+ return {root,sockets:{top:[0,H,0],base:[0,0,0]},ports:{port:{p:[.12,.04,-D/2],dir:[0,0,-1],size:[.012,.006]}}};
+}
+
+/**
+ * A spray of liquid (a spit take), thrown forward (+Z) from the origin. What reads as liquid rather than
+ * pellets: a fan of many fine droplets and a few heavier blobs, each drawn as a streak stretched along its
+ * velocity; air drag that stops the fine ones fast while the heavy ones carry on and fall; a mist cloud that
+ * swells and fades; two or three choking pulses, the first the strongest; and drops that land on a support
+ * (the desk, the floor) leave flat splats that stay. `state.at` is the story time of the burst; everything
+ * is a pure function of story time, so seeking shows the same spray.
+ * Options: `color` (the liquid), `count` (droplets), `speed` (m/s of the first pulse), `life` (seconds a
+ * droplet flies at most), `pulses` (spit strengths), `stain` (seconds a splat stays, Infinity = for good).
+ */
+export function createSpray({color='#7a4c2a',count=240,speed=1.8,life=.9,pulses=[1,.55,.3],stain=Infinity}={}){
+ const root=new THREE.Group();
+ // Wet and glossy: a little self-light keeps the drops readable against a dark background, as a highlight would.
+ const liquid=new THREE.MeshStandardMaterial({color,emissive:new THREE.Color(color).multiplyScalar(.35),roughness:.08,metalness:0,transparent:true,opacity:.72,depthWrite:false});
+ // A wet stain is darker than the liquid in flight and glossy.
+ const stainMat=new THREE.MeshStandardMaterial({color:new THREE.Color(color).multiplyScalar(.32),roughness:.45,transparent:true,opacity:.8,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+ const blobs=Math.max(3,Math.round(count/40)),total=count+blobs;
+ const drops=[...Array(total)].map((_,i)=>{
+  const heavy=i>=count,p=heavy?0:Math.min(pulses.length-1,Math.floor(hash(i*4.7)**1.6*pulses.length));
+  const k=pulses[p]??1,h=hash(i*3.1);
+  // Mostly fine spray, the blobs are the mouthful. Sizes are read at shot distance: a true 1 mm drop is
+  // under a pixel in a 1080-wide frame a metre away, so the fine spray starts at a few millimetres.
+  const r=heavy?.0055+h*.003:.0012+h**3*.0042;
+  // A flat fan: wide sideways, narrow up and down, slightly downward.
+  const a=(hash(i*1.7)-.5)*(heavy?.6:1.4),b=(hash(i*2.3)-.6)*(heavy?.35:.8);
+  const v=speed*k*(heavy?.55+h*.25:.5+hash(i*5.9)*.8);
+  return {r,drag:heavy?.6:2.5+.004/r,v:new THREE.Vector3(Math.sin(a)*v,Math.sin(b)*v,Math.cos(a)*Math.cos(b)*v),
+   delay:p*.15+hash(i*7.3)*.05,o:new THREE.Vector3((hash(i*8.1)-.5)*.02,(hash(i*9.3)-.5)*.008,0)};
+ });
+ // One elongated drop, its long axis along +Z, scaled per instance.
+ const dropGeo=new THREE.IcosahedronGeometry(1,1);
+ const flying=new THREE.InstancedMesh(dropGeo,liquid,total);flying.frustumCulled=false;flying.castShadow=false;root.add(flying);
+ const splatGeo=new THREE.CircleGeometry(1,14).rotateX(-Math.PI/2);
+ const splats=new THREE.InstancedMesh(splatGeo,stainMat,total);splats.frustumCulled=false;root.add(splats);
+ // The mist: soft puffs in front of the mouth that swell and thin out.
+ const mistMat=()=>new THREE.SpriteMaterial({map:coronaTexture(),color:new THREE.Color(color).lerp(new THREE.Color('#d8c4ae'),.45),transparent:true,depthWrite:false,opacity:0});
+ const mist=[...Array(6)].map((_,i)=>{const s=new THREE.Sprite(mistMat());root.add(s);
+  return {s,p:Math.min(pulses.length-1,i%pulses.length),dir:new THREE.Vector3((hash(i*3.7)-.5)*.5,(hash(i*5.1)-.6)*.25,1).normalize(),speed:.5+hash(i*6.3)*.4};});
+ const g=new THREE.Vector3(0,-9.8,0),down=new THREE.Vector3(),q=new THREE.Quaternion(),inv=new THREE.Matrix4();
+ const pos=new THREE.Vector3(),vel=new THREE.Vector3(),w=new THREE.Vector3(),m=new THREE.Matrix4(),rot=new THREE.Quaternion(),scl=new THREE.Vector3(),Z=new THREE.Vector3(0,0,1);
+ const HIDE=new THREE.Matrix4().makeScale(0,0,0);
+ // Drag on the throw, plain gravity on the fall (the drops are small and slow; this is enough to read).
+ const at=(d,dt,out)=>{const e=Math.exp(-d.drag*dt);return out.copy(d.o).addScaledVector(d.v,(1-e)/d.drag).addScaledVector(down,.5*dt*dt);};
+ const velAt=(d,dt,out)=>out.copy(d.v).multiplyScalar(Math.exp(-d.drag*dt)).addScaledVector(down,dt);
+ return {root,skipCheck:true,sockets:{center:[0,0,0]},update(state,t=0){
+  const dt0=t-(state.at??-99);
+  root.updateMatrixWorld(true);root.getWorldQuaternion(q);inv.copy(root.matrixWorld).invert();
+  // Gravity is in world space; the throw in the prop's own frame.
+  down.copy(g).applyQuaternion(q.clone().invert());
+  const origin=root.localToWorld(new THREE.Vector3());
+  const ground=(x,z)=>state.ground?state.ground(x,z,origin.y):-Infinity;
+  drops.forEach((d,i)=>{
+   const dt=dt0-d.delay;
+   if(!(dt>0)){flying.setMatrixAt(i,HIDE);splats.setMatrixAt(i,HIDE);return;}
+   // Landed? Find when the drop first goes below the support under it.
+   let land=null;
+   const below=s=>{root.localToWorld(at(d,s,w));return w.y<=ground(w.x,w.z)+.001;};
+   if(below(Math.min(dt,life))){let lo=0,hi=Math.min(dt,life);for(let n=0;n<14;n++){const mid=(lo+hi)/2;if(below(mid))hi=mid;else lo=mid;}land=hi;}
+   if(land!==null){
+    flying.setMatrixAt(i,HIDE);
+    if(dt-land>stain){splats.setMatrixAt(i,HIDE);return;}
+    root.localToWorld(at(d,land,w));w.y=ground(w.x,w.z)+.0006;
+    // A splat spreads to a few times the drop's size, a little more for a fast drop, stretched along its run.
+    velAt(d,land,vel);const spread=d.r*(1.5+Math.min(.8,vel.length()*.25))*Math.min(1,(dt-land)/.06+.3);
+    m.compose(w,new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),hash(i*2.9)*Math.PI),scl.set(spread*1.25,1,spread));
+    splats.setMatrixAt(i,m.premultiply(inv));return;
+   }
+   splats.setMatrixAt(i,HIDE);
+   if(dt>=life){flying.setMatrixAt(i,HIDE);return;}
+   at(d,dt,pos);velAt(d,dt,vel);
+   // A streak: long along the velocity, longer the faster it goes; thins out at the end of its life.
+   const sp=vel.length(),fade=1-Math.max(0,(dt-life*.75)/(life*.25));
+   rot.setFromUnitVectors(Z,vel.clone().normalize());
+   flying.setMatrixAt(i,m.compose(pos,rot,scl.set(d.r*fade,d.r*fade,d.r*(1+Math.min(1.6,sp*.6))*fade)));
+  });
+  flying.instanceMatrix.needsUpdate=true;splats.instanceMatrix.needsUpdate=true;
+  for(const c of mist){
+   const dt=dt0-c.p*.15,k=pulses[c.p]??1;
+   if(!(dt>0)||dt>.9){c.s.visible=false;continue;}
+   c.s.visible=true;const grow=1-Math.exp(-dt*6);
+   c.s.position.copy(c.dir).multiplyScalar(c.speed*k*.35*grow);
+   c.s.scale.setScalar((.04+.14*grow)*(.6+.4*k));
+   c.s.material.opacity=.2*k*Math.min(1,dt/.04)*(1-dt/.9)**1.5;
+  }
+ }};
 }

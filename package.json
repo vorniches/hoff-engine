@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "shorts": "npm run dev --workspace shorts",
+    "shorts:record": "npm run record --workspace shorts",
     "avatar": "npm run dev --workspace avatar",
     "engine": "npm run dev --workspace hoff-engine",
     "build": "npm run build --workspaces",

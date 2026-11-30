@@ -16,9 +16,9 @@
     "routes": 56,
     "conflictPairs": 2840
   },
-  "preparationMs": 144.67866700000013,
-  "totalMs": 13743.021166999999,
-  "maxTickMs": 20.15387499999997,
+  "preparationMs": 286.1872079999994,
+  "totalMs": 15628.909625,
+  "maxTickMs": 120.13450000000012,
   "maxJobs": 4,
   "maxReservations": 3,
   "maxEvents": 1024,
@@ -35,17 +35,17 @@
   },
   "checkpointBytes": 173563,
   "memoryBefore": {
-    "rss": 273301504,
-    "heapTotal": 184532992,
-    "heapUsed": 104668168,
-    "external": 23450679,
+    "rss": 221609984,
+    "heapTotal": 186728448,
+    "heapUsed": 107351976,
+    "external": 23450161,
     "arrayBuffers": 20957353
   },
   "memoryAfter": {
-    "rss": 304218112,
-    "heapTotal": 187793408,
-    "heapUsed": 97830216,
-    "external": 23666569,
+    "rss": 248397824,
+    "heapTotal": 190775296,
+    "heapUsed": 100185384,
+    "external": 23666051,
     "arrayBuffers": 21177632
   }
 }

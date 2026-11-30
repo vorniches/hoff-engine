@@ -26,8 +26,20 @@ The reference implementation is the machine core, `src/story/core.js`, with `src
 
 The street look of the first story (`look/materials.js`, procedural surfaces; plan in `implementation-plans/street-look.md`) came before this direction. New locations use the photo-texture approach.
 
+## Cars
+
+Cars are built like the devices, from photos of the real model (`src/story/vehicles.js`, textures by `scripts/vehicle-textures.py`). A new model is a data entry in both files, no new code.
+
+- **Reference.** A public-domain three-quarter front photo of the model, light paint (white or silver), both wheels visible, nothing in front of the body. IFCAR's photos on Wikimedia Commons cover most American cars of the era.
+- **Side.** The side is rectified square on with a homography fitted to the tops and bottoms of both tyres: the wheel base and the tyre diameter of the model are known, so the texture is in metres. The body's outline is traced on that rectified image, so geometry and texture agree.
+- **Front.** The car's left half of the front is cut in two or three vertical strips (bilinear per strip, so no seams), straightened where the bumper bulges at the centre line (`level`), and mirrored. Brand marks are painted out.
+- **Geometry.** The side outline is extruded across the width with the wheel arches cut in, tapered in plan at the bumpers; a greenhouse with tumblehome sits on top. Sides take the side photo, the nose the front photo, bonnet and roof a patch of the bonnet photo, windscreen and rear window the windscreen photo, the wheels the rectified wheel. Lamps, grille and glass come from the photos, not from modelled parts.
+- **Colour.** The side and front textures carry a paint mask in alpha: below the belt line every panel texel is paint, above it only the light pillars and roof. The story tints paint with any colour; lamps, glass, tyres and trim stay as photographed.
+- **Plates.** The only drawn texture: words that exist in the world.
+
 ## Characters
 
+- **Faceted bodies with a hard silhouette.** Trunks and limbs are cut from an angular section (flat chest and back, squared sides, cut corners) with hard edges between the faces; only the head is smooth-shaded, for the portrait. The trunk is a V: narrow waist, chest widening to square shoulders, a nearly level line from the shoulder corner to the neck, shallower front to back than wide. Rounded, smooth-shaded trunks and domed shoulders read as inflated balloons and were rejected.
 - **Mitten hands.** People's hands are built the way 2000-era game characters' hands were: a palm, the four fingers as one plate that curls in two segments, and a separate thumb (`src/actors/model.js`). Separate thin fingers read as generic modern 3D and were rejected.
 - **Typing is a visible motion.** Fingers snap down on key strikes, and the keystroke sounds sit on the same strike times (`typingStrikes` in `src/actors/poses.js`). Hands that stand still never make typing sounds.
 
@@ -44,6 +56,6 @@ The chimp prop (`src/story/monkey.js`) follows the reference image `src/story/te
 
 - What already exists, how to drive it and whether it may be reused (status per location and prop): [story-catalog.md](story-catalog.md).
 
-- Staging (show, don't label; one sentence and one picture per beat; a location per story): root `AGENTS.md`.
+- Staging (show, don't label; one clause and one picture per beat, narration as one flowing story; a location per story): root `AGENTS.md`.
 - How the picture is fitted to the voice (it stretches by 20 % at most, then freezes): root `AGENTS.md`, short beats.
 - Recorded takes and voice effects: `shorts/PIPELINE.md`.

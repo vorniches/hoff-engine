@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mat, box, rbox, cyl, sphere, canvasTexture, outline } from './kit.js';
+import { panel, photoMat } from './look/blocks.js';
 import { surface } from './look/materials.js';
 
 // Moving props keep their patterns in object space so nothing slides while they drive or are carried.
@@ -305,21 +306,25 @@ function drawTerminal(ctx,screen,typed,w,h){
  if(typed!==undefined){ctx.fillStyle='#c9d1d9';ctx.fillRect(end+3,endY-size*.8,size*.55,size*.95);}
 }
 
-export function createLaptop({screens=null}={}){
- // Smooth anodised aluminium: one broad soft highlight across the lid.
- const root=new THREE.Group(),shell=surface('aluminium',{...OBJ,color:'#c3c7cc',rough:.34,metal:.85});
+export function createLaptop({screens=null,drawScreen=null,photoCase=false}={}){
+ const root=new THREE.Group(),shell=photoCase?photoMat('notebook-shell'):surface('aluminium',{...OBJ,color:'#c3c7cc',rough:.34,metal:.85});
  box(.36,.018,.25,shell,{parent:root,y:.009,line:.012});
- box(.3,.003,.13,mat('#2a2d31'),{parent:root,y:.02,z:-.03});
+ if(photoCase){
+  panel(.353,.241,photoMat('notebook-deck'),{parent:root,y:.0185,rx:-Math.PI/2});
+  for(const x of [-.136,.136])box(.045,.013,.019,shell,{parent:root,x,y:.022,z:-.116});
+ }else box(.3,.003,.13,mat('#2a2d31'),{parent:root,y:.02,z:-.03});
  const hinge=new THREE.Group();hinge.position.set(0,.018,-.125);root.add(hinge);
- const lid=box(.36,.24,.012,shell,{parent:hinge,y:.12,line:.012});
+ box(.36,.24,.012,shell,{parent:hinge,y:.12,line:photoCase?0:.012});
+ if(photoCase)panel(.356,.236,photoMat('notebook-rim'),{parent:hinge,y:.12,z:.0062});
  const screen=canvasTexture(384,256,(ctx,state,w,h)=>{
   ctx.fillStyle='#f5f6f8';ctx.fillRect(0,0,w,h);ctx.fillStyle='#1b1e24';
   const [key,typed]=String(state).split('|');
+  if(drawScreen){drawScreen(ctx,key,Number(typed??0),w,h);return;}
   if(screens?.[key]){drawTerminal(ctx,screens[key],typed===undefined?undefined:Number(typed),w,h);return;}
   if(state==='code'){ctx.fillStyle='#14171c';ctx.fillRect(0,0,w,h);const lines=['$ unzip ufed.zip','> ffmpeg.dll  (2012)','> 0 updates since','> parser: trusts input','$ ./poc --target ufed'];ctx.font='18px ui-monospace, monospace';lines.forEach((l,i)=>{ctx.fillStyle=i%2?'#7ee787':'#c9d1d9';ctx.fillText(l,14,36+i*40);});}
   else if(state==='post'){ctx.fillStyle='#3a76f0';ctx.fillRect(0,0,w,46);ctx.fillStyle='#fff';ctx.font='bold 22px system-ui';ctx.fillText('Signal Blog',14,31);ctx.fillStyle='#1b1e24';ctx.font='bold 20px system-ui';ctx.fillText('Exploiting vulnerabilities',14,90);ctx.fillText('in Cellebrite UFED',14,118);ctx.fillStyle='#8a9099';for(let i=0;i<4;i++)ctx.fillRect(14,150+i*22,w-40-i*30,9);ctx.fillStyle='#3a76f0';ctx.fillRect(w-120,h-46,100,30);ctx.fillStyle='#fff';ctx.font='bold 16px system-ui';ctx.fillText('Publish',w-102,h-25);}
   else{ctx.fillStyle='#e4e7eb';ctx.fillRect(0,0,w,40);ctx.fillStyle='#1b1e24';ctx.font='bold 21px system-ui';ctx.fillText('TECH NEWS',14,28);ctx.font='bold 24px system-ui';ctx.fillText('Cellebrite says it can',14,90);ctx.fillText('now decode Signal',14,122);ctx.fillStyle='#9aa0a8';for(let i=0;i<4;i++)ctx.fillRect(14,152+i*22,w-40-i*25,9);}
- },SCREEN);screen.set('news');
+ },drawScreen?{pixel:1}:SCREEN);screen.set('news');
  const display=new THREE.Mesh(new THREE.PlaneGeometry(.33,.215),new THREE.MeshStandardMaterial({map:screen.texture,emissive:'#ffffff',emissiveMap:screen.texture,emissiveIntensity:.75,roughness:.4}));
  display.position.set(0,.12,.0065);hinge.add(display);
  hinge.rotation.x=-.25;
@@ -333,17 +338,23 @@ export function createLaptop({screens=null}={}){
 }
 
 /** Smartphone lying flat. */
-export function createPhone({scale=1}={}){
+export function createPhone({scale=1,photoCase=false,drawScreen=null}={}){
  const root=new THREE.Group();root.scale.setScalar(scale);
- const body=mat('#202327',{rough:.3,metal:.4}),frame=mat('#8d939a',{rough:.25,metal:.85});
+ const body=photoCase?photoMat('notebook-shell'):mat('#202327',{rough:.3,metal:.4}),frame=mat('#8d939a',{rough:.25,metal:.85});
  rbox(.078,.009,.158,body,{r:.004,parent:root,y:.0055,line:.006});
  rbox(.08,.006,.16,frame,{r:.003,parent:root,y:.004});                       // metal rim
  rbox(.024,.003,.024,body,{r:.002,parent:root,x:-.02,y:.001,z:-.055});         // camera bump underneath
  for(const z of [-.03,.0])box(.002,.003,.018,frame,{parent:root,x:.0405,y:.006,z}); // side buttons
- const s=canvasTexture(64,128,(ctx,state,w,h)=>{ctx.fillStyle=state==='file'?'#123':'#0f1726';ctx.fillRect(0,0,w,h);ctx.fillStyle='#3a76f0';ctx.beginPath();ctx.arc(w/2,h/2,18,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(w/2,h/2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#000';ctx.beginPath();ctx.roundRect(w/2-9,4,18,6,3);ctx.fill();},{pixel:2});s.set(1);
- const scr=new THREE.Mesh(new THREE.PlaneGeometry(.07,.148),new THREE.MeshStandardMaterial({map:s.texture,emissive:'#fff',emissiveMap:s.texture,emissiveIntensity:.8,roughness:.15}));scr.rotation.x=-Math.PI/2;scr.position.y=.0102;root.add(scr);
+ if(photoCase)panel(.074,.15,photoMat('phone-face'),{parent:root,y:.0103,rx:-Math.PI/2});
+ const s=canvasTexture(drawScreen?256:64,drawScreen?512:128,drawScreen??((ctx,state,w,h)=>{if(photoCase){
+   ctx.fillStyle='#283b44';ctx.fillRect(0,0,w,h);
+   ctx.fillStyle='#ecf0e9';ctx.textAlign='center';ctx.font='bold 11px Arial';
+   ctx.fillText('Xerox',w/2,42);ctx.font='9px Arial';ctx.fillText('Incoming call',w/2,62);
+   ctx.fillStyle='#82bc86';ctx.fillText('Answer',w/2,112);return;
+ }ctx.fillStyle=state==='file'?'#123':'#0f1726';ctx.fillRect(0,0,w,h);ctx.fillStyle='#3a76f0';ctx.beginPath();ctx.arc(w/2,h/2,18,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(w/2,h/2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#000';ctx.beginPath();ctx.roundRect(w/2-9,4,18,6,3);ctx.fill();}),{pixel:photoCase||drawScreen?1:2});s.set(drawScreen?'off':1);
+ const scr=new THREE.Mesh(new THREE.PlaneGeometry(photoCase?.065:.07,photoCase?.099:.148),new THREE.MeshStandardMaterial({map:s.texture,emissive:'#fff',emissiveMap:s.texture,emissiveIntensity:.8,roughness:.15}));scr.rotation.x=-Math.PI/2;scr.position.y=.0105;root.add(scr);
  // USB-C on the bottom edge (+Z); a cable plugs in along +Z.
- return {root,sockets:{grip:[0,.006,0]},ports:{port:{p:[0,.0055,.08],dir:[0,0,1],size:[.009,.0035]}}};
+ return {root,update:state=>{if(drawScreen)s.set(state.screen??'off');scr.visible=Boolean(drawScreen)||!photoCase||Boolean(state.ringing);},sockets:{grip:[0,.006,0],screen:[0,.011,0],tap:[.017,.020,.034],edge:[.035,-.028,.052]},ports:{port:{p:[0,.0055,.08],dir:[0,0,1],size:[.009,.0035]}}};
 }
 
 /** Handheld megaphone, held from its grip at the origin. */
@@ -361,7 +372,8 @@ export function createMegaphone(){
  * its port; the lead leaves straight along the port direction and bends toward the other end, so a
  * cable between two ports that face the same way makes the loose loop a real cable makes. Where a
  * support is under it the cable lies on it (along a step, down a riser) instead of cutting through.
- * Rebuilt whenever an end moves.
+ * Rebuilt whenever an end moves. Option `coil: {radius, pitch}` makes it a coiled telephone cord: the
+ * wire winds round the hanging line and goes straight into the ports, without plugs.
  *
  * `state.packet` in (0, 1) sends a signal along it: a hot band runs down the cable with a flickering
  * glowing trail, sheds sparks as it goes and throws a burst out of the far plug when it arrives.
@@ -370,7 +382,7 @@ export function createMegaphone(){
  */
 const SPARKS=56,SPARK_CYCLE=.32;
 function hash(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
-export function createCable({radius=.006,color='#e4e6e9',pulse='#8fd8ff',sound='sparks'}={}){
+export function createCable({radius=.006,color='#e4e6e9',pulse='#8fd8ff',sound='sparks',coil=null}={}){
  const root=new THREE.Group(),hot=new THREE.Color(pulse);
  const uniforms={uHead:{value:-1},uLen:{value:1},uTime:{value:0},uPulse:{value:hot}};
  const material=new THREE.MeshStandardMaterial({color,roughness:.5});
@@ -403,7 +415,7 @@ export function createCable({radius=.006,color='#e4e6e9',pulse='#8fd8ff',sound='
  const glow=new THREE.PointLight(pulse,0,.5,2);root.add(glow);
  let mesh=null,curve=null,key=null,ends=null;
  const placePlug=(plug,p,port)=>{
-  if(!port){plug.g.visible=false;return p.clone();}
+  if(!port||coil){plug.g.visible=false;return p.clone();}
   const [w,h]=port.size??[.012,.006],len=Math.max(.018,w*1.6),dir=new THREE.Vector3(...port.dir).normalize();
   plug.g.visible=true;plug.g.position.copy(p);plug.g.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),dir);
   plug.tip.scale.set(w*.8,h*.7,len*.35);plug.tip.position.set(0,0,-len*.12);
@@ -436,7 +448,9 @@ export function createCable({radius=.006,color='#e4e6e9',pulse='#8fd8ff',sound='
     }
     curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');ends=[state.from,state.to].map(v=>new THREE.Vector3(...v));
     if(mesh){root.remove(mesh);mesh.geometry.dispose();}
-    mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.min(400,pts.length*2),radius,6),material);mesh.castShadow=true;root.add(mesh);
+    // A coiled cord: the wire winds round the hanging line, the winding easing in at both ends.
+    const path=coil?helix(curve,coil):curve;
+    mesh=new THREE.Mesh(new THREE.TubeGeometry(path,coil?path.points.length*2:Math.min(400,pts.length*2),radius,coil?4:6),material);mesh.castShadow=true;root.add(mesh);
     uniforms.uLen.value=curve.getLength();
    }
   }
@@ -470,6 +484,16 @@ export function createCable({radius=.006,color='#e4e6e9',pulse='#8fd8ff',sound='
   sparkGeo.attributes.position.needsUpdate=true;sparkGeo.attributes.color.needsUpdate=true;sparks.visible=lit>0;
   if(active){glow.position.copy(curve.getPointAt(head)).y+=.03;glow.intensity=.25+.12*Math.sin(t*61)*Math.sin(t*23);}else glow.intensity=0;
  }};
+}
+
+/** Helix of `coil.radius` and `coil.pitch` wound round `curve`, the radius growing from zero over the first and last 2 cm. */
+function helix(curve,{radius:r=.007,pitch=.008}={}){
+ const length=curve.getLength(),turns=length/pitch,n=Math.ceil(turns*10),frames=curve.computeFrenetFrames(n,false),pts=[];
+ for(let i=0;i<=n;i++){
+  const u=i/n,a=u*turns*Math.PI*2,k=Math.min(1,u*length/.02,(1-u)*length/.02);
+  pts.push(curve.getPointAt(u).addScaledVector(frames.normals[i],Math.cos(a)*r*k).addScaledVector(frames.binormals[i],Math.sin(a)*r*k));
+ }
+ return new THREE.CatmullRomCurve3(pts);
 }
 
 /** Folding table for street booths and demos. Top surface at y = 0.74. */

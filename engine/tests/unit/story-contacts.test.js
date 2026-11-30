@@ -72,3 +72,18 @@ test('a handed-over item moves continuously through the swap', () => {
   for(let t=1.2;t<2.6;t+=1/60){timeline.evaluate(t);const p=box.getWorldPosition(new THREE.Vector3());if(last)jump=Math.max(jump,p.distanceTo(last));last=p;}
   assert.ok(jump<.06,`largest step between frames ${jump.toFixed(3)} m`);
 });
+
+test('an arm whose pose sinks it into a desk top is lifted onto the top', () => {
+  const s=story({...base,a:[{do:'place',p:[0,3],ry:0}]});
+  // Where the right hand hangs with no furniture around.
+  let timeline=createTimeline(s,world(s));timeline.evaluate(1);
+  const hand=timeline.world.actors.a.arms.R.hand.getWorldPosition(new THREE.Vector3());
+  // A desk top 6 cm above the hand, under the hand and forearm only, clear of the body.
+  const withDesk=()=>{const w=world(s);const desk=new THREE.Mesh(new THREE.BoxGeometry(.3,.04,.5),new THREE.MeshBasicMaterial());
+    desk.position.set(hand.x+.12,hand.y+.04,hand.z);desk.userData.surface='desk';w.scene.add(desk);w.surfaces.addStatic(desk);return w;};
+  timeline=createTimeline(s,withDesk());timeline.evaluate(1);
+  const issues=limbIssues(timeline,'a',1).filter(i=>i.against.endsWith('/desk'));
+  assert.deepEqual(issues,[],JSON.stringify(issues));
+  const lifted=timeline.world.actors.a.arms.R.hand.getWorldPosition(new THREE.Vector3());
+  assert.ok(lifted.y>hand.y+.06,`hand rests on the top (${lifted.y.toFixed(3)} vs top ${(hand.y+.06).toFixed(3)})`);
+});

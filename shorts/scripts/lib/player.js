@@ -1,7 +1,8 @@
 // Drive the story player in a headless browser: the same page the owner reviews, through `window.story`.
 import { chromium } from '@playwright/test';
 
-export const SHORTS_URL = process.env.SHORTS_URL ?? 'http://localhost:5180';
+// The dev server (npm run shorts). The recording server on :5180 (npm run shorts:record) never reloads and may run stale code.
+export const SHORTS_URL = process.env.SHORTS_URL ?? 'http://localhost:5181';
 
 export async function isServing(base = SHORTS_URL) {
   try { return (await fetch(`${base}/__out/probe/`)).ok; } catch { return false; }

@@ -8,13 +8,15 @@ an agent; the browser is only needed to record the voice and to review.
 
 | # | Stage | Where | Command or action | Output |
 |---|---|---|---|---|
-| 1 | Script | `stories/<id>/script.json` | Edit beat texts on the beat cards in the player (saved through the dev server) | One `vo` text per beat id, one sentence of about 4 s at most (see the short-beats rule in the root AGENTS.md). `[text in brackets]` is a note for the reader |
-| 2 | Voice | Player, `npm run shorts` → `http://localhost:5180/?story=<id>` | **Record whole script** or a beat's **Record**; choose a take per beat; trim in **Recorded takes** | `out/<id>/vo/*.wav` with `.json` metadata (`trim` optional), `.words.json` transcripts, `selection.json` |
+| 1 | Script | `stories/<id>/script.json` | Edit beat texts on the beat cards in the player (saved through the dev server) | One `vo` text per beat id, one clause or sentence of about 4 s at most; together the beats read as one flowing story (see the narration and short-beats rules in the root AGENTS.md). `[text in brackets]` is a note for the reader |
+| 2 | Voice | Recording player, `npm run shorts:record` → `http://localhost:5180/?story=<id>` | **Record whole script** or a beat's **Record**; choose a take per beat; trim in **Recorded takes** | `out/<id>/vo/*.wav` with `.json` metadata (`trim` optional), `.words.json` transcripts, `selection.json` |
 | 3 | Align | `npm run short <id>` step 1, `story.align()` | Transcribes missing takes, lays the lines out, fits the picture to the voice | `out/<id>/vo/plan.json`, warp report per beat |
 | 4 | Export | step 2, `story.export({fps})` | Renders 1080×1920 H.264 and the sound stems in the browser | `out/<id>/video.mp4`, `fx.wav`, `ambience.wav`, `voice.wav`, `cues.json`, `export.json` |
 | 5 | Mix | step 3, `scripts/lib/mix.js` | Voice clean-up, ducking under the voice, -14 LUFS, true peak ≤ -1 dBTP | `out/<id>/mix/{voice,fx,ambience,mix}.wav`, `short.mp4` (picture + mix) |
 | 6 | Cut/Storm project | step 4, `scripts/lib/cutstorm.js` | `POST /api/projects` with the video, the three processed stems and the script subtitles | A project URL printed as `Open: …/?project=<video_id>`; `out/<id>/short.json` |
 | 7 | Subtitles and final export | Cut/Storm editor | Check the subtitles, export | Final file from Cut/Storm |
+
+Two servers run side by side. The recording server (`npm run shorts:record`, port 5180) has no file watching and no hot reload: work on the engine or on other stories never reloads the page the voice is being recorded on, and new code reaches it only on a manual reload or a restart. The dev server (`npm run shorts`, port 5181) reloads on every change; build, review and export there.
 
 `npm run short <id> [-- --fps 60 --keep-plan --no-project]` runs stages 3 to 6 in one go. It starts the
 shorts dev server and Cut/Storm when they are not answering, opens the story in headless Chromium and
@@ -66,6 +68,9 @@ matter: without them the editor and the export fall back to a default serif.
 - `segments` are ready subtitles: the script as written in `script.json`, one segment per beat, each word
   timed by the transcribed voice (`scriptSubtitles` in `engine/src/story/align.js`, `story.subtitles()`).
   Without `segments` Cut/Storm transcribes the track itself, with the recogniser's spelling.
+
+One project per story: each run of `npm run short <id>` creates the new project, then deletes the one
+recorded in the previous `out/<id>/short.json`.
 
 The project state is stored server-side and autosaved by the editor; a failed save is retried until it
 lands.

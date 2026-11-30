@@ -72,3 +72,61 @@ test('disposing an actor releases its geometry and materials once and keeps the 
   atlas.removeEventListener('dispose',onDispose);
   b.dispose();
 });
+
+test('planted walking holds each support point through a turn and repeated seeks', async () => {
+  const { createTimeline } = await import('../../src/story/build.js');
+  const { SurfaceMap } = await import('../../src/story/surfaces.js');
+  const actor=createActor({id:'reader'});
+  const actions={reader:[
+    {do:'place',p:[0,0],ry:Math.PI},
+    {do:'walk',to:[1.8,0],speed:1,planted:true},
+  ]};
+  const timeline=createTimeline({actions,duration:2,camera:[{t:0,from:{p:[0,2,2],l:[0,1,0]}}]},
+    {location:{anchors:{}},actors:{reader:actor},props:{},surfaces:new SurfaceMap()});
+  const sample=(t,side)=>{
+    timeline.evaluate(t);
+    return soleWorld(actor,side);
+  };
+  const {buildCueSheet}=await import('../../src/story/sound.js');
+  const landings=buildCueSheet(timeline).events.filter(e=>e.sound==='footstep');
+  assert.equal(landings.length,5);
+  for(let i=0;i<5;i++){
+    const side=i%2===0?'R':'L';
+    const at=f=>(i+f)*1.8/5;
+    assert.ok(Math.abs(landings[i].t-at(1))<1e-8);
+    const expected=sample(at(.12),side);
+    for(const f of [.86,.31,.64,.12]){
+      sample(1.95,side);
+      const position=sample(at(f),side);
+      assert.ok(position.distanceTo(expected)<1e-6);
+      assert.ok(Math.abs(position.y)<1e-6);
+    }
+  }
+  assert.ok(sample(.18,'L').y>.04);
+  actor.dispose();
+});
+
+test('facepalm lifts smoothly and rests the open palm against the brow, seated and standing',()=>{
+  const actor=createActor({id:'reader'});
+  actor.root.rotation.y=1.3;
+  const arm=actor.arms.R;
+  for(const [from,to] of [['stand','facepalm'],['sit','sitFacepalm']]){
+    let previous;
+    for(let frame=0;frame<=100;frame++){
+      applyPose(actor,{from,to,blend:frame/100,time:0});
+      const orientation=arm.hand.getWorldQuaternion(new THREE.Quaternion());
+      if(previous)assert.ok(previous.angleTo(orientation)<.10,'no wrist flip during the lift');
+      previous=orientation;
+    }
+    const head=actor.head.getWorldQuaternion(new THREE.Quaternion());
+    const local=head.invert().multiply(previous);
+    assert.ok(new THREE.Vector3(0,0,-1).applyQuaternion(local).z<-.9,'palm faces skin');
+    assert.ok(new THREE.Vector3(0,-1,0).applyQuaternion(local).y>.7,'fingers point toward the hairline');
+    const palm=actor.head.worldToLocal(actorSocket(actor,'handR'));
+    assert.ok(palm.y>.02&&palm.y<.09&&palm.z>.10&&palm.z<.14,'contact at the brow');
+    assert.ok(arm.elbow.getWorldPosition(new THREE.Vector3()).y<arm.wrist.getWorldPosition(new THREE.Vector3()).y);
+    applyPose(actor,{from:to,to:from,blend:1,time:0});
+    assert.ok(arm.wrist.quaternion.angleTo(new THREE.Quaternion())<1e-6);
+  }
+  actor.dispose();
+});

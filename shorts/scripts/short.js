@@ -5,16 +5,17 @@
 //   1. transcribe the latest takes and align them to the beats (picture follows the voice),
 //   2. export video and sound stems through the story player,
 //   3. mix: voice clean-up, ducking, -14 LUFS / -1 dBTP,
-//   4. create a Cut/Storm project (video, voice/fx/ambience tracks, subtitles: the script timed by the voice), print its URL.
+//   4. create a Cut/Storm project (video, voice/fx/ambience tracks, subtitles: the script timed by the voice), replace the
+//      story's previous project, print its URL.
 // Files land in shorts/out/<story>/.
 import { createServer } from 'vite';
 import { join, resolve } from 'node:path';
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { OUT_DIR } from './lib/out-server.js';
 import { openStory, exportStory, isServing, SHORTS_URL } from './lib/player.js';
 import { mixShort, muxVideo, TARGET } from './lib/mix.js';
-import { CUTSTORM_URL, createProject, ensureCutStorm } from './lib/cutstorm.js';
+import { CUTSTORM_URL, createProject, deleteProject, ensureCutStorm } from './lib/cutstorm.js';
 
 const { values: opts, positionals } = parseArgs({
   allowPositionals: true,
@@ -32,7 +33,7 @@ try {
   // The player page and its file endpoints come from the shorts dev server; start one if none is running.
   if (!(await isServing())) {
     log(`Starting the shorts dev server (${SHORTS_URL})`);
-    vite = await createServer({ root: resolve(import.meta.dirname, '..'), configFile: resolve(import.meta.dirname, '../vite.config.js'), logLevel: 'warn' });
+    vite = await createServer({ root: resolve(import.meta.dirname, '..'), configFile: resolve(import.meta.dirname, '../vite.config.js'), server: { port: Number(new URL(SHORTS_URL).port) || 5181, strictPort: true }, logLevel: 'warn' });
     await vite.listen();
   }
   await ensureCutStorm({ log });
@@ -81,6 +82,12 @@ try {
       tracks: [{ path: mix.files.voice, role: 'voice' }, { path: mix.files.fx, role: 'fx' }, { path: mix.files.ambience, role: 'ambience' }],
     });
     log(`  ${project.segments} subtitle segments, ${project.words} words from the voice track`);
+    // One project per story: the project of the previous run is replaced, not kept next to the new one.
+    const previous = await readFile(join(dir, 'short.json'), 'utf8').then(t => JSON.parse(t).project?.video_id, () => null);
+    if (previous && previous !== project.video_id) {
+      await deleteProject(previous);
+      log(`  replaced the previous project ${previous}`);
+    }
   }
   await writeFile(join(dir, 'short.json'), JSON.stringify({ story: id, createdAt: new Date().toISOString(), voice: aligned, export: report, mix, project, contactIssues: issues.length }, null, 1));
   log(project ? `\nOpen: ${CUTSTORM_URL}${project.url}` : `\nDone: ${dir}`);

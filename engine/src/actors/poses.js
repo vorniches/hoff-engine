@@ -17,6 +17,9 @@ export const POSES={
  holdR:P({hipsY:.94,torso:0,head:[0,0],aL:[.05,.08,-.08],aR:[.0,-.05,-.05],lL:[0,0],lR:[0,0]}),
  holdRWalk:P({hipsY:.94,torso:.04,head:[0,0],aL:[0,.06,-.25],aR:[0,-.05,-.05],lL:[0,0],lR:[0,0],cycle:'walkLeft'}),
  crouch:P({hipsY:.62,torso:.7,head:[.2,0],aL:[-1.1,.15,-.3],aR:[-1.1,-.15,-.3],lL:[-1.45,1.85],lR:[-1.05,1.6]}),
+ kneel:P({hipsY:.59,torso:.15,head:[.27,0],aL:[-.64,.12,-.78],aR:[-.64,-.12,-.78],lL:[-1.20,1.39],lR:[.29,1.37]}),
+ // Inspecting a sheet at counter height. The eyes travel across the page before the shoulders follow.
+ readPlan:P({hipsY:.92,torso:.24,head:[.48,0],aL:[-.38,.12,-.65],aR:[-.32,-.09,-.55],lL:[-.09,.14],lR:[-.05,.09],cycle:'read'}),
  lookDown:P({hipsY:.94,torso:.15,head:[.5,0],aL:[.05,.12,-.3],aR:[.05,-.12,-.3],lL:[0,0],lR:[0,0]}),
  surprised:P({hipsY:.94,torso:-.12,head:[-.1,0],aL:[-.35,.5,-1.4],aR:[-.35,-.5,-1.4],lL:[0,0],lR:[.15,0],brow:.025}),
  point:P({hipsY:.94,torso:0,head:[-.05,.25],aL:[.05,.08,-.08],aR:[-2.6,-.15,0],lL:[0,0],lR:[0,0]}),
@@ -29,6 +32,7 @@ export const POSES={
  armsCrossed:P({hipsY:.94,torso:-.05,head:[-.05,0],aL:[-.6,-.6,-1.9],aR:[-.6,.6,-1.9],lL:[0,0],lR:[0,0]}),
  // Seated at a desk: slumped forward with the head hanging over the desk, and a seated shrug.
  sitSlump:P({seated:true,hipsY:.5,torso:.55,head:[.55,0],aL:[-.9,.25,-.4],aR:[-.9,-.25,-.4],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
+ sitReadLow:P({seated:true,hipsY:.5,torso:.28,head:[.33,-.07],aL:[-.84,.18,-.65],aR:[-.84,-.18,-.65],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
  sitShrug:P({seated:true,hipsY:.5,torso:-.05,head:[0,.18],aL:[-.2,.55,-1.5],aR:[-.2,-.55,-1.5],lL:[-1.5,1.45],lR:[-1.5,1.45],brow:.02}),
  // Seated, palms pressed together in front of the chest, head tipped up: begging.
  sitPlead:P({seated:true,hipsY:.5,torso:.12,head:[-.25,0],aL:[-.95,-.35,-1.95],aR:[-.95,.35,-1.95],lL:[-1.5,1.45],lR:[-1.5,1.45],brow:.025}),
@@ -36,16 +40,39 @@ export const POSES={
  sitFacepalm:P({seated:true,hipsY:.5,torso:.25,head:[.35,0],aL:[-.45,.12,-.6],aR:[-1.2,.35,-2.25],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
  // Seated, leaning back with the arms crossed: pleased with oneself.
  sitSmug:P({seated:true,hipsY:.5,torso:-.22,head:[-.08,.12],aL:[-.6,-.6,-1.9],aR:[-.6,.6,-1.9],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
+ // On the telephone or drinking: the body part of the pose. The hand itself goes where the held object
+ // is (a handset at the ear, a mug at the mouth): the story attaches the object to the head and reaches
+ // its grip, so these poses only lean the head into it.
+ sitPhone:P({seated:true,hipsY:.5,torso:.05,head:[.05,.12],aL:[-.45,.12,-.6],aR:[-.55,-.2,-1.9],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
+ phone:P({hipsY:.94,torso:0,head:[.05,.12],aL:[.05,.08,-.08],aR:[-.55,-.2,-1.9],lL:[0,0],lR:[0,0]}),
+ sitPhoneL:P({seated:true,hipsY:.5,torso:.05,head:[.05,-.12],aL:[-.55,.2,-1.9],aR:[-.45,-.12,-.6],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
+ sitSip:P({seated:true,hipsY:.5,torso:-.04,head:[-.1,0],aL:[-.45,.12,-.6],aR:[-.55,-.2,-1.9],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
+ sitPhoneSip:P({seated:true,hipsY:.5,torso:-.04,head:[-.1,-.1],aL:[-.55,.2,-1.9],aR:[-.55,-.2,-1.9],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
+ // Choking on a drink while on the phone: lurching forward, the head turned away from the phone.
+ sitPhoneChoke:P({seated:true,hipsY:.5,torso:.12,head:[.12,.42],aL:[-.55,.2,-1.9],aR:[-.9,-.3,-1.2],lL:[-1.5,1.45],lR:[-1.5,1.45],brow:.025}),
 };
 
 const FACE_GESTURES = {
- sitThink: [.056,-.117,.10],
- facepalm: [.02,.065,.175],   // palm against the forehead, in front of it rather than inside
- sitFacepalm: [.02,.065,.175],
+ // The knuckles under the chin, not inside the jaw.
+ sitThink: [.05,-.14,.118],
  megaphone: [.039,-.139,.155],
 };
 // A hand raised to the face keeps its elbow out to the side instead of folding it into the chest.
 const ELBOW_OUT=[-1,.7,.1];
+
+const isFacepalm=name=>name==='facepalm'||name==='sitFacepalm';
+// Fingers run along local -Y and curl toward local -Z. Roll the hand so the
+// fingers point up across the brow and the soft side rests against the forehead.
+const PALM_ON_BROW=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.14,.13,-2.55,'YXZ'));
+function placeFacepalm(actor,weight){
+ const u=THREE.MathUtils.smootherstep(weight,0,1);
+ const arc=Math.sin(Math.PI*u);
+ const point=actor.head.localToWorld(new THREE.Vector3(.031+.12*arc,.044-.17*(1-u),.122+.15*arc));
+ const orientation=actor.head.getWorldQuaternion(new THREE.Quaternion()).multiply(PALM_ON_BROW);
+ // Bring the elbow forward below the wrist as the palm turns in.
+ solveArm(actor,'R',point,u,orientation,[-.33,1,-.85]);
+ for(const finger of actor.arms.R.fingers)finger.rotation.x*=1-.90*u;
+}
 
 const lerp=(a,b,t)=>a+(b-a)*t;
 function blendPose(a,b,t){
@@ -103,6 +130,12 @@ export function applyPose(actor,{from,to,blend,phase=0,time=0}){
   if(cycle==='walkLeft')aL[0]-=s*amp*.8;
   bob=Math.abs(c)*.03;
  }
+ const reading=(from==='readPlan'?1-blend:0)+(to==='readPlan'?blend:0);
+ if(reading>0){
+  const phase=time*1.4+typingSeed(actor.root.name)*.37;
+  head[1]+=reading*.12*Math.sin(phase);
+  torso+=reading*.022*Math.sin(phase-.7);
+ }
  if(cycle==='type'){aL[0]+=Math.sin(time*19)*.05;aR[0]+=Math.sin(time*23+1)*.05;head[1]+=Math.sin(time*.9)*.06;}
  if(cycle==='shout'){torso+=Math.sin(time*9)*.03;}
  if(cycle==='bounce'){bob=Math.abs(Math.sin(time*7))*.08;aL[1]+=Math.sin(time*7)*.15;aR[1]-=Math.sin(time*7)*.15;}
@@ -111,7 +144,7 @@ export function applyPose(actor,{from,to,blend,phase=0,time=0}){
  actor.hips.position.y=p.hipsY+bob;actor.torso.rotation.x=torso;
  orientHead(actor,head[0],head[1]);
  for(const [key,v] of [['L',aL],['R',aR]]){const arm=actor.arms[key];arm.shoulder.rotation.set(v[0],0,-v[1]);arm.elbow.rotation.x=v[2];arm.wrist.quaternion.identity();}
- for(const [key,v] of [['L',lL],['R',lR]]){const leg=actor.legs[key];leg.thigh.rotation.x=v[0];leg.knee.rotation.x=v[1];}
+ for(const [key,v] of [['L',lL],['R',lR]]){const leg=actor.legs[key];leg.thigh.rotation.set(v[0],0,0,'ZXY');leg.knee.rotation.x=v[1];}
  // Fingers: the mitten plate curls towards the palm; typing adds the strikes.
  for(const key of ['L','R']){
   const f=actor.arms[key].fingers;if(!f)continue;
@@ -121,8 +154,13 @@ export function applyPose(actor,{from,to,blend,phase=0,time=0}){
  // Body-relative gestures follow the animated head at every point in the blend.
  for (const [name, offset] of Object.entries(FACE_GESTURES)) {
   const weight = (from === name ? 1 - blend : 0) + (to === name ? blend : 0);
-  if (weight > 0) solveArm(actor, 'R', actor.head.localToWorld(new THREE.Vector3(...offset)), weight, null, ELBOW_OUT);
+  if (weight <= 0) continue;
+  const {hint = ELBOW_OUT, ...hands} = Array.isArray(offset) ? {R: offset} : offset;
+  for (const [side, at] of Object.entries(hands))
+   solveArm(actor, side, actor.head.localToWorld(new THREE.Vector3(...at)), weight, null, hint);
  }
+ const palmWeight=(isFacepalm(from)?1-blend:0)+(isFacepalm(to)?blend:0);
+ if(palmWeight>0)placeFacepalm(actor,palmWeight);
  actor.faceMesh.morphTargetInfluences[0] = (p.brow ?? 0) / .025;
  hangHair(actor);
 }
@@ -133,6 +171,7 @@ const _v=new THREE.Vector3(),_w=new THREE.Vector3(),_q=new THREE.Quaternion(),_m
 /** World-space actor socket: handR, handL, hands (midpoint), lap (top of both thighs), carry (in front of the chest), kneeL, kneeR. */
 export function actorSocket(actor,name,target=new THREE.Vector3()){
  actor.root.updateMatrixWorld(true);
+ if(BONE_SOCKETS[name]){const [bone,o]=BONE_SOCKETS[name];return (bone==='head'?actor.head:actor.torso).localToWorld(target.set(...o));}
  if(name==='handR')return actor.arms.R.hand.getWorldPosition(target);
  if(name==='handL')return actor.arms.L.hand.getWorldPosition(target);
  if(name==='hands'){actor.arms.L.hand.getWorldPosition(target);actor.arms.R.hand.getWorldPosition(_w);return target.add(_w).multiplyScalar(.5);}
@@ -151,6 +190,29 @@ export function actorSocket(actor,name,target=new THREE.Vector3()){
  throw new Error(`Unknown actor socket "${name}"`);
 }
 export const handSocket=actorSocket;
+
+// Body sockets that carry an orientation: a held object can be attached to them with `orient`, so it
+// turns with the bone (the head for the ears and the mouth, the torso for a resting hold). Offsets are in
+// the bone's frame: +X the actor's right, +Y up, +Z forward.
+const BONE_SOCKETS={
+ earR:['head',[.088,-.02,-.004]],earL:['head',[-.088,-.02,-.004]],mouth:['head',[0,-.072,.108]],
+ restR:['torso',[.15,.32,.28]],restL:['torso',[-.15,.32,.28]],
+ pocketR:['torso',[.24,.05,.12]],photoR:['torso',[.14,.42,.36]],
+};
+/** World position and orientation of an actor socket: hands follow the hand bone, ears the head. */
+export function actorSocketFrame(actor,name){
+ actor.root.updateMatrixWorld(true);
+ const b=BONE_SOCKETS[name];
+ if(b){const bone=b[0]==='head'?actor.head:actor.torso;return {p:bone.localToWorld(new THREE.Vector3(...b[1])),q:bone.getWorldQuaternion(new THREE.Quaternion())};}
+ if(name==='handR'||name==='handL'){const hand=actor.arms[name.slice(-1)].hand;return {p:hand.getWorldPosition(new THREE.Vector3()),q:hand.getWorldQuaternion(new THREE.Quaternion())};}
+ const bone=name==='head'?actor.head:actor.torso;
+ return {p:actorSocket(actor,name),q:bone.getWorldQuaternion(new THREE.Quaternion())};
+}
+/** Close a hand's mitten fingers around a held object: `curl` [knuckle, middle] in radians, by `weight`. */
+export function gripFingers(actor,side,curl,weight=1){
+ const f=actor.arms[side].fingers;if(!f||!curl)return;
+ f[0].rotation.x=lerp(f[0].rotation.x,curl[0],weight);f[1].rotation.x=lerp(f[1].rotation.x,curl[1],weight);
+}
 
 const _t=new THREE.Vector3();
 /** Highest world point of a thigh's meshes over the middle stretch of the thigh (from .12 to .42 below the hip). */
@@ -192,11 +254,17 @@ export function hangHair(actor,stiffness=.25){
 }
 
 /** Two-bone leg IK in the sagittal plane: place the sole at a world point. */
-export function solveLeg(actor,side,soleTarget,weight=1){
+export function solveLeg(actor,side,soleTarget,weight=1,lateral=false){
  const leg=actor.legs[side];
  actor.root.updateMatrixWorld(true);
  const local=actor.hips.worldToLocal(_v.copy(soleTarget));
- const vy=local.y-leg.thigh.position.y,vz=local.z-leg.thigh.position.z;
+ let vy=local.y-leg.thigh.position.y;
+ if(lateral){
+  const vx=local.x-leg.thigh.position.x;
+  leg.thigh.rotation.z=Math.atan2(vx,-vy);
+  vy=-Math.hypot(vx,vy);
+ }
+ const vz=local.z-leg.thigh.position.z;
  const T=RIG.thigh,S=Math.hypot(RIG.shin,RIG.soleZ),d=Math.min(Math.max(Math.hypot(vy,vz),.08),T+S-1e-4);
  const a=Math.atan2(-vz,-vy);
  const alpha=Math.acos(clamp((T*T+d*d-S*S)/(2*T*d)));
@@ -260,9 +328,11 @@ export function fitReach(actor,targets,weight=1,{seated=false}={}){
 
 /** Two-bone arm IK: bring the hand center to a world point. The elbow bends forward and out. */
 /** `elbowHint` is an optional [x,y,z] hint in torso space (x mirrored per side) for the side the elbow bends away from. */
-export function solveArm(actor,side,handTarget,weight=1,orientation=null,elbowHint=null){
+export function solveArm(actor,side,handTarget,weight=1,orientation=null,elbowHint=null,turn=1){
  const arm=actor.arms[side],sign=side==='R'?1:-1;
  actor.root.updateMatrixWorld(true);
+ // `turn` < 1: the palm is still on its way from the pose's orientation to the given one.
+ if (orientation && turn < 1) orientation = arm.wrist.getWorldQuaternion(new THREE.Quaternion()).slerp(orientation, turn);
  const goal = _v.copy(handTarget);
  // An oriented palm rotates around the wrist. Solve to that wrist first.
  if (orientation) goal.sub(_w.copy(arm.hand.position).applyQuaternion(orientation));
