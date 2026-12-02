@@ -19,3 +19,11 @@ npm run avatar
 ```
 
 URL options: `format=9x16`, `green=1` (green screen for keying), `angle=threequarter|front|low|high|mirror`, `ui=0` (start without the control bar). **H** toggles the control bar.
+
+## Screensaver
+
+```sh
+npm run saver            # from the repository root; optional monitor size: npm run saver -- 0.05
+```
+
+Opens `?saver=1` in a Chrome kiosk window (full screen, no browser chrome): the live channel banner scene from the shorts player, filling the screen at any aspect ratio, with a small monitor bouncing like a DVD logo and turning in the picture plane. It starts the avatar dev server (port 5182) and the shorts dev server (5181) if they are not running. Cmd+Q quits.

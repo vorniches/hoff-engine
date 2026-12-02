@@ -58,7 +58,8 @@ const ScreenShader={
 
 // Analog signal (`analog`, 0..1): soft horizontal resolution, colour smeared wider than the luma and
 // offset to the right, as a composite picture of the time showed it; it takes the clean edge off the
-// render. Worn tape (`vhs`, 0..1) on top: scan lines, faint noise bands and a little line jitter.
+// render. Worn tape (`vhs`, 0..1) on top: scan lines, faint noise specks, line jitter, a picture that
+// hops a line now and then and flickers a little, and a thin seam of torn lines rolling down every 8 s.
 // Sizes are in output pixels at 1440 px height, so the look holds at any size.
 const VhsShader={
  uniforms:{tDiffuse:{value:null},uRes:{value:new THREE.Vector2(1,1)},uTime:{value:0},uAmount:{value:0},uTape:{value:0}},
@@ -71,6 +72,12 @@ const VhsShader={
   void main(){
    float k=uRes.y/1440.,px=1./uRes.x,line=floor(vUv.y*uRes.y/(2.*k));
    vec2 uv=vUv;
+   // An unsteady tape: now and then the whole picture hops a line or two, and a thin seam of torn lines
+   // rolls down the frame once every 8 s (the period divides a 24 s loop).
+   float tick=floor(uTime*24.);
+   if(hash(tick*.73)>.86)uv.y+=(hash(tick)-.5)*3.*k/uRes.y*uTape;
+   float seam=1.-fract(uTime/8.),d=abs(vUv.y-seam)*uRes.y/k,torn=step(d,3.)*uTape;
+   uv.x+=torn*(hash(line+tick)-.5)*7.*k*px;
    uv.x+=(hash(line+floor(uTime*24.))-.5)*1.6*k*px*uTape;
    // Luma: a short horizontal blur. Chroma: a wide blur, shifted right.
    vec3 y=vec3(0.),c=vec3(0.);
@@ -81,8 +88,11 @@ const VhsShader={
    v=mix(o,v,uAmount);
    // Scan lines every 2 px (at 1440), tape noise in slow bands.
    v*=1.-.16*uTape*step(.5,fract(vUv.y*uRes.y/(2.*k)));
-   float band=smoothstep(.985,1.,hash(floor(vUv.y*90.)+floor(uTime*6.)*13.));
-   v+=band*.06*uTape*hash(vUv.x*uRes.x+uTime);
+   float speck=smoothstep(.985,1.,hash(floor(vUv.y*90.)+floor(uTime*6.)*13.));
+   v+=speck*.06*uTape*hash(vUv.x*uRes.x+uTime);
+   // The seam is a little brighter and noisier; the whole picture flickers by a few percent.
+   v+=torn*.05*hash(vUv.x*uRes.x*.37+tick);
+   v*=1.-uTape*.035*hash(floor(uTime*30.)*1.31);
    gl_FragColor=vec4(clamp(v,0.,1.),1.);
   }`
 };

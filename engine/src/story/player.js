@@ -89,7 +89,15 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  // Renderer sized to the frame, whose aspect follows the output size.
  const frame=$('#frame'),viewport=$('#viewport');
  frame.style.aspectRatio=`${exportSize.width} / ${exportSize.height}`;
- if(exportSize.width>exportSize.height)frame.style.cssText+=`;height:auto;width:min(calc(100vw - 470px), calc((100vh - 36px) * ${exportSize.width/exportSize.height}))`;
+ // A wide frame (a banner, a screensaver) fits the window beside the panel, or the whole window clean.
+ // Clean, it fills the whole window whatever its shape: the camera keeps its vertical field of view and
+ // shows more or less of the sides, so a screensaver never has empty bars.
+ const fitFrame=()=>{
+  if(exportSize.width<=exportSize.height)return;const a=exportSize.width/exportSize.height,clean=document.body.classList.contains('clean');
+  if(clean){frame.style.aspectRatio='auto';frame.style.width='100vw';frame.style.height='100vh';return;}
+  frame.style.aspectRatio=`${exportSize.width} / ${exportSize.height}`;frame.style.height='auto';frame.style.width=`min(calc(100vw - 470px), calc((100vh - 36px) * ${a}))`;
+ };
+ fitFrame();new MutationObserver(fitFrame).observe(document.body,{attributes:true,attributeFilter:['class']});
  const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -211,6 +219,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  const captionsOn=params.get('captions')==='1';$('#captions').checked=captionsOn;document.body.classList.toggle('nocaptions',!captionsOn);
  $('#freecam').addEventListener('change',e=>{controls.enabled=e.target.checked;if(controls.enabled){const c=timeline.cameraAt(warp.toStory(t));controls.target.copy(c.l);}});
  if(params.get('clean')==='1')document.body.classList.add('clean');
+ if(params.get('loop')==='1')$('#loop').checked=true;
  addEventListener('keydown',e=>{
   if(e.target.closest('select,textarea,input[type=text]'))return;
   if(e.target.closest('input[type=checkbox],input[type=radio],button')&&e.code==='Space'){e.preventDefault();}

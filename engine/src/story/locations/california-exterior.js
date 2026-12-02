@@ -322,7 +322,7 @@ function stripMall(parent,x0,x1,z,facing,random){
 
 /** Broad commercial boulevard along X, junction at x = -1, stop line at x = 6. */
 export function createBoulevard({dusk=false}={}){
- DUSK=dusk;
+ DUSK=dusk;LAMPS.length=0;
  const scene=new THREE.Scene(),random=rng(77),{half,walk,cross,length}=CALIFORNIA.boulevard;
  const L=length*2+40;
  // After sundown the road is matte asphalt in a cooler tone: no specular sheen, the lamps mark it.
@@ -369,7 +369,8 @@ export function createBoulevard({dusk=false}={}){
  // Against the afterglow the range is a dark silhouette.
  if(dusk)ring.material.color.set('#5a4a5e');
  DUSK=false;
- return {scene,light:dusk?'california-dusk':'midday',shadowMap:2048};
+ const update=dusk?lampUpdater([...LAMPS]):undefined;
+ return {scene,light:dusk?'california-dusk':'midday',shadowMap:2048,update};
 }
 
 function gasStation(parent,x,z){
@@ -389,7 +390,6 @@ function billboard(parent,x,z,dusk=false){
  if(dusk)for(const dx of [-3.5,0,3.5]){block(.5,.25,.4,steel,{parent,x:x+dx,y:8.2,z:z-.9});coronaSprite('#fff1cf',1.6,{parent,x:x+dx,y:8.32,z:z-1.05,opacity:.8});}
 }
 const SODIUM='#ffb35c';
-let poolMat=null;
 /** A lamp's pool of light as an old game drew it: a tiny radial texture in a few hard steps. */
 function poolTexture(){
  const t=canvasTexture(32,32,(ctx,_,w,h)=>{
@@ -398,6 +398,7 @@ function poolTexture(){
   ctx.putImageData(img,0,0);
  });t.set(1);t.texture.magFilter=THREE.NearestFilter;return t.texture;
 }
+const LAMPS=[];
 function streetLight(parent,x,z,s,dusk=false){
  const steel=M('metal-grime','#8f9294');
  prism(.08,.11,8.5,steel,{parent,x,y:4.25,z,sides:7});
@@ -405,8 +406,32 @@ function streetLight(parent,x,z,s,dusk=false){
  block(.7,.18,.32,steel,{parent,x,y:8.3,z:z-s*2.2});
  if(!dusk)return;
  // Sodium lamp on: the lens, its corona and the pool it throws on the road, all additive geometry.
- block(.5,.05,.22,glow(new THREE.MeshBasicMaterial({color:SODIUM})),{parent,x,y:8.2,z:z-s*2.2,shadow:false});
- coronaSprite(SODIUM,2.0,{parent,x,y:8.1,z:z-s*2.2,opacity:.55});
- poolMat??=glow(new THREE.MeshBasicMaterial({map:poolTexture(),color:SODIUM,opacity:.16}));
- const pool=new THREE.Mesh(new THREE.PlaneGeometry(9,9),poolMat);pool.rotation.x=-PI/2;pool.position.set(x,.02,z-s*2.6);pool.renderOrder=2;parent.add(pool);
+ const lens=block(.5,.05,.22,glow(new THREE.MeshBasicMaterial({color:SODIUM})),{parent,x,y:8.2,z:z-s*2.2,shadow:false});
+ const corona=coronaSprite(SODIUM,2.0,{parent,x,y:8.1,z:z-s*2.2,opacity:.55});
+ const pool=new THREE.Mesh(new THREE.PlaneGeometry(9,9),glow(new THREE.MeshBasicMaterial({map:poolTexture(),color:SODIUM,opacity:.16})));
+ pool.rotation.x=-PI/2;pool.position.set(x,.02,z-s*2.6);pool.renderOrder=2;parent.add(pool);
+ LAMPS.push({lens,corona,pool,seed:LAMPS.length+1});
+}
+/**
+ * Sodium lamps after sundown, as a function of story time: most burn steady with a faint hum in their
+ * brightness; every seventh is dying and cycles (dims, stutters, drops out, comes back). The pattern
+ * repeats every 24 s, so a scene looping on that period loops seamlessly.
+ */
+function lampUpdater(lamps){
+ const hash=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v);};
+ return t=>{
+  const u=((t%24)+24)%24;
+  for(const l of lamps){
+   let k=.94+.06*Math.sin(u*2*PI*(3+l.seed%4)/24*8+l.seed);
+   if(l.seed%7===3){
+    // A dying lamp: out for a stretch, then a stutter of quick drop-outs while it strikes again.
+    const phase=((u/24*3+hash(l.seed)))%1;
+    if(phase<.18)k=.04;
+    else if(phase<.32)k=hash(Math.floor(u*18)+l.seed*31)<.5?.08:.9;
+    else if(phase<.4)k=.35+.65*(phase-.32)/.08;
+   }
+   l.lens.material.color.setStyle(SODIUM).multiplyScalar(.1+.9*k);
+   l.corona.material.opacity=.55*k;l.pool.material.opacity=.16*k;
+  }
+ };
 }

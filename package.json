@@ -15,6 +15,7 @@
     "engine": "npm run dev --workspace hoff-engine",
     "build": "npm run build --workspaces",
     "test": "npm test --workspace hoff-engine && npm run test:cli --workspace hoff-engine",
-    "short": "npm run short --workspace shorts --"
+    "short": "npm run short --workspace shorts --",
+    "saver": "node avatar/scripts/saver.js"
   }
 }

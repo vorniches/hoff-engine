@@ -3,9 +3,12 @@
  * in the street as neon signs: a floppy disk over a computer store, a video rental's cassette, a CD
  * turning on a roof, a monitor with a blinking cursor. Rendered at YouTube's banner size; the strip that
  * every device shows is the middle 2560 × 423 (the narrow safe area is its middle 1546 px).
+ *
+ * The scene is also a screensaver: it loops seamlessly every 24 s. Every period in it (the disc's turn,
+ * the blinking strokes, the letters lighting in turn, the street lamps' cycle) divides the loop.
  */
 const PI = Math.PI;
-const duration = 6;
+const duration = 24;
 const beats = [{id:'still', t:0, end:duration}];
 const view = (p,l,fov=40) => ({p,l,fov});
 const place = (p,ry=0,set={}) => [{t:0, p, ry, face:false, cut:true, visible:true, set, dur:.001}];
@@ -25,9 +28,15 @@ const GLYPHS = {
 const ADVANCE = {V:.8,I:.35,D:.78,E:.7,O:.8,P:.75,N:.78};
 function word(text,x,y,h,color,extra={}){
   const out=[];let cx=x;
-  for(const ch of text){for(const g of GLYPHS[ch]??[])out.push({points:g.map(([u,v])=>[cx+u*h,y+v*h*1]),color,...extra});cx+=(ADVANCE[ch]??.7)*h;}
+  [...text].forEach((ch,i)=>{
+    const more=typeof extra==='function'?extra(i):extra;
+    for(const g of GLYPHS[ch]??[])out.push({points:g.map(([u,v])=>[cx+u*h,y+v*h]),color,...more});
+    cx+=(ADVANCE[ch]??.7)*h;
+  });
   return out;
 }
+// Letters that light one after another and stay lit, then the whole word goes dark for a beat.
+const spell = (period, step) => i => ({blink:[period, 1 - (i + 1) * step, -(i + 1) * step]});
 
 const CYAN='#33e6ff', PINK='#ff3d9e', VIOLET='#a65bff', AMBER='#ffb340', GREEN='#5cff8a', RED='#ff3b3b';
 
@@ -46,7 +55,7 @@ const vhs = [
   {points:rect(-.62,.36,.62,.86), color:CYAN, closed:true},
   {points:arc(-.36,.61,.17), color:CYAN, blink:[.6,.5,0]},
   {points:arc(.36,.61,.17), color:CYAN, blink:[.6,.5,.5]},
-  ...word('VIDEO',-1.02,-1.0,.62,PINK),
+  ...word('VIDEO',-1.02,-1.0,.62,PINK,spell(4.8,.1)),
 ];
 // A compact disc, spun by the sign: rim, data ring, the hole and two rainbow glints.
 const disc = [
@@ -78,15 +87,15 @@ export default {
   props:{
     floppySign:{kind:'neonSign', options:{strokes:floppy, board:{width:2.1,height:2.1}, post:{height:2.4}, reflect:{drop:6.9,length:10,opacity:.6}, seed:1}},
     videoSign:{kind:'neonSign', options:{strokes:vhs, board:{width:2.7,height:2.6}, post:{height:2.6}, reflect:{drop:7.4,length:10,opacity:.6}, seed:3}},
-    discSign:{kind:'neonSign', options:{strokes:disc, spin:.9, post:{height:6.6, legs:1}, seed:4}},
+    discSign:{kind:'neonSign', options:{strokes:disc, spin:2*PI*3/duration, post:{height:6.6, legs:1}, seed:4}},
     monitorSign:{kind:'neonSign', options:{strokes:monitor, board:{width:2.9,height:2.6}, post:{height:2.6}, reflect:{drop:7.6,length:9,opacity:.3}, seed:5}},
   },
   tracks:{
     // Blade signs stand out from the facades into the street and face down the boulevard (+X).
-    floppySign:place([1,6.9,9.6],PI/2),
+    floppySign:place([1,6.9,9.6],PI/2,{flicker:.08}),
     videoSign:place([-5,7.4,-9.8],PI/2,{flicker:.25}),
     discSign:place([-40,13.6,13],PI/2),
-    monitorSign:place([-24,7.6,9.8],PI/2),
+    monitorSign:place([-24,7.6,9.8],PI/2,{flicker:.05}),
   },
   camera:[
     {t:0, from:view([34,4.2,.6],[-40,9.4,-.2],36), to:view([34,4.2,.6],[-40,9.4,-.2],36)},

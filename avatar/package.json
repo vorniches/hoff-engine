@@ -4,7 +4,7 @@
   "description": "CodeBites video avatar: a CSS 3D CRT monitor running a Claude Code session, with sunset backdrop, floating stickers, glitches and green-screen mode.",
   "type": "module",
   "scripts": {
-    "dev": "vite --port 5181",
+    "dev": "vite --port 5182",
     "build": "vite build"
   },
   "dependencies": {

@@ -75,6 +75,9 @@ function CRTMonitor({
   screen,                       // JSX to render on the CRT
   size = 640,                   // nominal px (stage is sized in %)
   depthMul = 0.67,
+  spin = null,                  // degrees about the vertical axis, overrides the angle's turn
+  pitch = null,                 // degrees about the horizontal axis, overrides the angle's tilt
+  roll = null,                  // degrees about the view axis, overrides the angle's roll
 }) {
   const p = palettes[palette] || palettes.beige;
 
@@ -107,7 +110,7 @@ function CRTMonitor({
     <div style={crtStyles.scene}>
       <div style={{
         ...crtStyles.stage,
-        transform: `rotateX(${cam.rx}deg) rotateY(${cam.ry}deg) rotateZ(${cam.rz}deg) translateY(${cam.ty}px)`,
+        transform: `rotateX(${pitch ?? cam.rx}deg) rotateY(${spin ?? cam.ry}deg) rotateZ(${roll ?? cam.rz}deg) translateY(${cam.ty}px)`,
         width: D.bodyW, height: D.bodyH + D.standH + D.baseH + 40,
       }}>
         {/* Contact shadow under base */}

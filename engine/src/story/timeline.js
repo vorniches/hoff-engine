@@ -182,6 +182,8 @@ export class Timeline {
  enableMotion(){this.motion=new ShotMotion(this);}
  evaluatePose(t,motion,sampling=false){
   const {actors,props}=this.world;this.time=t;this.flags={};this.frame=(this.world.frame=(this.world.frame??0)+1);
+  // 0. A location may animate parts of itself (lamps, signs) as a function of story time.
+  this.world.location?.update?.(t);
   // 1. Actors: forward pose, then feet onto whatever support is under them.
   for(const [id,actor] of Object.entries(actors)){
    const tr=this.transformAt(id,t);if(!tr)continue;

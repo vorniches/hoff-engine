@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { canvasTexture } from './kit.js';
-import { photoMat, flat, block, prism, panel } from './look/blocks.js';
+import { photoMat, flat, block, prism, panel, coronaSprite, coronaTexture, glow } from './look/blocks.js';
 import { photoTexture } from './look/photo.js';
 
 /**
@@ -280,7 +280,7 @@ export function createLicensePlate({text='NULL'}={}){
  * holder), `sounds` (the prop's sound description; default a sedan passing). State: `distance` (metres driven; turns the wheels). Sockets: `plateFront`,
  * `plateRear`, `roof`, `hood` (centre of the bonnet), `hoodL`, `hoodR` (its left and right edge).
  */
-export function createCar({model='camry',color='#e8e6df',plate=null,frontPlate=true,sounds={pass:'sedan-pass'}}={}){
+export function createCar({model='camry',color='#e8e6df',plate=null,frontPlate=true,lights=false,sounds={pass:'sedan-pass'}}={}){
  const M=MODELS[model],root=new THREE.Group(),T=M.textures,[x0,x1,y0,y1]=M.side;
  const paint=paintMat(`${T}-side`,color,{flat:false}),front=paintMat(`${T}-front`,color),top=photoMat(`${T}-paint`,{color,rough:.75});
  const rear=M.rear?paintMat(`${T}-rear`,color):top;
@@ -369,6 +369,20 @@ export function createCar({model='camry',color='#e8e6df',plate=null,frontPlate=t
  const base=M.cabin?M.cabin[M.cabin.length-2]:[M.axles[0],M.windscreen??1];
  sockets.wiper=[base[0]-.10,base[1]+.115,W*.86];
  const point=new THREE.Vector3();
+ // Lights on (`lights`): headlamps and tail lamps as additive geometry, a corona over each lamp and a
+ // short beam on the road ahead, placed from the body's own extent.
+ if(lights){
+  const box=new THREE.Box3().setFromObject(root),half=(box.max.z-box.min.z)/2-.28;
+  const lampY=M.front?(M.front[0]+M.front[1])*.5*.62+.18:.7;
+  for(const z of [-half,half]){
+   coronaSprite('#fff4dc',1.1,{parent:root,x:box.max.x+.05,y:lampY,z,opacity:.95});
+   block(.03,.12,.26,glow(new THREE.MeshBasicMaterial({color:'#fffaf0'})),{parent:root,x:box.max.x+.01,y:lampY,z,shadow:false});
+   coronaSprite('#ff2a1a',.55,{parent:root,x:box.min.x-.05,y:lampY+.12,z,opacity:.9});
+   block(.03,.1,.3,glow(new THREE.MeshBasicMaterial({color:'#ff3020'})),{parent:root,x:box.min.x-.01,y:lampY+.12,z,shadow:false});
+  }
+  const beam=new THREE.Mesh(new THREE.PlaneGeometry(9,3.2),glow(new THREE.MeshBasicMaterial({map:coronaTexture(),color:'#fff0d0',opacity:.22})));
+  beam.rotation.x=-PI/2;beam.position.set(box.max.x+4.2,.03,0);beam.renderOrder=2;root.add(beam);
+ }
  return {root,sounds,sockets,vehicle:true,wheels,update(state){
   for(const wheel of wheels){
    wheel.rotation.z=(wheel.rotation.y?1:-1)*(state.distance??0)/r;
