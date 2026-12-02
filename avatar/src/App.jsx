@@ -233,6 +233,7 @@ function ScreenGlitch({ enabled, paused, triggerKey, speed = 1 }) {
 function Backdrop({
   format,        // '16x9' | '9x16'
   paused, speed, glitchOn, triggerKey, angle, count, greenScreen,
+  backdrop,      // optional image URL (a still of a story scene) in place of the sunset and stickers
 }) {
   const dims = format === '16x9' ? { w:1920, h:1080 } : { w:1080, h:1920 };
 
@@ -258,6 +259,8 @@ function Backdrop({
     <div style={{ position:'absolute', inset:0, overflow:'hidden', background: greenScreen ? '#00b140' : '#000' }}>
       {greenScreen ? (
         <div style={{ position:'absolute', inset:0, background:'#00b140' }}/>
+      ) : backdrop ? (
+        <img src={backdrop} alt="" style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover' }}/>
       ) : (
         <>
           {/* Sunset background - only in upper portion (above bottom dark area) */}
@@ -446,6 +449,7 @@ function App() {
   const [format, setFormat] = React.useState(params.get('format') === '9x16' ? '9x16' : '16x9');
   const [angle, setAngleRaw] = React.useState(params.get('angle') ?? 'threequarter');
   const [greenScreen, setGreenScreen] = React.useState(params.get('green') === '1');
+  const backdrop = params.get('bg');
 
   const dims = format === '16x9' ? { w:1920, h:1080 } : { w:1080, h:1920 };
 
@@ -468,6 +472,7 @@ function App() {
           glitchOn={glitchOn} triggerKey={triggerKey}
           angle={angle}
           greenScreen={greenScreen}
+          backdrop={backdrop}
         />
       </Stage>
     </>

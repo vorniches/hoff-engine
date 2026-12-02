@@ -5,10 +5,14 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-/** Default image treatment: soft bloom, vignette, film grain and a mild grade. */
+/**
+ * Default image treatment, the engine's early-2000s look (docs/story-art-direction.md): no bloom (glows
+ * are geometry), the soft analog signal of a screen of the time (`analog`), vignette, grain and a mild
+ * grade. `vhs` adds worn tape on top (scan lines, noise bands, line jitter) and is off by default.
+ */
 export const postDefaults=Object.freeze({
- bloomStrength:.55,bloomRadius:.6,bloomThreshold:.82,
- vignette:.42,grain:.045,pixel:0,levels:0,palette:null,
+ bloomStrength:0,bloomRadius:.6,bloomThreshold:.82,
+ vignette:.42,grain:.045,pixel:0,levels:0,palette:null,analog:.7,vhs:0,
  lift:[0,0,0],gain:[1,1,1],saturation:1,contrast:1
 });
 
@@ -52,6 +56,37 @@ const ScreenShader={
   }`
 };
 
+// Analog signal (`analog`, 0..1): soft horizontal resolution, colour smeared wider than the luma and
+// offset to the right, as a composite picture of the time showed it; it takes the clean edge off the
+// render. Worn tape (`vhs`, 0..1) on top: scan lines, faint noise bands and a little line jitter.
+// Sizes are in output pixels at 1440 px height, so the look holds at any size.
+const VhsShader={
+ uniforms:{tDiffuse:{value:null},uRes:{value:new THREE.Vector2(1,1)},uTime:{value:0},uAmount:{value:0},uTape:{value:0}},
+ vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`
+  uniform sampler2D tDiffuse;uniform vec2 uRes;uniform float uTime,uAmount,uTape;varying vec2 vUv;
+  float hash(float n){return fract(sin(n)*43758.5453);}
+  vec3 yiq(vec3 c){return vec3(dot(c,vec3(.299,.587,.114)),dot(c,vec3(.596,-.274,-.322)),dot(c,vec3(.211,-.523,.312)));}
+  vec3 rgb(vec3 c){return vec3(c.x+.956*c.y+.621*c.z,c.x-.272*c.y-.647*c.z,c.x-1.106*c.y+1.703*c.z);}
+  void main(){
+   float k=uRes.y/1440.,px=1./uRes.x,line=floor(vUv.y*uRes.y/(2.*k));
+   vec2 uv=vUv;
+   uv.x+=(hash(line+floor(uTime*24.))-.5)*1.6*k*px*uTape;
+   // Luma: a short horizontal blur. Chroma: a wide blur, shifted right.
+   vec3 y=vec3(0.),c=vec3(0.);
+   for(int i=-2;i<=2;i++){y+=yiq(texture2D(tDiffuse,uv+vec2(float(i)*1.2*k*px,0.)).rgb);}
+   for(int i=-4;i<=4;i++){c+=yiq(texture2D(tDiffuse,uv+vec2((float(i)*2.5-6.)*k*px*uAmount,0.)).rgb);}
+   vec3 o=texture2D(tDiffuse,uv).rgb;
+   vec3 v=rgb(vec3(y.x/5.,c.y/9.,c.z/9.));
+   v=mix(o,v,uAmount);
+   // Scan lines every 2 px (at 1440), tape noise in slow bands.
+   v*=1.-.16*uTape*step(.5,fract(vUv.y*uRes.y/(2.*k)));
+   float band=smoothstep(.985,1.,hash(floor(vUv.y*90.)+floor(uTime*6.)*13.));
+   v+=band*.06*uTape*hash(vUv.x*uRes.x+uTime);
+   gl_FragColor=vec4(clamp(v,0.,1.),1.);
+  }`
+};
+
 /** Owns a post-processing chain bound to one renderer. Call render() instead of renderer.render(). */
 export class PostChain {
  constructor(renderer,settings={}){
@@ -61,7 +96,8 @@ export class PostChain {
   this.finish=new ShaderPass(FinishShader);
   this.screen=new ShaderPass(ScreenShader);
   this.output=new OutputPass();
-  this.composer.addPass(this.renderPass);this.composer.addPass(this.bloom);this.composer.addPass(this.output);this.composer.addPass(this.screen);this.composer.addPass(this.finish);
+  this.vhs=new ShaderPass(VhsShader);
+  this.composer.addPass(this.renderPass);this.composer.addPass(this.bloom);this.composer.addPass(this.output);this.composer.addPass(this.screen);this.composer.addPass(this.vhs);this.composer.addPass(this.finish);
   this.configure(settings);this.resize();
  }
  configure(settings={}){
@@ -73,11 +109,12 @@ export class PostChain {
   const rgb={r:0,g:0,b:0};
   pal.forEach((hex,i)=>{new THREE.Color(hex).getRGB(rgb,THREE.SRGBColorSpace);this.screen.uniforms.uPal.value[i].set(rgb.r,rgb.g,rgb.b);});
   this.screen.uniforms.uPalN.value=pal.length;
+  this.vhs.enabled=s.analog>0||s.vhs>0;this.vhs.uniforms.uAmount.value=Math.max(s.analog,s.vhs);this.vhs.uniforms.uTape.value=s.vhs;
   this.screen.enabled=s.pixel>1||s.levels>1||pal.length>0;this.screen.uniforms.uLevels.value=s.levels;this.resizeScreen();
  }
  resizeScreen(){
   const size=this.renderer.getSize(new THREE.Vector2()).multiplyScalar(this.renderer.getPixelRatio());
-  this.screen.uniforms.uRes.value.copy(size);this.screen.uniforms.uPixel.value=(this.settings?.pixel??0)*size.y/1920;
+  this.screen.uniforms.uRes.value.copy(size);this.vhs.uniforms.uRes.value.copy(size);this.screen.uniforms.uPixel.value=(this.settings?.pixel??0)*size.y/1920;
  }
  resize(){
   const size=this.renderer.getSize(new THREE.Vector2());this.composer.setPixelRatio(this.renderer.getPixelRatio());this.composer.setSize(size.x,size.y);
@@ -85,10 +122,10 @@ export class PostChain {
   this.resizeScreen();
  }
  render(scene,camera,time=0){
-  this.renderPass.scene=scene;this.renderPass.camera=camera;this.finish.uniforms.uTime.value=time;
+  this.renderPass.scene=scene;this.renderPass.camera=camera;this.finish.uniforms.uTime.value=time;this.vhs.uniforms.uTime.value=time;
   this.composer.render();
  }
  /** Free GPU resources while keeping the chain usable; the next render re-allocates them. */
- release(){this.composer.dispose();this.bloom.dispose();this.finish.dispose();this.screen.dispose();this.output.dispose();}
+ release(){this.composer.dispose();this.bloom.dispose();this.finish.dispose();this.screen.dispose();this.vhs.dispose();this.output.dispose();}
  dispose(){this.release();}
 }

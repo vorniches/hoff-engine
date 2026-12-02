@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { RIG } from './actors.js';
+import { RIG, fingertipWorld } from './actors.js';
 
 /**
  * Volumetric contact model between actor limbs and solid geometry.
@@ -37,6 +37,46 @@ export function limbCapsules(actor){
  return LIMBS.map(l=>{const [na,la,nb,lb]=l.ends(actor);return {...l,a:na.localToWorld(la.clone()),b:nb.localToWorld(lb.clone())};});
 }
 
+const segmentRay=new THREE.Ray(),closest=new THREE.Vector3(),direction=new THREE.Vector3();
+/** Capsule contact using the closest points of two finite bone segments. */
+function capsuleDepth(first,second){
+ direction.subVectors(first.b,first.a);
+ const length=direction.length();
+ if(length===0)return capsuleSphereDepth(second.a,second.b,second.radius,{center:first.a,radius:first.radius});
+ segmentRay.set(first.a,direction.divideScalar(length));
+ let distance=segmentRay.distanceSqToSegment(second.a,second.b,closest);
+ if(closest.distanceToSquared(first.a)>length*length){
+  return capsuleSphereDepth(second.a,second.b,second.radius,{center:first.b,radius:first.radius});
+ }
+ return first.radius+second.radius-Math.sqrt(Math.max(0,distance));
+}
+
+/** Crossed limbs, people intersecting each other, and a camera entering a body. */
+export function bodyIssues(world,t,camera){
+ const issues=[],people=[];
+ for(const [id,actor] of Object.entries(world.actors)){
+  if(!actor.root.visible)continue;
+  const bones=limbCapsules(actor);
+  const report=(first,second,against)=>{
+   const depth=capsuleDepth(first,second);
+   if(depth>LIMB_TOLERANCE)issues.push({t,entity:id,kind:'body intersection',against,amount:depth});
+  };
+  for(const a of bones){
+   if(a.arm&&a.side==='R')for(const b of bones)if(b.arm&&b.side==='L')report(a,b,a.name+'/'+b.name);
+   if(camera){
+    const depth=capsuleSphereDepth(a.a,a.b,a.radius,{center:camera.p,radius:.04});
+    if(depth>0)issues.push({t,entity:id,kind:'body inside camera',against:a.name,amount:depth});
+   }
+  }
+  for(const other of people){
+   if(actor.root.position.distanceTo(other.position)>2.4)continue;
+   for(const a of bones)for(const b of other.bones)report(a,b,a.name+'/'+other.id+'.'+b.name);
+  }
+  people.push({id,bones,position:actor.root.position});
+ }
+ return issues;
+}
+
 /** Oriented solid boxes of a prop's visible meshes, ignoring outline shells and flat decals. */
 export function propSolids(prop){
  const out=[];prop.root.updateMatrixWorld(true);
@@ -44,7 +84,8 @@ export function propSolids(prop){
   if(!n.isMesh||n.userData.outline||n.userData.decal||!visibleChain(n))return;
   if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();
   const box=n.geometry.boundingBox;if(box.isEmpty())return;
-  out.push({box,mesh:n,hollow:n.userData.hollow??0,matrix:n.matrixWorld,inverse:n.matrixWorld.clone().invert()});
+  const inverse=n.matrixWorld.clone().invert();
+  for(const part of n.userData.contactBoxes??[box])out.push({box:part,bounds:part.clone().applyMatrix4(n.matrixWorld),mesh:n,hollow:n.userData.hollow??0,matrix:n.matrixWorld,inverse});
  });
  return out;
 }
@@ -91,7 +132,7 @@ export function staticSolids(world){
    const sphere=box.isEmpty()?null:box.getBoundingSphere(new THREE.Sphere()).applyMatrix4(node.matrixWorld);
    // Round shapes (tree crowns: spheres or icosahedra) are tested as spheres, not as their bounding box.
    const round=ROUND.has(node.geometry.type)?sphere:null;
-   if(sphere&&sphere.radius<20&&node.material?.side!==THREE.BackSide){out.push({round,box,matrix:node.matrixWorld.clone(),inverse:node.matrixWorld.clone().invert(),sphere,name:node.name||`location@${sphere.center.x.toFixed(1)},${sphere.center.z.toFixed(1)}`});}
+   if(sphere&&sphere.radius<20&&node.material?.side!==THREE.BackSide){out.push({round,box,bounds:box.clone().applyMatrix4(node.matrixWorld),matrix:node.matrixWorld.clone(),inverse:node.matrixWorld.clone().invert(),sphere,name:node.name||`location@${sphere.center.x.toFixed(1)},${sphere.center.z.toFixed(1)}`});}
   }
   for(const c of node.children)walk(c);
  };
@@ -112,7 +153,7 @@ export function allowedContacts(timeline,id,t){
  const all=new Set(),sides={L:new Set(),R:new Set()};
  const seg=timeline.segment(id,t);
  if(seg&&t>=seg.a.t){
-  for(const reach of [seg.a.reach,seg.a.prevReach])for(const side of ['L','R']){
+  for(const reach of [seg.a.reach,...(t<seg.a.reachT+seg.a.reachBlend?[seg.a.prevReach]:[])])for(const side of ['L','R']){
    const ref=reach?.[side];if(typeof ref==='string')sides[side].add(ref.split('.')[0]);
   }
  }
@@ -186,7 +227,7 @@ export function armSupportIssues(timeline,id,t,capsules,tolerance=LIMB_TOLERANCE
  const out=[],here=timeline.world.actors[id].root.getWorldPosition(new THREE.Vector3());
  // An item the hands take or hold is gripped, not leaned on; what it rests on still counts.
  const gripped=new Set(),seg=timeline.segment(id,t);
- if(seg&&t>=seg.a.t)for(const reach of [seg.a.reach,seg.a.prevReach])for(const side of ['L','R']){const ref=reach?.[side];if(typeof ref==='string')gripped.add(ref.split('.')[0]);}
+ if(seg&&t>=seg.a.t)for(const reach of [seg.a.reach,...(t<seg.a.reachT+seg.a.reachBlend?[seg.a.prevReach]:[])])for(const side of ['L','R']){const ref=reach?.[side];if(typeof ref==='string')gripped.add(ref.split('.')[0]);}
  for(const pid of Object.keys(timeline.world.props))if(timeline.transformAt(pid,t)?.attach)gripped.add(pid);
  for(const s of timeline.surfaces.all()){
   const b=s.box;if(b.isEmpty()||!s.owner&&b.max.y<.2||s.owner&&gripped.has(s.owner))continue; // the floor is the feet's business
@@ -300,7 +341,10 @@ export function reachMisses(timeline,id,t,{tolerance=.02}={}){
   // A hand told to reach for the item it holds keeps its pose; the item follows the hand.
   const tr=typeof ref==='string'?timeline.transformAt(ref.split('.')[0],t):null;
   if(tr?.attach&&tr.attach.to.split('.')[0]===id&&/^hand/.test(tr.attach.socket??''))continue;
-  const miss=timeline.socketWorld(ref).distanceTo(actor.arms[side].hand.getWorldPosition(new THREE.Vector3()));
+  const [pid,socket]=typeof ref==='string'?ref.split('.'):[];
+  const contact=timeline.world.props[pid]?.fingertipSockets?.includes(socket)
+   ?fingertipWorld(actor,side):actor.arms[side].hand.getWorldPosition(new THREE.Vector3());
+  const miss=timeline.socketWorld(ref).distanceTo(contact);
   if(miss>tolerance)out.push({t,entity:id,kind:'hand misses socket',against:`${side}/${ref}`,amount:miss});
  }
  return out;

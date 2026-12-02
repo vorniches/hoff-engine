@@ -6,7 +6,7 @@ import { photoTexture } from './look/photo.js';
 /**
  * Cars of the early 2000s, built the way games of that time built them: a side profile extruded across
  * the width, tapered in plan at the bumpers, a greenhouse with tumblehome on top, wheel arches cut out,
- * and every face a planar projection of photos of the real car (scripts/vehicle-textures.py). The side
+ * with continuous fascia strips wrapping the corners and photographic panels (scripts/vehicle-textures.py). The side
  * texture's alpha is a paint mask, so one set of photos serves every body colour.
  *
  * A model is data (MODELS): profile and plan in metres, measured on the rectified side photo, so the
@@ -19,7 +19,7 @@ export const MODELS={
  camry:{
   textures:'camry',
   // Region the side texture covers: x0, x1, y0, y1 (metres).
-  side:[-2.36,2.36,.18,1.56],
+  side:[-2.36,2.52,.18,1.56],
   halfWidth:.895,
   axles:[1.36,-1.36],track:1.545,tyre:{r:.325,w:.205},arch:.43,
   // Lower body outline, clockwise from the rear bumper's bottom edge; the arches are cut in where the bottom line passes a wheel.
@@ -34,7 +34,9 @@ export const MODELS={
   plan:[[-2.34,.84],[-2.22,.93],[-1.95,1],[1.9,1],[2.25,.94],[2.5,.78]],
   // Front texture covers y from the bumper's bottom to the bonnet edge.
   front:[.22,.98],
-  plates:{front:[2.5,.47],rear:[-2.335,.86]},
+  plates:{front:[2.5,.47],rear:[-2.335,.93]},
+  // Rear texture covers y from the bumper's bottom to the boot lid's edge.
+  rear:[.42,1.19],
   lamps:{rear:{y:[.88,1.12],z:[.38,.86]}},
  },
  // Honda Civic 2001-2003 sedan: 4.45 m long, 1.7 m wide, 2.62 m wheel base.
@@ -46,7 +48,7 @@ export const MODELS={
   cabin:[[-1.6,.95],[-1.55,1.05],[-.95,1.49],[-.3,1.53],[.4,1.47],[1.6,1.05],[1.63,.95]],
   cabinWidth:[.81,.6],roof:[.4,-.95],
   plan:[[-2.26,.84],[-2.15,.93],[-1.9,1],[1.75,1],[2.1,.94],[2.27,.78]],
-  front:[.2,.9],plates:{front:[2.26,.45],rear:[-2.255,.86]},lamps:{rear:{y:[.82,1.0],z:[.42,.82]}},
+  front:[.2,.9],plates:{front:[2.26,.45],rear:[-2.255,.76]},rear:[.34,1.04],lamps:{rear:{y:[.82,1.0],z:[.42,.82]}},
  },
  // Honda Accord 2003-2004 sedan: 4.81 m long, 1.81 m wide, 2.74 m wheel base.
  accord:{
@@ -68,9 +70,109 @@ export const MODELS={
   cabin:[[-1.6,1.0],[-1.55,1.06],[-1.0,1.48],[-.35,1.54],[.5,1.51],[1.8,1.1],[1.85,1.0]],
   cabinWidth:[.93,.7],roof:[.5,-1.0],
   plan:[[-2.67,.86],[-2.55,.94],[-2.3,1],[2.3,1],[2.6,.95],[2.79,.82]],
-  front:[.25,.93],plates:{front:[2.79,.45],rear:[-2.67,.8]},lamps:{rear:{y:[.78,.98],z:[.5,.95]}},
+  front:[.25,.93],plates:{front:[2.79,.45],rear:[-2.67,.72]},rear:[.3,1.04],lamps:{rear:{y:[.78,.98],z:[.5,.95]}},
+ },
+ // USPS Grumman LLV (1987-1994): 4.4 m long, 1.8 m wide, 2.54 m wheel base, right-hand drive box van.
+ llv:{
+  textures:'llv',side:[-2.15,2.72,.16,2.5],halfWidth:.9,
+  axles:[1.27,-1.27],track:1.5,tyre:{r:.335,w:.2},arch:.44,
+  body:[[-2.12,.45],[-2.12,2.36],[-2.04,2.44],[1.92,2.44],[2.32,1.56],[2.6,1.44],[2.68,1.25],[2.68,.42],[2.6,.3],[1.72,.3],
+   'arch:0',[.83,.42],[-.83,.42],'arch:1',[-1.72,.45]],
+  windscreen:1.5,bonnetSeam:2.32,tailSeam:-2.035,
+  plan:[[-2.13,1],[2.3,1],[2.69,.9]],
+  front:[.3,1.47],plates:{front:[2.69,.56],rear:[-2.13,.9]},lamps:{rear:{y:[1.0,1.25],z:[.62,.86]}},
  },
 };
+
+// Split the fender just ahead of the wheel opening. The fascia wraps around both
+// corners from this seam; the headlight appears once on a continuous UV island.
+function clipBody(profile,seam) {
+ const clipped=[], intersections=[];
+ for(let i=0;i<profile.length;i++){
+  const a=profile[i],b=profile[(i+1)%profile.length];
+  if(a[0]<=seam)clipped.push(a);
+  if((a[0]<seam)!==(b[0]<seam)){
+   const y=a[1]+(b[1]-a[1])*(seam-a[0])/(b[0]-a[0]);
+   clipped.push([seam,y]);intersections.push(y);
+  }
+ }
+ return {profile:clipped,seam,low:Math.min(...intersections),high:Math.max(...intersections)};
+}
+
+// Slice the rendered body and glass along their length. A single cabin box
+// would fill the air above the sloping windscreen and the hood.
+function vehicleContactBoxes(mesh){
+ const g=mesh.geometry,positions=g.attributes.position;
+ g.computeBoundingBox();
+ const {min,max}=g.boundingBox,count=Math.ceil((max.x-min.x)/.16);
+ const boxes=Array.from({length:count},()=>new THREE.Box3());
+ const width=(max.x-min.x)/count;
+ const station=x=>Math.min(count-1,Math.max(0,Math.floor((x-min.x)/width)));
+ for(let i=0;i<positions.count;i+=3){
+  const tri=[0,1,2].map(j=>new THREE.Vector3().fromBufferAttribute(positions,i+j));
+  const xs=tri.map(v=>v.x);
+  for(let n=station(Math.min(...xs));n<=station(Math.max(...xs));n++){
+   const left=min.x+n*width,right=left+width,box=boxes[n];
+   for(let j=0;j<3;j++){
+    const a=tri[j],b=tri[(j+1)%3];
+    if(a.x>=left&&a.x<=right)box.expandByPoint(a);
+    for(const x of [left,right])if((a.x<x)!==(b.x<x))
+     box.expandByPoint(a.clone().lerp(b,(x-a.x)/(b.x-a.x)));
+   }
+  }
+ }
+ mesh.userData.contactBoxes=boxes.filter(b=>!b.isEmpty());
+}
+
+function buildFascia(section,width,nose,bottom,top,front,paint,under,lamps=null){
+ const {seam,low,high}=section;
+ const groups=Array.from({length:4},()=>({positions:[],uvs:[]})),geometry=new THREE.BufferGeometry();
+ function quad(a,b,c,d,material,uv){
+  const {positions,uvs}=groups[material];
+  for(const [index,v] of [[0,a],[1,b],[2,c],[0,a],[2,c],[3,d]]){
+   positions.push(...v);uvs.push(...uv[index]);
+  }
+ }
+ const strips=[[-1,0,0],[-.96,.28,.09],[-.84,.68,.19],[-.62,.92,.29],[0,1,.5],
+  [.62,.92,.71],[.84,.68,.81],[.96,.28,.91],[1,0,1]];
+ const lampBand=lamps?.y.map(y=>(y-bottom)/(top-bottom));
+ const levels=[0,.18,.38,.61,.90,1,...(lampBand??[])].sort((a,b)=>a-b);
+ function vertex([l,depth],v){
+  const inset=v===0?.08:v===1?.045:v===.61?.023:0;
+  const x=seam+depth*(nose-seam-inset);
+  const y=low+(high-low)*v+depth*((bottom-low)*(1-v)+(top-high)*v);
+  return [x,y,width*l];
+ }
+ const surfaceUV=points=>points.map(([x,,z])=>[x/1.2,z/1.2]);
+ for(let i=1;i<strips.length;i++){
+  const a=strips[i-1],b=strips[i];
+  for(let j=1;j<levels.length;j++){
+   const v=levels[j-1],w=levels[j];
+   const z=Math.abs((a[0]+b[0])/2)*width;
+   const lamp=lamps&&z>=lamps.z[0]&&z<=lamps.z[1]&&v>=lampBand[0]&&w<=lampBand[1];
+   quad(vertex(a,v),vertex(a,w),vertex(b,w),vertex(b,v),lamp?3:0,
+    [[1-a[2],v],[1-a[2],w],[1-b[2],w],[1-b[2],v]]);
+  }
+  for(const v of [0,1]){
+   const left=vertex(a,v),right=vertex(b,v);
+   const innerLeft=[seam,v?high:low,left[2]],innerRight=[seam,v?high:low,right[2]];
+   const points=v?[innerLeft,innerRight,right,left]:[left,right,innerRight,innerLeft];
+   quad(...points,v?1:2,surfaceUV(points));
+  }
+ }
+ const positions=[],uvs=[];
+ for(const [material,group] of groups.entries()){
+  if(!group.positions.length)continue;
+  geometry.addGroup(positions.length/3,group.positions.length/3,material);
+  positions.push(...group.positions);uvs.push(...group.uvs);
+ }
+ geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geometry.computeVertexNormals();
+ const materials=[front,paint,under];
+ if(lamps)materials.push(photoMat('plastic',{color:'#9b2024',rough:.32}));
+ const mesh=new THREE.Mesh(geometry,materials);mesh.castShadow=true;mesh.receiveShadow=true;
+ return mesh;
+}
 
 /** Material with a photo texture whose alpha marks paint: paint texels are tinted with `paint`, the rest show as photographed. */
 const paintCache=new Map();
@@ -118,7 +220,7 @@ function extrude(points,w){
  * Split a geometry's triangles into material groups by `classify(normal, centre)`, which returns
  * [group, u, v] functions for UVs per vertex. Returns the geometry with groups and fresh UVs.
  */
-function assign(g,classify,count){
+function assign(g,classify,count,sideNormal=null){
  const pos=g.attributes.position,n=pos.count/3,a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
  // ExtrudeGeometry puts the two caps (here the body sides) in group 0 and the walls in group 1.
  const cap=new Uint8Array(n);for(const gr of g.groups)if(gr.materialIndex===0)for(let t=gr.start/3;t<(gr.start+gr.count)/3;t++)cap[t]=1;
@@ -134,9 +236,10 @@ function assign(g,classify,count){
  buckets.forEach((list,i)=>{
   for(const [tri,uv] of list){
    const n=e1.subVectors(tri[2],tri[1]).cross(e2.subVectors(tri[0],tri[1])).normalize();
-   // Side faces keep a square-on normal: the taper bends their long triangles, the light should not show it.
+   // Side faces get a normal per vertex from the plan taper (sideNormal), not from their long triangles:
+   // flat across the doors, turning towards the nose and the tail where the plan narrows.
    const side=i===0,nz=Math.sign(tri[0].z+tri[1].z+tri[2].z)||1;
-   for(const v of tri){P.push(v.x,v.y,v.z);U.push(...uv(v));if(side)N.push(0,0,nz);else N.push(n.x,n.y,n.z);}
+   for(const v of tri){P.push(v.x,v.y,v.z);U.push(...uv(v));if(side)N.push(...(sideNormal?sideNormal(v,nz):[0,0,nz]));else N.push(n.x,n.y,n.z);}
   }
   if(list.length)out.addGroup(start,list.length*3,i);start+=list.length*3;
  });
@@ -159,11 +262,17 @@ function plateTexture(text){
 /** Removable California plate, facing +Z with an unprinted metal back. */
 export function createLicensePlate({text='NULL'}={}){
  const root=new THREE.Group(),face=new THREE.Group();root.add(face);
- const metal=photoMat('metal-panels',{color:'#b8b9b6',rough:.53,metal:.34});
+ const metal=photoMat('metal-panels',{color:'#c4c6c3',rough:.5});
  block(.305,.152,.003,metal,{parent:face,tile:.21});
  const print=panel(.303,.150,new THREE.MeshStandardMaterial({map:plateTexture(text),roughness:.6}),{parent:face,z:.0017});
  for(const x of [-.11,.11])prism(.005,.005,.003,metal,{parent:face,x,y:.055,z:.0027,rx:PI/2,sides:7});
- return {root,skipCheck:true,sockets:{grip:[-.141,-.017,.042],center:[0,0,0]},update(state){face.rotation.z=state.tilt??0;print.visible=state.print!==0;}};
+ const dirt=new THREE.MeshBasicMaterial({map:photoTexture('metal-grime'),transparent:true,depthWrite:false,color:'#645648'});
+ const smear=new THREE.Mesh(new THREE.CircleGeometry(1,14),dirt);
+ smear.scale.set(.055,.016,1);smear.rotation.z=.16;smear.position.set(-.04,-.013,.0022);face.add(smear);
+ return {root,skipCheck:true,sockets:{grip:[-.141,-.017,.042],outerGrip:[.139,-.006,.065],center:[0,0,0]},update(state){
+  face.rotation.z=state.tilt??0;print.visible=state.print!==0;
+  dirt.opacity=.58*(state.smudge??0);smear.visible=dirt.opacity>0;
+ }};
 }
 
 /**
@@ -174,26 +283,44 @@ export function createLicensePlate({text='NULL'}={}){
 export function createCar({model='camry',color='#e8e6df',plate=null,frontPlate=true,sounds={pass:'sedan-pass'}}={}){
  const M=MODELS[model],root=new THREE.Group(),T=M.textures,[x0,x1,y0,y1]=M.side;
  const paint=paintMat(`${T}-side`,color,{flat:false}),front=paintMat(`${T}-front`,color),top=photoMat(`${T}-paint`,{color,rough:.75});
+ const rear=M.rear?paintMat(`${T}-rear`,color):top;
  const glass=photoMat(`${T}-glass`,{color:'#7d8790',rough:.2,metal:.2}),dark=flat('#141416',{rough:.9}),rubber=photoMat('plastic',{color:'#2a2a2c',rough:.85});
  const W=M.halfWidth,[f0,f1]=M.front;
  const sideUV=v=>[(v.x-x0)/(x1-x0),(v.y-y0)/(y1-y0)];
  const taper=g=>{const pos=g.attributes.position;for(let i=0;i<pos.count;i++)pos.setZ(i,pos.getZ(i)*lerpTable(M.plan,pos.getX(i)));};
+ const sideNormal=(v,s)=>{const d=(lerpTable(M.plan,v.x+.02)-lerpTable(M.plan,v.x-.02))/.04,n=new THREE.Vector3(-W*d,0,s).normalize();return [n.x,n.y,n.z];};
 
  // Lower body.
- const lower=extrude(outline(M),W);taper(lower);
+ const seam=M.bonnetSeam??(M.axles[0]+M.arch+.015);
+ const section=clipBody(outline(M),seam);
+ const reversed=section.profile.map(([x,y])=>[-x,y]);
+ const tail=clipBody(reversed,-(M.tailSeam??(M.axles[1]-M.arch-.02)));
+ const lower=extrude(tail.profile.map(([x,y])=>[-x,y]),W);taper(lower);
  const xFront=Math.max(...M.body.filter(p=>typeof p!=='string').map(p=>p[0]));
  const frontHalf=W*lerpTable(M.plan,xFront-.05);
+ const xBack=Math.min(...M.body.filter(p=>typeof p!=='string').map(p=>p[0])),backHalf=W*lerpTable(M.plan,xBack+.05);
  const body=assign(lower,(n,_,isCap)=>{
-  if(isCap)return [0,sideUV];                                              // sides
+  if(isCap)return [0,v=>sideUV({x:Math.max(-tail.seam+.06,Math.min(v.x,section.seam-(M.windscreen?0:.14))),y:v.y})];
+  const cy=(_[0].y+_[1].y+_[2].y)/3;
+  if(M.windscreen&&n.x>.3&&cy>M.windscreen)return [5,v=>[.5-v.z/(2*frontHalf),(v.y-M.windscreen)/(Math.max(...M.body.filter(p=>typeof p!=='string').map(p=>p[1]))-M.windscreen)]]; // windscreen (no separate cabin)
   if(n.x>.45&&n.y<.75)return [1,v=>[clamp01(.5-v.z/(2*frontHalf)),(v.y-f0)/(f1-f0)]]; // nose
   if(n.y>.5)return [2,v=>[v.x/1.2,v.z/1.2]];                              // bonnet, boot lid
-  if(n.x<-.45)return [3,v=>[v.z,v.y]];                                     // tail
+  if(n.x<-.45)return M.rear?[3,v=>[clamp01(.5+v.z/(2*backHalf)),(v.y-M.rear[0])/(M.rear[1]-M.rear[0])]]:[3,v=>[v.z,v.y]]; // tail
   return [4,v=>[0,0]];                                                     // underside, arch linings
- },5);
- const bodyMesh=new THREE.Mesh(body,[paint,front,top,top,dark]);bodyMesh.castShadow=true;bodyMesh.receiveShadow=true;root.add(bodyMesh);
+ },6,sideNormal);
+ const bodyMesh=new THREE.Mesh(body,[paint,front,top,rear,dark,glass]);
+ bodyMesh.castShadow=true;bodyMesh.receiveShadow=true;
+ const fascia=buildFascia(section,W*lerpTable(M.plan,seam),M.plates.front[0]-.009,f0,f1,front,top,dark);
+ const [tailBottom,tailTop]=M.rear??[tail.low,tail.high];
+ const trunk=buildFascia(tail,W*lerpTable(M.plan,-tail.seam),-M.plates.rear[0]-.009,tailBottom,tailTop,rear,top,dark,M.rear?null:M.lamps.rear);
+ trunk.rotation.y=PI;
+ for(const mesh of [bodyMesh,fascia,trunk]){root.add(mesh);vehicleContactBoxes(mesh);}
 
- // Greenhouse: tumblehome narrows it from the belt to the roof.
- const cabin=extrude(M.cabin,1),[wb,wr]=M.cabinWidth,yb=M.cabin[1][1],yr=Math.max(...M.cabin.map(p=>p[1]));
+ // Greenhouse: tumblehome narrows it from the belt to the roof. A van's cab is in its body outline (no `cabin`).
+ const yr=M.cabin?Math.max(...M.cabin.map(p=>p[1])):Math.max(...M.body.filter(p=>typeof p!=='string').map(p=>p[1]));
+ const yb=M.cabin?M.cabin[1][1]:(M.windscreen??1);
+ if(M.cabin){
+ const cabin=extrude(M.cabin,1),[wb,wr]=M.cabinWidth;
  {const pos=cabin.attributes.position;for(let i=0;i<pos.count;i++){const y=pos.getY(i),k=Math.min(1,Math.max(0,(y-yb)/(yr-yb)));pos.setZ(i,pos.getZ(i)*(wb+(wr-wb)*k));}}
  const cab=assign(cabin,(n,c,isCap)=>{
   if(isCap)return [0,sideUV];
@@ -202,16 +329,22 @@ export function createCar({model='camry',color='#e8e6df',plate=null,frontPlate=t
   if(cx<M.roof[1]&&n.x<0)return [2,v=>[.5+v.z/(2*wb),(v.y-yb)/(yr-yb)]];
   return [1,v=>[v.x/1.2,v.z/1.2]];
  },3);
- const cabMesh=new THREE.Mesh(cab,[paint,top,glass]);cabMesh.castShadow=true;cabMesh.receiveShadow=true;root.add(cabMesh);
+ const cabMesh=new THREE.Mesh(cab,[paint,top,glass]);cabMesh.castShadow=true;cabMesh.receiveShadow=true;root.add(cabMesh);vehicleContactBoxes(cabMesh);
+ }
 
  // Arch linings: dark boxes inside each arch, so the cut does not show through the car.
  for(const x of M.axles)block(M.arch*2-.02,M.arch*.95,2*W-.36,dark,{parent:root,x,y:M.tyre.r+M.arch*.45,shadow:false});
  block(3.4,.04,2*W-.3,dark,{parent:root,y:.24,shadow:false});
 
- // Tail: lamp clusters as red blocks over the paint until a reference photo of the rear is in.
- const L=M.lamps.rear,xt=Math.min(...M.body.filter(p=>typeof p!=='string').map(p=>p[0]));
- const lamp=photoMat('plastic',{color:'#a31c1c',rough:.25,emissive:'#3a0000',emissiveIntensity:.6});
- for(const s of [-1,1])block(.05,L.y[1]-L.y[0],L.z[1]-L.z[0],lamp,{parent:root,x:xt+.03,y:(L.y[0]+L.y[1])/2,z:s*(L.z[0]+L.z[1])/2*lerpTable(M.plan,xt),shadow:false});
+ // Roll-up door, handle and rear step on the mail truck.
+ if(M.windscreen){
+  const xt=M.plates.rear[0];
+  const doorPaint=photoMat('llv-paint',{color,rough:.7});
+  block(.035,1.72,1.22,dark,{parent:root,x:xt-.013,y:1.43});
+  block(.043,1.68,1.18,doorPaint,{parent:root,x:xt-.025,y:1.43});
+  block(.055,.045,.20,dark,{parent:root,x:xt-.054,y:.85});
+  block(.18,.105,1.52,rubber,{parent:root,x:xt-.056,y:.36});
+ }
 
  // Wheels: tyre tread in rubber, both faces the wheel photo.
  const wheels=[],{r,w}=M.tyre,wheelFace=photoMat(`${T}-wheel`,{rough:.6});
@@ -232,6 +365,25 @@ export function createCar({model='camry',color='#e8e6df',plate=null,frontPlate=t
   panel(.305,.152,end==='front'&&!frontPlate?flat('#2b2c2e',{rough:.7}):plateMat,{parent:root,x:px+dir*.006,y:py,ry:dir>0?PI/2:-PI/2});
   sockets[end==='front'?'plateFront':'plateRear']=[px+dir*.01,py,0];
  }
- sockets.wiper=[M.axles[0]-.23,yb+.24,.69];
- return {root,sounds,sockets,update(state){const d=state.distance??0;for(const wh of wheels)wh.rotation.z=(wh.rotation.y?1:-1)*d/r;}};
+ // Wiper: on the scuttle at the windscreen's base, towards the driver's side.
+ const base=M.cabin?M.cabin[M.cabin.length-2]:[M.axles[0],M.windscreen??1];
+ sockets.wiper=[base[0]-.10,base[1]+.115,W*.86];
+ const point=new THREE.Vector3();
+ return {root,sounds,sockets,vehicle:true,wheels,update(state){
+  for(const wheel of wheels){
+   wheel.rotation.z=(wheel.rotation.y?1:-1)*(state.distance??0)/r;
+   wheel.position.y=r;
+   if(!state.followRoad)continue;
+   wheel.updateWorldMatrix(true,false);
+   const vertices=wheel.geometry.attributes.position;
+   let correction=-Infinity;
+   // The tyre can straddle the raised driveway and the street at the same time.
+   for(let i=0;i<vertices.count;i++){
+    point.fromBufferAttribute(vertices,i).applyMatrix4(wheel.matrixWorld);
+    if(point.y>root.position.y+.16)continue;
+    correction=Math.max(correction,state.ground(point.x,point.z,root.position.y+.16)-point.y);
+   }
+   if(Number.isFinite(correction))wheel.position.y+=correction;
+  }
+ }};
 }

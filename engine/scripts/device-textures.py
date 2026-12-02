@@ -64,12 +64,35 @@ FACES = {
     'sparc-monitor-front': ('SPARCstation_1.jpg', [(3, 8), (350, 8), (343, 287), (5, 287)], (128, 104), 32, []),
     'sparc-box-front': ('SPARCstation_1.jpg', [(25, 331), (345, 331), (345, 362), (25, 362)], (128, 16), 24, []),
     'sparc-keyboard': ('SPARCstation_1.jpg', [(45, 388), (412, 358), (437, 468), (42, 485)], (256, 80), 32, []),
+    # Nokia 1100 (2003), photographed flat from the front, CC0 (1440 x 2560); the maker's name above the screen is painted out.
+    'candy-phone-face': ('Nokia_1100_2018_CC0.jpg', [(436, 316), (1086, 316), (1086, 2156), (436, 2156)], (96, 272), 40, [(26, 33, 70, 47, 18, 40)]),
+    # Flat-panel monitor of the 2000s, public domain (1108 x 1220): the bezel; the screen is drawn over it.
+    'lcd-monitor-front': ('Computer_monitor.jpg', [(34, 58), (1066, 47), (1066, 922), (38, 950)], (128, 112), 24, []),
+    # Black office keyboard (Dell L100), public domain (2560 x 1920); the maker's name is painted out.
+    'office-keyboard': ('Dell_L100_top.jpg', [(128, 710), (2458, 544), (2458, 1200), (176, 1408)], (256, 80), 24, [(170, 2, 212, 21, 214, 10)]),
     # Red-light enforcement camera, its sign and signal heads, Springfield, Ohio, public domain (1920 x 1638).
     'enforcement-camera-back': ('Red-light-camera-springfield-ohio.jpg', [(1250, 155), (1550, 145), (1540, 455), (1280, 465)], (64, 64), 24, []),
     'enforcement-camera-side': ('Red-light-camera-springfield-ohio.jpg', [(1555, 150), (1635, 245), (1590, 525), (1545, 455)], (32, 64), 24, []),
     'enforcement-sign': ('Red-light-camera-springfield-ohio.jpg', [(1208, 852), (1622, 802), (1625, 1302), (1210, 1336)], (96, 128), 40, []),
     'signal-head': ('Red-light-camera-springfield-ohio.jpg', [(642, 1088), (758, 1088), (758, 1196), (642, 1196)], (48, 48), 24, []),
 }
+
+
+# Faces cut from a photo with a coloured body round the panel: within this many output pixels of the
+# border, warm (reddish) texels are the body bleeding in and are replaced by the panel's grey.
+EDGE_CLEAN = {'candy-phone-face': 8}
+
+
+def clean_edge(image, width):
+    px = image.load()
+    for y in range(image.height):
+        for x in range(image.width):
+            if min(x, y, image.width - 1 - x, image.height - 1 - y) >= width:
+                continue
+            r, g, b = px[x, y]
+            if r > b + 12 and r > g + 12:
+                v = (r + g + b) // 3
+                px[x, y] = (v + 10, v + 24, v + 36)
 
 
 def paint_over(image, box):
@@ -113,7 +136,10 @@ def main():
     for name, (photo, corners, size, colours, boxes) in FACES.items():
         if only and name not in only:
             continue
-        face(os.path.join(refs, photo), corners, size, colours, boxes).save(os.path.join(out_dir, f'{name}.png'), optimize=True)
+        image = face(os.path.join(refs, photo), corners, size, colours, boxes)
+        if name in EDGE_CLEAN:
+            clean_edge(image, EDGE_CLEAN[name])
+        image.save(os.path.join(out_dir, f'{name}.png'), optimize=True)
         print(name, size)
 
 

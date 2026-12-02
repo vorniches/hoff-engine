@@ -197,7 +197,7 @@ export function createSheet({drawPage,width=.21,depth=.297,pixels=1024}={}) {
   const face=panel(width,depth,new THREE.MeshStandardMaterial({map:art.texture,roughness:1}),{parent:root,y:.0025,rx:horizontal});
   // Two millimetres above a floor, received shadows would band (acne); the sheet only lights.
   face.receiveShadow=false;
-  return {root,sockets:{center:[0,.0025,0]},update(state){art.set(state.page??'default');}};
+  return {root,sockets:{center:[0,.0025,0],edge:[width*.30,.034,-depth*.40]},update(state){art.set(state.page??'default');}};
 }
 
 /**

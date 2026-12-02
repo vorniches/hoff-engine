@@ -108,7 +108,10 @@ export function buildCueSheet(timeline,{rate=30,library={}}={}){
   const runs=[];let cur=null;
   for(let t=0;t<=duration+1e-9;t+=step){const name=setAt(t);if(!cur||cur.name!==name){if(cur)cur.t1=t;cur={name,t0:t};runs.push(cur);}}
   if(cur)cur.t1=duration;
-  for(const run of runs)for(const bed of ambOf(run.name)?.beds??[])loops.push({sound:bed.sound,gain:bed.gain,t0:run.t0,t1:run.t1,bed:true,stem:'ambience'});
+  // A bed may name the story times it plays (`during: [[t0, t1], …]`), for a set that is seen at two times.
+ for(const run of runs)for(const bed of ambOf(run.name)?.beds??[])for(const [a,b] of bed.during??[[run.t0,run.t1]]){
+  const t0=Math.max(a,run.t0),t1=Math.min(b,run.t1);if(t1>t0)loops.push({sound:bed.sound,gain:bed.gain,t0,t1,bed:true,stem:'ambience'});
+ }
   for(const name of names)extrasOf(ambOf(name),t=>runs.some(r=>r.name===name&&t>=r.t0&&t<r.t1));
  }else{
   const amb=own?.beds||own?.extras?own:world.location?.ambience;

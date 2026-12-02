@@ -143,7 +143,7 @@ export function applyPose(actor,{from,to,blend,phase=0,time=0}){
  torso+=Math.sin(time*1.7)*.012;
  actor.hips.position.y=p.hipsY+bob;actor.torso.rotation.x=torso;
  orientHead(actor,head[0],head[1]);
- for(const [key,v] of [['L',aL],['R',aR]]){const arm=actor.arms[key];arm.shoulder.rotation.set(v[0],0,-v[1]);arm.elbow.rotation.x=v[2];arm.wrist.quaternion.identity();}
+ for(const [key,v] of [['L',aL],['R',aR]]){const arm=actor.arms[key];arm.shoulder.rotation.set(v[0],0,-v[1]);arm.elbow.rotation.set(v[2],0,0);arm.wrist.quaternion.identity();}
  for(const [key,v] of [['L',lL],['R',lR]]){const leg=actor.legs[key];leg.thigh.rotation.set(v[0],0,0,'ZXY');leg.knee.rotation.x=v[1];}
  // Fingers: the mitten plate curls towards the palm; typing adds the strikes.
  for(const key of ['L','R']){
@@ -190,13 +190,16 @@ export function actorSocket(actor,name,target=new THREE.Vector3()){
  throw new Error(`Unknown actor socket "${name}"`);
 }
 export const handSocket=actorSocket;
+export function fingertipWorld(actor,side){
+ return actor.arms[side].fingers[1].localToWorld(new THREE.Vector3(0,-.04,0));
+}
 
 // Body sockets that carry an orientation: a held object can be attached to them with `orient`, so it
 // turns with the bone (the head for the ears and the mouth, the torso for a resting hold). Offsets are in
 // the bone's frame: +X the actor's right, +Y up, +Z forward.
 const BONE_SOCKETS={
- earR:['head',[.088,-.02,-.004]],earL:['head',[-.088,-.02,-.004]],mouth:['head',[0,-.072,.108]],
- restR:['torso',[.15,.32,.28]],restL:['torso',[-.15,.32,.28]],
+ eyes:['head',[0,.039,.151]],earR:['head',[.105,-.02,-.004]],earL:['head',[-.105,-.02,-.004]],mouth:['head',[0,-.072,.108]],
+ readR:['torso',[.18,.40,.19]],restR:['torso',[.15,.32,.28]],restL:['torso',[-.15,.32,.28]],
  pocketR:['torso',[.24,.05,.12]],photoR:['torso',[.14,.42,.36]],
 };
 /** World position and orientation of an actor socket: hands follow the hand bone, ears the head. */
@@ -328,17 +331,25 @@ export function fitReach(actor,targets,weight=1,{seated=false}={}){
 
 /** Two-bone arm IK: bring the hand center to a world point. The elbow bends forward and out. */
 /** `elbowHint` is an optional [x,y,z] hint in torso space (x mirrored per side) for the side the elbow bends away from. */
-export function solveArm(actor,side,handTarget,weight=1,orientation=null,elbowHint=null,turn=1){
+export function solveArm(actor,side,handTarget,weight=1,orientation=null,elbowHint=null,turn=1,refineContact=true){
  const arm=actor.arms[side],sign=side==='R'?1:-1;
  actor.root.updateMatrixWorld(true);
  // `turn` < 1: the palm is still on its way from the pose's orientation to the given one.
  if (orientation && turn < 1) orientation = arm.wrist.getWorldQuaternion(new THREE.Quaternion()).slerp(orientation, turn);
+ if(!orientation){
+  // A point target uses the full forearm-to-palm length below. Restore that
+  // straight chain if an earlier clearance pass rotated the wrist.
+  arm.wrist.quaternion.slerp(new THREE.Quaternion(),weight);
+  arm.elbow.rotation.y*=1-weight;
+ }
  const goal = _v.copy(handTarget);
  // An oriented palm rotates around the wrist. Solve to that wrist first.
  if (orientation) goal.sub(_w.copy(arm.hand.position).applyQuaternion(orientation));
  const v=actor.torso.worldToLocal(goal).sub(arm.shoulder.position);
  const U=RIG.upper,F=orientation ? -arm.wrist.position.y : RIG.fore;
- const dist=v.length(),d=Math.min(Math.max(dist,.06),U+F-1e-4);
+ // Stop flexion before the forearm folds through the upper arm.
+ const minSpan=Math.sqrt(U*U+F*F+2*U*F*Math.cos(2.68));
+ const dist=v.length(),d=Math.min(Math.max(dist,minSpan),U+F-1e-4);
  const alpha=Math.acos(clamp((U*U+d*d-F*F)/(2*U*d)));
  const elbow=Math.PI-Math.acos(clamp((U*U+F*F-d*d)/(2*U*F)));
  // Basis: local -Y points at the target, local +Z (the bend side) leans forward and slightly outward.
@@ -349,11 +360,37 @@ export function solveArm(actor,side,handTarget,weight=1,orientation=null,elbowHi
  _m.makeBasis(x,y,z);_q.setFromRotationMatrix(_m);
  const bend=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),alpha);
  const ik=_q.clone().multiply(bend);
+ // In torso space a humerus can lift in front and to its own side, but
+ // extension behind the back and adduction across the chest have shorter arcs.
+ const upper=new THREE.Vector3(0,-1,0).applyQuaternion(ik);
+ const limited=upper.clone();
+ limited.z=Math.max(limited.z,-.80);
+ limited.x=sign*Math.max(sign*limited.x,-.77);
+ if(limited.x!==upper.x||limited.z!==upper.z){
+  // Keep the constrained components when returning to the unit sphere.
+  limited.y=Math.sign(upper.y||-1)*Math.sqrt(Math.max(0,1-limited.x**2-limited.z**2));
+  ik.premultiply(new THREE.Quaternion().setFromUnitVectors(upper,limited.normalize()));
+ }
  arm.shoulder.quaternion.slerp(ik,weight);
  arm.elbow.rotation.x=lerp(arm.elbow.rotation.x,-elbow,weight);
  if (orientation) {
-  const local = arm.elbow.getWorldQuaternion(_q).invert().multiply(orientation);
-  arm.wrist.quaternion.slerp(local, weight);
+  // Pronation belongs along the forearm. Apply the longitudinal component
+  // there before asking the wrist for the remaining bend.
+  arm.elbow.rotation.y=0;
+  const local=arm.elbow.getWorldQuaternion(_q).invert().multiply(orientation);
+  const roll=2*Math.atan2(local.y,local.w);
+  const wrapped=Math.atan2(Math.sin(roll),Math.cos(roll));
+  arm.elbow.rotation.y=THREE.MathUtils.clamp(wrapped,-1.55,1.55)*weight;
+  const wrist=arm.elbow.getWorldQuaternion(_q).invert().multiply(orientation);
+  const maxBend=1.48,angle=wrist.angleTo(new THREE.Quaternion());
+  if(angle>maxBend)wrist.slerp(new THREE.Quaternion(),1-maxBend/angle);
+  arm.wrist.quaternion.slerp(wrist,weight);
+  if(angle>maxBend&&weight===1&&refineContact){
+   // The wrist stop changes the palm offset. Solve once for the orientation
+   // the joint actually attained, keeping the contact point on the object.
+   const attained=arm.wrist.getWorldQuaternion(new THREE.Quaternion());
+   solveArm(actor,side,handTarget,1,attained,elbowHint,1,false);
+  }
  }
 }
 

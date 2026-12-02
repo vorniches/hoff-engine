@@ -102,6 +102,29 @@ export const LIGHT_PRESETS=Object.freeze({
   exposure:1.0,
   post:{saturation:1.18,contrast:1.06},
  }),
+ // California sunset down a long east-west street: the sun a hand above the far end (-X), orange
+ // horizon under a violet top, long warm light along the road, dusty orange haze.
+ 'california-sunset':Object.freeze({
+  sun:{elevation:6.6,azimuth:180,color:'#ff9a52',intensity:3.6},
+  sky:{color:'#9a86c8',ground:'#5a4434',intensity:1.15},
+  haze:{color:'#e69a68',density:.0075},
+  dome:{top:'#3b3a8a',horizon:'#ff8a3c',glow:'#ffd27a',glowSize:.42},
+  environment:.35,
+  exposure:1.05,
+  post:{saturation:1.18,contrast:1.06},
+ }),
+ // The same street after sundown: a thin band of afterglow at the far end of the road under a night
+ // sky, a cool violet fill and a light haze, so the photo textures still read. Lit signs, windows
+ // and lamps carry the street (the boulevard's `dusk` option); no bloom, glows are geometry.
+ 'california-dusk':Object.freeze({
+  sun:{elevation:3,azimuth:180,color:'#ff8a7a',intensity:.7},
+  sky:{color:'#7078c8',ground:'#5c4a66',intensity:3.2},
+  haze:{color:'#2c1c44',density:.0042},
+  dome:{top:'#05061a',horizon:'#e8643a',mid:'#3a1a52',midAt:.03,glow:'#ff9a5a',glowSize:.16,curve:.45},
+  environment:.15,
+  exposure:1.0,
+  post:{saturation:1.05,contrast:1.12,bloomStrength:0,vignette:.3,grain:.03},
+ }),
  // Low warm sun from the south-west across the street, cool sky fill, warm grey haze down the street.
  'late-afternoon':Object.freeze({
   sun:{elevation:27,azimuth:125,color:'#ffd3a3',intensity:3.3},
@@ -160,7 +183,7 @@ export function applyLight(scene,renderer,preset,overrides){
  else scene.fog=new THREE.FogExp2(s.haze.color,s.haze.density);
  scene.background=new THREE.Color(s.dome.horizon);
  const u=dome.material.uniforms;
- u.top.value.set(s.dome.top);u.horizon.value.set(s.dome.horizon);u.glow.value.set(s.dome.glow);u.glowSize.value=s.dome.glowSize;u.sun.value.copy(rig.direction);
+ u.top.value.set(s.dome.top);u.horizon.value.set(s.dome.horizon);u.glow.value.set(s.dome.glow);u.glowSize.value=s.dome.glowSize;u.curve.value=s.dome.curve??.55;u.midAt.value=s.dome.midAt??0;if(s.dome.mid)u.mid.value.set(s.dome.mid);u.sun.value.copy(rig.direction);
  rig.post={...s.post};rig.exposure=s.exposure;
  if(renderer){
   renderer.toneMappingExposure=s.exposure;
@@ -219,10 +242,10 @@ export function fitShadow(rig,camera,distance){
 function skyDome(){
  const geometry=new THREE.SphereGeometry(400,32,16);
  const material=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
-  uniforms:{top:{value:new THREE.Color()},horizon:{value:new THREE.Color()},glow:{value:new THREE.Color()},glowSize:{value:0},sun:{value:new THREE.Vector3(0,1,0)}},
+  uniforms:{top:{value:new THREE.Color()},horizon:{value:new THREE.Color()},glow:{value:new THREE.Color()},glowSize:{value:0},curve:{value:.55},mid:{value:new THREE.Color()},midAt:{value:0},sun:{value:new THREE.Vector3(0,1,0)}},
   vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`uniform vec3 top,horizon,glow,sun;uniform float glowSize;varying vec3 vP;
-   void main(){vec3 d=normalize(vP);float h=clamp(d.y,0.,1.);vec3 c=mix(horizon,top,pow(h,.55));
+  fragmentShader:`uniform vec3 top,horizon,glow,sun,mid;uniform float glowSize,curve,midAt;varying vec3 vP;
+   void main(){vec3 d=normalize(vP);float h=clamp(d.y,0.,1.);vec3 c=midAt>0.?(h<midAt?mix(horizon,mid,h/midAt):mix(mid,top,pow((h-midAt)/(1.-midAt),curve))):mix(horizon,top,pow(h,curve));
     float g=glowSize>0.?pow(max(dot(d,sun),0.),1./max(glowSize*.12,.001)):0.;c=mix(c,glow,clamp(g,0.,1.)*.85);
     gl_FragColor=vec4(c,1.);
     #include <colorspace_fragment>

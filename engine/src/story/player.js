@@ -5,7 +5,7 @@ import { loadActorTextures } from '../actors/materials.js';
 import { loadMonkeyTexture } from './monkey.js';
 import { photoTexturesReady } from './look/photo.js';
 import { soleWorld } from './actors.js';
-import { checkStory } from './check.js';
+import { checkStory, createFrameCheck } from './check.js';
 import { LOCATIONS, PROP_KINDS, buildWorld, createTimeline, preciseBox } from './build.js';
 import { applyLight } from './look/light.js';
 import { buildCueSheet, createStoryAudio } from './sound.js';
@@ -67,6 +67,7 @@ export function mountStoryPlayer({load,fallback,output,script}){
 const $=s=>document.querySelector(s);
 const params=new URLSearchParams(location.search);
 
+/** Default output size (a 9:16 short); a story may set its own `size: {width, height}` (a channel banner). */
 export const EXPORT_SIZE=Object.freeze({width:1080,height:1920});
 
 async function start({load,fallback,output:outputFor,script:scriptFor}){
@@ -74,6 +75,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  const story=await load(id);
  if(!story)throw new Error(`Unknown story "${id}"`);
  const output=outputFor?.(id)??null,scriptStore=scriptFor?.(id)??null;
+ const exportSize=Object.freeze({...EXPORT_SIZE,...(story.size??{})});
  document.title=`${story.title} – Hoff Story Player`;$('#title').textContent=story.title;
  if(Object.keys(story.cast).length)await loadActorTextures();
  if(Object.values(story.props??{}).some(p=>p.kind==='monkey'))await loadMonkeyTexture();
@@ -84,8 +86,10 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  // moved to output time through the warp and played in sync.
  const cues=buildCueSheet(timeline,{library:SOUND_LIBRARY});
 
- // Renderer sized to the 9:16 frame.
+ // Renderer sized to the frame, whose aspect follows the output size.
  const frame=$('#frame'),viewport=$('#viewport');
+ frame.style.aspectRatio=`${exportSize.width} / ${exportSize.height}`;
+ if(exportSize.width>exportSize.height)frame.style.cssText+=`;height:auto;width:min(calc(100vw - 470px), calc((100vh - 36px) * ${exportSize.width/exportSize.height}))`;
  const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -93,7 +97,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  // The light rig sets exposure and the environment; the story's own exposure and post settings override it.
  const light=applyLight(scene,renderer,world.lightPreset,world.lightOverrides);
  if(story.exposure!==undefined&&story.light?.exposure===undefined)renderer.toneMappingExposure=story.exposure;
- const camera=new THREE.PerspectiveCamera(40,9/16,.05,900);
+ const camera=new THREE.PerspectiveCamera(40,exportSize.width/exportSize.height,.05,900);
  // Orthographic shots (`ortho` in a shot: frame height in metres) render through this one.
  const flatCamera=new THREE.OrthographicCamera(-1,1,1,-1,.05,900);
  const post=new PostChain(renderer,{...light.post,...(story.post??{})});
@@ -340,7 +344,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  }
  /** PNG of the frame at output time `time`, rendered at export size exactly as the export draws it. */
  async function frameAt(time,type='image/png'){
-  exporting=true;const {width,height}=EXPORT_SIZE;
+  exporting=true;const {width,height}=exportSize;
   renderer.setPixelRatio(1);renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();post.resize();
   try{drawAt(time,probe);return renderer.domElement.toDataURL(type);}finally{exporting=false;resize();}
  }
@@ -351,12 +355,24 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  async function exportStory({fps=Number($('#fps').value)||30,video=true,sound=true,onProgress}={}){
   if(exporting)throw new Error('An export is already running');
   const resume=playing;setPlaying(false);
-  const {width,height}=EXPORT_SIZE,count=frameCount(duration(),fps),ids=soundingEntities(sheet),track={fps,frames:[]};
+  const {width,height}=exportSize,count=frameCount(duration(),fps),ids=soundingEntities(sheet),track={fps,frames:[]};
   const started=performance.now(),report={story:id,fps,width,height,frames:count,duration:count/fps,warp:warpReport,voice:plan?{mode:plan.mode,coverage:plan.coverage}:null};
   const progress=(stage,i,n)=>{exportStatus.textContent=`${stage} ${i}/${n}`;onProgress?.({stage,i,n});};
   exporting=true;
   renderer.setPixelRatio(1);renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();post.resize();
   try{
+   if(video){
+    // Check exactly the output samples before opening a file or starting the frame sink.
+    const inspect=createFrameCheck(timeline);
+    for(let i=0;i<count;i++){
+     const st=warp.toStory(i/fps),issues=inspect(st,timeline.evaluate(st));
+     if(issues.length){
+      const first=issues[0];
+      throw new Error(`Frame ${i} at ${(i/fps).toFixed(3)}s: ${first.entity} ${first.kind} (${first.against})`);
+     }
+     if(i%30===0){progress('checking',i,count);await new Promise(resolve=>setTimeout(resolve,0));}
+    }
+   }
    const draw=i=>{drawAt(i/fps);track.frames[i]=soundSample(world,camera,ids);return renderer.domElement;};
    if(video){
     const config=await videoConfig(width,height,fps,fps>30?20e6:12e6);
@@ -367,7 +383,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
      report.encoder='ffmpeg';report.ffmpeg=await streamFrames({count,fps,width,height,draw,sink:output.frames,onProgress:(i,n)=>progress('video',i,n)});
     }else throw new Error('No H.264 encoder: WebCodecs is missing and the host gives no frame sink');
    }else for(let i=0;i<count;i++){draw(i);if(i%30===0)progress('sampling',i,count);}
-  }finally{exporting=false;resize();}
+  }catch(error){if(resume)setPlaying(true);throw error;}finally{exporting=false;resize();}
   if(sound){
    progress('sound',0,1);
    const all={events:[...sheet.events,...voiceEvents].sort((a,b)=>a.t-b.t),loops:sheet.loops};

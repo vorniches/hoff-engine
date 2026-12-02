@@ -130,3 +130,20 @@ test('facepalm lifts smoothly and rests the open palm against the brow, seated a
   }
   actor.dispose();
 });
+
+test('a close or backward grip respects the elbow, wrist and shoulder stops',()=>{
+  const actor=createActor({id:'carrier'});
+  for(const [side,sign] of [['L',-1],['R',1]]){
+    const arm=actor.arms[side];
+    for(const offset of [[.01,0,0],[0,-.02,-.58]]){
+      applyPose(actor,{from:'carryWalk',to:'carryWalk',blend:1});
+      const target=actor.torso.localToWorld(arm.shoulder.position.clone().add(new THREE.Vector3(...offset)));
+      const palm=new THREE.Quaternion().setFromEuler(new THREE.Euler(2.4,-1.7,.9));
+      solveArm(actor,side,target,1,palm);
+      const upper=new THREE.Vector3(0,-1,0).applyQuaternion(arm.shoulder.quaternion);
+      assert.ok(upper.z>=-.800001 && upper.x*sign>=-.770001);
+      assert.ok(Math.abs(arm.elbow.rotation.x)<=2.680001);
+      assert.ok(arm.wrist.quaternion.angleTo(new THREE.Quaternion())<=1.480001);
+    }
+  }
+});

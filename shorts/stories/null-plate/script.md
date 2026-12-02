@@ -44,14 +44,14 @@ The red-light camera and the photograph on the notice dramatize how a citation c
 
 **`blank` – The camera fires.** Cut to the view down from the enforcement camera. The Civic comes toward the lens in front three-quarter view. Frame the bumper and the empty bracket near the centre. The flash fires while that bracket is readable. The moving colour image locks on that exposure and turns black and white. An empty `PLATE` field sits in the camera's record strip along the bottom of the image. The shutter and flash land on the lock.
 
-**`null` – The image becomes a notice.** Start on the exact locked exposure from `blank`, with the same frame bounds. Pull straight back while the car and the record strip stay fixed in the image. The paper edges enter the frame first, then the printed `PLATE` field beside the photograph, filled with `NULL`. Continue the same move until we see Tartaro's hands holding the notice and him hunched over his kitchen table. The paper makes its first small movement once its edges are visible. The street sound gives way to room tone and the rustle of the sheet during the pullback.
+**`null` – The image becomes a notice.** Start on the exact locked exposure from `blank`, with the same frame bounds. Pull straight back while the car and the record strip stay fixed in the image. The paper edges enter the frame first, then the printed `PLATE` field beside the photograph, filled with `NULL`. Continue to Tartaro's eye level, with his hands on the margins of the sheet and the kitchen table below. Cut to his profile as he stands reading and lowers the same sheet slightly. Its plain back faces the camera. The street sound gives way to room tone and the rustle of the sheet during the pullback.
 
-**`every` – The box overflows.** Return to the same mailbox. A carrier pushes in another stack. The bottom envelopes slide out past their wrist and spill onto the lawn. Cut on the push to another delivery into the already jammed box. Hear the metal door rattle and the envelopes drop.
+**`every` – The box overflows.** The carrier pushes a bundle into the open mailbox. Envelopes slide over the lip, flutter down and settle on the grass in two waves.
 
 **`total` – The bill.** At the kitchen table, Tartaro keys in the last notice on a printing calculator and hits total. Follow the strip of paper as `$12,049.00` comes out of the slot. Hear the keys, the print head and the paper feed stopping.
 
-**`dmv` – The balance clears.** At the DMV counter he slides the thick stack through the opening. A clerk hits the top sheet with a `VOID` stamp and slides the stack into a tray. Hear the low waiting-room hum, the stamp and the stack landing.
+**`dmv` – The balance clears.** Show the customer and clerk at the registration window, then cut in on the stack resting on the counter. The clerk brings the stamp down on the top notice and lifts it to reveal VOID.
 
-**`keep` – The plate stays.** Back in the driveway, his sleeve wipes a smudge off the Camry's plate. The letters catch the sun as he lifts his hand away. Hear fabric on metal and the street behind him.
+**`keep` – The plate stays.** Start low behind the Camry with its NULL plate visible. The signal turns green and the car pulls away.
 
-**`moral` – Back on the road.** The Camry rolls off the driveway. Follow its rear plate through the junction until the fixed camera flashes over it. Let the engine carry across the cut and put the cash-register sound on “expensive.”
+**`moral` – Back on the road.** Hold the same shot as the car passes beneath the signal and recedes between palms and storefronts into the sunset. The cash register lands on “expensive.”

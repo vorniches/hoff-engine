@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createNeonSign } from './neon-props.js';
 import { createActor } from './actors.js';
 import * as PROPS from './props.js';
 import { createUsStreet } from './locations/us-street.js';
@@ -16,7 +17,16 @@ import { createMonkey } from './monkey.js';
 import { createServerRack, createCeilingHatch, createPacket } from './office-props.js';
 import { createCore } from './core.js';
 import { createCar, createLicensePlate } from './vehicles.js';
-import { createEnforcementCamera, createTicket, createEnvelopes } from './street-props.js';
+import { createBackRoom } from './locations/back-room.js';
+import { createPoliceOffice } from './locations/police-office.js';
+import { createCanalOffice } from './locations/canal-office.js';
+import { createGermanFlat } from './locations/german-flat.js';
+import { createPhoneShop } from './locations/phone-shop.js';
+import { createPhoneFactory, createFactoryFront } from './locations/phone-factory.js';
+import { createLcdMonitor, createOfficeKeyboard, createCashPile, createCashWad, createPaddedEnvelope, createSimCard, createSimReader, createPhoneBox } from './era-props.js';
+import { createConveyor, createLightRows, createRoofSign, createCrate, createPalletJack } from './factory-props.js';
+import { createCandyPhone, createPhoneCover, createPhoneBattery } from './mobile-props.js';
+import { createEnforcementCamera, createTicket, createEnvelopes, createSunDisc } from './street-props.js';
 import { createDeliveryVan, createHingedDoor, createMailbox, createPaperEnvelope, createPrintingCalculator, createScrewdriver, createSprinkler } from './hand-props.js';
 import { Timeline } from './timeline.js';
 import { SurfaceMap } from './surfaces.js';
@@ -25,9 +35,13 @@ import { limbIssues, reachMisses } from './contacts.js';
 import { applyLight } from './look/light.js';
 
 export const LOCATIONS={'faculty-office':createFacultyOffice,'print-room':createPrintRoom,'copier-interior':createCopierInterior,'us-street':createUsStreet,office:createOffice,bedroom:createBedroom,'toy-town':createToyTown,studio:createStudio,
+ 'back-room':createBackRoom,'police-office':createPoliceOffice,'canal-office':createCanalOffice,'german-flat':createGermanFlat,'phone-shop':createPhoneShop,'phone-factory':createPhoneFactory,'factory-front':createFactoryFront,
  bungalow:createBungalow,boulevard:createBoulevard,kitchen:createKitchen,'service-counter':createServiceCounter,'back-office':createBackOffice};
-export const PROP_KINDS={wallMap:createWallMap,marker:createMarker,deskPhone:RETRO.createDeskPhone,handset:RETRO.createHandset,workstation:RETRO.createWorkstation,spray:RETRO.createSpray,copier:createCopier,lightbox:createLightbox,sheet:createSheet,stamp:createStamp,typeCase:createTypeCase,scanBar:createScanBar,paperStack:createPaperStack,glyphRain:createGlyphRain,glowCard:createGlowCard,truck:PROPS.createTruck,suv:PROPS.createSUV,package:PROPS.createPackage,case:PROPS.createForensicCase,laptop:PROPS.createLaptop,phone:PROPS.createPhone,megaphone:PROPS.createMegaphone,cable:PROPS.createCable,sedan:PROPS.createSedan,car:createCar,enforcementCamera:createEnforcementCamera,ticket:createTicket,envelopes:createEnvelopes,table:PROPS.createFoldingTable,
+export const PROP_KINDS={wallMap:createWallMap,marker:createMarker,deskPhone:RETRO.createDeskPhone,handset:RETRO.createHandset,workstation:RETRO.createWorkstation,spray:RETRO.createSpray,copier:createCopier,lightbox:createLightbox,sheet:createSheet,stamp:createStamp,typeCase:createTypeCase,scanBar:createScanBar,paperStack:createPaperStack,glyphRain:createGlyphRain,glowCard:createGlowCard,truck:PROPS.createTruck,suv:PROPS.createSUV,package:PROPS.createPackage,case:PROPS.createForensicCase,laptop:PROPS.createLaptop,phone:PROPS.createPhone,megaphone:PROPS.createMegaphone,cable:PROPS.createCable,sedan:PROPS.createSedan,car:createCar,enforcementCamera:createEnforcementCamera,ticket:createTicket,envelopes:createEnvelopes,sunDisc:createSunDisc,neonSign:createNeonSign,table:PROPS.createFoldingTable,
  deliveryVan:createDeliveryVan,hingedDoor:createHingedDoor,mailbox:createMailbox,paperEnvelope:createPaperEnvelope,printingCalculator:createPrintingCalculator,screwdriver:createScrewdriver,sprinkler:createSprinkler,licensePlate:createLicensePlate,
+ lcdMonitor:createLcdMonitor,officeKeyboard:createOfficeKeyboard,cashPile:createCashPile,cashWad:createCashWad,paddedEnvelope:createPaddedEnvelope,simCard:createSimCard,simReader:createSimReader,phoneBox:createPhoneBox,
+ conveyor:createConveyor,lightRows:createLightRows,roofSign:createRoofSign,crate:createCrate,palletJack:createPalletJack,
+ candyPhone:createCandyPhone,phoneCover:createPhoneCover,phoneBattery:createPhoneBattery,
  monkey:createMonkey,rack:createServerRack,hatch:createCeilingHatch,packet:createPacket,core:createCore,
  homeComputer:RETRO.createHomeComputer,crt:RETRO.createCrt,keyboard:RETRO.createKeyboard,modem:RETRO.createModem,printer:RETRO.createDotPrinter,
  kiosk:RETRO.createKiosk,doll:RETRO.createDoll,wallJack:RETRO.createWallJack,diskDrive:RETRO.createDiskDrive,balloon:RETRO.createBalloon,dolls:RETRO.createDollBundle,crystalBall:RETRO.createCrystalBall,chest:RETRO.createChest,mug:RETRO.createMug};
@@ -161,5 +175,6 @@ export function createTimeline(story,world,{log=null}={}){
  }
  }
  timeline.approaches=Object.entries(resolved).map(([key,r])=>({key,standoff:+r.standoff.toFixed(3),p:r.p.map(v=>+v.toFixed(3)),ry:+r.ry.toFixed(3)}));
+ timeline.enableMotion();
  return timeline;
 }

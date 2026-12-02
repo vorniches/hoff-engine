@@ -33,6 +33,15 @@ Devices are a few boxes whose faces are cut from public-domain reference photos 
 | `faculty-office` | `locations/faculty-office.js` | draft | University professor's office of the 1990s on a sunny afternoon: carpet, paneling, ceiling tiles with light panels, a window with venetian blinds (Poly Haven view), two bookcases of old books (CC0 book-spine photo), a big desk facing the room with a leather chair, a guest chair, a side table for a workstation with its chair, filing cabinet, plant, framed diploma. The left wall is free for a wall map. Light preset `late-afternoon`. | `faculty.chair` (seat behind the desk, facing +Z), `faculty.server` (seat at the side table, facing +X), `faculty.map` (spot in front of the left wall); supports `faculty.desk`, `faculty.side`; layout in `FACULTY` (`map` is where a wall map hangs). |
 | `print-room` | `locations/print-room.js` | draft | Reprographics shop with a task-lit counter, day window, flat files and plan rolls. | Supports `counter`, `floor`. |
 | `copier-interior` | `locations/copier-interior.js` | draft | Inside a copier at the scale of a small creature: graphite paper path between feed rollers (copier roller photo texture), gear train and cable looms on a riveted back wall, platen glass glowing overhead. Option `glass` (light through the platen). Light preset `room-night`. | Paper path along X, floor at 0, rollers at x = ±1.25; layout in `COPIER_INTERIOR`. |
+| `bungalow`, `boulevard` | `locations/california-exterior.js` | draft | Los Angeles suburb built full (`boulevard` option `dusk`: just after sundown, box signs lit from inside, shop and upper windows lit, sodium street lamps on with coronas and pools as additive geometry, a darker damp road; light preset `california-dusk`): a street of stucco ranch houses on both sides with driveways, lawns, fan palms in rows, utility poles with wires, bins and parked cars, a second row of roofs and a mountain ridge on a backdrop ring (CC0 panorama strip); a commercial boulevard along X with strip malls and their signs, a gas station, a billboard, palms, street lights and a cross street, straight for 300 m to -X so the `california-sunset` sun sets at its far end. | Layout in `CALIFORNIA`; hero house at the origin, stop line at x = 6. |
+| (palms) | `look/palms.js` | draft | `createFanPalm`: the Washingtonia street palm used by `bungalow` and `boulevard`. Photo-textured seven-sided trunk, an open cone for the skirt of dead fronds, the crown as alpha-tested fan-leaf cards on stalks (young ones up, old ones drooping), dead fronds hanging over the skirt; shadows follow the cut-outs. Textures from `scripts/palm-textures.py`. | Options `x`, `z`, `height` (to the crown), `seed`, `dry` (skirt length), `lean`. |
+| `back-room` | `locations/back-room.js` | draft | Back room at night: concrete floor, brick back wall, green-and-white painted walls, steel door, high wired-glass window, crates, radiator, one enamel lamp low over a wooden table with four chairs. Light preset `room-night`. | Seats `back.north`, `back.south`, `back.west`, `back.east` facing the table; support `back.table` at `BACK_ROOM.tableY`. |
+| `police-office` | `locations/police-office.js` | draft | Dutch detectives' office of the late 2000s: linoleum, white walls, ceiling tiles with light panels, vertical blinds onto an overcast street (Poly Haven), two grey steel desks pushed together, swivel chairs, filing cabinet, coat stand with a reflective police jacket, pinboard. Light preset `office-morning`. | Seat `police.chair` (faces -Z); supports `police.desk`, `police.desk2`. Exports `swivel()` (office chair). |
+| `canal-office` | `locations/canal-office.js` | draft | Investigator's office in an Amsterdam canal house: floorboards, beams, two tall small-paned windows onto brick warehouses across the water (Poly Haven), oak desk, workbench with parts drawers and pegboard, cabinet, binders, a lamp over the bench. Light preset `office-morning`. | Seats `canal.chair` (desk, faces -Z), `canal.benchA`, `canal.benchB` (bench, face +X); supports `canal.desk`, `canal.bench`, `canal.cabinet`. |
+| `german-flat` | `locations/german-flat.js` | draft | Rented flat in a German town in the evening: laminate, woodchip wallpaper, uPVC window with net curtains onto a lit street (Poly Haven), pine table under a pendant lamp, sofa, shelf, rug, radiator. Light preset `room-night`. | Seat `flat.chair` (faces -Z, the window); support `flat.table`. |
+| `phone-shop` | `locations/phone-shop.js` | draft | Mobile phone shop of the early 2000s: tiled floor, white walls with a blue band, a wall of shelves stacked with phone boxes, glass-topped counter, shop window onto a sunny street. Light preset `midday`. | Spots `shop.seller`, `shop.customer`, `shop.queue1`, `shop.queue2`; support `shop.counter`. Exports `phoneBoxMaterials()`. |
+| `phone-factory` | `locations/phone-factory.js` | draft | Phone assembly hall of the early 2000s: epoxy floor with walkway lines, sheet-panel walls, roof trusses, a line of benches with antistatic mats either side of a conveyor frame, parts bins on racks, stools, a roller-shutter opening onto an industrial yard (Poly Haven). Belt, light rows and anything that moves are props (`conveyor`, `lightRows`). Light preset `office-morning`. | Stools `factory.n0`…`n3` (face +Z), `factory.s0`…`s3` (face -Z); supports `factory.benchN`, `factory.benchS`, `factory.pack`; layout `FACTORY`. |
+| `factory-front` | `locations/phone-factory.js` | draft | Front of the works: road, pavement, grass strip, an office block of horizontal silver cladding bands and ribbon windows, a glazed stair tower, lamp posts. The `roofSign` prop stands on its roof. | Facade along X at z = 0, 12 m high; layout `FACTORY_FRONT`. |
 | `toy-town` | `locations/toy-town.js` | off-style | Town inside an early online world: pastel houses with tiled roofs on one street, canal and bridge, square with a fountain, lamps, trees, hills. Made for a game-screen look (orthographic side view, 16-colour palette post). | No anchors; positions in `TOWN` (`west`/`east` plazas for kiosks, `canal`, `square`, `street` half-width). |
 
 The standalone Night Dispatch demo in `examples/dispatch/` is a draft walkable location at `/dispatch.html`. It uses the shared actor rig, keyboard, CRT, mug and printer builders. The pump assembly, moving platform train, automatic doors and two planar mirrors belong to this example. Surface and portrait textures come from the existing engine atlases.
@@ -75,11 +84,29 @@ The standalone Night Dispatch demo in `examples/dispatch/` is a draft walkable l
 | `phone` | `props.js` | legacy (plain), draft (`photoCase`) | – | `scale`, `photoCase`, `drawScreen(ctx, name, w, h)` | `screen`, `ringing` | `grip`, `screen`, `tap`, `edge`; port `port` |
 | `cable` | `props.js` | legacy | – | `radius`, `color`, `pulse`, `sound` (`null` for silent), `coil: {radius, pitch}` (a coiled telephone cord, no plugs) | `from`, `to` (ports), `packet` 0..1 | – |
 
+### Phones, desks and the works (2000s)
+
+| Kind | File | Status | Reference and options | State | Sockets, ports |
+|---|---|---|---|---|---|
+| `candyPhone` | `mobile-props.js` | draft | Nokia 1100 (CC0 photo, maker's name painted out): chamfered body traced from the photo, front from the photo, a 96 × 65 LCD with hard pixels, battery bay with the type label ("Made in Germany"). Lies flat, screen up, top -Z. `color`, `code` (the bank code on the `code` screen), `clock` | `screen` (`idle`, `sms`, `code`, `flash`, `off`), `light` (backlight), `buzz` (vibration) | `grip` (palm under it), `keys` (palm on the keypad), `screen`, `ear` (for `earR` with `orient`), `cover`, `battery`, `label`, `top`; port `flash` (bottom edge) |
+| `phoneCover`, `phoneBattery` | `mobile-props.js` | draft | Back cover and BL-5C-size battery of `candyPhone`; attach by `fit` to the phone's `cover` / `battery` socket | – | `fit`, `grip`, `center` |
+| `lcdMonitor` | `era-props.js` | draft | 19-inch 4:3 flat panel (public-domain photo). `drawScreen(ctx, name, w, h)` | `screen` | `display`, `top` |
+| `officeKeyboard` | `era-props.js` | draft | Black office keyboard (public-domain photo of a Dell L100, name painted out) | – | `keysL`, `keysR`, `base` |
+| `cashPile`, `cashWad` | `era-props.js` | draft | €500 notes (64-pixel copy of a CC0 drawing): a pile counted out note by note, and a banded wad held in a hand | pile `count`; wad `left` (0..1) | pile `hand`, `top`; wad `grip`, `center` |
+| `paddedEnvelope` | `era-props.js` | draft | Kraft bubble mailer lying flat, open end +Z, address label | `pull` 0..1 (moves `item` out of the mouth) | `grip` (sealed end), `pin` (near the mouth), `item`, `mouth` |
+| `simCard`, `simReader` | `era-props.js` | draft | Mini SIM; a USB SIM reader with a slot and a light | reader `card`, `busy` | card `grip`; reader `slot`, port `usb` |
+| `phoneBox` | `era-props.js` | draft | Retail phone box (cardboard, printed front), upright | – | `gripL`, `gripR`, `center` |
+| `conveyor` | `factory-props.js` | draft | Belt of the assembly line (rubber texture, cleats), `length`, `width` | `run` (m/s) | `top` |
+| `lightRows` | `factory-props.js` | draft | Rows of fluorescent tubes with one light per row | `row0`… (0..1) | – |
+| `roofSign` | `factory-props.js` | draft | Lit sign box on legs with a name in blue letters (`text`) | `on` | `face` |
+| `crate` | `factory-props.js` | draft | Shipping crate on a pallet with a stencilled destination (`label`) | – | `fork`, `top`, `center` |
+| `palletJack` | `factory-props.js` | draft | Hand pallet truck, forks to -X | `tiller` (radians) | `forks`, `handle`, `handleL`, `handleR` |
+
 ### Cars of the early 2000s
 
 | Kind | File | Status | Models and references | Options | State | Sockets |
 |---|---|---|---|---|---|---|
-| `car` | `vehicles.js` | draft | `camry` Toyota Camry 2002–04, `civic` Honda Civic 2001–03 sedan, `accord` Honda Accord 2003–04 sedan, `crownvic` Ford Crown Victoria 2003–07; public-domain photos by IFCAR (Wikimedia Commons). Built as described in [story-art-direction.md](story-art-direction.md), "Cars". The rear is a placeholder (paint and lamp blocks) until a public-domain rear photo is found. Front faces +X. | `model`, `color` (any: the photos carry a paint mask), `plate` (text of a California plate, `null` for an empty holder), `frontPlate` (`false` leaves a front holder for a removable plate) | `distance` (turns the wheels) | `plateFront`, `plateRear`, `roof`, `hood`, `hoodL`, `hoodR`, `wiper` |
+| `car` | `vehicles.js` | draft | `camry` Toyota Camry 2002–04, `civic` Honda Civic 2001–03 sedan, `accord` Honda Accord 2003–04 sedan, `crownvic` Ford Crown Victoria 2003–07, `llv` USPS Grumman LLV mail truck (eagle, web address and fleet number painted out); public-domain photos by IFCAR (Wikimedia Commons). Built as described in [story-art-direction.md](story-art-direction.md), "Cars". The rear is a placeholder (paint and lamp blocks) until a public-domain rear photo is found. Front faces +X. | `model`, `color` (any: the photos carry a paint mask), `plate` (text of a California plate, `null` for an empty holder), `frontPlate` (`false` leaves a front holder for a removable plate) | `distance` (turns the wheels) | `plateFront`, `plateRear`, `roof`, `hood`, `hoodL`, `hoodR`, `wiper` |
 | `licensePlate` | `vehicles.js` | draft | Removable California plate facing +Z with a textured metal back. | `text` | `tilt`, `print` | `grip`, `center` |
 
 ### Residential and enforcement props
@@ -96,6 +123,18 @@ The standalone Night Dispatch demo in `examples/dispatch/` is a draft walkable l
 | `enforcementCamera` | `street-props.js` | draft | `span`, `height`, `cameraAt`, `tilt`, `signals` | `light`, `flash` | `lens`, `sign`, `top` |
 | `ticket` | `street-props.js` | draft | `drawPage`, optional `drawRecord`, `photo` window, `feed` resolution | `page`, `feedP`, `feedL`, `feedFov`, `color`, `flash`, `record` | `center`, `photo`, `gripL`, `gripR` |
 | `envelopes` | `street-props.js` | draft | `max`, `radius`, `seed` | `count` | `top` |
+
+### Sky
+
+| Kind | File | Status | What it is |
+|---|---|---|---|
+| `sunDisc` | `street-props.js` | draft | The setting sun as additive light geometry (disc and halos, unaffected by fog); place it beyond a location's backdrop ring. Pairs with the light preset `california-sunset`. |
+
+### Signs
+
+| Kind | File | Status | Options | State | Sockets |
+|---|---|---|---|---|---|
+| `neonSign` | `neon-props.js` | draft | Bent glass tubes along strokes the story draws (`strokes: [{points, color, closed, blink, width}]`, metres in the sign's plane, facing +Z), as light geometry: a faceted core plus an additive sleeve, a colour wash on the painted steel `board` behind (`{width, height, color}`), glass standoffs. `post` (`{height, legs}`) stands it on a roof or pavement, `spin` turns the tubes (rad/s), `reflect` (`{drop, length, opacity}`) smears it on wet ground, `light` adds a point light for close shots. The shapes (words, objects) belong to the story. | `on` 0..1, `flicker` 0..1; strokes with `blink` follow story time | `center` |
 
 ### Street and delivery (Moxie)
 

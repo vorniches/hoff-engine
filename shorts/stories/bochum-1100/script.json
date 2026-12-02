@@ -1,0 +1,113 @@
+{
+ "story": "bochum-1100",
+ "beats": [
+  {
+   "id": "scammers",
+   "vo": "In 2009, international scammers are hunting for Nokia 1100 phones"
+  },
+  {
+   "id": "factory",
+   "vo": "made at the factory in Bochum, Germany."
+  },
+  {
+   "id": "legend",
+   "vo": "The phone is a legend and the best-selling phone in history."
+  },
+  {
+   "id": "overprice",
+   "vo": "But this version is slightly overpriced –"
+  },
+  {
+   "id": "price",
+   "vo": "€25,000."
+  },
+  {
+   "id": "climb",
+   "vo": "Dutch police watch the price climb, from €5,000 to €10,000,"
+  },
+  {
+   "id": "ask",
+   "vo": "so they ask a fraud investigator in Amsterdam what is going on."
+  },
+  {
+   "id": "gangs",
+   "vo": "The gangs are Russian, Moroccan and Romanian,"
+  },
+  {
+   "id": "convinced",
+   "vo": "and they're convinced this phone is the key to other people's bank accounts."
+  },
+  {
+   "id": "banks",
+   "vo": "That's because banks in Germany and Holland"
+  },
+  {
+   "id": "code",
+   "vo": "send a one-time code by text message for every transfer."
+  },
+  {
+   "id": "logins",
+   "vo": "The gangs already have thousands of stolen logins –"
+  },
+  {
+   "id": "stuck",
+   "vo": "they just can't get the codes."
+  },
+  {
+   "id": "rumour",
+   "vo": "And word is that a Bochum phone can be reprogrammed"
+  },
+  {
+   "id": "number",
+   "vo": "to answer to someone else's number,"
+  },
+  {
+   "id": "pocket",
+   "vo": "so the victim's bank code lands in the thief's pocket."
+  },
+  {
+   "id": "denial",
+   "vo": "Nokia says there is no such bug,"
+  },
+  {
+   "id": "doubt",
+   "vo": "and sceptics guess it's one crook selling another a magic phone."
+  },
+  {
+   "id": "month",
+   "vo": "A month later the investigators get hold of the hacker software,"
+  },
+  {
+   "id": "rewrite",
+   "vo": "rewrite one 1100, clone a SIM card"
+  },
+  {
+   "id": "catch",
+   "vo": "and catch a real bank code."
+  },
+  {
+   "id": "once",
+   "vo": "It works exactly once."
+  },
+  {
+   "id": "gone",
+   "vo": "The Bochum factory is gone by then."
+  },
+  {
+   "id": "closed",
+   "vo": "Nokia shut it in 2008 for being too expensive"
+  },
+  {
+   "id": "romania",
+   "vo": "and moved the work to Romania."
+  },
+  {
+   "id": "keep",
+   "vo": "Bochum was too expensive for Nokia to keep,"
+  },
+  {
+   "id": "end",
+   "vo": "and a year later its cheapest phone sells for €25,000."
+  }
+ ]
+}

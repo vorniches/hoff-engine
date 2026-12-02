@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { soleWorld, POSES } from './actors.js';
-import { limbIssues, reachMisses, propLocationIssues, propPropIssues } from './contacts.js';
+import { bodyIssues, limbIssues, reachMisses, propLocationIssues, propPropIssues } from './contacts.js';
 
 const SEATED=new Set(Object.entries(POSES).filter(([,p])=>p.seated).map(([k])=>k));
 const TOL=.03;
@@ -19,12 +19,25 @@ const TOL=.03;
  * Consecutive samples with the same problem merge into one time range.
  */
 export function checkStory(timeline,{step=1/15,from=0,to=timeline.duration}={}){
- const {actors,props,surfaces}=timeline.world,raw=[];
+ if(!(Number.isFinite(step)&&step>0))throw new RangeError('Check step must be positive and finite');
+ const inspect=createFrameCheck(timeline),raw=[];
+ for(let i=0;from+i*step<=to+1e-6;i++){
+  const t=from+i*step;raw.push(...inspect(t,timeline.evaluate(t)));
+ }
+ return merge(raw,step);
+}
+
+/** Inspect an already posed frame. Retain the previous frame only for continuity checks. */
+export function createFrameCheck(timeline){
+ const {actors,props,surfaces}=timeline.world;
+ let previousTime=null;
 
  const box=new THREE.Box3(),tmp=new THREE.Box3();
  const shown=new Map(),lastBox=new Map();let lastShot=null,lastCam=null;
- for(let t=from;t<=to+1e-6;t+=step){
-  const cam=timeline.evaluate(t);surfaces.refresh();
+ return (t,cam)=>{
+  const raw=bodyIssues(timeline.world,t,cam);
+  const prior=previousTime??t;previousTime=t;
+  surfaces.refresh();
   // Visibility changes are only allowed on a cut, or out of frame.
   for(const [id,entity] of [...Object.entries(props),...Object.entries(actors)]){
    const on=visible(entity.root);
@@ -32,7 +45,7 @@ export function checkStory(timeline,{step=1/15,from=0,to=timeline.duration}={}){
    const was=shown.get(id);
    // Coming out of, or vanishing into, a host prop (a package dropping out of a truck, a kit inside a box) is not a pop.
    const inHost=time=>{const to=timeline.transformAt(id,time)?.attach?.to?.split('.')[0];return !!(to&&props[to]);};
-   if(was!==undefined&&was!==on&&lastShot===cam.shot&&!inHost(t)&&!inHost(t-step)){
+   if(was!==undefined&&was!==on&&lastShot===cam.shot&&!inHost(t)&&!inHost(prior)){
     const seen=on?inFrame(cam,tmp):inFrame(lastCam,lastBox.get(id));
     if(seen)raw.push({t,entity:id,kind:'pops in view',against:on?'appears':'disappears',amount:0});
    }
@@ -49,11 +62,21 @@ export function checkStory(timeline,{step=1/15,from=0,to=timeline.duration}={}){
     const ox=Math.min(box.max.x,s.box.max.x)-Math.max(box.min.x,s.box.min.x),oz=Math.min(box.max.z,s.box.max.z)-Math.max(box.min.z,s.box.min.z);
     if(ox<.02||oz<.02)continue;
     const depth=Math.min(s.box.max.y-box.min.y,box.max.y-s.box.min.y);
-    if(depth>TOL)raw.push({t,entity:id,kind:'penetration',against:s.name,amount:depth});
+    if(depth>TOL){
+     // On a kerb, the lowest tyre can be on the street while the opposite axle
+     // is over the sidewalk. Test the actual geometry in the overlap.
+     const penetration=prop.vehicle?vehiclePenetration(prop,s.box):depth;
+     if(penetration>TOL)raw.push({t,entity:id,kind:'penetration',against:s.name,amount:penetration});
+    }
    }
    if(!flags.attached&&!flags.airborne){
     const c=box.getCenter(new THREE.Vector3()),g=surfaces.heightAt(c.x,c.z,box.min.y+.05,id).y,gap=box.min.y-g;
-    if(gap>TOL)raw.push({t,entity:id,kind:'floating',against:'support',amount:gap});
+    if(prop.wheels){
+     for(const [index,wheel] of prop.wheels.entries()){
+      const clearance=wheelGap(wheel,surfaces,id,prop.root.position.y+.16);
+      if(clearance>TOL)raw.push({t,entity:id,kind:'floating',against:'wheel '+index,amount:clearance});
+     }
+    }else if(gap>TOL)raw.push({t,entity:id,kind:'floating',against:'support',amount:gap});
    }
   }
   raw.push(...propLocationIssues(timeline,t),...propPropIssues(timeline,t));
@@ -71,8 +94,34 @@ export function checkStory(timeline,{step=1/15,from=0,to=timeline.duration}={}){
    if(hover===2&&!seated&&tr?.pose!=='crouch')raw.push({t,entity:id,kind:'hovering',against:'ground',amount:0});
    raw.push(...limbIssues(timeline,id,t),...reachMisses(timeline,id,t));
   }
+  return raw;
+ };
+}
+const vertex=new THREE.Vector3();
+function wheelGap(wheel,surfaces,id,ceiling){
+ let gap=Infinity;const p=wheel.geometry.attributes.position;
+ for(let i=0;i<p.count;i++){
+  vertex.fromBufferAttribute(p,i).applyMatrix4(wheel.matrixWorld);
+  if(vertex.y>ceiling)continue;
+  gap=Math.min(gap,vertex.y-surfaces.heightAt(vertex.x,vertex.z,ceiling,id).y);
  }
- return merge(raw,step);
+ if(!Number.isFinite(gap)){
+  const center=wheel.getWorldPosition(new THREE.Vector3());
+  return center.y-wheel.geometry.parameters.radiusTop-surfaces.heightAt(center.x,center.z,center.y,id).y;
+ }
+ return gap;
+}
+function vehiclePenetration(prop,support){
+ let depth=0;
+ prop.root.traverse(n=>{
+  if(!n.isMesh||!visible(n)||n.userData.outline)return;
+  const p=n.geometry.attributes.position;
+  for(let i=0;i<p.count;i++){
+   vertex.fromBufferAttribute(p,i).applyMatrix4(n.matrixWorld);
+   if(support.containsPoint(vertex))depth=Math.max(depth,support.max.y-vertex.y);
+  }
+ });
+ return depth;
 }
 /** World box of visible meshes, ignoring the drawn outline shells. */
 function solidBox(root,target){

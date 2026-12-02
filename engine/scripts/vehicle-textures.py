@@ -35,24 +35,37 @@ CARS = {
             # tyre top and bottom of the front (x = +1.36) and rear (x = -1.36) wheels
             'world': [(1.36, .65), (1.36, 0), (-1.36, .65), (-1.36, 0)],
             'image': [(790, 585), (800, 885), (1648, 465), (1652, 695)],
-            'region': (-2.36, 2.36, .18, 1.56),
+            'region': (-2.36, 2.52, .18, 1.56),
             'belt': 1.13,
-            'size': (256, 76),
+            'size': (528, 152),
             # texels kept out of the paint mask (lamps, mirror glass, handles): (x0, x1, y0, y1) in metres
-            'keep': [(2.0, 2.36, .78, 1.0), (-2.36, -2.22, .86, 1.1)],
+            'keep': [(1.72, 2.52, .8, .95), (-2.36, -2.22, .86, 1.1)],
         },
         'front': {
             'photo': '2002-2004_Toyota_Camry_2.jpg',
             # strips across the car's left half, u 0 (centre line) .. 1 (corner), v 0 (bumper bottom) .. 1 (bonnet edge)
             'strips': [
-                ((0, .42), [(272, 505), (462, 572), (442, 926), (185, 975)]),
-                ((.42, 1), [(462, 580), (850, 505), (880, 925), (442, 926)]),
+                ((0, .4), [(285, 512), (495, 522), (430, 920), (180, 895)]),
+                ((.4, .75), [(495, 522), (700, 526), (675, 940), (430, 920)]),
+                ((.75, 1), [(700, 526), (890, 535), (935, 900), (675, 940)]),
             ],
-            'size': (128, 54),
-            'level': -.2,
-            # brand mark on the grille, in output pixels of the full front
-            'paint': [(57, 0, 71, 11, 64, 12)],
-            'keep': [(0, .48, .55, 1), (.52, 1, .55, 1), (.36, .64, 0, .7), (0, .3, .05, .4), (.7, 1, .05, .4)],
+            'size': (256, 108),
+            # the reference car's own plate, painted out: the model's plate holder sits there
+            'paint': [(111, 55, 145, 87, 100, 70)],
+            'keep': [(0, .35, .68, 1), (.65, 1, .68, 1), (.3, .7, .7, 1), (0, .25, .08, .32), (.75, 1, .08, .32)],
+        },
+        # Rear: Cutlass, "2005 Toyota Camry LE V6 in Lunar Mist Metallic, rear left" (CC0); the 2005 facelift
+        # keeps the body of the 2002-2004 car. Strips from the centre line to the left corner.
+        'rear': {
+            'photo': '2005_Toyota_Camry_LE_V6_in_Lunar_Mist_Metallic_rear_left_06-06-2026.jpg',
+            'strips': [
+                ((0, .4), [(1531, 395), (1250, 378), (1240, 868), (1531, 860)]),
+                ((.4, 1), [(1250, 378), (1085, 392), (1003, 852), (1240, 868)]),
+            ],
+            'size': (256, 112),
+            # the reference car's plate and its TOYOTA lettering (mirrored, it would read backwards)
+            'paint': [(103, 22, 153, 50, 100, 62), (74, 19, 97, 34, 100, 40), (159, 19, 182, 34, 156, 40)],
+            'keep': [(0, .27, .38, .9), (.73, 1, .38, .9)],
         },
         'wheel': {'center': (1.36, .325), 'radius': .335, 'size': 48},
         'glass': {
@@ -73,19 +86,33 @@ CARS = {
             'image': [(887, 663), (900, 1027), (1742, 509), (1750, 765)],
             'region': (-2.28, 2.28, .16, 1.58),
             'belt': .97,
-            'size': (240, 72),
+            'size': (480, 144),
             'keep': [(1.85, 2.26, .62, .9), (-2.26, -2.1, .75, 1.0)],
         },
         'front': {
             'photo': '2001-2003_Honda_Civic_sedan.jpg',
             'strips': [
-                ((0, .42), [(195, 548), (370, 598), (420, 935), (115, 950)]),
-                ((.42, 1), [(370, 598), (690, 578), (720, 940), (420, 935)]),
+                ((0, .4), [(225, 527), (395, 548), (379, 894), (118, 835)]),
+                ((.4, .75), [(395, 548), (570, 572), (570, 934), (379, 894)]),
+                ((.75, 1), [(570, 572), (690, 581), (726, 917), (570, 934)]),
             ],
-            'size': (128, 54),
-            'level': -.38,
-            'paint': [(57, 2, 71, 16, 64, 20)],
-            'keep': [(0, .45, .5, 1), (.55, 1, .5, 1), (.36, .64, 0, .45)],
+            'size': (256, 108),
+            # the reference car's own plate, painted out: the model's plate holder sits there
+            'paint': [(112, 54, 144, 95, 100, 62)],
+            'keep': [(0, .34, .6, 1), (.66, 1, .6, 1), (.3, .7, .6, 1)],
+        },
+        # Rear: Cutlass, "2004 Honda Civic VP sedan in Galapagos Green Metallic, rear left" (CC0), the 2004
+        # facelift of the same body. Its green is greyed out with the rest of the paint (sat: any hue is paint).
+        'rear': {
+            'photo': '2004_Honda_Civic_VP_sedan_in_Galapagos_Green_Metallic_rear_left_06-13-2026.jpg',
+            'strips': [
+                ((0, .45), [(1508, 425), (1290, 436), (1290, 915), (1505, 905)]),
+                ((.45, 1), [(1290, 436), (1100, 460), (985, 925), (1290, 915)]),
+            ],
+            'size': (256, 112),
+            'paint': [(104, 30, 152, 62, 100, 70), (18, 37, 52, 50, 60, 44), (204, 37, 238, 50, 196, 44), (55, 66, 77, 80, 85, 73), (179, 66, 201, 80, 171, 73)],
+            'keep': [(0, .3, .66, 1), (.7, 1, .66, 1)],
+            'sat': 1,
         },
         'wheel': {'center': (1.31, .3075), 'radius': .32, 'size': 48},
         'glass': {'photo': '2001-2003_Honda_Civic_sedan.jpg', 'image': [(835, 133), (1235, 155), (1050, 430), (510, 345)], 'size': (96, 48)},
@@ -101,19 +128,20 @@ CARS = {
             'image': [(1005, 690), (1018, 1050), (1762, 558), (1770, 802)],
             'region': (-2.36, 2.5, .16, 1.58),
             'belt': 1.0,
-            'size': (256, 72),
+            'size': (512, 144),
             'keep': [(1.95, 2.5, .68, .9), (-2.36, -2.2, .8, 1.05)],
         },
         'front': {
             'photo': '2003-2004_Honda_Accord_LX_sedan.jpg',
             'strips': [
-                ((0, .42), [(203, 612), (410, 660), (430, 960), (95, 990)]),
-                ((.42, 1), [(410, 660), (812, 580), (840, 970), (430, 960)]),
+                ((0, .4), [(234, 590), (420, 592), (381, 906), (92, 897)]),
+                ((.4, .75), [(420, 592), (640, 585), (650, 968), (381, 906)]),
+                ((.75, 1), [(640, 585), (805, 580), (840, 960), (650, 968)]),
             ],
-            'size': (128, 54),
-            'level': -.38,
-            'paint': [(57, 2, 71, 16, 64, 20)],
-            'keep': [(0, .45, .55, 1), (.55, 1, .55, 1), (.36, .64, 0, .6)],
+            'size': (256, 108),
+            # the reference car's own plate, painted out: the model's plate holder sits there
+            'paint': [(112, 45, 144, 85, 100, 62)],
+            'keep': [(0, .32, .58, 1), (.68, 1, .58, 1), (.28, .72, .68, 1)],
         },
         'wheel': {'center': (1.37, .325), 'radius': .335, 'size': 48},
         'glass': {'photo': '2003-2004_Honda_Accord_LX_sedan.jpg', 'image': [(870, 190), (1290, 212), (1110, 440), (545, 365)], 'size': (96, 48)},
@@ -129,23 +157,62 @@ CARS = {
             'image': [(672, 395), (680, 605), (1238, 323), (1243, 497)],
             'region': (-2.7, 2.8, .16, 1.58),
             'belt': 1.03,
-            'size': (256, 64),
+            'size': (512, 128),
             'keep': [(2.2, 2.8, .72, .92), (-2.7, -2.55, .75, 1.0)],
         },
         'front': {
             'photo': '2003-2007_Ford_Crown_Victoria.jpg',
             'strips': [
-                ((0, .45), [(185, 330), (300, 350), (330, 550), (120, 545)]),
-                ((.45, 1), [(300, 350), (548, 360), (560, 550), (330, 550)]),
+                ((0, .42), [(205, 325), (300, 345), (295, 540), (118, 537)]),
+                ((.42, .75), [(300, 345), (430, 350), (430, 550), (295, 540)]),
+                ((.75, 1), [(430, 350), (550, 355), (560, 540), (430, 550)]),
             ],
-            'size': (128, 48),
-            'level': -.22,
-            'paint': [(58, 8, 70, 17, 52, 12)],
+            'size': (256, 96),
+            # the reference car's own plate, painted out: the model's plate holder sits there
+            'paint': [(111, 50, 146, 95, 100, 62)],
             'keep': [(0, 1, .55, 1), (.3, .7, 0, .35)],
+        },
+        # Rear: M75, "Crown Victoria Special Edition Rear.jpg" (public domain), square on; a black car, so
+        # every texel outside the lamps is paint and is lifted to the common brightness.
+        'rear': {
+            'photo': 'Crown_Victoria_Special_Edition_Rear.jpg',
+            'strips': [((0, 1), [(300, 200), (75, 218), (55, 352), (300, 362)])],
+            'size': (256, 104),
+            'paint': [],
+            'keep': [(0, .3, .45, 1), (.7, 1, .45, 1), (.3, .7, .3, .75)],
+            'floor': 0,
+            'sat': 1,
         },
         'wheel': {'center': (1.46, .3465), 'radius': .355, 'size': 48},
         'glass': {'photo': '2003-2007_Ford_Crown_Victoria.jpg', 'image': [(605, 85), (870, 105), (800, 245), (425, 222)], 'size': (96, 48)},
-        'paint': {'photo': '2003-2007_Ford_Crown_Victoria.jpg', 'box': (200, 260, 450, 300), 'size': (64, 16)},
+        'paint': {'photo': '2003-2007_Ford_Crown_Victoria.jpg', 'side_box': (.33,.49,.39,.55), 'size': (64, 16)},
+        'colours': 40,
+    },
+
+    # USPS Grumman LLV. Wheel base 2.54 m, tyres P215/75R14 (0.67 m). Side and glass: "USPS-Mail-Truck.jpg"
+    # (public domain); front: "1988 Grumman LLV, front left" (CC0). The eagle mark, the web address and the
+    # fleet number are painted out; the red and blue stripes stay.
+    'llv': {
+        'side': {
+            'photo': 'USPS-Mail-Truck.jpg',
+            'world': [(1.27, .67), (1.27, 0), (-1.27, .67), (-1.27, 0)],
+            'image': [(745, 852), (750, 1095), (1557, 795), (1562, 1038)],
+            'region': (-2.15, 2.72, .16, 2.5),
+            'belt': 0,
+            'size': (512, 248),
+            'keep': [(0, 1, 0, 1)],
+            'paint': [(60, 44, 156, 120, 172, 88), (76, 148, 164, 174, 180, 160), (312, 0, 380, 22, 292, 16)],
+        },
+        'front': {
+            'photo': 'llv-1988-fl.jpg',
+            'strips': [((0, 1), [(480, 872), (158, 885), (150, 1238), (480, 1238)])],
+            'size': (256, 144),
+            'paint': [],
+            'keep': [(0, 1, 0, 1)],
+        },
+        'wheel': {'center': (1.27, .335), 'radius': .34, 'size': 48},
+        'glass': {'photo': 'USPS-Mail-Truck.jpg', 'image': [(450, 325), (860, 320), (800, 505), (405, 500)], 'size': (96, 48)},
+        'paint': {'photo': 'USPS-Mail-Truck.jpg', 'side_box': (.11,.23,.22,.38), 'size': (64, 16)},
         'colours': 40,
     },
 }
@@ -201,7 +268,22 @@ def level(image, depth, reach=.45):
     return Image.fromarray(out)
 
 
-def paint_mask(image, keep, belt=None, floor=.3):
+def even_paint(image, mask, target=.8):
+    """Scale the paint texels (mask set) so their mean brightness is `target`. Photos light the panels of
+    one car differently (a side in shade, a bonnet in sun); evened out, the side, front and top of a car
+    take its colour alike, and the panels keep their own shading around that mean."""
+    a = np.asarray(image).astype(float) / 255
+    m = np.asarray(mask) > 0
+    if not m.any():
+        return image
+    # Grey first: the reference car's own colour must not tint the story's paint.
+    a[m] = (a[m] @ np.array([.299, .587, .114]))[:, None].repeat(3, axis=1)
+    k = target / max(.05, a[m].mean())
+    a[m] = np.clip(a[m] * k, 0, 1)
+    return Image.fromarray((a * 255).round().astype(np.uint8))
+
+
+def paint_mask(image, keep, belt=None, floor=.3, sat_max=.3):
     """Alpha 255 where a texel is body paint, which the story tints with the car's colour.
 
     Below `belt` (a fraction of the height from the bottom; None: everywhere) every texel brighter than
@@ -216,36 +298,15 @@ def paint_mask(image, keep, belt=None, floor=.3):
         for x in range(w):
             r, g, b = (c / 255 for c in px[x, y])
             hue, sat, val = colorsys.rgb_to_hsv(r, g, b)
-            if (low and val > floor and sat < .3) or (val > .8 and sat < .07):
+            if (low and val > floor and sat < sat_max) or (val > .8 and sat < .07):
                 mp[x, y] = 255
     for u0, u1, v0, v1 in keep:
         mask.paste(0, (round(u0 * w), round((1 - v1) * h), round(u1 * w), round((1 - v0) * h)))
     return mask
 
 
-def build(name, spec, refs, out_dir):
-    open_photo = lambda f: Image.open(os.path.join(refs, f)).convert('RGB')
-    colours = spec['colours']
-    written = []
-
-    side = spec['side']
-    x0, x1, y0, y1 = side['region']
-    big = rectify(open_photo(side['photo']), side['world'], side['image'], side['region'], 400)
-    img = reduce(big, side['size'], colours)
-    keep = [((a - x0) / (x1 - x0), (b - x0) / (x1 - x0), (c - y0) / (y1 - y0), (d - y0) / (y1 - y0)) for a, b, c, d in side['keep']]
-    belt = (side['belt'] - y0) / (y1 - y0)
-    img.putalpha(paint_mask(img, keep, belt, side.get('floor', .3)))
-    img.save(os.path.join(out_dir, f'{name}-side.png'), optimize=True)
-    written.append(f'{name}-side')
-
-    wheel = spec['wheel']
-    cx, cy = wheel['center']
-    r = wheel['radius']
-    disc = rectify(open_photo(side['photo']), side['world'], side['image'], (cx - r, cx + r, cy - r, cy + r), 400)
-    reduce(disc, (wheel['size'], wheel['size']), 24).save(os.path.join(out_dir, f'{name}-wheel.png'), optimize=True)
-    written.append(f'{name}-wheel')
-
-    front = spec['front']
+def build_face(name, face, front, open_photo, colours, out_dir):
+    """A front or rear: the car's half from the centre line to the corner, cut in strips, mirrored."""
     photo = open_photo(front['photo'])
     S = 400
     half = Image.new('RGB', (S, S))
@@ -264,9 +325,42 @@ def build(name, spec, refs, out_dir):
     for box in front['paint']:
         paint_over(img, box)
     img = reduce(img, front['size'], colours)
-    img.putalpha(paint_mask(img, front['keep'], None, front.get('floor', .35)))
-    img.save(os.path.join(out_dir, f'{name}-front.png'), optimize=True)
-    written.append(f'{name}-front')
+    mask = paint_mask(img, front['keep'], None, front.get('floor', .35), front.get('sat', .3))
+    img = even_paint(img, mask)
+    img.putalpha(mask)
+    img.save(os.path.join(out_dir, f'{name}-{face}.png'), optimize=True)
+
+
+def build(name, spec, refs, out_dir):
+    open_photo = lambda f: Image.open(os.path.join(refs, f)).convert('RGB')
+    colours = spec['colours']
+    written = []
+
+    side = spec['side']
+    x0, x1, y0, y1 = side['region']
+    big = rectify(open_photo(side['photo']), side['world'], side['image'], side['region'], 400)
+    img = reduce(big, side['size'], colours)
+    for box in side.get('paint', []):
+        paint_over(img, box)
+    keep = [((a - x0) / (x1 - x0), (b - x0) / (x1 - x0), (c - y0) / (y1 - y0), (d - y0) / (y1 - y0)) for a, b, c, d in side['keep']]
+    belt = (side['belt'] - y0) / (y1 - y0)
+    mask = paint_mask(img, keep, belt, side.get('floor', .3))
+    img = even_paint(img, mask)
+    img.putalpha(mask)
+    img.save(os.path.join(out_dir, f'{name}-side.png'), optimize=True)
+    written.append(f'{name}-side')
+
+    wheel = spec['wheel']
+    cx, cy = wheel['center']
+    r = wheel['radius']
+    disc = rectify(open_photo(side['photo']), side['world'], side['image'], (cx - r, cx + r, cy - r, cy + r), 400)
+    reduce(disc, (wheel['size'], wheel['size']), 24).save(os.path.join(out_dir, f'{name}-wheel.png'), optimize=True)
+    written.append(f'{name}-wheel')
+
+    for face in ('front', 'rear'):
+        if face in spec:
+            build_face(name, face, spec[face], open_photo, colours, out_dir)
+            written.append(f'{name}-{face}')
 
     glass = spec['glass']
     (ulx, uly), (urx, ury), (lrx, lry), (llx, lly) = glass['image']
@@ -276,7 +370,14 @@ def build(name, spec, refs, out_dir):
     written.append(f'{name}-glass')
 
     paint = spec['paint']
-    reduce(open_photo(paint['photo']).crop(paint['box']), paint['size'], 16).save(os.path.join(out_dir, f'{name}-paint.png'), optimize=True)
+    if 'side_box' in paint:
+        panel = Image.open(os.path.join(out_dir, f'{name}-side.png')).convert('RGB')
+        x0, y0, x1, y1 = paint['side_box']
+        patch = panel.crop((round(x0*panel.width), round(y0*panel.height), round(x1*panel.width), round(y1*panel.height)))
+    else:
+        patch = open_photo(paint['photo']).crop(paint['box'])
+    top = reduce(patch, paint['size'], 16)
+    even_paint(top, Image.new('L', top.size, 255)).save(os.path.join(out_dir, f'{name}-paint.png'), optimize=True)
     written.append(f'{name}-paint')
     return written
 

@@ -23,33 +23,59 @@ export function createHingedDoor({width=.94,height=2.14}={}) {
   }};
 }
 
-/** Upright paper sleeve with a tear strip and sockets for an item extracted sideways. */
-export function createPaperEnvelope({width=.36,height=.20,label='',tint='#e4d7b6'}={}) {
+/** Hand orientation from where its axes point in the prop's frame: fingers (hand -Y) and palm (hand -Z). */
+const handBasis=(fingers,palm)=>{const y=new THREE.Vector3(...fingers).normalize().negate(),z=new THREE.Vector3(...palm).negate(),x=new THREE.Vector3().crossVectors(y,z);
+ return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));};
+
+/**
+ * A mailing envelope held upright, front (+Z) printed: a return address in the upper left, a
+ * postage indicia in the upper right, an address window. With `label` the return address is that
+ * agency's. It has the thickness of what it holds (`depth`), and a tear strip along its right end.
+ * Held at both short edges: palms on the edges, fingers behind the envelope, thumbs on its front.
+ * State `tear` 0..1 tears the strip off, `pull` 0..1 slides the content out to the right.
+ */
+export function createPaperEnvelope({width=.36,height=.20,depth=.012,label='',tint='#f1eee6'}={}) {
   const root=new THREE.Group(),strip=new THREE.Group(),sockets={};
-  const stock=photoMat('paper',{color:tint});
-  const edge=photoMat('paper',{color:'#a79677'});
-  block(width,height,.009,stock,{parent:root,tile:.16});
-  block(width-.012,.0015,.0015,edge,{parent:root,y:-height*.30,z:.005,shadow:false});
-  block(.019,height,.010,stock,{parent:strip});
-  block(.002,height-.007,.011,edge,{parent:strip,x:.009,shadow:false});
+  const stock=photoMat('paper',{color:tint,rough:.9});
+  const edge=photoMat('paper',{color:'#c9c2b0'});
+  block(width,height,depth,stock,{parent:root,tile:.16});
+  // The flap's edge on the back and the glued seam at the bottom.
+  block(width-.01,.0015,.0015,edge,{parent:root,y:height*.18,z:-depth/2-.0008,shadow:false});
+  block(.022,height,depth*.9,stock,{parent:strip});
   root.add(strip);
-  if(label){
-    const art=canvasTexture(256,128,(ctx,_,w,h)=>{
-      ctx.clearRect(0,0,w,h);ctx.fillStyle='#504530';ctx.font='bold 19px monospace';ctx.fillText(label,13,31);
-      ctx.font='12px monospace';ctx.fillText('MOTOR VEHICLE SERVICES',13,48);
-    });
-    art.set(label);
-    panel(width*.91,height*.86,new THREE.MeshStandardMaterial({map:art.texture,transparent:true,roughness:.98}),{parent:root,z:.0053});
-  }
-  return {root,sockets,skipCheck:true,update(state){
+  const art=canvasTexture(512,Math.round(512*height/width),(ctx,_,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const ink='#2c2c30';ctx.fillStyle=ink;
+    if(label){
+      ctx.font=`bold ${h*.075}px Arial, sans-serif`;ctx.fillText('STATE OF CALIFORNIA',w*.05,h*.13);
+      ctx.font=`${h*.065}px Arial, sans-serif`;ctx.fillText('DEPARTMENT OF MOTOR VEHICLES',w*.05,h*.215);
+      ctx.fillText('SPECIAL PLATES UNIT',w*.05,h*.29);ctx.fillText('SACRAMENTO CA 94232',w*.05,h*.365);
+    }
+    // Postage indicia.
+    ctx.lineWidth=2;ctx.strokeStyle=ink;ctx.strokeRect(w*.77,h*.06,w*.19,h*.3);
+    ctx.font=`${h*.05}px Arial, sans-serif`;ctx.fillText('PRSRT STD',w*.79,h*.14);ctx.fillText('U.S. POSTAGE',w*.79,h*.21);ctx.fillText('PAID',w*.79,h*.28);
+    // Address window: the glassine shows the addressee through it.
+    ctx.fillStyle='rgba(214,220,222,.95)';ctx.fillRect(w*.32,h*.52,w*.46,h*.3);
+    ctx.strokeStyle='#9aa2a6';ctx.strokeRect(w*.32,h*.52,w*.46,h*.3);
+    ctx.fillStyle=ink;ctx.font=`bold ${h*.06}px "Courier New", monospace`;
+    ctx.fillText('J TARTARO',w*.35,h*.61);
+    ctx.fillStyle='#6a6e72';for(let k=0;k<2;k++)ctx.fillRect(w*.35,h*(.66+k*.07),w*(.3-k*.06),h*.025);
+  });
+  art.set(label||'plain');
+  panel(width,height,new THREE.MeshStandardMaterial({map:art.texture,transparent:true,roughness:.95}),{parent:root,z:depth/2+.0006});
+  // Hands at the short edges: palm towards the middle, fingers back behind the envelope.
+  const palmOrientations={left:handBasis([0,.15,1],[1,0,0]),right:handBasis([0,.15,1],[-1,0,0])};
+  return {root,sockets,skipCheck:true,palmOrientations,gripCurl:{left:[.9,1.05],right:[.9,1.05]},elbowDirections:{left:[.32,-1,-.28],right:[.32,-1,-.28]},update(state){
     const tear=state.tear??0,pull=state.pull??0;
-    strip.position.set(width*.5+.15*tear,.09*tear,.014+.025*tear);
+    strip.position.set(width*.5-.011+.15*tear,.09*tear,.025*tear);
     strip.rotation.z=-tear*.59;
     strip.visible=tear<.99;
-    sockets.left=[-width*.36,0,-.015];
-    sockets.right=[strip.position.x,strip.position.y,-.014];
+    sockets.left=[-width/2+.01,-height*.1,-depth/2-.01];
+    sockets.right=[strip.position.x+.005,strip.position.y-height*.1,-depth/2-.01];
     sockets.grip=sockets.left;
-    sockets.item=[pull*(width*.97),.019*pull,-.021];
+    // Carried in front of the body: attach `hold` to an actor's `carry` and the envelope sits low and forward.
+    sockets.hold=[0,.06,.035];
+    sockets.item=[pull*(width*.97),0,0];
   }};
 }
 
@@ -72,16 +98,12 @@ export function createScrewdriver(){
 /** Curbside rural mailbox. The door opens down towards +Z. */
 export function createMailbox(){
   const root=new THREE.Group(),door=new THREE.Group(),sockets={};
-  const paint=photoMat('metal-grime',{color:'#58747b',metal:.18,rough:.63});
+  // The standard US curbside box: straight sides and a round top, galvanised steel painted black.
+  const paint=photoMat('metal-grime',{color:'#3a3f41',metal:.2,rough:.5});
   const inner=photoMat('metal-panels',{color:'#242e2d'});
-  const shape=new THREE.Shape();
-  shape.moveTo(-.145,0);shape.lineTo(.145,0);shape.lineTo(.145,.147);
-  shape.lineTo(.108,.214);shape.lineTo(.048,.243);shape.lineTo(-.048,.243);
-  shape.lineTo(-.108,.214);shape.lineTo(-.145,.147);shape.closePath();
-  const hole=new THREE.Path();
-  hole.moveTo(-.128,.014);hole.lineTo(-.128,.143);hole.lineTo(-.096,.197);
-  hole.lineTo(-.044,.225);hole.lineTo(.044,.225);hole.lineTo(.096,.197);
-  hole.lineTo(.128,.143);hole.lineTo(.128,.014);hole.closePath();
+  const tunnel=(r,base,n=12)=>{const pts=[[-r,base]];for(let i=0;i<=n;i++){const a=PI-i*PI/n;pts.push([Math.cos(a)*r,.105+Math.sin(a)*r]);}pts.push([r,base]);return pts;};
+  const shape=new THREE.Shape(tunnel(.145,0).map(([x,y])=>new THREE.Vector2(x,y)));
+  const hole=new THREE.Path(tunnel(.128,.014).map(([x,y])=>new THREE.Vector2(x,y)).reverse());
   shape.holes.push(hole);
   const shell=new THREE.ExtrudeGeometry(shape,{depth:.47,bevelEnabled:false});
   block(.001,.001,.001,paint,{parent:root,y:1.03,z:-.24,geometry:shell});
@@ -101,6 +123,7 @@ export function createMailbox(){
     flag.rotation.x=(1-(state.flag??0))*-PI/2;
     sockets.latch=[0,1.04+Math.cos(door.rotation.x)*.19,.25+Math.sin(door.rotation.x)*.19];
     sockets.slot=[0,1.135,.19];
+    sockets.inside=[0,1.075,-.035];
     sockets.flag=[.165,1.30,.16];
   }};
 }
@@ -130,25 +153,52 @@ export function createDeliveryVan(){
 }
 
 /** Printing desktop calculator with movable keys and a paper strip that emerges from its slot. */
-export function createPrintingCalculator({drawTape=(ctx,_,w,h)=>{ctx.fillStyle='#eee9da';ctx.fillRect(0,0,w,h);}}={}){
-  const root=new THREE.Group(),keys=[];
-  const shell=photoMat('plastic',{color:'#bab5a7',rough:.62});
-  block(.23,.05,.255,shell,{parent:root,y:.025});
-  block(.23,.048,.095,shell,{parent:root,y:.058,z:-.075});
-  block(.177,.024,.03,black,{parent:root,y:.082,z:-.096});
-  const tape=canvasTexture(192,256,drawTape);tape.set('receipt');
-  const strip=panel(.102,.15,new THREE.MeshStandardMaterial({map:tape.texture,roughness:.9}),{parent:root,y:.093,z:-.107,rx:-PI/2});
-  const light=photoMat('plastic',{color:'#d8d1c1'}),accent=photoMat('plastic',{color:'#825042'});
-  for(let row=0;row<4;row++)for(let col=0;col<4;col++){
-    keys.push(block(.034,.009,.025,col===3?accent:light,{parent:root,x:(col-1.5)*.045,y:.055,z:-.025+row*.036}));
+export function createPrintingCalculator({drawTape}={}){
+  const root=new THREE.Group(),deck=new THREE.Group(),keys=[];
+  const shell=photoMat('copier-shell',{color:'#c6beac'}),base=photoMat('plastic',{color:'#403d39'});
+  // Side elevation of the molded case, with a raised printer bay behind the keyboard.
+  const profile=new THREE.Shape();
+  const outline=[[-.143,.01],[-.143,.082],[-.128,.104],[-.058,.104],[-.04,.080],[.123,.042],[.139,.031],[.139,.01]];
+  outline.forEach(([z,y],i)=>i?profile.lineTo(-z,y):profile.moveTo(-z,y));profile.closePath();
+  const casing=new THREE.ExtrudeGeometry(profile,{depth:.213,bevelEnabled:true,bevelSize:.005,bevelThickness:.004,bevelSegments:1});
+  casing.translate(0,0,-.1065);casing.rotateY(PI/2);
+  const caseMesh=new THREE.Mesh(casing,shell);caseMesh.castShadow=true;root.add(caseMesh);
+  block(.21,.012,.27,base,{parent:root,y:.006});
+  deck.position.set(0,.067,.018);deck.rotation.x=.22;root.add(deck);
+  const legends=['7','8','9','÷','4','5','6','×','1','2','3','−','0','00','.','='];
+  const sockets={};
+  for(const [i,label] of legends.entries()){
+    const x=(i%4-1.5)*.043,z=(Math.floor(i/4)-1.5)*.036;
+    const g=new THREE.Group();g.position.set(x,.004,z);deck.add(g);keys.push(g);
+    const op=i%4===3,cap=photoMat('plastic',{color:op?'#754136':'#ded7c3'});
+    block(.035,.009,.028,base,{parent:g,y:.003});block(.031,.01,.024,cap,{parent:g,y:.009});
+    const glyph=canvasTexture(64,48,(ctx,_,w,h)=>{ctx.clearRect(0,0,w,h);ctx.fillStyle=op?'#fff5df':'#272626';ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,w/2,h/2);});glyph.set(label);
+    panel(.029,.023,new THREE.MeshBasicMaterial({map:glyph.texture,transparent:true}),{parent:g,y:.0143,rx:-PI/2});
+    const pos=new THREE.Vector3(x,.027,z);deck.localToWorld(pos);sockets['key'+i]=pos.toArray();
   }
-  const sockets=Object.fromEntries(keys.map((key,i)=>['key'+i,[key.position.x,.070,key.position.z]]));
+  for(const side of [-1,1])block(.012,.065,.028,base,{parent:root,x:side*.061,y:.107,z:-.123});
+  const spool=prism(.031,.031,.105,paper,{parent:root,y:.141,z:-.125,rz:PI/2,sides:24});
+  for(const side of [-1,1])prism(.009,.009,.009,black,{parent:root,x:side*.054,y:.141,z:-.125,rz:PI/2,sides:12});
+  block(.135,.009,.019,black,{parent:root,y:.105,z:-.080});
+  const tape=canvasTexture(256,320,drawTape??((ctx,_,w,h)=>{ctx.fillStyle='#efe8d6';ctx.fillRect(0,0,w,h);}));tape.set('receipt');
+  const sections=16,geometry=new THREE.PlaneGeometry(1,1,1,sections),p=geometry.attributes.position,uv=geometry.attributes.uv;
+  const strip=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({map:tape.texture,side:THREE.DoubleSide,roughness:.92}));
+  strip.frustumCulled=false;root.add(strip);
   return {root,sockets,skipCheck:true,update(state){
-    const feed=state.feed??0;
-    strip.visible=feed>.002;
-    strip.scale.y=Math.max(.001,feed);
-    strip.position.z=-.106-.072*feed;
-    keys.forEach((key,i)=>{key.position.y=.055-(state.key===String(i)?.005:0);});
+    const feed=Math.max(0,Math.min(1,state.feed??0));
+    // Advance a constant-width strip around the guide. Printed characters keep
+    // their physical size as successive rows clear the slot.
+    for(let row=0;row<=sections;row++){
+      const length=feed*(1-row/sections),theta=length*1.35;
+      for(let edge=0;edge<2;edge++){
+        const i=row*2+edge;
+        p.setXYZ(i,(edge-.5)*.112,.108+.14*Math.sin(theta),-.080+.096*(1-Math.cos(theta)));
+        uv.setXY(i,edge,1-feed+length);
+      }
+    }
+    strip.visible=feed>.001;p.needsUpdate=true;uv.needsUpdate=true;geometry.computeVertexNormals();
+    spool.rotation.x=-feed*4.4;
+    keys.forEach((g,i)=>{g.position.y=.004-(state.key===String(i)?.005:0);});
   }};
 }
 

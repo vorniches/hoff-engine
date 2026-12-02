@@ -24,6 +24,17 @@ The reference implementation is the machine core, `src/story/core.js`, with `src
 - **Devices from reference photos.** A device is a few boxes whose faces are cut from a public-domain photo of the real thing: the face is rectified, brand marks are painted out, the result is reduced like every photo texture (`scripts/device-textures.py`). Small parts get textures too; canvas is only for words that exist in the world (screens, displays, printouts).
 - **Light as geometry.** Glows, beams, halos and coronas are additive meshes, not modern lighting tricks.
 
+## The picture: light and post
+
+The frame should read like a game of the time shown on a screen of the time, not like a clean modern render.
+
+- **The analog signal is on by default.** The post chain softens the horizontal resolution and smears colour wider than brightness, offset to the right (`analog`, default 0.7 in `src/engine/visual/post.js`). It takes the perfect edge off the geometry. Do not switch it off for a whole story; worn tape (`vhs`: scan lines, noise bands, jitter) is an extra for shots that call for it.
+- **No bloom.** Soft glow around everything bright is the mark of modern rendering; `bloomStrength` defaults to 0. Glows, lamps and neon are additive geometry and sprites.
+- **Flat, even light.** A strong sky and ground fill with few gradations, the way vertex-lit levels looked, rather than soft realistic falloff. Night is readable: walls keep their photo textures in the fill, lamps and signs mark the places.
+- **Thin haze.** Fog only far away; it must not wash the textures of near and middle buildings into flat colour.
+- **Lit things stay textured.** Emissive signs and windows are bright but not blown out to white, so their texels show.
+- **Matte ground.** Roads and floors have no specular sheen; pools of light are small textures in a few hard steps.
+
 The street look of the first story (`look/materials.js`, procedural surfaces; plan in `implementation-plans/street-look.md`) came before this direction. New locations use the photo-texture approach.
 
 ## Cars
@@ -33,7 +44,7 @@ Cars are built like the devices, from photos of the real model (`src/story/vehic
 - **Reference.** A public-domain three-quarter front photo of the model, light paint (white or silver), both wheels visible, nothing in front of the body. IFCAR's photos on Wikimedia Commons cover most American cars of the era.
 - **Side.** The side is rectified square on with a homography fitted to the tops and bottoms of both tyres: the wheel base and the tyre diameter of the model are known, so the texture is in metres. The body's outline is traced on that rectified image, so geometry and texture agree.
 - **Front.** The car's left half of the front is cut in two or three vertical strips (bilinear per strip, so no seams), straightened where the bumper bulges at the centre line (`level`), and mirrored. Brand marks are painted out.
-- **Geometry.** The side outline is extruded across the width with the wheel arches cut in, tapered in plan at the bumpers; a greenhouse with tumblehome sits on top. Sides take the side photo, the nose the front photo, bonnet and roof a patch of the bonnet photo, windscreen and rear window the windscreen photo, the wheels the rectified wheel. Lamps, grille and glass come from the photos, not from modelled parts.
+- **Geometry.** Cut the wheel arches into the side profile. Join each fender to a curved bumper and carry the front or rear photograph continuously around its corners, so each lamp appears once. Narrow the cabin toward the roof. Use rectified glass and wheel photos and a clean patch of painted bodywork for the hood and roof.
 - **Colour.** The side and front textures carry a paint mask in alpha: below the belt line every panel texel is paint, above it only the light pillars and roof. The story tints paint with any colour; lamps, glass, tyres and trim stay as photographed.
 - **Plates.** The only drawn texture: words that exist in the world.
 

@@ -3,7 +3,7 @@
  "beats": [
   {
    "id": "pick",
-   "vo": "In 2016, a security researcher in California picks the nerdiest licence plate he can think of:"
+   "vo": "In 2016, Joseph Tartaro – a security researcher in California – picks the nerdiest licence plate he can think of:"
   },
   {
    "id": "plate",
@@ -27,7 +27,7 @@
   },
   {
    "id": "mail",
-   "vo": "The envelopes start coming."
+   "vo": "And then the envelopes start coming."
   },
   {
    "id": "strangers",
@@ -39,7 +39,7 @@
   },
   {
    "id": "blank",
-   "vo": "the plate field stays empty."
+   "vo": "the plate field in database stays empty."
   },
   {
    "id": "null",
@@ -51,19 +51,19 @@
   },
   {
    "id": "total",
-   "vo": "More than twelve thousand dollars."
+   "vo": "He got more than twelve thousand dollars."
   },
   {
    "id": "dmv",
-   "vo": "The DMV clears most of it in the end."
+   "vo": "Happily the DMV clears most of it in the end."
   },
   {
    "id": "keep",
-   "vo": "He keeps the plate."
+   "vo": "And Tartaro keeps his plate."
   },
   {
    "id": "moral",
-   "vo": "Turns out, nothing is very expensive thing to put on a car."
+   "vo": "Turns out, \"nothing\" is very expensive thing to put on a car."
   }
  ]
 }

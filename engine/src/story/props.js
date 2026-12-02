@@ -354,7 +354,10 @@ export function createPhone({scale=1,photoCase=false,drawScreen=null}={}){
  }ctx.fillStyle=state==='file'?'#123':'#0f1726';ctx.fillRect(0,0,w,h);ctx.fillStyle='#3a76f0';ctx.beginPath();ctx.arc(w/2,h/2,18,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(w/2,h/2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#000';ctx.beginPath();ctx.roundRect(w/2-9,4,18,6,3);ctx.fill();}),{pixel:photoCase||drawScreen?1:2});s.set(drawScreen?'off':1);
  const scr=new THREE.Mesh(new THREE.PlaneGeometry(photoCase?.065:.07,photoCase?.099:.148),new THREE.MeshStandardMaterial({map:s.texture,emissive:'#fff',emissiveMap:s.texture,emissiveIntensity:.8,roughness:.15}));scr.rotation.x=-Math.PI/2;scr.position.y=.0105;root.add(scr);
  // USB-C on the bottom edge (+Z); a cable plugs in along +Z.
- return {root,update:state=>{if(drawScreen)s.set(state.screen??'off');scr.visible=Boolean(drawScreen)||!photoCase||Boolean(state.ringing);},sockets:{grip:[0,.006,0],screen:[0,.011,0],tap:[.017,.020,.034],edge:[.035,-.028,.052]},ports:{port:{p:[0,.0055,.08],dir:[0,0,1],size:[.009,.0035]}}};
+ const tapPalm=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(
+  new THREE.Vector3(0,0,-1),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,1,0)));
+ return {root,fingertipSockets:['tap'],palmOrientations:{tap:tapPalm},gripCurl:{tap:[.06,.08]},
+  update:state=>{if(drawScreen)s.set(state.screen??'off');scr.visible=Boolean(drawScreen)||!photoCase||Boolean(state.ringing);},sockets:{grip:[0,.006,0],screen:[0,.011,0],tap:[.017,.020,.034],edge:[.035,-.028,.052]},ports:{port:{p:[0,.0055,.08],dir:[0,0,1],size:[.009,.0035]}}};
 }
 
 /** Handheld megaphone, held from its grip at the origin. */

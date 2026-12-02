@@ -106,9 +106,14 @@ export function createTicket({drawPage,drawRecord,width=.216,depth=.28,photo=[.0
   record=panel(PW,PH*.12,new THREE.MeshBasicMaterial({map:recordArt.texture,transparent:true,toneMapped:false}),{
    parent:root,x:px,y:.002,z:pz+PH*.44,rx:-PI/2});
  }
+ const gripOrientation=side=>{
+  const y=new THREE.Vector3(side*.28,0,1).normalize(),z=new THREE.Vector3(0,-1,0);
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(y,z),y,z));
+ };
  let target=null,cam=null,live=false;
- return {root,skipCheck:true,
-  sockets:{center:[0,.0016,0],photo:[px,.0018,pz],gripL:[-width/2+.025,.002,depth/2-.03],gripR:[width/2-.025,.002,depth/2-.03]},
+ return {root,skipCheck:true,palmOrientations:{gripL:gripOrientation(-1),gripR:gripOrientation(1)},
+  gripCurl:{gripL:[.10,.14],gripR:[.10,.14]},elbowDirections:{gripL:[.23,-1,-.28],gripR:[.23,-1,-.28]},
+  sockets:{center:[0,.0016,0],photo:[px,.0018,pz],gripL:[-width/2-.006,-.030,depth*.447],gripR:[width/2+.006,-.030,depth*.447]},
   renderFeed(renderer,scene,fit,{view=null,lightsAt=null}={}){
    if(!live||!cam)return;
    if(view){pic.updateWorldMatrix(true,false);_sphere.copy(pic.geometry.boundingSphere??(pic.geometry.computeBoundingSphere(),pic.geometry.boundingSphere)).applyMatrix4(pic.matrixWorld);
@@ -139,7 +144,7 @@ export function createTicket({drawPage,drawRecord,width=.216,depth=.28,photo=[.0
  * first `count` of them (fractions grow the last one in). Seeded, so the heap is the same on every seek.
  * The heap spreads over `radius` and rises toward the middle.
  */
-export function createEnvelopes({max=60,radius=.55,seed=11}={}){
+export function createEnvelopes({max=60,radius=.55,seed=11,spill=false}={}){
  const root=new THREE.Group(),random=rng(seed),paper=photoMat('paper',{color:'#f2efe6',rough:.9}),manila=photoMat('paper',{color:'#d9c49a',rough:.9});
  const windowMat=flat('#cfd6da',{rough:.4}),list=[];
  for(let i=0;i<max;i++){
@@ -150,9 +155,43 @@ export function createEnvelopes({max=60,radius=.55,seed=11}={}){
   block(.24,.004,.105,m,{parent:g,shadow:true});
   block(.09,.001,.032,windowMat,{parent:g,x:-.04,y:.0025,z:.01,shadow:false});
   root.add(g);list.push(g);
+  if(spill){
+   // Packed sheets leave along the open door, then fan out under gravity.
+   // Keep the landing and the flight on the same mesh at its printed size.
+   g.userData.flight={delay:(i<max*.55?.18+i*.033:1.04+(i-max*.55)*.046),
+    x:(random()-.5)*.032,y:1.067+i*.003,z:.07+random()*.045,
+    dx:-.23-random()*.83,dz:.64+random()*.64,yaw:(random()-.5)*2.5,
+    flutter:.4+random()*.65,phase:random()*PI*2,duration:.64+random()*.26};
+  }
  }
- return {root,skipCheck:true,sockets:{top:[0,.01+max*.0042,0]},update(state){
+ return {root,skipCheck:true,sockets:{top:[0,.01+max*.0042,0]},update(state,t){
+  if(spill){
+   const elapsed=t-(state.releaseAt??Infinity);
+   for(const [i,g] of list.entries()){
+    const f=g.userData.flight,age=Math.max(0,elapsed-f.delay),slide=Math.min(age/.22,1);
+    const u=Math.min(1,Math.max(0,(age-.22)/f.duration)),wave=Math.sin(PI*u);
+    const x=f.x+f.dx*u,z=f.z+(.54-f.z)*slide+f.dz*u;
+    const floor=state.ground(root.position.x+f.x+f.dx,root.position.z+.54+f.dz,.2)-root.position.y+.003;
+    g.position.set(x,f.y+(floor+.003*(i%4)-f.y)*u*u+.08*wave,z);
+    g.rotation.set(wave*.56*Math.sin(f.phase+u*7),f.yaw*u,wave*f.flutter*Math.sin(f.phase+u*9));
+   }
+   return;
+  }
   const c=state.count??0;
   list.forEach((g,i)=>{const k=Math.min(1,Math.max(0,c-i));g.visible=k>0;g.scale.setScalar(k>0?.6+.4*k:1);});
  }};
+}
+
+/**
+ * The setting sun as light geometry: a bright disc and a wide warm halo, additive, unaffected by fog,
+ * so it reads through the haze at the end of a long street. Place it far away (beyond the location's
+ * backdrop ring, so the ridge covers its lower edge). Option `size` (metres), `color`.
+ */
+export function createSunDisc({size=40,color='#ffc070'}={}){
+ const root=new THREE.Group();
+ const disc=coronaSprite('#fff0c8',size,{parent:root});disc.material.fog=false;
+ const halo=coronaSprite(color,size*4.5,{parent:root,opacity:.55});halo.material.fog=false;
+ const wide=coronaSprite('#ff7a3a',size*10,{parent:root,opacity:.25});wide.material.fog=false;
+ for(const s of [disc,halo,wide])s.renderOrder=-1;
+ return {root,skipCheck:true,sockets:{center:[0,0,0]}};
 }
