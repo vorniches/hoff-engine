@@ -15,8 +15,9 @@ const _sphere=new THREE.Sphere(),_frustum=new THREE.Frustum(),_m4=new THREE.Matr
  * `span` metres along -Z over the road at `height`; signal heads hang over the lanes. The camera box
  * sits on the arm at `cameraAt` (distance along the arm) and looks along +X, down at the oncoming lane.
  * State `flash` 0..1 fires the strobe. Sockets: `lens` (front of the camera), `sign`, `top`.
+ * `camera: false` leaves a plain signal mast: no camera, strobe or sign.
  */
-export function createEnforcementCamera({span=6.2,height=5.6,cameraAt=3.2,tilt=.42,signals=[1.6,4.6]}={}){
+export function createEnforcementCamera({span=6.2,height=5.6,cameraAt=3.2,tilt=.42,signals=[1.6,4.6],camera=true}={}){
  const root=new THREE.Group();
  const green=photoMat('metal-grime',{color:'#3f8a64',rough:.6,metal:.3});
  const steel=photoMat('metal-panels',{color:'#b8bcc0',rough:.5,metal:.4});
@@ -25,21 +26,30 @@ export function createEnforcementCamera({span=6.2,height=5.6,cameraAt=3.2,tilt=.
  block(.5,.08,.5,steel,{parent:root,y:.04});
  const arm=prism(.075,.09,span,green,{parent:root,y:height,z:-span/2,rx:PI/2,sides:8,tile:.6});arm.rotation.x=PI/2;
  prism(.09,.09,.06,green,{parent:root,y:height,z:-span,rx:PI/2,sides:8});
- // The sign on the pole, facing traffic (+X).
- const sign=panel(.6,.8,photoMat('enforcement-sign',{rough:.7}),{parent:root,x:.17,y:2.9,ry:PI/2,shadow:true});
- block(.02,.84,.64,steel,{parent:root,x:.155,y:2.9});
- // Signal heads: the photo's yellow housings, three lenses facing traffic as light geometry.
+ // Signal heads: a painted yellow housing on a black backplate, three lenses of dark tinted glass under
+ // black visors, facing traffic (+X). The lit lens glows.
+ const paint=photoMat('metal-grime',{color:'#e2b234',rough:.55,metal:.2}),black=flat('#151515',{rough:.6});
  const heads=[];
  for(const z of signals){
   const g=new THREE.Group();g.position.set(0,height-.55,-z);root.add(g);
-  block(.04,.18,.04,green,{parent:g,y:.48});
-  block(.28,.92,.32,photoMat('signal-head',{color:'#f0c040',rough:.5}),{parent:g,tile:.3});
-  const lenses=['#ff2a1a','#ffb020','#3aff7a'].map((c,i)=>{
-   block(.12,.04,.26,photoMat('signal-head',{color:'#e0a830'}),{parent:g,x:.2,y:.3-i*.3+.12});
-   return prism(.1,.1,.02,flat(c,{emissive:c,emissiveIntensity:0}),{parent:g,x:.145,y:.3-i*.3,rz:PI/2,sides:10});
+  block(.04,.18,.04,green,{parent:g,y:.52});
+  block(.26,.9,.3,paint,{parent:g});
+  block(.02,1.12,.5,black,{parent:g,x:-.14});
+  const lenses=[['#ff2a1a','#3a0c08'],['#ffb020','#3a2608'],['#3aff7a','#08301a']].map(([c,dark],i)=>{
+   const y=.3-i*.3;
+   block(.2,.015,.25,black,{parent:g,x:.23,y:y+.125});
+   for(const s of [-1,1])block(.2,.17,.015,black,{parent:g,x:.23,y:y+.04,z:s*.125});
+   const lens=prism(.1,.1,.02,flat(dark,{emissive:c,emissiveIntensity:0,rough:.2}),{parent:g,x:.14,y,rz:PI/2,sides:12});
+   return {lens,halo:coronaSprite(c,0,{parent:g,x:.19,y,opacity:.8})};
   });
   heads.push(lenses);
  }
+ const signalState=on=>{for(const lenses of heads)lenses.forEach(({lens,halo},i)=>{lens.material.emissiveIntensity=i===on?3:0;halo.scale.setScalar(i===on?.5:0);});};
+ // A plain signal mast without the camera, its strobe and its sign (`camera: false`).
+ if(!camera)return {root,sockets:{lens:[0,height,-cameraAt],sign:[.18,2.9,0],top:[0,height+.4,0]},update(state){signalState(state.light??0);}};
+ // The sign on the pole, facing traffic (+X).
+ panel(.6,.8,photoMat('enforcement-sign',{rough:.7}),{parent:root,x:.17,y:2.9,ry:PI/2,shadow:true});
+ block(.02,.84,.64,steel,{parent:root,x:.155,y:2.9});
  // Camera: a white box on a short post under the arm, tilted down at the lane; the lens window in front.
  const cam=new THREE.Group();cam.position.set(0,height-.12,-cameraAt);root.add(cam);
  block(.08,.25,.08,steel,{parent:cam,y:-.1});
@@ -57,14 +67,13 @@ export function createEnforcementCamera({span=6.2,height=5.6,cameraAt=3.2,tilt=.
  // The lens socket in world-local coordinates.
  box.updateMatrix();cam.updateMatrix();
  const lensLocal=new THREE.Vector3(.34,0,0).applyMatrix4(box.matrix).applyMatrix4(cam.matrix);
- return {root,skipCheck:true,
+ return {root,
   sockets:{lens:lensLocal.toArray(),sign:[.18,2.9,0],top:[0,height+.4,0]},
   update(state){
    const f=state.flash??0;
    lamp.material.emissiveIntensity=f*6;halo.scale.setScalar(f*3.2);halo.material.opacity=f;light.intensity=f*900;
    // Signals: `light` 0 red, 1 amber, 2 green.
-   const on=state.light??0;
-   for(const lenses of heads)lenses.forEach((m,i)=>{m.material.emissiveIntensity=i===on?3:0;});
+   signalState(state.light??0);
   }};
 }
 
@@ -111,7 +120,7 @@ export function createTicket({drawPage,drawRecord,width=.216,depth=.28,photo=[.0
   return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(y,z),y,z));
  };
  let target=null,cam=null,live=false;
- return {root,skipCheck:true,palmOrientations:{gripL:gripOrientation(-1),gripR:gripOrientation(1)},
+ return {root,palmOrientations:{gripL:gripOrientation(-1),gripR:gripOrientation(1)},
   gripCurl:{gripL:[.10,.14],gripR:[.10,.14]},elbowDirections:{gripL:[.23,-1,-.28],gripR:[.23,-1,-.28]},
   sockets:{center:[0,.0016,0],photo:[px,.0018,pz],gripL:[-width/2-.006,-.030,depth*.447],gripR:[width/2+.006,-.030,depth*.447]},
   renderFeed(renderer,scene,fit,{view=null,lightsAt=null}={}){
@@ -164,7 +173,7 @@ export function createEnvelopes({max=60,radius=.55,seed=11,spill=false}={}){
     flutter:.4+random()*.65,phase:random()*PI*2,duration:.64+random()*.26};
   }
  }
- return {root,skipCheck:true,sockets:{top:[0,.01+max*.0042,0]},update(state,t){
+ return {root,sockets:{top:[0,.01+max*.0042,0]},update(state,t){
   if(spill){
    const elapsed=t-(state.releaseAt??Infinity);
    for(const [i,g] of list.entries()){
@@ -193,5 +202,5 @@ export function createSunDisc({size=40,color='#ffc070'}={}){
  const halo=coronaSprite(color,size*4.5,{parent:root,opacity:.55});halo.material.fog=false;
  const wide=coronaSprite('#ff7a3a',size*10,{parent:root,opacity:.25});wide.material.fog=false;
  for(const s of [disc,halo,wide])s.renderOrder=-1;
- return {root,skipCheck:true,sockets:{center:[0,0,0]}};
+ return {root,sourceRadius:size/2,sockets:{center:[0,0,0]}};
 }

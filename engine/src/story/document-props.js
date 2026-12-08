@@ -76,7 +76,12 @@ export function createLightbox({drawPage}={}) {
   }};
 }
 
-/** Floor-standing multifunction copier with a hinged feeder and a recessed output bay. */
+// Sheets the output bay of the copier can show piled up, and the height of one in the pile.
+const PILE=40,PILE_STEP=.001;
+/**
+ * Floor-standing multifunction copier with a hinged feeder and a recessed output bay. States: `feed`
+ * 0..1 (a copy coming out), `outputPage`, `stack` (copies piled in the bay), `stackPage` (the top one).
+ */
 export function createCopier({drawPage}={}) {
   const root=new THREE.Group();
   const skin=(name,color='#ffffff')=>photoMat('copier-'+name,{color,rough:.76});
@@ -124,7 +129,19 @@ export function createCopier({drawPage}={}) {
     printed.set('original');
     const sheet=panel(.245,.31,new THREE.MeshStandardMaterial({map:printed.texture,roughness:1}),
       {parent:root,x:.07,y:.697,rx:horizontal});
-    output={printed,sheet};
+    // Copies pile up in the output bay: `stack` sheets, the top one printed with `stackPage`. A sheet
+    // that comes out (`feed`) slides over the pile; set `stack` up by one when it has landed.
+    const top=canvasTexture(640,880,drawPage);
+    top.set('original');
+    const pile=new THREE.Group();pile.position.set(.07,.6915,.045);root.add(pile);
+    const paper=photoMat('paper',{color:'#f2efe6',rough:1});
+    const leaves=Array.from({length:PILE},(_,i)=>{
+      const leaf=block(.245,.0008,.31,paper,{parent:pile,y:i*PILE_STEP+.0004,shadow:false});
+      leaf.rotation.y=((i*7919)%13-6)*.004;leaf.position.x=((i*104729)%11-5)*.0007;leaf.visible=false;return leaf;
+    });
+    const face=panel(.245,.31,new THREE.MeshStandardMaterial({map:top.texture,roughness:1}),{parent:pile,rx:horizontal});
+    face.visible=false;
+    output={printed,sheet,top,leaves,face};
     panel(.255,.355,new THREE.MeshStandardMaterial({map:page.texture,roughness:1}),
       {parent:root,x:-.055,y:.912,z:-.035,rx:horizontal});
   }
@@ -171,8 +188,13 @@ export function createCopier({drawPage}={}) {
     if(output){
       const feed=unit(state.feed??0,'feed');
       output.printed.set(state.outputPage??'copy');
+      const n=Math.max(0,Math.min(PILE,Math.round(state.stack??0)));
+      output.leaves.forEach((leaf,i)=>{leaf.visible=i<n;});
+      output.face.visible=n>0;
+      if(n>0){const last=output.leaves[n-1];output.face.position.set(last.position.x,n*PILE_STEP+.0002,0);output.face.rotation.z=last.rotation.y;output.top.set(state.stackPage??'copy');}
       output.sheet.visible=feed>0;
       output.sheet.scale.y=feed;
+      output.sheet.position.y=.697+n*PILE_STEP;
       output.sheet.position.z=-.11+.155*feed;
     }
     lid.rotation.x=-1.24*unit(state.open??0,'open');
@@ -276,17 +298,22 @@ export function createScanBar({length=2,drop=.9,color='#bff4ff'}={}) {
 }
 
 /**
- * A stack of printed sheets that can grow: paper block with a darker edge band every few
- * centimetres, `height` in metres when full. State `grow` (0..1) sets the current height.
+ * A bound stack of printed sheets. Loose sheets are separate carryable objects. `drawTop(ctx, w, h)`
+ * prints the top sheet (a year on a block of tear-off calendar pages); `band` sets the spacing of the
+ * darker bands down its sides. Sockets `gripL` and `gripR` are the middles of its left and right sides,
+ * for carrying it in both hands.
  */
-export function createPaperStack({width=.21,depth=.297,height=1}={}) {
+export function createPaperStack({width=.21,depth=.297,height=1,drawTop=null,band:bandStep=.09}={}) {
   const root=new THREE.Group(),stack=new THREE.Group();root.add(stack);
   const paper=photoMat('paper',{color:'#cdc5b2'}),band=photoMat('paper',{color:'#a59c88'});
-  block(width,height,depth,paper,{parent:stack,y:height/2,tile:.3});
-  for(let y=.06;y<height;y+=.09)block(width+.004,.006,depth+.004,band,{parent:stack,y,tile:.3});
-  return {root,sockets:{top:[0,height,0]},update(state){
-    const g=unit(state.grow??1,'grow');stack.scale.y=Math.max(.001,g);stack.visible=g>0;
-  }};
+  // The block itself carries what is stacked on it.
+  block(width,height,depth,paper,{parent:stack,y:height/2,tile:.3}).userData.support=true;
+  for(let y=bandStep*.66;y<height;y+=bandStep)block(width+.004,.006,depth+.004,band,{parent:stack,y,tile:.3});
+  if(drawTop){
+    const px=256,art=canvasTexture(px,Math.round(px*depth/width),(ctx,_,w,h)=>drawTop(ctx,w,h),{pixel:2});art.set(1);
+    panel(width*.98,depth*.98,new THREE.MeshStandardMaterial({map:art.texture,roughness:.9}),{parent:stack,y:height+.0015,rx:-Math.PI/2});
+  }
+  return {root,sockets:{top:[0,height,0],gripL:[-width/2,height*.5,0],gripR:[width/2,height*.5,0],center:[0,height/2,0]}};
 }
 
 /**
@@ -344,7 +371,9 @@ export function createGlowCard({drawFace,width=.2,height=.26,pixels=256}={}) {
   art.set('default');art.texture.magFilter=THREE.NearestFilter;
   const material=new THREE.MeshBasicMaterial({map:art.texture,transparent:true,toneMapped:false,side:THREE.DoubleSide});
   panel(width,height,material,{parent:root,y:height/2});
-  return {root,sockets:{center:[0,height/2,0]},update(state){
+  // Projected or emitted light, not a body: it rests on nothing, so the physical checks skip it.
+  // Device state: `face`, the picture shown.
+  return {root,states:['face'],sockets:{center:[0,height/2,0]},update(state){
     art.set(state.face??'default');const on=unit(state.on??1,'on');material.opacity=on;root.visible=on>0;
   }};
 }
@@ -418,7 +447,7 @@ export function createWallMap({drawMap,width=1.6,height=1.2,pixels=1400,marks={}
     for(const m of [band,halo]){m.position.copy(c);root.add(m);}
     ringParts={band,halo};
   }
-  return {root,skipCheck:true,sockets,palmOrientations,gripCurl,update(state){
+  return {root,sockets,palmOrientations,gripCurl,update(state){
     art.set(Math.round(unit(state.ink??0,'ink')*500)/500);
     for(const [name,g] of Object.entries(pinMeshes)){
       const p=unit(state['pin_'+name]??0,'pin_'+name);g.visible=p>0;
@@ -442,17 +471,25 @@ export function createWallMap({drawMap,width=1.6,height=1.2,pixels=1400,marks={}
 }
 
 /**
- * A felt-tip marker: a slim plastic body with a cap on its back end, tip at the origin, pointing -Y, or
- * pointing -Z with `forward` (to write on a wall: turn the prop so -Z faces the wall).
+ * A felt-tip marker: a slim plastic body with a cap on its back end, tip at the origin, pointing -Y with
+ * its back end leaning `lean` radians towards +Z (the writer sits on the +Z side), or pointing -Z with
+ * `forward` (to write on a wall: turn the prop so -Z faces the wall).
+ *
+ * Held like a pen: the fingers run along the body towards the tip and the marker lies in front of the
+ * palm, so the fingers curl onto it near the tip. The hand's origin sits behind the marker, on the far
+ * side from the palm; the grip socket is that point, not a point on the marker's axis.
  */
-export function createMarker({color='#1e2a6a',forward=false}={}) {
-  const outer=new THREE.Group(),root=new THREE.Group();outer.add(root);if(forward)root.rotation.x=Math.PI/2;
+export function createMarker({color='#1e2a6a',forward=false,lean=.45}={}) {
+  const outer=new THREE.Group(),root=new THREE.Group();outer.add(root);root.rotation.x=forward?Math.PI/2:lean;
   const body=photoMat('plastic',{color:'#e8e4da',rough:.5}),cap=photoMat('plastic',{color,rough:.45});
   prism(.0035,.0015,.012,photoMat('plastic',{color:'#20202a',rough:.6}),{parent:root,y:.006,sides:6});
   prism(.007,.0055,.012,cap,{parent:root,y:.018,sides:6});
   prism(.0075,.0075,.1,body,{parent:root,y:.074,sides:6});
   prism(.008,.008,.025,cap,{parent:root,y:.136,sides:6});
-  // Held like a pen in a fist: fingers along the body towards the tip, palm turned down.
-  const hold=forward?basis([0,0,-1],[0,-1,0]):basis([0,-1,0],[0,0,-1]);
-  return {root:outer,skipCheck:true,sockets:{tip:[0,0,0],grip:forward?[0,0,.1]:[0,.1,0]},palmOrientations:{grip:hold},gripCurl:{grip:[1.25,1.35]}};
+  // In the marker's own frame: fingers towards the tip (-Y), palm facing +Z (the writer's side, down
+  // once the marker leans back), the hand's origin 2.6 cm behind the marker and 11 cm up from the tip.
+  const turn=new THREE.Quaternion().setFromEuler(root.rotation);
+  const hold=turn.clone().multiply(basis([0,-1,0],[0,0,1]));
+  const grip=new THREE.Vector3(0,.11,-.026).applyQuaternion(turn).toArray(),back=new THREE.Vector3(0,.148,0).applyQuaternion(turn).toArray();
+  return {root:outer,sockets:{tip:[0,0,0],grip,back},palmOrientations:{grip:hold},gripCurl:{grip:[.5,.65]}};
 }

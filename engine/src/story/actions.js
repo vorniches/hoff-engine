@@ -17,14 +17,19 @@
  * Durations default per verb; walks derive theirs from distance and speed.
  * Positions: [x,z] (height from supports), [x,y,z], or '@anchor'.
  *
- * Actor verbs: place, walk, approach, sit, stand, pose, wait, turn, look, reach, type, pickUp, putDown, putOn, give, receive.
+ * Actor verbs: place, walk, approach, sit, stand, pose, wait, turn, look, reach, push, type, pickUp, putDown, putOn, give, receive.
  *
  * `approach` walks up to a resting prop and takes a pose there, optionally with hands on its sockets:
  *   {do:'approach', to:'box1', pose:'crouch', reach:{R:'box1.lidEdge'}, ry:Math.PI}
  * The stop point is not authored. createTimeline solves it: the closest stand-off along the approach
  * heading (`ry`, default: from where the walk starts towards the prop) where no limb enters a prop
  * and every reached socket is within the hand's reach, over the whole stay until the actor's next move.
- * Prop verbs:  place, drive, drop, attach, set, open, close, show, hide, wait.
+ * Prop verbs:  place, move, drive, drop, attach, set, open, close, show, hide, wait.
+ *
+ * `move` takes a free prop from where it is to `to` ([x,z] or [x,y,z]) over `dur` seconds, turning to `ry`
+ * on the way, along an `arc` (metres of lift, 0 for a straight carry), eased by `ease` (default inOut).
+ * It is in flight the whole way, so a block carried in two hands or tossed onto a pile is not floating:
+ *   {at:31.85, do:'move', to:[1297.6,.6,4.4], ry:.9, dur:.42, arc:.35}
  */
 const PI=Math.PI;
 const WALK_SPEED=1.3;
@@ -50,7 +55,8 @@ export function compileStory(story,location,resolved={}){
    // An approach must be over before the next action that has its own start time.
    if(pending&&typeof a.at==='number')pending.nextAt=Math.min(pending.nextAt??Infinity,a.at);
    if(a.at!==undefined&&typeof a.at==='number'){s.t=Math.max(s.t,a.at);}
-   const t=s.t;const verb=a.do;
+   // Prop state cues keep their authored absolute times, including unordered channels.
+   const t=a.do==='set'&&typeof a.at==='number'?a.at:s.t;const verb=a.do;
    // An approach's stay ends where the actor next moves.
    if(pending&&MOVES.has(verb)){pending.end=t;pending=null;}
    const clearReach=k=>{if(s.reaching&&k.reach===undefined&&k.pose){k.reach=null;s.reaching=false;}return k;};
@@ -60,6 +66,7 @@ export function compileStory(story,location,resolved={}){
      if(a.seat){k.seat=a.seat;const an=anchors[a.seat];s.at=[an.p[0],an.p[1]];k.ry=a.ry??an.ry;}
      else if(a.p??a.to){k.p=pos(a.p??a.to);s.at=xz(k.p);const an=typeof (a.p??a.to)==='string'?anchors[(a.p??a.to).replace(/^@/,'')]:null;k.ry=a.ry??an?.ry??s.ry;}
      if(a.ry!==undefined)k.ry=a.ry;
+     k.push=null;
      if(a.pose){k.pose=a.pose;k.blend=a.blend??.001;} // a placement is a cut: the pose switches instantly
      if(a.visible!==undefined)k.visible=a.visible;else k.visible=true;
      if(a.attach)k.attach=a.attach;else k.release=true;if(a.set){k.set=a.set;k.dur=.001;} // a placement is a cut: state changes instantly
@@ -96,16 +103,25 @@ export function compileStory(story,location,resolved={}){
      s.at=[an.p[0],an.p[1]];s.ry=an.ry;s.t=t+.3+dur;break;
     }
     case 'stand':{
-     const dur=a.dur??.8,to=pos(a.to);
-     push(id,clearReach({t,pose:'stand',blend:dur}));
-     push(id,{t:t+dur,p:to,face:false,ease:'inOut'});
+     // Getting up from a seat: the hips slide forward off the seat first, then the legs straighten, so the
+     // body never passes through the seat or its back.
+     const dur=a.dur??.8,to=pos(a.to),q=xz(to),from=s.at??q;
+     const edge=[from[0]+(q[0]-from[0])*.4,from[1]+(q[1]-from[1])*.4];
+     push(id,clearReach({t,pose:'sitLook',blend:dur*.3}));
+     push(id,{t:t+dur*.35,p:edge,face:false,ease:'inOut'});
+     push(id,{t:t+dur*.35,pose:'stand',blend:dur*.65});
+     push(id,{t:t+dur*1.0,p:to,face:false,ease:'inOut'});
      s.at=xz(to);s.t=t+dur;break;
     }
-    case 'pose':push(id,clearReach({t,pose:a.pose,blend:a.blend??.3,...(a.reach!==undefined?{reach:a.reach}:{})}));if(a.reach)s.reaching=true;s.t+=a.dur??0;break;
+    case 'pose':push(id,clearReach({t,pose:a.pose,blend:a.blend??.3,...(a.push!==undefined?{push:a.push}:{}),...(a.reach!==undefined?{reach:a.reach}:{})}));if(a.reach)s.reaching=true;s.t+=a.dur??0;break;
     case 'wait':s.t+=a.dur??1;break;
     case 'turn':push(id,{t,ry:a.ry});s.ry=a.ry;s.t+=a.dur??.35;break;
     case 'look':push(id,{t,look:a.at??null});s.t+=a.dur??0;break;
     case 'reach':push(id,{t,reach:a.R||a.L?{...(a.R?{R:a.R}:{}),...(a.L?{L:a.L}:{})}:null,reachBlend:a.blend??.35});s.reaching=Boolean(a.R||a.L);s.t+=a.dur??0;break;
+    case 'push':{
+     push(id,{t,pose:'walk',blend:a.blend??.25,reach:{L:`${a.item}.handleL`,R:`${a.item}.handleR`},reachBlend:a.blend??.25,push:{item:a.item,back:a.back??.85}});
+     s.reaching=true;break;
+    }
     case 'type':{
      push(id,{t,pose:a.pose??'type',blend:a.blend??.4,reach:{L:`${a.on}.keysL`,R:`${a.on}.keysR`},reachBlend:a.blend??.4});s.reaching=true;s.t+=a.dur??0;break;
     }
@@ -121,7 +137,7 @@ export function compileStory(story,location,resolved={}){
      push(id,{t,pose:a.low===false?'stand':'crouch',blend:dur*.4,reach:grips,reachBlend:dur*.4});
      const grab=t+dur*.5;
      // The item turns from how it lay into the hold while the hand lifts it.
-     push(a.item,{t:grab,attach:{to:id,socket:hold,by:a.by??(hold==='carry'?'center':a.grip??'handle'),rotation:a.rotation??(hold==='carry'?[0,0,0]:[-PI/2,0,0]),settle:{at:grab,dur:dur*.45}},visible:true});
+     push(a.item,{t:grab,travel:dur*.12,travelArc:.025,attach:{to:id,socket:hold,by:a.by??(hold==='carry'?'center':a.grip??'handle'),rotation:a.rotation??(hold==='carry'?[0,0,0]:[-PI/2,0,0]),settle:{at:grab,dur:dur*.45}},visible:true});
      s.holding={item:a.item,hold,rotation:a.rotation??(hold==='carry'?[0,0,0]:[-PI/2,0,0])};
      if(hold==='carry'){push(id,{t:grab+.05,pose:'carry',blend:dur*.45});s.reaching=true;}
      else{push(id,{t:grab+.05,pose:'holdR',blend:dur*.45,reach:null,reachBlend:.25});s.reaching=false;}
@@ -145,9 +161,14 @@ export function compileStory(story,location,resolved={}){
      push(a.to,{t,reach:{R:`${a.item}.${a.grip??'handle'}`},reachBlend:dur*.45});
      // The item keeps its world orientation through the swap, then turns with the receiver.
      const held=s.holding?.item===a.item?s.holding:null;
-     push(a.item,{t:swap,attach:{to:a.to,socket:'handR',by:a.grip??'handle',rotation:a.rotation??held?.rotation??[-PI/2,0,0],...(held?{align:{from:id,at:swap}}:{})}});
+     const source=out[a.item]?.findLast(key=>key.t<=t&&key.attach?.to===id)?.attach;
+     if(held&&source&&/^hand[LR]$/.test(held.hold)){
+      push(a.item,{t,attach:{...source,offer:{at:t,dur:swap-t}}});
+     }
+     push(a.item,{t:swap,travel:dur*.15,travelArc:0,attach:{to:a.to,socket:'handR',by:a.grip??'handle',rotation:a.rotation??held?.rotation??[-PI/2,0,0],...(held?{align:{from:id,at:swap}}:{})}});
      // At the swap the receiver's hand is on the grip, which is in the giver's hand; it eases away from there.
-     const from=s.holding?.item===a.item?s.holding.hold:'handR';s.holding=null;
+     const hold=s.holding?.item===a.item?s.holding.hold:'handR';
+     const from=source&&held&&/^hand[LR]$/.test(hold)?'offer'+hold.slice(-1):hold;s.holding=null;
      push(a.to,{t:swap,reach:{R:`${id}.${from}`},reachBlend:.001});
      push(id,{t:swap+.05,pose:a.endPose??'stand',blend:.5});
      push(a.to,{t:swap+.05,reach:null,reachBlend:.3,pose:'holdR',blend:.4});
@@ -163,6 +184,14 @@ export function compileStory(story,location,resolved={}){
      s.t=t+dur;break;
     }
     // Prop verbs
+    case 'move':{
+     const last=(out[id]??[]).findLast(k=>k.p);
+     if(!last)throw new Error(`"${id}" needs a place before it can move`);
+     const dur=a.dur??.5,p=pos(a.to);
+     push(id,{t,p:last.p,ry:s.ry,face:false});
+     push(id,{t:t+dur,p,ry:a.ry??s.ry,spin:true,arc:a.arc??0,airborne:true,ease:a.ease??'inOut',face:false});
+     s.at=xz(p);s.ry=a.ry??s.ry;s.t=t+dur;break;
+    }
     case 'drive':{
      const dur=a.dur??Math.hypot(a.to[0]-a.from[0],a.to[1]-a.from[1])/(a.speed??12);
      push(id,{t,p:a.from,ry:a.ry??0,face:false,cut:true,visible:true});
@@ -179,7 +208,7 @@ export function compileStory(story,location,resolved={}){
     }
     // `orient` turns the item with the bone of an actor socket; `travel` moves it there over that time.
     case 'attach':push(id,{t,attach:{to:a.to,socket:a.socket,by:a.by,offset:a.offset,rotation:a.rotation,...(a.orient?{orient:true}:{})},visible:a.visible??true,...(a.travel?{travel:a.travel,travelArc:a.arc}:{})});s.t+=a.dur??0;break;
-    case 'set':push(id,{t,set:a.state,dur:a.dur});s.t+=a.dur??0;break;
+    case 'set':push(id,{t,set:a.state,dur:a.dur});s.t=Math.max(s.t,t+(a.dur??0));break;
     case 'open':push(id,{t,set:{open:a.amount??1},dur:a.dur??.6});s.t+=a.dur??.6;break;
     case 'close':push(id,{t,set:{open:0},dur:a.dur??.6});s.t+=a.dur??.6;break;
     case 'show':push(id,{t,visible:true});break;

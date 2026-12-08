@@ -1,0 +1,41 @@
+{
+ "story": "zune-30",
+ "beats": [
+  {
+   "id": "freeze",
+   "vo": "On the morning of December 31st, 2008, every 30-gig Zune in the world – Microsoft's answer to the iPod – freezes on its startup screen."
+  },
+  {
+   "id": "world",
+   "vo": "Owners hold down every button, pull out the headphones, plug them into their computers – and the loading bar just sits there."
+  },
+  {
+   "id": "eve",
+   "vo": "And tonight is New Year's Eve, and the party playlist lives on that player."
+  },
+  {
+   "id": "culprit",
+   "vo": "By the afternoon, Microsoft names the culprit – the little program that runs the player's clock."
+  },
+  {
+   "id": "count",
+   "vo": "Every time the Zune starts, that program counts the days since 1980, taking them away one year at a time."
+  },
+  {
+   "id": "leap",
+   "vo": "But 2008 is a leap year, and the day is 366 – and the program only takes away a leap year when more than 366 days are left."
+  },
+  {
+   "id": "forever",
+   "vo": "So it never does. It just checks again. And again. Forever."
+  },
+  {
+   "id": "fix",
+   "vo": "Microsoft's official advice: let the battery run all the way down, wait until tomorrow, then charge it and turn it on."
+  },
+  {
+   "id": "end",
+   "vo": "Still a better than the iPod. Just not on that particular day."
+  }
+ ]
+}

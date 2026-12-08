@@ -28,13 +28,24 @@ const REACH_ARC=.1;
  *           from where it was over that time instead of jumping (`arc` metres of lift on the way)
  *  set      prop state channels; numbers tween over `dur`, strings switch
  *  arc      vertical arc height for a thrown/falling segment; airborne: true marks it in flight
+ *  spin     the heading turns along the segment into this key (a carried or thrown prop), not after it
  *  ease, cut, face, visible
  */
 function compileTrack(keys){
- const ks=[...keys].sort((a,b)=>a.t-b.t),out=[];
- let seat=null,p=null,ry=0,pose='stand',prevPose='stand',dist=0,attach=null,travel=null,visible=true,reach=null,prevReach=null,reachT=-1e9,reachBlend=.35,look=null,lookT=-1e9,prevLook=null;
+ // Independent channels authored at one timestamp form one state boundary.
+ // Keeping duplicate times makes the preceding segment aim at a stale position.
+ const ks=[],out=[];
+ for(const k of [...keys].sort((a,b)=>a.t-b.t)){
+  const last=ks.at(-1);
+  if(last&&last.t===k.t){
+   Object.assign(last,k.set?{...k,set:{...last.set,...k.set}}:k);
+   if(k.attach)delete last.release;if(k.release)delete last.attach;
+  }else ks.push({...k});
+ }
+ let pushing=null,seat=null,p=null,ry=0,pose='stand',prevPose='stand',dist=0,attach=null,travel=null,visible=true,reach=null,prevReach=null,reachT=-1e9,reachBlend=.35,look=null,lookT=-1e9,prevLook=null;
  for(let i=0;i<ks.length;i++){
   const k=ks[i],prev=out[i-1];
+  if(k.push!==undefined)pushing=k.push;
   if(k.attach!==undefined||k.release)travel=k.travel?{t:k.t,dur:k.travel,arc:k.travelArc??.04}:null;
   if(k.attach!==undefined)attach=k.attach;
   if(k.release)attach=null;
@@ -43,13 +54,14 @@ function compileTrack(keys){
    if(k.ry===undefined&&p&&moved>.05&&k.face!==false&&Array.isArray(np)){ry=Math.atan2(np[0]-p[0],np.at(-1)-p.at(-1));turnFrom=ry;}
    dist+=moved||0;p=np;seat=k.seat??null;}
   if(k.ry!==undefined)ry=k.ry;
+  if(k.spin)turnFrom=ry; // it turned on the way here, so there is nothing left to turn
   // Repeating the current pose is not a new pose: it must not restart the blend from the previous one.
   const changed=Boolean(k.pose&&k.pose!==pose);
   if(changed){prevPose=pose;pose=k.pose;}
   if(k.visible!==undefined)visible=k.visible;
   if(k.reach!==undefined){prevReach=reach;reach=k.reach;reachT=k.t;reachBlend=k.reachBlend??.35;}
   if(k.look!==undefined){prevLook=look;look=k.look;lookT=k.t;}
-  out.push({...k,seat,start:{ry:turnFrom},p,ry,pose,prevPose:changed?prevPose:prev?.prevPose??'stand',poseT:changed?k.t:prev?.poseT??-1e9,poseBlend:changed?(k.blend??.3):prev?.poseBlend??.3,dist,attach,travel,visible,release:Boolean(k.release),reach,prevReach,reachT,reachBlend,look,prevLook,lookT});
+  out.push({...k,push:pushing,seat,start:{ry:turnFrom},p,ry,pose,prevPose:changed?prevPose:prev?.prevPose??'stand',poseT:changed?k.t:prev?.poseT??-1e9,poseBlend:changed?(k.blend??.3):prev?.poseBlend??.3,dist,attach,travel,visible,release:Boolean(k.release),reach,prevReach,reachT,reachBlend,look,prevLook,lookT});
  }
  return out;
 }
@@ -63,6 +75,26 @@ export class Timeline {
   this.tracks=Object.fromEntries(Object.entries(story.tracks).map(([id,keys])=>[id,compileTrack(keys)]));
   this.shots=[...story.camera].sort((a,b)=>a.t-b.t);
   this.workstations=Object.values(world.location.anchors??{}).filter(anchor=>anchor.work);
+  // Prepare the counting hand while the other hand takes the bundle. Keep
+  // the authored pickup time as the end of the approach.
+  for(const id of Object.keys(world.actors)){
+   const keys=this.tracks[id]??[];
+   for(let i=1;i<keys.length;i++){
+    const k=keys[i],prev=keys[i-1];
+    if(k.reachT!==k.t||!prev.visible||prev.seat!==k.seat||!prev.reach||k.t-prev.t>.3)continue;
+    for(const side of ['L','R']){
+     const ref=k.reach?.[side],other=side==='L'?'R':'L';
+     if(typeof ref!=='string'||prev.reach[side]||typeof prev.reach[other]!=='string')continue;
+     const source=ref.split('.')[0];
+     if(!world.props[source]?.dispensesSheets||prev.reach[other].split('.')[0]!==source)continue;
+     const start=prev.t;
+     const blend=k.reachBlend+k.t-start;
+     const held=prev.reach;
+     prev.reach={...held,[side]:ref};prev.prevReach=held;
+     prev.reachT=k.reachT=start;prev.reachBlend=k.reachBlend=blend;k.prevReach=held;
+    }
+   }
+  }
   this.resolveActorPositions();
   this.sheetTransfers=[];
   this.countingStations=[];
@@ -160,20 +192,24 @@ export class Timeline {
   if(moving)ry=lerpAngle(a.ry,b.ry,Math.min(1,(t-a.t)/Math.min(.35,b.t-a.t)));
   else if(a.cut)ry=a.ry; // a cut changes heading instantly
   else ry=lerpAngle(a.start.ry,a.ry,Math.min(1,(t-a.t)/.35));
+  if(b?.spin&&b.t>a.t&&t<b.t)ry=lerpAngle(a.ry,b.ry,(EASE[b.ease??'linear']??EASE.linear)((t-a.t)/(b.t-a.t)));
   const blendDur=a.poseBlend??.3,blend=blendDur<.01?1:Math.min(1,(t-a.poseT)/blendDur);
   return {p,ry,pose:a.pose,prevPose:a.prevPose,blend,phase,attach:a.attach,visible:a.visible,airborne,k:a,isActor,step:b?.stepCount&&moving?{a,b}:null};
  }
  /** Numeric state channels tween from the previous value; strings switch instantly. */
  stateAt(id,t){
-  const ks=this.tracks[id];const s={};if(!ks)return s;const prev={};
+  const ks=this.tracks[id];if(!ks)return {};
+  const channels={};
+  const value=(c,time)=>typeof c.to!=='number'?c.to:lerp(c.from,c.to,EASE.inOut(c.dur===0?1:THREE.MathUtils.clamp((time-c.t)/c.dur,0,1)));
   for(const k of ks){if(k.t>t)break;if(!k.set)continue;
-   for(const [key,val] of Object.entries(k.set)){
-    if(typeof val==='number'){const from=prev[key]??s[key]??val,u=Math.min(1,(t-k.t)/(k.dur??.5));s[key]=lerp(from,val,EASE.inOut(u));prev[key]=val;}
-    else s[key]=val;
+   for(const [key,to] of Object.entries(k.set)){
+    const prior=channels[key],from=prior?value(prior,k.t):to;
+    channels[key]={to,from:typeof from==='number'?from:to,t:k.t,dur:k.dur??.5};
    }
   }
-  return s;
+  return Object.fromEntries(Object.entries(channels).map(([key,c])=>[key,value(c,t)]));
  }
+
  /** Apply the full world state for time t. Returns the camera for that time. */
  evaluate(t){
   const motion=this.motion?.frame(t);
@@ -213,15 +249,28 @@ export class Timeline {
    if(tr?.attach&&actors[tr.attach.to]&&tr.attach.orient)bodyHeld.push([id,prop,tr]);
    this.placeProp(id,prop,tr,t);
   };
+  // Rolling props consume the current placement of vehicle floors and ramps.
+  for(const id of Object.keys(props))if(props[id].vehicle)place(id);
   Object.keys(props).forEach(place);
   const placeTree=([id,prop,tr])=>{
    this.placeProp(id,prop,tr,t);
    for(const child of children.get(id)??[])placeTree([child,props[child],this.transformAt(child,t)]);
   };
+  // A pusher follows the rolling prop's solved placement and the support beneath their own feet.
+  for(const [id,actor] of Object.entries(actors)){
+   const tr=this.transformAt(id,t),binding=tr?.k.push;if(!binding||!actor.root.visible)continue;
+   const cart=props[binding.item];if(!cart)throw new Error(`Unknown pushed prop ${binding.item}`);
+   const cartTr=this.transformAt(binding.item,t),yaw=cartTr.ry;
+   actor.root.position.copy(cart.root.position).add(new THREE.Vector3(binding.back,0,0).applyAxisAngle(new THREE.Vector3(0,1,0),yaw));
+   this.surfaces.refresh();actor.root.position.y=this.surfaces.heightAt(actor.root.position.x,actor.root.position.z,cart.root.position.y+1,binding.item).y;
+   applyPose(actor,{from:tr.prevPose,to:tr.pose,blend:tr.blend,phase:cartTr.phase,time:t});
+   this.groundFeet(actor,tr);actor.root.updateMatrixWorld(true);
+  }
   // 3–4. Arms reach for sockets, then props held in hands follow the solved arms. A hand reaching
   // for an item in someone else's hand (a handover) waits until that item has been placed; a hand
   // reaching for the item it holds itself just keeps its pose, the item follows it.
   const holderOf=Object.fromEntries(handHeld.map(([pid,,tr])=>[pid,tr.attach.to.split('.')[0]]));
+  this.handOwners=holderOf;
   const entity=ref=>typeof ref==='string'?ref.split('.')[0]:null;
   const waits=id=>{const seg=this.segment(id,t);if(!seg||t<seg.a.t)return false;const k=seg.a;
    return ['L','R'].some(side=>{for(const ref of [k.reach?.[side],k.prevReach?.[side]]){const h=holderOf[entity(ref)];if(h&&h!==id)return true;}return false;});};
@@ -238,9 +287,55 @@ export class Timeline {
    for(const entry of handHeld)placeTree(entry);
   }
   if(motion){
-   for(const [id,actor] of Object.entries(actors))if(actor.root.visible)motion.apply(id,actor);
+   for(const [id,actor] of Object.entries(actors))if(actor.root.visible){
+    motion.apply(id,actor);
+    // Hip smoothing and moving supports must agree with the final leg pose.
+    this.surfaces.refresh();this.groundFeet(actor,this.transformAt(id,t));
+   }
    for(const entry of bodyHeld)placeTree(entry);
+   for(const [id,actor] of Object.entries(actors))if(actor.root.visible)
+    this.clearFinalArms(id,actor,t,holderOf);
    for(const entry of handHeld)placeTree(entry);
+  }
+  if(motion){
+   // For a carry against the torso the body socket plans the arm pose. Once the
+   // hand has closed, the physical grip determines the final item transform.
+   for(const [pid,prop,tr] of bodyHeld){
+    if(!/^(?:rest|read|photo)[LR]$/.test(tr.attach.socket))continue;
+    const id=tr.attach.to,actor=actors[id],side=tr.attach.socket.slice(-1),k=this.segment(id,t)?.a;
+    const ref=k?.reach?.[side];
+    if(!actor?.root.visible||typeof ref!=='string'||ref.split('.')[0]!==pid)continue;
+    const grip=actor.arms[side].hand.getWorldPosition(new THREE.Vector3());
+    prop.root.position.add(grip.sub(this.socketWorld(ref)));
+    prop.root.updateMatrixWorld(true);
+    const free=side==='L'?'R':'L',second=k.reach?.[free];
+    if(typeof second==='string'&&second.split('.')[0]===pid&&t>=k.reachT+k.reachBlend){
+     this.reachSocket(actor,free,second,1);
+     const {solids,limbs}=this.armObstacles(id,actor,free,holderOf,second);
+     clearArm(actor,free,solids,limbs);
+    }
+    for(const child of children.get(pid)??[])placeTree([child,props[child],this.transformAt(child,t)]);
+   }
+  }
+  // A removable part in transit follows the solved finger pad. Its free track
+  // supplies the reach goal and orientation; the hand supplies its position.
+  if(motion){
+   for(const [id,actor] of Object.entries(actors)){
+    if(!actor.root.visible)continue;
+    const k=this.segment(id,t)?.a;
+    for(const side of ['L','R']){
+     const ref=k?.reach?.[side];
+     if(typeof ref!=='string')continue;
+     const [pid,socket]=ref.split('.'),part=props[pid],tr=this.segment(pid,t)?.a;
+     if(!part?.topPinch||part.topPinch!==socket||tr.attach||!tr.travel)continue;
+     const {t:start,dur}=tr.travel;
+     if(t<start||t>=start+dur)continue;
+     const u=(t-start)/dur;
+     const contact=THREE.MathUtils.smoothstep(u,0,.12)*(1-THREE.MathUtils.smoothstep(u,.85,1));
+     part.root.position.addScaledVector(fingertipWorld(actor,side).sub(this.socketWorld(ref)),contact);
+     part.root.updateMatrixWorld(true);
+    }
+   }
   }
   for(const transfer of this.sheetTransfers){
    if(t<transfer.start||t>=transfer.end)continue;
@@ -251,6 +346,46 @@ export class Timeline {
   const camera=this.cameraAt(t,!motion);
   if(motion)camera.p.add(motion.correction);
   return camera;
+ }
+ /** Interpolation and body-relative attachments can put a previously clear arm inside a solid. */
+ clearFinalArms(id,actor,t,holderOf){
+  const k=this.segment(id,t)?.a;
+  for(const side of ['L','R']){
+   const ref=k?.reach?.[side];
+   const before=k?.prevReach?.[side];
+   const sheets=target=>{
+    if(typeof target!=='string')return false;
+    const prop=this.world.props[target.split('.')[0]];
+    return prop?.dispensesSheets||Boolean(prop?.carrySheets);
+   };
+   if(ref!==before&&sheets(ref)&&sheets(before)&&t<k.reachT+k.reachBlend){
+    const u=THREE.MathUtils.clamp((t-k.reachT)/k.reachBlend,0,1);
+    // Keep a finger on the note throughout the stroke between the two stacks.
+    this.reachSocket(actor,side,ref,1,.012*Math.sin(Math.PI*u)**2,{from:before,u:u*u*(3-2*u)});
+   }else if(ref&&t>=k.reachT+k.reachBlend){
+    const owner=typeof ref==='string'?holderOf[ref.split('.')[0]]:null;
+    if(owner!==id)this.reachSocket(actor,side,ref,1,POSES[k.pose]?.cycle==='type'?typingMotion(t,side,typingSeed(id)).lift:0);
+   }
+   const {solids,limbs}=this.armObstacles(id,actor,side,holderOf,ref);
+   clearArm(actor,side,solids,limbs);
+  }
+ }
+ armObstacles(id,actor,side,holders,ref){
+  const shoulder=actor.arms[side].shoulder.getWorldPosition(new THREE.Vector3());
+  const solids=this.armSlabs(id,actor,holders,[ref]).filter(s=>(s.bounds??s).distanceToPoint(shoulder)<.8);
+  const limbs=[];
+  const add=(a,b,radius)=>limbs.push({line:new THREE.Line3(a.getWorldPosition(new THREE.Vector3()),b.getWorldPosition(new THREE.Vector3())),radius});
+  const arm=actor.arms[side==='R'?'L':'R'];
+  const current=this.segment(id,this.time)?.a;
+  const priority=current?.reach?.L?'L':'R';
+  if(side!==priority){add(arm.shoulder,arm.elbow,.055);add(arm.elbow,arm.hand,.045);}
+  for(const other of Object.values(this.world.actors)){
+   if(other===actor||!other.root.visible||other.root.position.distanceTo(actor.root.position)>1.65)continue;
+   add(other.hips,other.neck,.1);add(other.neck,other.head,.1);
+   for(const a of Object.values(other.arms)){add(a.shoulder,a.elbow,.055);add(a.elbow,a.hand,.045);}
+   for(const leg of Object.values(other.legs))add(leg.thigh,leg.knee,.085);
+  }
+  return {solids,limbs};
  }
  /** Whole-body reach, arm IK and look-at for one actor. */
  solveUpperBody(id,actor,t,holderOf={}){
@@ -265,7 +400,16 @@ export class Timeline {
    const now=k.reach?.[side],before=k.prevReach?.[side],ref=now??(w<1?before:null);if(!ref||own(ref))continue;
    const point=this.socketWorld(ref);
    if(now&&before&&w<1&&!own(before))point.lerp(this.socketWorld(before),1-EASE.inOut(w));
-   targets.push({side,point});tw=Math.max(tw,now?(before?1:w):1-w);
+   targets.push(this.wristGoal(actor,side,ref,point));tw=Math.max(tw,now?(before?1:w):1-w);
+  }
+  if(targets.length){
+   // Turn the trunk into a cross-body grip so the upper arm clears the chest.
+   let turn=0;
+   for(const {side,point} of targets){
+    const lateral=actor.root.worldToLocal(point.clone()).x;
+    if((side==='R'&&lateral<0)||(side==='L'&&lateral>0))turn+=Math.atan2(lateral,.32);
+   }
+   actor.torso.rotation.y=THREE.MathUtils.clamp(turn,-.7,.7)*tw;
   }
   fitReach(actor,targets,tw,{seated:SEATED.has(k.pose)});
   if(k.pose==='kneel'||(k.prevPose==='kneel'&&t<k.poseT+k.poseBlend)){
@@ -403,8 +547,6 @@ export class Timeline {
   for(const [pid,prop] of Object.entries(this.world.props)){
    if(!prop.root.visible||prop.root.position.distanceTo(here)>(prop.vehicle?4.8:1.55))continue;
    if(gripped.has(pid)||holderOf[pid]||this.flags[pid]?.attached)continue;
-   // Non-solid effects and decorative meshes are marked by their builders.
-   if(prop.skipCheck&&!prop.vehicle)continue;
    if(prop._solidsFrame!==this.frame){prop._solids=propSolids(prop);prop._solidsFrame=this.frame;}
    for(const solid of prop._solids)out.push(solid);
   }
@@ -444,22 +586,74 @@ export class Timeline {
     const station=this.countingStations.find(s=>s.source===id&&s.actor===hostId&&t>=s.start-.5&&t<=s.end+.5);
     const pile=station&&this.transformAt(station.pile,t);
     if(pile?.visible&&pile.p){
-     const beside=new THREE.Vector3(station.side==='R'?-.145:.145,.06,-.035);
-     beside.applyQuaternion(holder.root.quaternion).add(pile.p);
+     const beside=new THREE.Vector3(station.side==='R'?-.145:.145,.115,-.065);
+     beside.applyQuaternion(holder.root.quaternion).add(this.countingPoint(station.pile,pile));
      const weight=THREE.MathUtils.smoothstep(t,station.start-.5,station.start)*(1-THREE.MathUtils.smoothstep(t,station.end,station.end+.5));
      prop.root.position.lerp(beside,weight);
     }
    }
+   if(tr.attach?.socket?.startsWith('rest')&&holder&&prop.root.visible){
+    const p=prop.root.position;
+    const support=this.surfaces.heightAt(p.x,p.z,p.y+.25,id);
+    if(support.support)p.y=Math.max(p.y,support.y+(prop.dispensesSheets?.105:.045));
+   }
    st.distance=tr.phase/STRIDE;
    st.followRoad=prop.vehicle&&tr.k?.p?.length===2&&!tr.airborne;
-   this.flags[id]={airborne:tr.airborne,attached:Boolean(tr.attach)};
+   this.flags[id]={airborne:tr.airborne||Boolean(tr.k?.travel&&t<tr.k.travel.t+tr.k.travel.dur),attached:Boolean(tr.attach)};
   }
   prop.update?.(st,t);
+  if(prop.rolling&&!tr.attach)this.groundRollingProp(prop,id,tr);
   prop.root.updateMatrixWorld(true);
+ }
+ /** Fit a rigid rolling prop to the support beneath its front and rear contact pairs. */
+ groundRollingProp(prop,id,tr){
+  this.surfaces.refresh();
+  const contacts=prop.rolling.contacts,yaw=tr.ry,c=Math.cos(yaw),s=Math.sin(yaw),root=prop.root;
+  const samples=contacts.map(([x,y,z])=>({x,y,z,h:this.surfaces.heightAt(root.position.x+c*x+s*z,root.position.z-s*x+c*z,root.position.y+1,id).y}));
+  const xmin=Math.min(...samples.map(p=>p.x)),xmax=Math.max(...samples.map(p=>p.x));
+  const mean=x=>{const ps=samples.filter(p=>p.x===x);return ps.reduce((v,p)=>v+p.h,0)/ps.length;};
+  root.rotation.z=Math.atan2(mean(xmax)-mean(xmin),xmax-xmin);
+  const offset=new THREE.Vector3();root.updateMatrixWorld(true);
+  root.position.y=Math.max(...samples.map(p=>{offset.set(p.x,p.y,p.z).applyQuaternion(root.quaternion);return p.h-offset.y;}));
  }
  placeAt(prop,tr,id,t){
   if(tr.attach)this.placeAttached(prop,tr.attach,id,t);
-  else{if(tr.p)prop.root.position.copy(tr.p);prop.root.rotation.order='YXZ';prop.root.rotation.set(0,tr.ry,0);}
+  else{if(tr.p)prop.root.position.copy(this.landingPoint(id,tr));prop.root.rotation.order='YXZ';prop.root.rotation.set(0,tr.ry,0);}
+ }
+ /** Set a loose part down on the working side of a braced container. */
+ landingPoint(id,tr){
+  if(!this.world.props[id]?.topPinch||!tr.k.travel||tr.attach)return this.countingPoint(id,tr);
+  const start=tr.k.travel.t;
+  for(const aid of Object.keys(this.world.actors)){
+   const key=this.segment(aid,start)?.a;
+   if(!key?.rp||!key.reach?.L||!key.reach.R)continue;
+   for(const side of ['L','R']){
+    const ref=key.reach[side],brace=key.reach[side==='L'?'R':'L'];
+    if(typeof ref!=='string'||ref.split('.')[0]!==id||typeof brace!=='string'||!this.world.props[brace.split('.')[0]]?.outlet)continue;
+    const axis=new THREE.Vector3(Math.cos(key.ry),0,-Math.sin(key.ry));
+    const lateral=tr.p.clone().sub(v3(key.rp)).dot(axis);
+    if((side==='R'?1:-1)*lateral>=0)return tr.p;
+    const point=tr.p.clone().addScaledVector(axis,-2*lateral);
+    const support=p=>this.surfaces.heightAt(p.x,p.z,p.y+.02,id).support;
+    return support(tr.p)===support(point)?point:tr.p;
+   }
+  }
+  return tr.p;
+ }
+ /** Position a receiving stack on its support within the seated worker's forearm reach. */
+ countingPoint(id,tr){
+  if(!this.world.props[id]?.carrySheets)return tr.p;
+  const station=this.countingStations.find(s=>s.pile===id&&this.segment(id,s.start)?.a.p===tr.k.p);
+  if(!station)return tr.p;
+  const worker=this.segment(station.actor,station.start)?.a;
+  if(!worker?.rp||!worker.seat)return tr.p;
+  const shoulderSpan=RIG.upper+RIG.fore;
+  const delta=new THREE.Vector2(tr.p.x-worker.rp[0],tr.p.z-worker.rp[2]).clampLength(0,shoulderSpan*.87);
+  const x=worker.rp[0]+delta.x,z=worker.rp[2]+delta.y;
+  const old=this.surfaces.heightAt(tr.p.x,tr.p.z,tr.p.y+.01,id);
+  const next=this.surfaces.heightAt(x,z,tr.p.y+.01,id);
+  if(old.support!==next.support)return tr.p;
+  return new THREE.Vector3(x,tr.p.y,z);
  }
  /** Alternate support and swing along this linear path segment. Both feet meet the
   * endpoint before a new heading or action starts. Seeking needs only this segment. */
@@ -502,7 +696,7 @@ export class Timeline {
  /** Keep soles on the support beneath them; seated figures plant their feet on the step below. */
  groundFeet(actor,tr){
   actor.root.updateMatrixWorld(true);
-  const seated=SEATED.has(tr.pose)&&tr.blend>.5;
+  const seated=tr.blend>.5?SEATED.has(tr.pose):SEATED.has(tr.prevPose);
   if(!seated){
    // Pelvis drop: lower the hips until the lowest sole touches its support (keeps the stance foot planted).
    let gap=Infinity;
@@ -516,6 +710,21 @@ export class Timeline {
    if(gap<-.002||(seated&&gap<.3)){solveLeg(actor,side,new THREE.Vector3(sole.x,g,sole.z),1);}
   }
  }
+ palmOrientation(actor,prop,socket){
+  if(socket&&(prop?.topPinch===socket||prop?.surfaceTouch===socket))return actor.root.getWorldQuaternion(new THREE.Quaternion())
+   .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-Math.PI/2+.55));
+  const local=prop?.palmOrientations?.[socket];
+  return local?prop.root.getWorldQuaternion(new THREE.Quaternion()).multiply(local):null;
+ }
+ /** A palm constrained to a surface shortens the reach available at the wrist. */
+ wristGoal(actor,side,ref,point){
+  const [id,socket]=typeof ref==='string'?ref.split('.'):[];
+  const prop=this.world.props[id],orientation=this.palmOrientation(actor,prop,socket);
+  if(!orientation)return {side,point};
+  const arm=actor.arms[side],offset=arm.hand.position.clone();
+  if(prop.fingertipSockets?.includes(socket))offset.add(arm.hand.worldToLocal(fingertipWorld(actor,side)));
+  return {side,point:point.clone().sub(offset.applyQuaternion(orientation)),span:RIG.upper-arm.wrist.position.y-.012};
+ }
  reachSocket(actor, side, ref, weight, lift = 0, {from = null, u = 1, turn = 1, grip = weight} = {}) {
   const target = this.socketWorld(ref);
   if (from) target.copy((from.isVector3 ? from.clone() : this.socketWorld(from)).lerp(target,u));
@@ -523,8 +732,7 @@ export class Timeline {
   if (typeof ref !== 'string') return solveArm(actor, side, target, weight);
   const [id, socket] = ref.split('.');
   const prop = this.world.props[id];
-  const palm = prop?.palmOrientations?.[socket];
-  const orientation = palm ? prop.root.getWorldQuaternion(new THREE.Quaternion()).multiply(palm) : null;
+  const orientation=this.palmOrientation(actor,prop,socket);
   // A prop may say which way the elbow goes for a socket (torso frame, mirrored for the left arm).
   const direction=prop?.elbowDirections?.[socket];
   const attachment=this.segment(id,this.time)?.a.attach;
@@ -545,6 +753,15 @@ export class Timeline {
    return;
   }
   solveArm(actor, side, target, weight, orientation, hint, turn);
+  if(atEar&&weight===1){
+   const arm=actor.arms[side],contact=arm.hand.getWorldPosition(new THREE.Vector3());
+   if(contact.distanceTo(target)>.012){
+    // At full elbow flexion let the wrist turn within its stop while retaining the grip.
+    const wrist=arm.wrist.getWorldQuaternion(new THREE.Quaternion());
+    solveArm(actor,side,target,1,wrist,hint);
+    if(arm.hand.getWorldPosition(contact).distanceTo(target)>.012)solveArm(actor,side,target,1,null,hint);
+   }
+  }
   // A hand on a handle closes round it.
   gripFingers(actor, side, prop?.gripCurl?.[socket], grip);
  }
@@ -573,11 +790,22 @@ export class Timeline {
   if(!actor&&!host)return;
   const targetRoot=(actor??host).root;
   const target=attach.socket?this.socketWorld(`${toId}.${attach.socket}`):new THREE.Vector3(...(attach.offset??[0,0,0])).applyMatrix4(targetRoot.matrixWorld);
+  if(actor&&attach.offer&&attach.socket){
+   const u=THREE.MathUtils.smoothstep(t,attach.offer.at,attach.offer.at+attach.offer.dur);
+   target.lerp(actorSocket(actor,'offer'+attach.socket.slice(-1)),u);
+  }
   const r=attach.rotation??[0,0,0];
   if(actor&&attach.orient&&attach.socket){
    // Oriented hold: the item turns with the bone of the socket; `rotation` is in that bone's frame.
    const frame=actorSocketFrame(actor,attach.socket);
-   prop.root.quaternion.copy(frame.q).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(r[0],r[1],r[2],'XYZ')));
+   const side=attach.socket==='handR'?'R':attach.socket==='handL'?'L':null;
+   const palm=side&&attach.rotation===undefined?prop.palmOrientations?.[attach.by]:null;
+   if(palm){
+    // The prop defines the wrist relative to itself. For a held prop, invert
+    // that same frame so the gripping face follows the inside of the hand.
+    prop.root.quaternion.copy(palm).invert().premultiply(frame.q);
+    gripFingers(actor,side,prop.gripCurl?.[attach.by]);
+   }else prop.root.quaternion.copy(frame.q).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(r[0],r[1],r[2],'XYZ')));
    prop.root.position.set(0,0,0);prop.root.updateMatrixWorld(true);
    const local=attach.by?prop.sockets?.[attach.by]:null;
    // The offset is measured before the move: localToWorld refreshes the world matrix.

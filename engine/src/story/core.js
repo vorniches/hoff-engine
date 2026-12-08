@@ -114,7 +114,7 @@ export function createCore({radius=.62,height=9,depth=6,reach=1.95,window:[y0,y1
   ports={port:{p:[cx,.08,cz+.212],dir:[0,0,1],size:[.014,.007]}};
  }
 
- return {root,skipCheck:true,sockets,ports,screen:status?.screen,sounds:{screen:{down:{sound:'error-buzzer',gain:.45}}},
+ return {root,sockets,ports,screen:status?.screen,sounds:{screen:{down:{sound:'error-buzzer',gain:.45}}},
   update(state,t=0){
    const power=state.power??.35,alarm=state.alarm??0,flash=state.flash??0;
    // Alarm flicker: the light drops out in short, irregular steps.

@@ -1,9 +1,12 @@
 // Client for a local Cut/Storm server (https://github.com/vorniches/cutstorm, checkout in ~/localsub).
 import http from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { createWriteStream } from 'node:fs';
+import { link, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { homedir } from 'node:os';
 import { basename, join } from 'node:path';
 import { existsSync, openSync } from 'node:fs';
 import { execFile, spawn } from 'node:child_process';
+import { pipeline } from 'node:stream/promises';
 import { promisify } from 'node:util';
 
 const run = promisify(execFile);
@@ -25,6 +28,8 @@ async function call(path, { method = 'GET', body } = {}) {
   if (status >= 300) throw new Error(`Cut/Storm ${method} ${path}: ${status} ${text}`);
   return JSON.parse(text);
 }
+
+const json = (value) => new Blob([JSON.stringify(value)], { type: 'application/json' });
 
 export async function isUp() {
   try { return (await fetch(`${CUTSTORM_URL}/health`)).ok; } catch { return false; }
@@ -95,4 +100,65 @@ export async function createProject({ video, tracks = [], subtitles = 'voice', s
   for (const t of tracks) form.append('tracks', new Blob([await readFile(t.path)]), basename(t.path));
   form.append('manifest', JSON.stringify({ name, preset, language, subtitles, source_volume: sourceVolume, tracks: tracks.map(({ role, volume }) => ({ role, volume: volume ?? 1 })), ...(segments ? { segments } : {}) }));
   return call('/api/projects', { method: 'POST', body: form });
+}
+
+/** Render the saved editor state and deliver the complete MP4 to Downloads. */
+export async function exportProject(videoId, name) {
+  const id = encodeURIComponent(videoId);
+  const saved = await call(`/api/transcripts/${id}`);
+  if (saved.status !== 'done' || !saved.project) {
+    throw new Error(`Cut/Storm project ${videoId} is not ready for export (${saved.error ?? saved.status})`);
+  }
+  const { project } = saved;
+  const subtitleTrack = project.subtitle_track ?? 'source';
+  const extraSegments = project.extra_segments;
+  const segments = subtitleTrack === 'source'
+    ? saved.segments
+    : Array.isArray(extraSegments) ? extraSegments : extraSegments?.[subtitleTrack];
+  const useSubtitles = project.use_subs ?? true;
+  if (useSubtitles && !segments?.length) {
+    throw new Error(`Cut/Storm project ${videoId} has no subtitles for its selected track`);
+  }
+
+  await call('/api/export', { method: 'POST', body: json({
+    video_id: videoId,
+    segments: useSubtitles ? segments : [],
+    subtitle_track: subtitleTrack,
+    style: project.style,
+    position: project.position,
+    size: project.size,
+    canvas: project.canvas ?? undefined,
+    trim: project.trim_range ?? undefined,
+    audio: project.audio ?? undefined,
+    watermark: project.watermark ?? true,
+    format: 'mp4',
+  }) });
+
+  const downloads = join(homedir(), 'Downloads');
+  await mkdir(downloads, { recursive: true });
+  const temporary = await mkdtemp(join(downloads, '.cutstorm-'));
+  try {
+    const file = join(temporary, 'export.mp4');
+    const response = await fetch(new URL(`/api/download/${id}?format=mp4`, CUTSTORM_URL));
+    if (!response.ok || !response.body) throw new Error(`Cut/Storm MP4 download failed (${response.status})`);
+    await pipeline(response.body, createWriteStream(file));
+    const { stdout } = await run('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type', '-of', 'json', file]);
+    const streams = JSON.parse(stdout).streams;
+    if (!streams.some((stream) => stream.codec_type === 'video') || !streams.some((stream) => stream.codec_type === 'audio')) {
+      throw new Error('Cut/Storm MP4 must contain video and audio');
+    }
+
+    // Publish only the validated download and preserve any earlier exports.
+    for (let copy = 1; ; copy += 1) {
+      const target = join(downloads, `${basename(name)}${copy === 1 ? '' : ` (${copy})`}.mp4`);
+      try {
+        await link(file, target);
+        return target;
+      } catch (error) {
+        if (error.code !== 'EEXIST') throw error;
+      }
+    }
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
 }

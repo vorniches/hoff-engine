@@ -20,7 +20,7 @@ export function photoTexture(name){
  cache.set(name,texture);
  if(typeof document!=='undefined'){
   const url=new URL(`../textures/${name}.png`,import.meta.url);
-  const job=new THREE.ImageLoader().loadAsync(url.href).then(image=>{texture.image=image;texture.needsUpdate=true;}).finally(()=>pending.delete(job));
+  const job=new THREE.ImageLoader().loadAsync(url.href).then(image=>{texture.image=image;texture.needsUpdate=true;}).catch(error=>{throw new Error(`Photo texture ${name} failed to load from ${url.href}`,{cause:error});}).finally(()=>pending.delete(job));
   pending.add(job);
  }
  return texture;

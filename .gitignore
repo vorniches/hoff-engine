@@ -18,3 +18,7 @@ coverage/
 
 # Story exports and voice takes
 shorts/out/
+longform/*/recordings/
+
+# Raw camera footage
+*.mov

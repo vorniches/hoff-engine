@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interactive-avatar-watchface"
+version = "0.1.0"
+description = "Build a themed round dial from the channel scene and upload it to the Huawei Fortuna watch over BLE."
+requires-python = ">=3.11"
+dependencies = ["bleak==3.0.2", "cryptography==50.0.2", "Pillow==12.1.0"]
+
+[project.scripts]
+avatar-watchface = "watchface.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

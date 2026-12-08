@@ -1,0 +1,61 @@
+{
+ "story": "xz-backdoor",
+ "beats": [
+  {
+   "id": "open",
+   "vo": "In March 2024, Microsoft engineer Andres Freund is running benchmarks on his Debian machine."
+  },
+  {
+   "id": "quiet",
+   "vo": "To get clean numbers, he shuts everything else down – but the ssh server keeps eating CPU."
+  },
+  {
+   "id": "logins",
+   "vo": "Someone out there is trying wrong usernames, and every failed login takes half a second too long."
+  },
+  {
+   "id": "dig",
+   "vo": "Most people would shrug. Andres profiles it, and the time leads into liblzma, a small compression library from a project called xz."
+  },
+  {
+   "id": "lasse",
+   "vo": "Xz has one maintainer – Lasse Collin, a volunteer in Finland."
+  },
+  {
+   "id": "jia",
+   "vo": "In 2021, a friendly newcomer, Jia Tan, starts sending him patches, and they're good."
+  },
+  {
+   "id": "push",
+   "vo": "Then strangers on the mailing list start telling Lasse he's too slow and xz needs a new maintainer."
+  },
+  {
+   "id": "keys",
+   "vo": "Lasse admits he's burned out, and step by step, he hands Jia Tan the keys."
+  },
+  {
+   "id": "hide",
+   "vo": "In February 2024, Jia Tan hides a backdoor in two test files and ships it in a new release."
+  },
+  {
+   "id": "loads",
+   "vo": "Debian and Fedora patch their ssh server so that it loads liblzma along the way,"
+  },
+  {
+   "id": "inside",
+   "vo": "and the backdoor ends up inside ssh, waiting for one secret key."
+  },
+  {
+   "id": "spread",
+   "vo": "It's already in Debian testing and the Fedora beta, and Jia Tan is pushing for the next Ubuntu."
+  },
+  {
+   "id": "report",
+   "vo": "On March 29, Andres posts what he found, and within a day the distributions pull it."
+  },
+  {
+   "id": "end",
+   "vo": "Jia Tan spent over two years earning the keys to xz – and lost them over half a second."
+  }
+ ]
+}

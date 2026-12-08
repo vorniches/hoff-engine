@@ -1,3 +1,4 @@
+import { physicalFrameIssues } from './safety.js';
 import * as THREE from 'three';
 import { soleWorld, POSES } from './actors.js';
 import { bodyIssues, limbIssues, reachMisses, propLocationIssues, propPropIssues } from './contacts.js';
@@ -35,7 +36,7 @@ export function createFrameCheck(timeline){
  const box=new THREE.Box3(),tmp=new THREE.Box3();
  const shown=new Map(),lastBox=new Map();let lastShot=null,lastCam=null;
  return (t,cam)=>{
-  const raw=bodyIssues(timeline.world,t,cam);
+  const raw=[...bodyIssues(timeline.world,t,cam),...physicalFrameIssues(timeline,t)];
   const prior=previousTime??t;previousTime=t;
   surfaces.refresh();
   // Visibility changes are only allowed on a cut, or out of frame.
@@ -53,7 +54,7 @@ export function createFrameCheck(timeline){
   }
   lastShot=cam.shot;lastCam={p:cam.p.clone(),l:cam.l.clone(),fov:cam.fov};
   for(const [id,prop] of Object.entries(props)){
-   if(!visible(prop.root)||prop.skipCheck)continue;
+   if(!visible(prop.root))continue;
    solidBox(prop.root,box);if(box.isEmpty())continue;
    const flags=timeline.flags[id]??{};
    for(const s of surfaces.all()){
@@ -91,7 +92,7 @@ export function createFrameCheck(timeline){
     const knee=actor.legs[side].knee.getWorldPosition(new THREE.Vector3()),gk=surfaces.heightAt(knee.x,knee.z,knee.y+.1).y;
     if(knee.y<gk+.02)raw.push({t,entity:id,kind:'leg intersects support',against:side,amount:gk+.02-knee.y});
    }
-   if(hover===2&&!seated&&tr?.pose!=='crouch')raw.push({t,entity:id,kind:'hovering',against:'ground',amount:0});
+   if(hover===2&&!seated)raw.push({t,entity:id,kind:'hovering',against:'ground',amount:0});
    raw.push(...limbIssues(timeline,id,t),...reachMisses(timeline,id,t));
   }
   return raw;

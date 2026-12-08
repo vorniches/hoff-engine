@@ -26,4 +26,4 @@ URL options: `format=9x16`, `green=1` (green screen for keying), `angle=threequa
 npm run saver            # from the repository root; optional monitor size: npm run saver -- 0.05
 ```
 
-Opens `?saver=1` in a Chrome kiosk window (full screen, no browser chrome): the live channel banner scene from the shorts player, filling the screen at any aspect ratio, with a small monitor bouncing like a DVD logo and turning in the picture plane. It starts the avatar dev server (port 5182) and the shorts dev server (5181) if they are not running. Cmd+Q quits.
+Opens the screensaver in a Chrome kiosk window (full screen, no browser chrome): the live channel banner scene from the shorts player, filling the screen at any aspect ratio, with a small monitor bouncing like a DVD logo and turning in the picture plane. The whole screensaver lives on its own host, http://localhost:5183/ (`scripts/saver-server.js`, started when it is not running): no file watching and no hot reload, so edits elsewhere in the repository never reload it. New code arrives when that server is restarted. Click or F toggles full screen in a normal browser. Cmd+Q quits.

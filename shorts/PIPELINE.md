@@ -1,8 +1,7 @@
 # Production pipeline: story to finished short
 
 This is the contract between the story player (`hoff-engine/story`), the shorts tooling in this folder and
-Cut/Storm, the subtitle editor and exporter. Everything here can be driven from a terminal by a person or
-an agent; the browser is only needed to record the voice and to review.
+Cut/Storm, the subtitle editor and exporter. The terminal drives the export from recorded takes through delivery of the final MP4. Use the browser to record and review.
 
 ## Stages
 
@@ -14,13 +13,13 @@ an agent; the browser is only needed to record the voice and to review.
 | 4 | Export | step 2, `story.export({fps})` | Renders 1080×1920 H.264 and the sound stems in the browser | `out/<id>/video.mp4`, `fx.wav`, `ambience.wav`, `voice.wav`, `cues.json`, `export.json` |
 | 5 | Mix | step 3, `scripts/lib/mix.js` | Voice clean-up, ducking under the voice, -14 LUFS, true peak ≤ -1 dBTP | `out/<id>/mix/{voice,fx,ambience,mix}.wav`, `short.mp4` (picture + mix) |
 | 6 | Cut/Storm project | step 4, `scripts/lib/cutstorm.js` | `POST /api/projects` with the video, the three processed stems and the script subtitles | A project URL printed as `Open: …/?project=<video_id>`; `out/<id>/short.json` |
-| 7 | Subtitles and final export | Cut/Storm editor | Check the subtitles, export | Final file from Cut/Storm |
+| 7 | Final export | Step 5, `scripts/lib/cutstorm.js` | Render the saved Cut/Storm project with subtitles, download and verify the MP4 | `~/Downloads/<id>.mp4`, or a numbered copy if the name exists |
 
 Two servers run side by side. The recording server (`npm run shorts:record`, port 5180) has no file watching and no hot reload: work on the engine or on other stories never reloads the page the voice is being recorded on, and new code reaches it only on a manual reload or a restart. The dev server (`npm run shorts`, port 5181) reloads on every change; build, review and export there.
 
-`npm run short <id> [-- --fps 60 --keep-plan --no-project]` runs stages 3 to 6 in one go. It starts the
-shorts dev server and Cut/Storm when they are not answering, opens the story in headless Chromium and
-drives it through `window.story`.
+`npm run short <id> [-- --fps 60 --keep-plan]` runs stages 3 to 7 and prints `Ready:` with the file path. It starts the shorts dev server and Cut/Storm as needed and drives the story through `window.story` in headless Chromium.
+
+`npm run short <id> -- --export-existing` renders the current Cut/Storm project from `out/<id>/short.json`, using the saved editor state. Use it after editing the project or to retry a final export. `--no-project` ends after mixing when you need only the local preview.
 
 ## Voice takes and effects
 
@@ -44,8 +43,11 @@ matter: without them the editor and the export fall back to a default serif.
 |---|---|
 | `GET /health` | Is it up |
 | `POST /api/extra-audio`, then `POST /api/transcribe-extra` (via `transcribeAudio`) | Words with timestamps for a voice take (WhisperX); cached by the dev server as `<take>.words.json` |
-| `GET /api/presets` | Named project presets; `shorts`: 9:16, karaoke in chunks of 3 words, Anton 78 bold, no watermark |
+| `GET /api/presets` | Named project presets. `shorts` uses 9:16, karaoke in chunks of 4 words, Anton 78 bold, and no watermark |
 | `POST /api/projects` | Multipart: `video`, `tracks[]`, `manifest` (JSON, below). Returns `{video_id, url, tracks, subtitle_track, segments, words}` |
+| `GET /api/transcripts/<video_id>` | Saved project state, source subtitles, and subtitles per audio track |
+| `POST /api/export` | Render and wait for the final MP4 using the saved style, canvas, trims, audio mix, and selected subtitle track |
+| `GET /api/download/<video_id>?format=mp4` | Download the rendered MP4 |
 | `GET /?project=<video_id>` | Opens the project in the editor |
 
 **Manifest** of `POST /api/projects`:
@@ -69,8 +71,7 @@ matter: without them the editor and the export fall back to a default serif.
   timed by the transcribed voice (`scriptSubtitles` in `engine/src/story/align.js`, `story.subtitles()`).
   Without `segments` Cut/Storm transcribes the track itself, with the recogniser's spelling.
 
-One project per story: each run of `npm run short <id>` creates the new project, then deletes the one
-recorded in the previous `out/<id>/short.json`.
+The pipeline records the new project ID in `out/<id>/short.json` before rendering. It retires the previous project after delivery of the final MP4.
 
 The project state is stored server-side and autosaved by the editor; a failed save is retried until it
 lands.
@@ -80,12 +81,3 @@ lands.
 `window.story` in the player page exposes every step: `takes()`, `selection()`, `select(beat, file)`,
 `setText(beat, text)`, `align()`, `subtitles()`, `export({fps})`, `warp()`, `check()`. `scripts/short.js` is
 the reference for using them headlessly (`scripts/lib/player.js` opens the page).
-
-## Not built yet
-
-- **Final export from the terminal.** Cut/Storm's `POST /api/export` takes the full render request that
-  the editor assembles from the project state. A call that exports a saved project by id (and a step
-  after it that publishes the file) is the next piece; until then stage 7 is done in the editor.
-- **Cut/Storm changes are on a branch.** Projects API, presets, ready segments, native start script,
-  wrapping subtitle editor and autosave retry are committed on `projects-api` in `~/localsub`, not merged
-  into `master`. The older `cutstorm-github-uncommitted.patch` there is still to be settled.

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { armPenetration, CLEARANCE_TOLERANCE } from './arm-clearance.js';
 
 // Bound authored gestures in the actor's shoulder frame. The rig uses metres.
 const RATE=30, HAND_SPEED=1.8, ANGULAR_SPEED=10;
@@ -17,6 +18,12 @@ function sampleArm(arm,previous,dt){
  const goal=joints(arm).map(node=>node.quaternion.clone());
  if(!previous)return goal;
  const from=handOffset(arm,previous),limit=HAND_SPEED*dt;
+ const tip=handOffset(arm,goal);
+ const elbowFrom=arm.elbow.position.clone().applyQuaternion(previous[0]);
+ const elbowTo=arm.elbow.position.clone().applyQuaternion(goal[0]);
+ // An elbow swivel or forearm twist can exchange equivalent IK frames without
+ // translating the grip. Preserve a reached point when both joints can get there.
+ if(tip.distanceTo(from)<=limit&&elbowFrom.distanceTo(elbowTo)<=limit)return goal;
  let u=1;
  for(let i=0;i<goal.length;i++){
   const angle=previous[i].angleTo(goal[i]);
@@ -31,6 +38,30 @@ function sampleArm(arm,previous,dt){
   u*=limit/distance;pose=interpolate(u);
  }
  return pose;
+}
+
+function safeStep(arm,previous,goal,dt,{solids,limbs}){
+ if(!previous)return goal;
+ const nodes=joints(arm);
+ const set=pose=>nodes.forEach((node,i)=>node.quaternion.copy(pose[i]));
+ const clear=()=>armPenetration(arm,solids,limbs)<=CLEARANCE_TOLERANCE;
+ const sample=sampleArm(arm,previous,dt);
+ set(sample);
+ if(clear())return sample;
+ set(previous);
+ if(!clear()){
+  // A moving obstacle or the torso has displaced the previous pose.
+  set(goal);return goal;
+ }
+ // Stop at the last clear point along this step. Both ends are checked in
+ // the current body's frame so a moving table is treated as moving geometry.
+ let lo=0,hi=1,best=previous;
+ for(let i=0;i<8;i++){
+  const u=(lo+hi)/2,pose=previous.map((rot,j)=>rot.clone().slerp(sample[j],u));
+  set(pose);
+  if(clear()){lo=u;best=pose;}else hi=u;
+ }
+ set(best);return best;
 }
 
 /** Fixed story-time samples make a scrub, a render and normal playback use the same motion. */
@@ -56,8 +87,21 @@ export class ShotMotion{
      arms.torso.copy(prev.torso).rotateTowards(actor.torso.quaternion,1.8*dt);
      arms.hips=prev.hips+THREE.MathUtils.clamp(arms.hips-prev.hips,-dt,dt);
     }
-    for(const side of SIDES)arms[side]=sampleArm(actor.arms[side],cut?null:prev?.[side],last?time-last.time:0);
     arms.adjustHips=Boolean(seg?.a.reach||seg?.a.prevReach)&&Math.abs(actor.hips.position.y-arms.hips)>1e-8;
+    actor.torso.quaternion.copy(arms.torso);
+    if(arms.adjustHips)actor.hips.position.y=arms.hips;
+    for(const side of SIDES){
+     const nodes=joints(actor.arms[side]);
+     const pose=sampleArm(actor.arms[side],cut?null:prev?.[side],last?time-last.time:0);
+     nodes.forEach((node,j)=>node.quaternion.copy(pose[j]));
+    }
+    actor.root.updateMatrixWorld(true);
+    tl.clearFinalArms(id,actor,time,tl.handOwners);
+    for(const side of SIDES){
+     const arm=actor.arms[side],goal=joints(arm).map(node=>node.quaternion.clone());
+     arms[side]=safeStep(arm,cut?null:prev?.[side],goal,last?time-last.time:0,
+      tl.armObstacles(id,actor,side,tl.handOwners,seg?.a.reach?.[side]));
+    }
     actors[id]=arms;
    }
    const authored=tl.cameraAt(time,false);

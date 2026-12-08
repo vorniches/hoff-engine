@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { capsuleBoxDepth } from './contacts.js';
+import { capsuleBoxDepth, capsuleDepth } from './contacts.js';
 import { solveArm } from './actors.js';
 
 /**
@@ -30,12 +30,20 @@ function armSpheres(arm){
 /** Deepest overlap of the arm's sample spheres with the slabs (axis-aligned boxes); <= 0 is clear. */
 export function armPenetration(arm,slabs,limbs=[]){
  let worst=-Infinity;
+ if(limbs.length){
+  const shoulder=arm.shoulder.getWorldPosition(new THREE.Vector3()),elbow=arm.elbow.getWorldPosition(new THREE.Vector3()),hand=arm.hand.getWorldPosition(new THREE.Vector3());
+  for(const limb of limbs){
+   const other={a:limb.line.start,b:limb.line.end,radius:limb.radius};
+   worst=Math.max(worst,capsuleDepth({a:shoulder,b:elbow,radius:.055},other),capsuleDepth({a:elbow,b:hand,radius:.045},other));
+  }
+ }
  for(const [p,r] of armSpheres(arm)){
   for(const limb of limbs){
    limb.line.closestPointToPoint(p,true,_c);
    worst=Math.max(worst,r+limb.radius-p.distanceTo(_c));
   }
   for(const b of slabs){
+  if(b.bounds&&b.bounds.distanceToPoint(p)>r)continue;
   let depth;
   if(b.round)depth=r+b.round.radius-b.round.center.distanceTo(p);
   else if(b.matrix)depth=capsuleBoxDepth(p,p,r,b);
@@ -69,18 +77,19 @@ export function clearArm(actor,side,slabs,limbs=[]){
  const sign=side==='R'?1:-1,d=actor.torso.worldToLocal(elbow.clone()).sub(arm.shoulder.position).normalize();
  let hint=null,best=Infinity;
  for(const h of [null,[d.x*sign,d.y,d.z],[-d.x*sign,-d.y,-d.z]]){
-  solveArm(actor,side,hand,1,orientation,h);actor.root.updateMatrixWorld(true);
+  solveArm(actor,side,hand,1,orientation,h);
   const miss=arm.elbow.getWorldPosition(_p).distanceTo(elbow);if(miss<best){best=miss;hint=h;}
  }
- {
-  // First try to clear the obstacle while preserving the wrist contact.
-  for(const pole of [[-.9,.7,.2],[-1,.3,-.4],[-.5,1,-.8]]){
-   solveArm(actor,side,hand,1,orientation,pole);
-   actor.root.updateMatrixWorld(true);
-   if(armPenetration(arm,slabs,limbs)<=CLEARANCE_TOLERANCE&&arm.hand.getWorldPosition(_p).distanceTo(hand)<.01)return true;
-  }
+ // Swivel the elbow around the shoulder-to-wrist axis before moving a grip.
+ // Both the target and the bend pole are expressed in the torso frame.
+ const axis=actor.torso.worldToLocal(hand.clone()).sub(arm.shoulder.position).normalize();
+ for(const angle of [0,.35,-.35,.7,-.7,1.05,-1.05,1.4,-1.4,1.85,-1.85,2.4,-2.4,Math.PI]){
+  const pole=d.clone().negate().applyAxisAngle(axis,angle);
+  solveArm(actor,side,hand,1,orientation,[pole.x*sign,pole.y,pole.z]);
+  if(arm.hand.getWorldPosition(_p).distanceTo(hand)>.012)continue;
+  if(armPenetration(arm,slabs,limbs)<=CLEARANCE_TOLERANCE)return true;
  }
- const tryAt=target=>{solveArm(actor,side,target,1,orientation,hint);actor.root.updateMatrixWorld(true);return armPenetration(arm,slabs,limbs);};
+ const tryAt=target=>{solveArm(actor,side,target,1,orientation,hint);return armPenetration(arm,slabs,limbs);};
  const target=new THREE.Vector3();let bestPen=before,bestTarget=null;
  const consider=t=>{const pen=tryAt(t);if(pen<bestPen-1e-4){bestPen=pen;bestTarget=t.clone();}return pen<=CLEARANCE_TOLERANCE;};
  // Up first: a hand on a desk rests on it.

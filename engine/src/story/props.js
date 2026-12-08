@@ -1,3 +1,4 @@
+import { interior } from './physical.js';
 import * as THREE from 'three';
 import { mat, box, rbox, cyl, sphere, canvasTexture, outline } from './kit.js';
 import { panel, photoMat } from './look/blocks.js';
@@ -210,7 +211,7 @@ export function createPackage(){
  const flap=box(W,.016,D,card,{parent:lid,y:.008,z:D/2,line:.012});flap.userData.support=true;
  box(.08,.004,.12,tape,{parent:flap,y:.01,z:D/2-.06,shadow:false});
  box(.2,.004,.14,mat('#f4f1e8'),{parent:flap,x:.16,y:.01,z:.02,shadow:false});
- return {root,lid,sounds:{land:'box-drop',open:'box-open'},sockets:{gripL:[-W/2-.01,H-.06,0],gripR:[W/2+.01,H-.06,0],inside:[0,T,0],top:[0,H+.016,0],center:[0,H/2,0],lidEdge:[0,H+.03,D/2-.03]},update(state){lid.rotation.x=-(state.open??0)*1.9;}};
+ return {root,lid,interior:interior([-W/2+T,T,-D/2+T],[W/2-T,H,D/2-T],[0,1,0],lid),sounds:{land:'box-drop',open:'box-open'},sockets:{gripL:[-W/2-.01,H-.06,0],gripR:[W/2+.01,H-.06,0],inside:[0,T,0],top:[0,H+.016,0],center:[0,H/2,0],lidEdge:[0,H+.03,D/2-.03]},update(state){lid.rotation.x=-(state.open??0)*1.9;}};
 }
 
 /** Rugged black forensic case. Opens around its back hinge; inner screen can change state. */
@@ -259,7 +260,7 @@ export function createForensicCase(){
  const handle=new THREE.Mesh(new THREE.TorusGeometry(.07,.012,8,16,Math.PI),rubber);handle.rotation.set(Math.PI/2,0,0);handle.position.set(0,.06,.215);handle.castShadow=true;root.add(handle);
  for(const x of [-.07,.07])rbox(.03,.03,.025,metal,{r:.006,parent:root,x,y:.06,z:.21});
  // Latches on opening and closing; the scanner chirps while it reads a phone; the error buzzes once.
- return {root,lid,screen,sounds:{land:'box-drop',landGain:.5,open:'latch',close:'latch',screen:{extract:{sound:'data-beeps',loop:true,gain:.25},scan:{sound:'data-beeps',loop:true,gain:.35},pwned:{sound:'error-buzzer',gain:.55},stocks:{sound:'chime',gain:.5}}},sockets:{handle:[0,.06,.28],gripL:[-.3,.07,0],gripR:[.3,.07,0],bay:[.08,.157,-.06],top:[0,.24,0],center:[0,.07,0]},
+ return {root,lid,screen,interior:interior([.005,.157,-.168],[.155,.24,.055],[0,1,0],lid),sounds:{land:'box-drop',landGain:.5,open:'latch',close:'latch',screen:{extract:{sound:'data-beeps',loop:true,gain:.25},scan:{sound:'data-beeps',loop:true,gain:.35},pwned:{sound:'error-buzzer',gain:.55},stocks:{sound:'chime',gain:.5}}},sockets:{handle:[0,.06,.28],gripL:[-.3,.07,0],gripR:[.3,.07,0],bay:[.08,.157,-.06],top:[0,.24,0],center:[0,.07,0]},
   ports:{port:{p:[-.165,.169,-.027],dir:[0,0,1],size:[.018,.009]}},update(state,t=0){lid.rotation.x=-(state.open??0)*1.75;
   // The market screen moves with story time: the ticker scrolls, the last point of the chart keeps sliding.
   const s=state.screen??'ready';screen.set(s==='stocks'?`stocks|${Math.floor(t*12)}`:s);}};
@@ -385,7 +386,47 @@ export function createMegaphone(){
  */
 const SPARKS=56,SPARK_CYCLE=.32;
 function hash(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
-export function createCable({radius=.006,color='#e4e6e9',pulse='#8fd8ff',sound='sparks',coil=null}={}){
+/**
+ * The line of a real cable between fixed points: an inextensible chain, `slack` longer than the straight
+ * runs, settled under gravity. It sags between the points, hangs straight down where it falls free and
+ * lies on what is under it (`ground(x, z, below)` gives the top of the support under a point), with a
+ * little bending stiffness so it curves instead of kinking. A run that lies on a support between its
+ * points gets almost no slack and lies along it. `pins` are the points it passes through.
+ */
+function hangCable(pins,{ground=null,radius=.006,slack=.12}={}){
+ const nodes=[],fixed=[],rest=[];
+ for(let i=0;i<pins.length;i++){
+  if(i===0){nodes.push(pins[0].clone());fixed.push(true);continue;}
+  const a=pins[i-1],b=pins[i],len=a.distanceTo(b),m=Math.max(2,Math.ceil(len/.02));
+  // A run lying on a support (both ends and the middle on it) is laid out with almost no spare length,
+  // so it lies along the surface instead of bunching up; a run through the air sags with all of it.
+  const mid=a.clone().lerp(b,.5),lies=ground&&Math.abs(a.y-b.y)<.02&&Math.abs(ground(mid.x,mid.z,mid.y+.03)+radius-mid.y)<.02;
+  const seg2=len*(1+(lies?.01:slack))/m;
+  for(let k=1;k<=m;k++){nodes.push(a.clone().lerp(b,k/m));fixed.push(k===m);rest.push(seg2);}
+ }
+ const n=nodes.length,floor=p=>ground?ground(p.x,p.z,p.y+.03)+radius:-Infinity,mid=new THREE.Vector3(),d=new THREE.Vector3();
+ for(let it=0;it<180;it++){
+  for(let i=0;i<n;i++)if(!fixed[i])nodes[i].y-=.004;
+  for(let pass=0;pass<6;pass++){
+   for(let i=0;i<n-1;i++){
+    const p=nodes[i],q=nodes[i+1];d.subVectors(q,p);const l=d.length();if(l<1e-9)continue;
+    const fa=fixed[i]?0:fixed[i+1]?1:.5,fb=fixed[i+1]?0:fixed[i]?1:.5,e=(l-rest[i])/l;
+    p.addScaledVector(d,e*fa);q.addScaledVector(d,-e*fb);
+   }
+   // Bending stiffness: each free node is drawn a little towards the middle of its neighbours.
+   for(let i=1;i<n-1;i++)if(!fixed[i]){mid.addVectors(nodes[i-1],nodes[i+1]).multiplyScalar(.5);nodes[i].lerp(mid,.2);}
+  }
+  if(ground&&(it%3===0||it>170))for(let i=0;i<n;i++)if(!fixed[i]){const g=floor(nodes[i]);if(nodes[i].y<g)nodes[i].y=g;}
+ }
+ // A cable turns in a curve, not at a point: round the turns at the route points (all but the two ends)
+ // without lifting the line off what it lies on.
+ for(let pass=0;pass<24;pass++){
+  for(let i=1;i<n-1;i++){mid.addVectors(nodes[i-1],nodes[i+1]).multiplyScalar(.5);nodes[i].lerp(mid,.5);}
+  if(ground)for(let i=1;i<n-1;i++){const g=floor(nodes[i]);if(nodes[i].y<g)nodes[i].y=g;}
+ }
+ return nodes;
+}
+export function createCable({radius=.006,color='#e4e6e9',pulse='#8fd8ff',sound='sparks',coil=null,slack=.12}={}){
  const root=new THREE.Group(),hot=new THREE.Color(pulse);
  const uniforms={uHead:{value:-1},uLen:{value:1},uTime:{value:0},uPulse:{value:hot}};
  const material=new THREE.MeshStandardMaterial({color,roughness:.5});
@@ -427,28 +468,22 @@ export function createCable({radius=.006,color='#e4e6e9',pulse='#8fd8ff',sound='
   return p.clone().addScaledVector(dir,len*1.55);
  };
  const hotWhite=new THREE.Color('#fff6e0');
- return {root,skipCheck:true,sounds:{...(sound?{packet:sound,packetGain:.35}:{}),connect:'click'},update(state,t=0){
+ return {root,sounds:{...(sound?{packet:sound,packetGain:.35}:{}),connect:'click'},update(state,t=0){
   if(state.from&&state.to){
    // Rebuild when an end moves or the support under the cable changes (a case set down, a lid opened).
    const under=state.ground?[.25,.5,.75].map(u=>state.ground(state.from[0]+(state.to[0]-state.from[0])*u,state.from[2]+(state.to[2]-state.from[2])*u,Math.max(state.from[1],state.to[1])+.02)):[];
-   const k=[...state.from,...state.to,...(state.fromPort?.dir??[]),...(state.toPort?.dir??[]),...under].map(v=>v.toFixed(3)).join(',');
+   const k=[...state.from,...state.to,...(state.fromPort?.dir??[]),...(state.toPort?.dir??[]),...(state.via??[]).flat(),...under].map(v=>v.toFixed(3)).join(',');
    if(k!==key){
     key=k;
     const a=placePlug(plugs[0],new THREE.Vector3(...state.from),state.fromPort),b=placePlug(plugs[1],new THREE.Vector3(...state.to),state.toPort);
-    const span=a.distanceTo(b),reach=Math.min(.12,Math.max(.04,span*.45));
+    // The cable leaves each plug straight along the port, then hangs and lies under its own weight
+    // through the `via` points.
+    const span=a.distanceTo(b),lead=Math.min(.03,span*.2);
     const da=state.fromPort?new THREE.Vector3(...state.fromPort.dir).normalize():b.clone().sub(a).normalize();
     const db=state.toPort?new THREE.Vector3(...state.toPort.dir).normalize():a.clone().sub(b).normalize();
-    const bend=new THREE.CubicBezierCurve3(a,a.clone().addScaledVector(da,reach),b.clone().addScaledVector(db,reach),b);
-    const length=bend.getLength(),n=Math.max(16,Math.ceil(length/.01)),pts=[],sag=Math.min(.08,span*.15);
-    for(let i=0;i<=n;i++){
-     const u=i/n,p=bend.getPointAt(u);p.y-=sag*Math.sin(Math.PI*u);
-     if(state.ground&&i>0&&i<n){
-      const g=state.ground(p.x,p.z,Math.max(a.y,b.y)+.02)+radius;
-      // Climbing onto a higher step: first rise against the riser, then continue on top.
-      if(g>p.y){const prev=pts.at(-1);if(prev&&g-prev.y>.03)pts.push(new THREE.Vector3(p.x,prev.y,p.z).lerp(prev,.5).setY(prev.y),new THREE.Vector3(p.x,g,p.z).lerp(prev,.5).setY(g));p.y=g;}
-     }
-     pts.push(p);
-    }
+    const hung=hangCable([a.clone().addScaledVector(da,lead),...(state.via??[]).map(p=>new THREE.Vector3(...p)),b.clone().addScaledVector(db,lead)],
+     {ground:state.ground??null,radius,slack:state.slack??slack});
+    const pts=[a,...hung,b];
     curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');ends=[state.from,state.to].map(v=>new THREE.Vector3(...v));
     if(mesh){root.remove(mesh);mesh.geometry.dispose();}
     // A coiled cord: the wire winds round the hanging line, the winding easing in at both ends.

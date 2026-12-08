@@ -24,7 +24,7 @@ export function createConveyor({length=9,width=.4}={}){
  for(let x=-length/2;x<length/2;x+=.6)block(.012,.006,width-.02,flat('#5a5c60'),{parent:cleats,x,y:.003,shadow:false});
  for(const x of [-length/2,length/2])prism(.03,.03,width+.04,photoMat('metal-panels',{color:'#9aa0a4',metal:.5}),{parent:root,x,y:-.03,rx:PI/2,sides:8});
  let last=0;
- return {root,skipCheck:true,sockets:{top:[0,0,0]},update(state,t=0){
+ return {root,sockets:{top:[0,0,0]},update(state,t=0){
   // Position of the belt = run × time, kept continuous by integrating per evaluation in story time.
   const run=state.run??0,d=(run*t)%(.6);
   cleats.position.x=d-(d>.3?.6:0);tex.offset.x=-(run*t/.3)%1;last=t;
@@ -44,7 +44,7 @@ export function createLightRows({rows=4,cols=5,x0=-5.4,dx=2.6,z0=-3,dz=2,y=3.6}=
   const light=new THREE.PointLight('#eef2ff',0,14,1.2);light.position.set(x0+dx*(cols-1)/2,y-.3,z0+r*dz);root.add(light);
   rowsOut.push({tubes,light,on,off});
  }
- return {root,skipCheck:true,sockets:{},update(state){
+ return {root,sockets:{},update(state){
   rowsOut.forEach((row,r)=>{const v=state[`row${r}`]??1;row.light.intensity=v*9;for(const t of row.tubes)t.material=v>.5?row.on:row.off;});
  }};
 }
@@ -66,7 +66,7 @@ export function createRoofSign({text='NOKIA',width=8,height=1.8}={}){
  const face=new THREE.MeshStandardMaterial({map:art.texture,emissive:'#ffffff',emissiveMap:art.texture,emissiveIntensity:1,roughness:.5});
  panel(width-.2,height-.2,face,{parent:box,z:.26});
  const halo=coronaSprite('#d8e4ff',width*1.2,{parent:box,z:.6,opacity:.25});
- return {root,skipCheck:true,sockets:{face:[0,2.2+height/2,.3]},update(state){
+ return {root,sockets:{face:[0,2.2+height/2,.3]},update(state){
   const on=state.on??1;art.set(on>.5?1:0);face.emissiveIntensity=on*1.1;halo.visible=on>.5;
  }};
 }
@@ -84,7 +84,7 @@ export function createCrate({label='CLUJ-NAPOCA  RO',w=1.2,d=1.0,h=1.1}={}){
  for(const y of [.2,h-.05])block(w+.01,.06,d+.01,slat,{parent:root,y:.13+y});
  const sten=canvasTexture(512,128,(ctx,_,W,H)=>{ctx.clearRect(0,0,W,H);ctx.fillStyle='#1a1a1a';ctx.font=`bold ${H*.42}px "Courier New", monospace`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,W/2,H*.4);ctx.font=`bold ${H*.22}px "Courier New", monospace`;ctx.fillText('THIS WAY UP  ↑',W/2,H*.8);},{pixel:2});sten.set(1);
  panel(w*.9,w*.225,new THREE.MeshStandardMaterial({map:sten.texture,transparent:true,roughness:.9}),{parent:root,y:.13+h*.55,z:d/2+.002});
- return {root,skipCheck:true,sockets:{fork:[-w/2,.05,0],top:[0,.13+h,0],center:[0,.13+h/2,0]}};
+ return {root,sockets:{fork:[-w/2,.05,0],top:[0,.13+h,0],center:[0,.13+h/2,0]}};
 }
 
 /**
@@ -96,12 +96,14 @@ export function createPalletJack(){
  const root=new THREE.Group(),red=photoMat('metal-panels',{color:'#c03a2a',metal:.4,rough:.5}),black=flat('#1a1a1a');
  for(const z of [-.27,.27])block(1.15,.06,.16,red,{parent:root,x:-.6,y:.06,z});
  block(.2,.3,.6,red,{parent:root,x:.06,y:.2});
- for(const z of [-.12,.12])prism(.09,.09,.06,black,{parent:root,x:.1,y:.09,z,rx:PI/2,sides:10});
+ const wheels=[];
+ for(const z of [-.12,.12])wheels.push(prism(.09,.09,.06,black,{parent:root,x:.1,y:.09,z,rx:PI/2,sides:10}));
+ for(const z of [-.27,.27])wheels.push(prism(.035,.035,.07,black,{parent:root,x:-1.08,y:.035,z,rx:PI/2,sides:8}));
  const tiller=new THREE.Group();tiller.position.set(.1,.35,0);root.add(tiller);
  block(.04,1.0,.04,red,{parent:tiller,y:.5});
  block(.04,.04,.3,black,{parent:tiller,y:1.02});for(const z of [-.13,.13])block(.04,.14,.04,black,{parent:tiller,y:.95,z});
  const sockets={forks:[-.6,.09,0]};
- return {root,skipCheck:true,sockets,update(state){const a=state.tiller??.35;tiller.rotation.z=-a;
+ return {root,sockets,wheels,rolling:{contacts:[[-1.08,0,-.27],[-1.08,0,.27],[.1,0,-.12],[.1,0,.12]]},restOffset:0,update(state){const a=state.tiller??.35;tiller.rotation.z=-a;
   const v=new THREE.Vector3(0,1.02,0).applyAxisAngle(new THREE.Vector3(0,0,1),-a).add(tiller.position);
   sockets.handleL=[v.x,v.y,-.1];sockets.handleR=[v.x,v.y,.1];sockets.handle=[v.x,v.y,0];}};
 }

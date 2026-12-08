@@ -4,3 +4,4 @@ export { Timeline } from './timeline.js';
 export { createActor, POSES } from './actors.js';
 export { buildWorld, createTimeline } from './build.js';
 export { checkStory } from './check.js';
+export { desktopSetup, DESKTOP_1994 } from './desktop-setup.js';

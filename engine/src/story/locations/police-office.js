@@ -12,11 +12,13 @@ import { photoTexture } from '../look/photo.js';
  * desk top (support 'police.desk') is centred at POLICE.desk, POLICE.deskY high; his chair (seat
  * 'police.chair') faces -Z towards the window wall. The facing desk ('police.desk2') is pushed against
  * it with an empty chair.
+ *
+ * Option `view`: the photo outside the window (default 'view-overcast'; 'view-street-day' for a sunny town).
  */
 export const POLICE={deskY:.74,desk:[.1,-.55],chair:[.1,.05],desk2:[.1,-1.35]};
 const X0=-2.2,X1=2.2,Z0=-1.9,Z1=1.9,CEIL=2.75,PI=Math.PI,PI2=PI/2;
 
-export function createPoliceOffice(){
+export function createPoliceOffice({view='view-overcast'}={}){
  const scene=new THREE.Scene(),P=POLICE;
  const lino=photoMat('linoleum',{color:'#8c9294',rough:.7}),wallM=photoMat('painted-plaster',{color:'#e8e6de',rough:.9});
  const ceil=photoMat('ceiling-tiles',{color:'#f0eee6',rough:.9}),grey=photoMat('metal-panels',{color:'#9aa0a4',rough:.5,metal:.3});
@@ -34,7 +36,7 @@ export function createPoliceOffice(){
  for(const [a,b] of [[X0,wx-ww/2],[wx+ww/2,X1]])block(b-a,CEIL,.1,wallM,{parent:scene,x:(a+b)/2,y:CEIL/2,z:Z0-.05,tile:1.2});
  block(ww,sill,.1,wallM,{parent:scene,x:wx,y:sill/2,z:Z0-.05});block(ww,CEIL-sill-wh,.1,wallM,{parent:scene,x:wx,y:sill+wh+(CEIL-sill-wh)/2,z:Z0-.05});
  block(ww+.1,.04,.22,photoMat('plastic',{color:'#e0ded6'}),{parent:scene,x:wx,y:sill,z:Z0+.06});
- panel(ww+2,wh+1.2,new THREE.MeshBasicMaterial({map:photoTexture('view-overcast'),color:'#c8ccd0'}),{parent:scene,x:wx,y:sill+wh/2,z:Z0-1.4});
+ panel(ww+2,wh+1.2,new THREE.MeshBasicMaterial({map:photoTexture(view),color:view==='view-overcast'?'#c8ccd0':'#e8e8e8'}),{parent:scene,x:wx,y:sill+wh/2,z:Z0-1.4});
  for(const dx of [-ww/2,0,ww/2])block(.05,wh,.08,flat('#d8d8d2'),{parent:scene,x:wx+dx,y:sill+wh/2,z:Z0,shadow:false});
  const slat=photoMat('cloth',{color:'#d8d4c4',rough:.95});
  for(let k=0;k<22;k++){const b=block(.085,wh-.04,.004,slat,{parent:scene,x:wx-ww/2+.06+k*(ww-.12)/21,y:sill+wh/2,z:Z0+.12,shadow:false});b.rotation.y=.9;}

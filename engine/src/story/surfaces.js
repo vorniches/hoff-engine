@@ -26,7 +26,17 @@ export class SurfaceMap {
   for(const s of this.static.concat(this.dynamic)){
    if(exclude&&(typeof exclude==='function'?exclude(s):s.owner===exclude))continue;const b=s.box;if(b.isEmpty())continue;
    if(x<b.min.x-margin||x>b.max.x+margin||z<b.min.z-margin||z>b.max.z+margin)continue;
-   if(b.max.y>maxY+1e-4||b.max.y<=best)continue;best=b.max.y;hit=s;
+   let top=b.max.y;
+   if(s.mesh.userData.slope){
+    const mesh=s.mesh,local=mesh.geometry.boundingBox;
+    const origin=new THREE.Vector3(0,local.max.y,0).applyMatrix4(mesh.matrixWorld);
+    const normal=new THREE.Vector3(0,1,0).transformDirection(mesh.matrixWorld);
+    if(normal.y<.1)continue;
+    top=origin.y-(normal.x*(x-origin.x)+normal.z*(z-origin.z))/normal.y;
+    const point=new THREE.Vector3(x,top,z).applyMatrix4(mesh.matrixWorld.clone().invert());
+    if(point.x<local.min.x-margin||point.x>local.max.x+margin||point.z<local.min.z-margin||point.z>local.max.z+margin)continue;
+   }
+   if(top>maxY+1e-4||top<=best)continue;best=top;hit=s;
   }
   return {y:best===-Infinity?0:best,support:hit};
  }

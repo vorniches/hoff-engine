@@ -1,0 +1,49 @@
+{
+ "story": "red-ring",
+ "beats": [
+  {
+   "id": "towels",
+   "vo": "It's 2007. A guy you see kneels in front of his Xbox 360, wraps it in bath towels, tucks in the corners – and switches it on."
+  },
+  {
+   "id": "died",
+   "vo": "Last night it died in the middle of a game. The green ring around the power button went out, and three red lights started blinking in its place."
+  },
+  {
+   "id": "many",
+   "vo": "Owners call it the Red Ring of Death, and he is far from alone – by some counts, one console in three goes this way."
+  },
+  {
+   "id": "heat",
+   "vo": "Inside, the graphics chip runs so hot that every evening of play heats the board up, and every night it cools back down."
+  },
+  {
+   "id": "crack",
+   "vo": "Evening after evening, the tiny balls of solder under the chip crack, until the chip loses touch with the board."
+  },
+  {
+   "id": "cure",
+   "vo": "So the internet comes up with a cure: if heat broke it, more heat can fix it. Smother the console, let it cook, and the solder melts back together."
+  },
+  {
+   "id": "cook",
+   "vo": "Twenty minutes later the towels are hot to the touch. He unwraps it, lets it cool, switches it on – and the ring is green."
+  },
+  {
+   "id": "back",
+   "vo": "For a week. Then the red lights are back, and so are the towels."
+  },
+  {
+   "id": "billion",
+   "vo": "In July 2007, Microsoft gives up. It extends the warranty to three years and sets aside more than a billion dollars for repairs."
+  },
+  {
+   "id": "coffin",
+   "vo": "Owners get an empty box in the mail to send the dead console back in. Players call it the coffin."
+  },
+  {
+   "id": "end",
+   "vo": "So for a while, the Xbox 360 was the only console with a recommended cooking time."
+  }
+ ]
+}

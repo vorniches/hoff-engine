@@ -17,6 +17,10 @@ import { createCar } from '../vehicles.js';
  *   sides, a gas station, a billboard, palms and cobra-head street lights, a cross street at x = -1,
  *   the stop line at x = 6. The boulevard runs straight for 300 m to -X, so a low sun at azimuth 180
  *   (preset `california-sunset`) sets at the far end of the road, behind palms and poles.
+ *   Options: `dusk` (signs and windows lit, lamps on), `signs` (rename stores: {'AUTO PARTS': 'BOOKS'}, or
+ *   {'AUTO PARTS': {text: 'BOOKS', roof: 1.5}} to lift the sign onto a welded frame on the roof),
+ *   `range` (false: no mountains, a flat horizon with a tree line, for a flat coast such as Florida; the
+ *   same option on `createBungalow`).
  *
  * Surfaces are photo textures; words exist only on signs. Layout constants are exported in `CALIFORNIA`.
  */
@@ -198,6 +202,19 @@ function backdrop(parent,center,radius,height){
  return ring;
 }
 
+/**
+ * A flat horizon instead of the range (option `range: false`): the same dusty ground out to the ring and
+ * a loose band of big trees on it, the way a flat coastal town ends in woods.
+ */
+function treeLine(parent,center,radius,seed=7){
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(radius+2,48),M('grass','#7f8a5a'));ground.rotation.x=-PI/2;ground.position.set(center[0],-.2,center[2]);parent.add(ground);
+ const random=rng(seed);
+ for(let i=0;i<70;i++){
+  const a=i/70*PI*2+random()*.05,r=radius*(.5+random()*.35),x=center[0]+Math.cos(a)*r,z=center[2]+Math.sin(a)*r,h=7+random()*6;
+  createStreetTree(parent,{base:new THREE.Vector3(x,0,z),crown:[x,h,z],size:[5+random()*4,3.5+random()*2.5,5+random()*4],seed:seed*100+i,trunkHeight:h*.45});
+ }
+}
+
 function parked(parent,list){
  for(const [model,color,x,z,ry,plate] of list){const c=createCar({model,color,plate,sounds:{}});c.root.position.set(x,0,z);c.root.rotation.y=ry;parent.add(c.root);}
 }
@@ -205,7 +222,7 @@ function parked(parent,list){
 /* ---------------- Residential street ---------------- */
 
 /** Stucco bungalow street in a Los Angeles suburb; the hero house at the origin. */
-export function createBungalow(){
+export function createBungalow({range=true}={}){
  const scene=new THREE.Scene(),random=rng(41),{roadZ,northKerb,southKerb,south}=CALIFORNIA.street;
  const L=520;
  // Lawns stop at the kerbs: the road between them is asphalt.
@@ -252,7 +269,7 @@ export function createBungalow(){
  // Cars at the kerbs, clear of the hero's frontage.
  parked(scene,[['accord','#6e7276',-27,15.0,PI,'4NKA552'],['civic','#8a1e24',-12,15.0,PI,'6BPL903'],['crownvic','#c9c3b4',24,15.0,PI,'3TQV118'],
   ['camry','#2f3d55',40,15.0,PI,'5RWE447'],['civic','#d8d6cf',-38,10.0,0,'7CDF210'],['accord','#4a3c34',32,10.0,0,'4HMS671']]);
- backdrop(scene,[0,0,12],360,46);
+ if(range)backdrop(scene,[0,0,12],360,46);else treeLine(scene,[0,0,12],300,41);
  return {scene,light:'midday',shadowMap:2048};
 }
 
@@ -263,9 +280,18 @@ const STORES=[['DONUTS','#c2412d','#f5e9cf'],['LAUNDROMAT','#2c5d8a','#eef2f4'],
 const signCache=new Map();
 // After sundown (`dusk`) the box signs are lit from inside, windows glow and the street lamps are on.
 let DUSK=false;
+// A story may rename stores (`signs: {'AUTO PARTS': 'BOOKS'}`): the sign keeps its colours and place.
+// `{text, roof: m}` instead of a name lifts the sign off the facade onto a welded frame on the roof,
+// its bottom `roof` metres above the roof line.
+let SIGNS={};
+const signText=name=>{const s=SIGNS[name];return typeof s==='string'?s:s?.text??name;};
+const signRoof=name=>{const s=SIGNS[name];return typeof s==='object'?s.roof??0:0;};
 function signMat(text,bg,fg){
+ text=signText(text);
  const key=text+bg+fg+DUSK;if(signCache.has(key))return signCache.get(key);
- const t=canvasTexture(256,48,(ctx,_,w,h)=>{ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);ctx.fillStyle=fg;ctx.font='bold 30px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,w/2,h/2+1);},{pixel:2});
+ // A long name shrinks to fit the board; the stock names keep the full 30 px.
+ const t=canvasTexture(256,48,(ctx,_,w,h)=>{ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);ctx.fillStyle=fg;ctx.font='bold 30px Arial, sans-serif';
+  const fit=(w-16)/ctx.measureText(text).width;if(fit<1)ctx.font=`bold ${Math.floor(30*fit)}px Arial, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,w/2,h/2+1);},{pixel:2});
  t.set(text);const m=new THREE.MeshStandardMaterial({map:t.texture,roughness:.6,emissive:'#ffffff',emissiveMap:t.texture,emissiveIntensity:DUSK?.6:.12});signCache.set(key,m);return m;
 }
 
@@ -276,6 +302,26 @@ function litWindow(random){
  const tone=WINDOW_TONES[Math.floor(random()*WINDOW_TONES.length)];
  if(!litCache.has(tone)){const m=M('camry-glass',tone,{rough:.4});m.emissive=new THREE.Color(tone);m.emissiveIntensity=.55;m.emissiveMap=m.map;litCache.set(tone,m);}
  return litCache.get(tone);
+}
+
+/**
+ * A sign cabinet on the roof edge of a store whose roof line is at `h`, its bottom `lift` m above it: a
+ * welded angle-iron frame of posts, two rails, and braces raking back to the roof behind it.
+ */
+function rooftopSign(g,w,h,lift,face){
+ const iron=M('metal-grime','#3b3a38'),sh=1.05,y0=h+lift,z=-.45,back=-2.1;
+ block(w+.14,sh+.14,.34,iron,{parent:g,y:y0+sh/2,z});
+ panel(w,sh,face,{parent:g,y:y0+sh/2,z:z+.175});
+ const posts=Math.max(2,Math.round(w/2.2)+1);
+ for(let i=0;i<posts;i++){
+  const x=-w/2+.2+i*(w-.4)/(posts-1);
+  block(.1,lift+.1,.1,iron,{parent:g,x,y:h+(lift+.1)/2,z:z-.12});
+  // The brace runs from the post's top back down to the roof.
+  const rise=lift,run=z-.12-back,len=Math.hypot(rise,run);
+  block(.08,len,.08,iron,{parent:g,x,y:h+rise/2,z:back+run/2,rx:Math.atan2(run,rise)});
+  block(.14,.04,.5,iron,{parent:g,x,y:h+.02,z:back});
+ }
+ for(const y of [h+.3,y0-.06])block(w,.07,.07,iron,{parent:g,y,z:z-.12});
 }
 
 /** A strip-mall run of storefronts along X between x0 and x1, facing `facing` (+1: +Z, -1: -Z), front at z. */
@@ -294,7 +340,8 @@ function stripMall(parent,x0,x1,z,facing,random){
    block(w*.45,.68,.37,wall,{parent:g,y:h+.27,z:-.03});
    block(w*.45+.09,.12,.43,roofLine,{parent:g,y:h+.65,z:-.03});
   }
-  panel(Math.min(w-.9,6.1),.87,signMat(...s),{parent:g,y:h-.58,z:.035});
+  if(signRoof(s[0]))rooftopSign(g,Math.min(w-.9,6.1),h,signRoof(s[0]),signMat(...s));
+  else panel(Math.min(w-.9,6.1),.87,signMat(...s),{parent:g,y:h-.58,z:.035});
   const bays=Math.max(2,Math.floor(w/2.5)),bay=(w-.58)/bays,door=Math.floor(bays/2);
   for(let i=0;i<bays;i++){
    const bx=-w/2+.29+(i+.5)*bay,isDoor=i===door,hh=isDoor?2.30:1.82,yy=isDoor?1.15:1.40;
@@ -321,8 +368,8 @@ function stripMall(parent,x0,x1,z,facing,random){
 }
 
 /** Broad commercial boulevard along X, junction at x = -1, stop line at x = 6. */
-export function createBoulevard({dusk=false}={}){
- DUSK=dusk;LAMPS.length=0;
+export function createBoulevard({dusk=false,signs={},range=true}={}){
+ DUSK=dusk;SIGNS=signs;LAMPS.length=0;
  const scene=new THREE.Scene(),random=rng(77),{half,walk,cross,length}=CALIFORNIA.boulevard;
  const L=length*2+40;
  // After sundown the road is matte asphalt in a cooler tone: no specular sheen, the lamps mark it.
@@ -365,9 +412,11 @@ export function createBoulevard({dusk=false}={}){
  poleLine(scene,Array.from({length:Math.floor(length*1.6/32)},(_,i)=>-length+i*32),front+14);
  // Traffic at the kerbs far from the junction.
  parked(scene,[['crownvic','#2b2f36',-40,5.4,PI,'2RCK550'],['accord','#9a9fa4',-58,5.4,PI,'5JXP218'],['camry','#6a2a2a',-86,-5.4,0,'4LMB901'],['civic','#2c4a6e',34,-5.4,0,'6WDA332']]);
- const ring=backdrop(scene,[0,0,0],520,70);
- // Against the afterglow the range is a dark silhouette.
- if(dusk)ring.material.color.set('#5a4a5e');
+ if(range){
+  const ring=backdrop(scene,[0,0,0],520,70);
+  // Against the afterglow the range is a dark silhouette.
+  if(dusk)ring.material.color.set('#5a4a5e');
+ }else treeLine(scene,[0,0,0],420,77);
  DUSK=false;
  const update=dusk?lampUpdater([...LAMPS]):undefined;
  return {scene,light:dusk?'california-dusk':'midday',shadowMap:2048,update};

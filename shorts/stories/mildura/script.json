@@ -1,0 +1,17 @@
+{
+ "story": "mildura",
+ "beats": [
+  {"id": "warning", "vo": "In December 2012, police in Australia issue an official warning: if you're driving to Mildura, don't trust your iPhone."},
+  {"id": "apple", "vo": "Three months earlier, Apple threw Google Maps off the iPhone and put in maps of its own."},
+  {"id": "turn", "vo": "On the way to Mildura, a town of thirty thousand, the new Maps turns drivers off the highway onto a dirt track."},
+  {"id": "sand", "vo": "The track turns to sand, the bars on the phone run out, and the town never shows up."},
+  {"id": "park", "vo": "Because Apple's Mildura sits seventy kilometres away, in the middle of Murray-Sunset National Park –"},
+  {"id": "heat", "vo": "scrub and sand with no water, no phone signal and summer days of forty-six degrees."},
+  {"id": "night", "vo": "Six drivers get stuck there in one month. Some spend a whole day without food or water,"},
+  {"id": "walk", "vo": "walking through the scrub until the phone finds a signal and they can call for help."},
+  {"id": "twice", "vo": "The cause is Australia's official list of place names. It has two Milduras: the town, and the whole council area around it."},
+  {"id": "centre", "vo": "Apple took the council area and put the pin in its exact centre – in the bush."},
+  {"id": "police", "vo": "So the police tell everyone to use a different map until Apple fixes theirs."},
+  {"id": "end", "vo": "Tim Cook had given the same advice in September – in his apology for Maps."}
+ ]
+}

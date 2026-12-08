@@ -1,3 +1,4 @@
+import { assertStorySafety } from './safety.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PostChain } from '../engine/visual/post.js';
@@ -5,9 +6,10 @@ import { loadActorTextures } from '../actors/materials.js';
 import { loadMonkeyTexture } from './monkey.js';
 import { photoTexturesReady } from './look/photo.js';
 import { soleWorld } from './actors.js';
-import { checkStory, createFrameCheck } from './check.js';
+import { checkStory } from './check.js';
 import { LOCATIONS, PROP_KINDS, buildWorld, createTimeline, preciseBox } from './build.js';
 import { applyLight } from './look/light.js';
+import { createLabelView } from './look/labels.js';
 import { buildCueSheet, createStoryAudio } from './sound.js';
 import { decodeWav, encodeVideo, encodeWav, frameCount, renderStems, soundSample, soundingEntities, streamFrames, videoConfig } from './export.js';
 import { fitWarp, identityWarp, warpBeats, warpSheet } from './warp.js';
@@ -80,6 +82,11 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  if(Object.keys(story.cast).length)await loadActorTextures();
  if(Object.values(story.props??{}).some(p=>p.kind==='monkey'))await loadMonkeyTexture();
  const world=buildWorld(story),{scene,surfaces}=world;
+ // Classes for the label view (`labels` on a look cue): people, vehicles, and any story prop with a `label`.
+ const VEHICLE_LABELS={car:'car',sedan:'car',suv:'car',truck:'truck',deliveryVan:'truck'};
+ for(const a of Object.values(world.actors))a.root.userData.label='person';
+ for(const [pid,spec] of Object.entries(story.props??{})){const l=spec.label??VEHICLE_LABELS[spec.kind]??(spec.options?.model==='npr'||spec.options?.model==='llv'?'truck':null);if(l&&world.props[pid])world.props[pid].root.userData.label=l;}
+ const labelView=createLabelView(scene);
  await photoTexturesReady();
  const timeline=createTimeline(story,world);
  // Sound follows the world: the cue sheet is derived once from the whole story (story time), then
@@ -133,8 +140,8 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
   for(const [,s] of sets){camera.position.set(s.at[0],1.5,s.at[1]+3);camera.lookAt(s.at[0],1,s.at[1]);camera.updateMatrixWorld();setLights(camera.position);renderer.compile(scene,camera);}
  }
  const controls=new OrbitControls(camera,renderer.domElement);controls.enabled=false;controls.enableDamping=true;
- let exporting=false;
- function resize(){if(exporting)return;const r=frame.getBoundingClientRect();renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();post.resize();}
+ let exporting=false,frameDirty=true;
+ function resize(){if(exporting)return;const r=frame.getBoundingClientRect();renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();post.resize();frameDirty=true;}
  new ResizeObserver(resize).observe(frame);resize();
 
  // Voice and warp. `t` is output time; the timeline evaluates story time `warp.toStory(t)`.
@@ -217,7 +224,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  $('#captions').addEventListener('change',e=>document.body.classList.toggle('nocaptions',!e.target.checked));
  // Captions are off by default; the voice-over carries the words.
  const captionsOn=params.get('captions')==='1';$('#captions').checked=captionsOn;document.body.classList.toggle('nocaptions',!captionsOn);
- $('#freecam').addEventListener('change',e=>{controls.enabled=e.target.checked;if(controls.enabled){const c=timeline.cameraAt(warp.toStory(t));controls.target.copy(c.l);}});
+ $('#freecam').addEventListener('change',e=>{controls.enabled=e.target.checked;frameDirty=true;if(controls.enabled){const c=timeline.cameraAt(warp.toStory(t));controls.target.copy(c.l);}});
  if(params.get('clean')==='1')document.body.classList.add('clean');
  if(params.get('loop')==='1')$('#loop').checked=true;
  addEventListener('keydown',e=>{
@@ -279,7 +286,8 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
   return st;
  }
  /**
-  * `story.looks`: [{t, light:{preset, ...overrides}, post:{...}}] in story time. From each cue on, its light
+  * `story.looks`: [{t, light:{preset, ...overrides}, post:{...}, labels}] in story time (`labels`: true or a
+  * palette draws the label image, see look/labels.js). From each cue on, its light
   * preset and post settings hold until the next cue, so a story that cuts between sets gives each shot
   * the light of its place. Without looks the story keeps its single light.
   */
@@ -289,7 +297,10 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
   let i=0;while(i<looks.length-1&&looks[i+1].t<=st)i++;
   if(i===lookAt)return;lookAt=i;
   const cue=looks[i],{preset,...overrides}=cue.light??{};
+  // The label view is lifted before the light changes the sky and fog, and laid on again after.
+  labelView.set(null);
   applyLight(scene,renderer,preset??world.lightPreset,preset?overrides:world.lightOverrides);
+  labelView.set(cue.labels??null);
   post.configure({...light.post,...(story.post??{}),...(cue.post??{})});
   renderer.toneMappingExposure=cue.exposure??light.exposure;
  }
@@ -303,7 +314,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
 
  let clockSource=null;
  // Optional probe view for agents: overrides the shot camera without touching the story.
- let probe=null;
+ let probe=null,drawnTime=null,drawnWarp=null;
  function frameLoop(now){
   requestAnimationFrame(frameLoop);
   if(exporting)return;
@@ -322,9 +333,12 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
    const now=performance.now();recording.overAt??=now;
    if(now-Math.max(recording.overAt,recording.lastVoice)>=QUIET_STOP*1000||now-recording.overAt>=STOP_AFTER*1000){recording.stopping=true;stopRecording();}
   }
-  let st;
-  if(controls.enabled){st=warp.toStory(t);timeline.evaluate(st);applyLook(st);controls.update();renderFeeds(camera);setLights(camera.position);light.fit(camera,camera.position.distanceTo(controls.target));post.render(scene,camera,t);}
-  else st=drawAt(t,probe);
+  const st=warp.toStory(t);
+  if(frameDirty||drawnTime!==t||drawnWarp!==warp||controls.enabled){
+   if(controls.enabled){timeline.evaluate(st);applyLook(st);controls.update();renderFeeds(camera);setLights(camera.position);light.fit(camera,camera.position.distanceTo(controls.target));post.render(scene,camera,t);}
+   else drawAt(t,probe);
+   frameDirty=false;drawnTime=t;drawnWarp=warp;
+  }
   audio?.update(t,playing,camera);
   updateOverlays(st);
   if(recorder)updateMeter();
@@ -363,6 +377,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
   */
  async function exportStory({fps=Number($('#fps').value)||30,video=true,sound=true,onProgress}={}){
   if(exporting)throw new Error('An export is already running');
+  assertStorySafety(timeline);
   const resume=playing;setPlaying(false);
   const {width,height}=exportSize,count=frameCount(duration(),fps),ids=soundingEntities(sheet),track={fps,frames:[]};
   const started=performance.now(),report={story:id,fps,width,height,frames:count,duration:count/fps,warp:warpReport,voice:plan?{mode:plan.mode,coverage:plan.coverage}:null};
@@ -370,18 +385,6 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
   exporting=true;
   renderer.setPixelRatio(1);renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();post.resize();
   try{
-   if(video){
-    // Check exactly the output samples before opening a file or starting the frame sink.
-    const inspect=createFrameCheck(timeline);
-    for(let i=0;i<count;i++){
-     const st=warp.toStory(i/fps),issues=inspect(st,timeline.evaluate(st));
-     if(issues.length){
-      const first=issues[0];
-      throw new Error(`Frame ${i} at ${(i/fps).toFixed(3)}s: ${first.entity} ${first.kind} (${first.against})`);
-     }
-     if(i%30===0){progress('checking',i,count);await new Promise(resolve=>setTimeout(resolve,0));}
-    }
-   }
    const draw=i=>{drawAt(i/fps);track.frames[i]=soundSample(world,camera,ids);return renderer.domElement;};
    if(video){
     const config=await videoConfig(width,height,fps,fps>30?20e6:12e6);
@@ -745,7 +748,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
  function supportsAt(x,z){surfaces.refresh();return surfaces.all().filter(s=>!s.box.isEmpty()&&x>=s.box.min.x&&x<=s.box.max.x&&z>=s.box.min.z&&z<=s.box.max.z).map(s=>({name:s.name,owner:s.owner??null,top:+s.box.max.y.toFixed(3),bottom:+s.box.min.y.toFixed(3)})).sort((a,b)=>b.top-a.top);}
  window.story=Object.freeze({id,recording:()=>Boolean(recording),check:runCheck,inspect,supportsAt,
   sounds:(t0=0,t1=duration())=>sheet.events.filter(e=>e.t>=t0&&e.t<=t1).map(e=>({...e,t:+e.t.toFixed(2)})),soundLoops:()=>sheet.loops.map(l=>({...l,t0:+l.t0.toFixed(2),t1:+l.t1.toFixed(2)})),audioState:()=>audio?.ctx.state??'unavailable',audioLevel:()=>audio?.level()??-Infinity,bedGain:()=>audio?.bedGain()??1,
-  view:(p,l,fov)=>{probe=p?{p:new THREE.Vector3(...p),l:new THREE.Vector3(...l),fov:fov??40}:null;},approaches:()=>timeline.approaches,
+  view:(p,l,fov)=>{probe=p?{p:new THREE.Vector3(...p),l:new THREE.Vector3(...l),fov:fov??40}:null;frameDirty=true;},approaches:()=>timeline.approaches,
   get duration(){return duration();},get beats(){return beats.map(({id,t,end,vo,story:s})=>({id,t:+t.toFixed(3),end:+end.toFixed(3),vo,story:s??[t,end]}));},
   camera:(time=t)=>{const c=timeline.evaluate(warp.toStory(time));return {p:c.p.toArray(),l:c.l.toArray(),fov:c.fov};},
   warp:()=>({identity:warp.identity,duration:warp.duration,segments:warp.segments,report:warpReport}),storyTime:(time=t)=>warp.toStory(time),

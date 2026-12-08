@@ -1,0 +1,37 @@
+{
+ "story": "bitcoin-pizza",
+ "beats": [
+  {
+   "id": "offer",
+   "vo": "In May 2010, a programmer in Florida, Laszlo Hanyecz, offers ten thousand bitcoins for two pizzas. Large ones – so there's some left over for the next day."
+  },
+  {
+   "id": "mine",
+   "vo": "Bitcoin is a year and a half old and buys nothing at all. But Laszlo has worked out how to mine it on a graphics card, and his computer turns out thousands of coins a day."
+  },
+  {
+   "id": "wait",
+   "vo": "For four days nobody bites. \"So nobody wants to buy me pizza?\" he writes. \"Is the amount too low?\""
+  },
+  {
+   "id": "jeremy",
+   "vo": "Then Jeremy Sturdivant, a nineteen-year-old in California, picks up the phone and orders two large pizzas from Papa John's to Laszlo's door – on his own card."
+  },
+  {
+   "id": "deliver",
+   "vo": "A delivery car pulls up at Laszlo's house in Jacksonville, and the driver hands him two hot boxes."
+  },
+  {
+   "id": "paid",
+   "vo": "Laszlo photographs the pizzas for the forum and sends ten thousand bitcoins to California. That day they're worth about forty dollars."
+  },
+  {
+   "id": "trip",
+   "vo": "Jeremy spends them on a road trip across America. And Laszlo keeps paying for pizza in bitcoins – about a hundred thousand of them that year."
+  },
+  {
+   "id": "end",
+   "vo": "Today the first ten thousand alone are worth over half a billion dollars. So the slices he saved for the next day make the most expensive breakfast in history."
+  }
+ ]
+}

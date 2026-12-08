@@ -40,15 +40,20 @@ export function buildCueSheet(timeline,{rate=30,library={}}={}){
    }
   }
  }
+ // World actions emit contact cues at the solved motion boundaries.
+ for(const span of timeline.spans??[])events.push(...span.sounds);
  const prev={};
- for(let i=0;i<=Math.ceil(duration*rate);i++){
+ const samples=timeline.spans?-1:Math.ceil(duration*rate);
+ for(let i=0;i<=samples;i++){
   const t=Math.min(duration,i*step);
   // Actors: footsteps, typing, pose sounds. Uses transforms only, no full evaluation.
   for(const id of Object.keys(world.actors)){
    const tr=timeline.transformAt(id,t);if(!tr)continue;
    const p=prev[id]??={};
    const pose=POSES[tr.pose],cycle=pose?.cycle,visible=tr.visible!==false;
-   if(visible&&!tr.step&&!p.planted&&WALK_CYCLES.has(cycle)&&p.phase!==undefined&&tr.phase>p.phase){
+   // A jump of many steps between two samples is a cut to another place, not walking: no footsteps.
+   const jump=p.phase!==undefined&&tr.phase-p.phase>STEP_HALF*4;
+   if(visible&&!jump&&!tr.step&&!p.planted&&WALK_CYCLES.has(cycle)&&p.phase!==undefined&&tr.phase>p.phase){
     for(let k=Math.floor(p.phase/STEP_HALF)+1;k<=Math.floor(tr.phase/STEP_HALF);k++){
      const u=(k*STEP_HALF-p.phase)/(tr.phase-p.phase);
      events.push({t:p.t+(t-p.t)*u,sound:'footstep',variant:hash(id,k),at:id,gain:cycle==='run'?.9:.6});

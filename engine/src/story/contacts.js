@@ -39,12 +39,12 @@ export function limbCapsules(actor){
 
 const segmentRay=new THREE.Ray(),closest=new THREE.Vector3(),direction=new THREE.Vector3();
 /** Capsule contact using the closest points of two finite bone segments. */
-function capsuleDepth(first,second){
+export function capsuleDepth(first,second){
  direction.subVectors(first.b,first.a);
  const length=direction.length();
  if(length===0)return capsuleSphereDepth(second.a,second.b,second.radius,{center:first.a,radius:first.radius});
  segmentRay.set(first.a,direction.divideScalar(length));
- let distance=segmentRay.distanceSqToSegment(second.a,second.b,closest);
+ const distance=segmentRay.distanceSqToSegment(second.a,second.b,closest);
  if(closest.distanceToSquared(first.a)>length*length){
   return capsuleSphereDepth(second.a,second.b,second.radius,{center:first.b,radius:first.radius});
  }
@@ -125,7 +125,7 @@ export function staticSolids(world){
  const actorRoots=new Set(Object.values(world.actors).map(a=>a.root)),propRoots=new Set(Object.values(world.props).map(p=>p.root));
  const walk=node=>{
   if(actorRoots.has(node)||propRoots.has(node))return;
-  if(node.isMesh&&!node.userData.outline&&!node.userData.decal&&!node.userData.surface){
+  if(node.isMesh&&!node.userData.outline&&!node.userData.decal&&!node.userData.scenery&&!node.userData.surface){
    if(!node.geometry.boundingBox)node.geometry.computeBoundingBox();
    const box=node.geometry.boundingBox;
    // Sky domes, ground planes and other scenery larger than a building are not obstacles.
@@ -163,9 +163,9 @@ export function allowedContacts(timeline,id,t){
   const under=timeline.surfaces.heightAt(p.x,p.z,p.y+.05,pid).support;if(under?.owner)sides[side].add(under.owner);
  }
  // Held items, and whatever rides in or on a held or reached item, count as that item.
- const host=pid=>{const tr=timeline.transformAt(pid,t);return tr?.attach?tr.attach.to.split('.')[0]:null;};
+ const host=pid=>timeline.segment(pid,t)?.a.attach?.to.split('.')[0];
  // An item just handed over still touches the hand that let go of it while that arm moves away.
- const heldAt=(pid,time)=>{const tr=timeline.transformAt(pid,time);return tr?.attach?.to?.split('.')[0];};
+ const heldAt=(pid,time)=>timeline.segment(pid,time)?.a.attach?.to?.split('.')[0];
  for(const pid of Object.keys(timeline.world.props))if(heldAt(pid,t)!==id&&(heldAt(pid,t-.25)===id||heldAt(pid,t-.5)===id))all.add(pid);
  for(const pid of Object.keys(timeline.world.props)){
   for(let h=host(pid),guard=0;h&&guard<8;h=host(h),guard++){
@@ -186,7 +186,7 @@ export function limbIssues(timeline,id,t,{tolerance=LIMB_TOLERANCE}={}){
  const capsules=limbCapsules(actor),allowed=allowedContacts(timeline,id,t),out=[];
  const here=actor.root.getWorldPosition(new THREE.Vector3());
  for(const [pid,prop] of Object.entries(props)){
-  if(prop.skipCheck||!visibleChain(prop.root))continue;
+  if(!visibleChain(prop.root))continue;
   // A prop resting on this actor (on the lap, carried against the body) may touch the hands, but must
   // sit on the legs and torso, not inside them.
   const rest=timeline.transformAt(pid,t)?.attach?.to;
@@ -228,7 +228,7 @@ export function armSupportIssues(timeline,id,t,capsules,tolerance=LIMB_TOLERANCE
  // An item the hands take or hold is gripped, not leaned on; what it rests on still counts.
  const gripped=new Set(),seg=timeline.segment(id,t);
  if(seg&&t>=seg.a.t)for(const reach of [seg.a.reach,...(t<seg.a.reachT+seg.a.reachBlend?[seg.a.prevReach]:[])])for(const side of ['L','R']){const ref=reach?.[side];if(typeof ref==='string')gripped.add(ref.split('.')[0]);}
- for(const pid of Object.keys(timeline.world.props))if(timeline.transformAt(pid,t)?.attach)gripped.add(pid);
+ for(const pid of Object.keys(timeline.world.props))if(timeline.segment(pid,t)?.a.attach)gripped.add(pid);
  for(const s of timeline.surfaces.all()){
   const b=s.box;if(b.isEmpty()||!s.owner&&b.max.y<.2||s.owner&&gripped.has(s.owner))continue; // the floor is the feet's business
   if(here.x<b.min.x-1.2||here.x>b.max.x+1.2||here.z<b.min.z-1.2||here.z>b.max.z+1.2)continue;
@@ -249,7 +249,7 @@ export function propLocationIssues(timeline,t,{tolerance=LIMB_TOLERANCE}={}){
  const out=[],v=new THREE.Vector3(),l=new THREE.Vector3();
  const statics=staticSolids(timeline.world);
  for(const [pid,prop] of Object.entries(timeline.world.props)){
-  if(prop.skipCheck||!visibleChain(prop.root))continue;
+  if(!visibleChain(prop.root))continue;
   const center=prop.root.getWorldPosition(new THREE.Vector3());
   let worst=0,hit=null;
   prop.root.traverse(n=>{
@@ -279,7 +279,7 @@ export function propLocationIssues(timeline,t,{tolerance=LIMB_TOLERANCE}={}){
  * what sits inside is fine and what pokes through a wall is not.
  */
 export function propPropIssues(timeline,t,{tolerance=.02}={}){
- const out=[],entries=Object.entries(timeline.world.props).filter(([,p])=>!p.skipCheck&&visibleChain(p.root));
+ const out=[],entries=Object.entries(timeline.world.props).filter(([,p])=>visibleChain(p.root));
  const obbs=new Map(),spheres=new Map();
  for(const [id,p] of entries){
   p.root.updateMatrixWorld(true);

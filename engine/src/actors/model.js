@@ -322,6 +322,22 @@ function buildHead(head, skin, look, { pigment, fabric, scalp, face }, skinTile)
       [.079,-.005,.089],[.094,.03,.078],[0,.034,.121],
     ]);
   }
+  if (style.glasses) {
+    // Round rimless glasses: two lenses on thin metal rims, a bridge and temples back to the ears.
+    const metal = pigment(style.glasses === true ? '#b8b8b4' : style.glasses, '#5a5a58', .15);
+    const lens = new THREE.MeshStandardMaterial({ color: '#c8d4dc', transparent: true, opacity: .22, roughness: .05, metalness: .2, depthWrite: false });
+    for (const side of [-1, 1]) {
+      const at = pivot(head, side*.043, .03, .119);
+      at.rotation.y = side*.12;
+      mount(at, new THREE.Mesh(new THREE.CircleGeometry(.021, 10), lens));
+      const rim = mount(at, new THREE.Mesh(new THREE.TorusGeometry(.021, .0013, 3, 10), metal));
+      rim.castShadow = false;
+      const temple = mount(head, new THREE.Mesh(new THREE.BoxGeometry(.0025, .0025, .105), metal));
+      temple.position.set(side*.098, .032, .068); temple.rotation.y = -side*.08;
+    }
+    const bridge = mount(head, new THREE.Mesh(new THREE.BoxGeometry(.024, .0025, .0025), metal));
+    bridge.position.set(0, .036, .121);
+  }
   if (style.cap) {
     const fabric = pigment(style.cap, '#72696a', .1);
     solid(head, fabric, [[.067,.107,.107,-.104],[.091,.125,.125,-.116],[.134,.124,.103,-.111],[.15,.093,.075,-.08]]);
@@ -505,6 +521,8 @@ export function createActor(spec) {
   const skinTile = spec.texturedSkin ? DETAIL.hand : undefined;
   const neckPigment = pigment(look.skin, '#2e1d12', spec.texturedSkin ? .42 : .9);
   solid(neck, spec.texturedSkin ? fabric(neckPigment.color) : neckPigment, [[-.045,.058,.054,-.058],[.03,.048,.046,-.054],[.08,.04,.03,-.042]], [], skinTile);
+  // A mock turtleneck: the knit collar stands up round the neck to under the jaw, folded once at the top.
+  if (style.turtleneck) solid(neck, fabric(coat.color), [[-.05,.07,.066,-.068],[-.01,.061,.059,-.063],[.03,.056,.054,-.059],[.042,.058,.056,-.061]], [], CLOTH[outfit]);
   const head = pivot(neck, 0,outfit === 'hoodie' ? .173 : .183,outfit === 'hoodie' ? .029 : .016);
   const faceMesh = buildHead(head, spec.texturedSkin ? fabric(look.skin) : skinMat, look, materials, skinTile);
   const setWorkwearVisible=spec.workwear ? dressShiftWorker({torso,hips,arms,legs,head},look,materials,spec.workwear) : null;

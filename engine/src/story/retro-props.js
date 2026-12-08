@@ -1,3 +1,4 @@
+import { interior } from './physical.js';
 import * as THREE from 'three';
 import { canvasTexture, rng } from './kit.js';
 import { photoMat, flat, block, prism, gem, panel, glow, coronaSprite, coronaTexture } from './look/blocks.js';
@@ -56,7 +57,16 @@ export function createKeyboard({model='ibm'}={}){
  const K=KEYBOARDS[model]??KEYBOARDS.ibm,root=new THREE.Group(),w=K.w,d=K.d,hF=.028,hB=.05;
  deviceBox(w,hF,d,{py:K.face},{parent:root,hBack:hB,fill:plastic(K.fill)});
  const y=hF+(d/2)*(hB-hF)/d+.008;
- return {root,palmOrientations:{keysL:PALM,keysR:PALM},sockets:{base:[0,0,0],keysL:[.09,y,.0],keysR:[-.09,y,.0]}};
+ return {root,palmOrientations:{keysL:PALM,keysR:PALM},sockets:{base:[0,0,0],keysL:[.09,y,.0],keysR:[-.09,y,.0]},ports:{port:{p:[0,.018,-d/2],dir:[0,0,-1],size:[.006,.006]}}};
+}
+
+/** A photo-textured serial two-button mouse with its cable running toward the computer. */
+export function createMouse({cable=true}={}){
+ const root=new THREE.Group();
+ deviceBox(.06,.018,.11,{py:'mouse-top'},{parent:root,hBack:.032,fill:plastic('#c6c1af')});
+ const path=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.01,-.055),new THREE.Vector3(0,.009,-.15),new THREE.Vector3(.08,.008,-.25),new THREE.Vector3(.08,.008,-.4)]);
+ const wire=new THREE.Mesh(new THREE.TubeGeometry(path,16,.002,5,false),plastic('#716e62'));wire.userData.decal=true;if(cable)root.add(wire);
+ return {root,sockets:{top:[0,.035,0]},ports:{port:{p:[0,.01,-.055],dir:[0,0,-1],size:[.005,.005]}}};
 }
 
 // Screen styles: background, border and default text colour.
@@ -66,6 +76,10 @@ const STYLES={
  amber:{bg:'#160c00',border:'#160c00',text:'#ffb000',light:'#ffa040',power:.35},
  // A workstation console of the early 1990s: black text on a white screen.
  paper:{bg:'#ecebe4',border:'#ecebe4',text:'#16161a',light:'#e8eeff',power:.12},
+ // A PC in DOS text mode: light grey on black.
+ dos:{bg:'#060606',border:'#060606',text:'#c8c8c8',light:'#b8c0d0',power:.12},
+ // A television showing a game: the picture's cool light washes the room.
+ tv:{bg:'#05070a',border:'#05070a',text:'#d8dce0',light:'#9ab0d8',power:.55},
 };
 // Monitor housings cut from public-domain photos: size in metres, the faces, and where the tube sits
 // on the front photo (centre and size as fractions of the face, measured on the photo).
@@ -73,6 +87,8 @@ const HOUSINGS={
  // `bezel` is the depth of the front box as a fraction of D; the tube's back follows it, `back` times smaller.
  apple:{W:.38,H:.31,D:.2,front:'monitor-front',side:'monitor-side',screen:{u:.4115,v:.435,w:.58656,h:1},bezel:1,back:.72,backD:.8,backY:.92,fill:'#cdbf9f'},
  sparc:{W:.46,H:.37,D:.42,front:'sparc-monitor-front',side:null,screen:{u:.5115,v:.541,w:.833,h:.753},bezel:.3,back:.66,backD:.7,backY:.95,fill:'#d6d3ca'},
+ // A black 20-inch CRT television of the early 2000s (CC0 photo, the maker's names painted out).
+ tv:{W:.56,H:.47,D:.46,front:'tv-front',side:null,screen:{u:.495,v:.436,w:.891,h:.723},bezel:.22,back:.78,backD:.78,backY:.92,fill:'#2c2f33'},
 };
 const fmt=n=>Math.floor(n).toLocaleString('en-US');
 const _sphere=new THREE.Sphere(),_frustum=new THREE.Frustum(),_m4=new THREE.Matrix4();
@@ -87,7 +103,8 @@ const _sphere=new THREE.Sphere(),_frustum=new THREE.Frustum(),_m4=new THREE.Matr
  * `align: 'center'` centres every line, so a vertical close-up that crops the sides of the 4:3 glass
  * still shows whole lines. `style` picks the palette: 'home' (blue home computer), 'green' or 'amber' (terminals),
  * 'paper' (black on white, a 1990s workstation console). `housing` picks the case: 'apple' (Apple Monitor III)
- * or 'sparc' (the big monitor of a Sun SPARCstation 1).
+ * 'sparc' (the big monitor of a Sun SPARCstation 1) or 'tv' (a black 20-inch television of the early 2000s, for a
+ * console game on its `feed`).
  * `feedPalette` (up to 16 colours) and `feedGain` make the live picture match how the same place looks
  * when the story cuts inside it (the set's own light may differ from the monitor's room).
  * `state.reveal` 0..1 draws the live picture from the top down, like an image loading from disk.
@@ -97,10 +114,25 @@ export function createCrt({screens={},drawScreen=null,style='home',color=null,ho
  const root=new THREE.Group(),S=STYLES[style]??STYLES.home,C=HOUSINGS[housing]??HOUSINGS.apple;
  // Housing from a public-domain photo (marks painted out). The glass plane covers the photo's tube.
  const W=C.W*size,H=C.H*size,D=C.D*size,cy=H/2,fill=plastic(color??C.fill),sides=C.side?{px:C.side,nx:C.side,py:C.side}:{};
- const B=D*C.bezel;
- deviceBox(W,H,B,{pz:C.front,...sides},{parent:root,y:cy,z:-B/2,fill});
+ const B=D*C.bezel,body=new THREE.Group();root.add(body);
+ if(housing==='sparc'){
+  // Low oval swivel foot and a broad tilt cradle, as on the photographic reference.
+  const foot=prism(.132*size,.145*size,.026*size,fill,{parent:root,y:.013*size,z:-.11*size,sides:12});foot.scale.x=1.22;
+  const cradle=prism(.085*size,.105*size,.038*size,fill,{parent:root,y:.044*size,z:-.13*size,sides:10});cradle.scale.x=1.15;
+  body.position.y=.065*size;body.rotation.x=-Math.PI/60;
+ }
+ body.name='crt.housing';
+ deviceBox(W,H,B,{pz:C.front,...sides},{parent:body,y:cy,z:-B/2,fill});
  // The tube's back: a smaller block behind the bezel.
- deviceBox(W*C.back,H*C.back,D*C.backD,sides,{parent:root,y:cy*C.backY,z:-B-D*C.backD/2,fill});
+ if(housing==='sparc'){
+  // One continuous tapered shell joins the bezel to the narrower rear of the tube.
+  const depth=D-B-.02*size,g=new THREE.BoxGeometry(W,H,depth),p=g.attributes.position;
+  for(let i=0;i<p.count;i++){
+   const front=p.getZ(i)>0;
+   p.setX(i,p.getX(i)*(front?.98:.64));p.setY(i,p.getY(i)*(front?.96:.70));
+  }
+  g.computeVertexNormals();block(1,1,1,fill,{parent:body,y:cy,z:-B-depth/2,geometry:g});
+ }else deviceBox(W*C.back,H*C.back,D*C.backD,sides,{parent:body,y:cy*C.backY,z:-B-D*C.backD/2,fill});
  const SW=C.screen.w*W,SH=Math.min(SW*.75,C.screen.h*H),sx=(C.screen.u-.5)*W,sy=cy+(.5-C.screen.v)*H;
  const text=canvasTexture(drawScreen?640:320,drawScreen?480:240,(ctx,state,w,h)=>{
   const [name,typed,value]=String(state).split('|'),sc=screens[name];
@@ -141,12 +173,14 @@ export function createCrt({screens={},drawScreen=null,style='home',color=null,ho
     gl_FragColor=vec4(c*1.25,1.);
     #include <colorspace_fragment>
    }`});
- const screen=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),glass);screen.position.set(sx,sy,.003);root.add(screen);
+ const screen=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),glass);screen.position.set(sx,sy,.003);body.add(screen);
  // The glass lights the room as a broad source: the light sits back inside the tube, so a face or chest
  // leaning close to the screen gets a soft wash instead of a hot spot. GLOW makes up for the distance.
- const GLOW=2.1,light=new THREE.PointLight(S.light,S.power*GLOW,2.6,1.6);light.position.set(sx,sy+.06*size,-.15*size);root.add(light);
+ const GLOW=2.1,light=new THREE.PointLight(S.light,S.power*GLOW,2.6,1.6);light.position.set(sx,sy+.06*size,-.15*size);body.add(light);
  let target=null,current='',cam=null;
- return {root,skipCheck:true,sockets:{display:[sx,sy,.003],top:[0,H,-D/2]},
+ body.updateMatrix();
+ const socket=p=>new THREE.Vector3(...p).applyMatrix4(body.matrix).toArray();
+ return {root,...(housing==='sparc'?{restOffset:0}:{}),sockets:{display:socket([sx,sy,.003]),top:socket([0,H,-D/2])},
   renderFeed(renderer,scene,fit,{view=null,lightsAt=null}={}){
    if(current!=='feed'||!cam)return;
    // Nothing to draw while the glass is out of the frame: the last picture stays on it.
@@ -229,7 +263,7 @@ export function createDotPrinter({lines=[],color='#d2c8b2',length=.46}={}){
  const ink=new THREE.Mesh(sheetG(),new THREE.MeshBasicMaterial({map:print.texture,transparent:true,depthWrite:false,side:THREE.DoubleSide}));ink.position.z=.001;
  const hinge=new THREE.Group();hinge.position.set(0,H+.004,-.1);hinge.rotation.x=-.18;hinge.add(sheet,ink);root.add(hinge);sheet.castShadow=true;
  const paper=print;
- return {root,skipCheck:true,sockets:{paper:[0,H+.004+length*.5,-.1-length*.09],top:[0,H+.03,0]},update(state,t=0){
+ return {root,sockets:{paper:[0,H+.004+length*.5,-.1-length*.09],top:[0,H+.03,0]},update(state,t=0){
   const p=Math.max(.001,Math.min(1,state.printed??0));
   sheet.scale.y=p;ink.scale.y=p;paper.texture.repeat.set(1,p);paper.texture.offset.set(0,1-p);
   head.position.x=(state.printing??0)>.5?Math.sin(t*14)*.14:-.14;
@@ -308,7 +342,7 @@ export function createKiosk({style='vend',color='#c0402a',trim='#f0d040'}={}){
  const N=22,coinG=new THREE.CylinderGeometry(.045,.045,.012,8),coinM=flat('#ffcc30',{rough:.3,metal:.8,emissive:'#806000',emissiveIntensity:.8});
  const coins=new THREE.InstancedMesh(coinG,coinM,N),o=new THREE.Object3D();coins.frustumCulled=false;coins.castShadow=true;root.add(coins);
  const seeds=[...Array(N)].map((_,i)=>({a:(hash(i*3.1)-.5)*1.9,v:1.2+hash(i*5.7)*1.6,up:2.2+hash(i*7.3)*1.6,spin:hash(i)*20}));
- return {root,skipCheck:true,sockets:{front:[0,0,D/2+.55],tray:[0,.3,D/2+.05],display:[0,.62,D/2+.022],hopper:[0,1.3,D/2+.05],case:[0,1.38,D/2+.26]},
+ return {root,sockets:{front:[0,0,D/2+.55],tray:[0,.3,D/2+.05],display:[0,.62,D/2+.022],hopper:[0,1.3,D/2+.05],case:[0,1.38,D/2+.26]},
   update(state,t=0){
    const item=state.item??'doll';items.doll.visible=item==='doll';items.ball.visible=item==='ball';
    led.set(state.roll>.5?String(Math.floor(hash(Math.floor(t*18))*900+100)):String(state.price??''));
@@ -348,7 +382,7 @@ export function createDollBundle({count=6,seed=1}={}){
   const d=createDoll({dress:colors[(i+seed)%colors.length]});
   d.root.position.set((i%3-1)*.12+(r()-.5)*.03,Math.floor(i/3)*.1,(r()-.5)*.08);d.root.rotation.set((r()-.5)*.6,(r()-.5)*1.2,(r()-.5)*.8);root.add(d.root);
  }
- return {root,skipCheck:true,sockets:{center:[0,.12,0],gripL:[-.2,.1,0],gripR:[.2,.1,0]}};
+ return {root,sockets:{center:[0,.12,0],gripL:[-.2,.1,0],gripR:[.2,.1,0]}};
 }
 
 /** A glowing crystal ball on a little stand. `size` scales it (1: a 0.24 m ball). */
@@ -358,22 +392,27 @@ export function createCrystalBall({size=1}={}){
  const ball=gem(.12,new THREE.MeshStandardMaterial({color:'#c8a8ff',emissive:'#8040ff',emissiveIntensity:1.2,roughness:.1,metalness:.1,flatShading:true,transparent:true,opacity:.85}),{parent:root,y:.17});
  const core=gem(.05,glow(new THREE.MeshBasicMaterial({color:'#e0c0ff'})),{parent:root,y:.17,detail:0});
  coronaSprite('#a060ff',.5,{parent:root,y:.17,opacity:.7});
- return {root,skipCheck:true,sockets:{center:[0,.15,0],gripL:[-.13,.17,0],gripR:[.13,.17,0]},update(_,t=0){core.rotation.set(t*1.3,t*.9,0);ball.rotation.y=t*.3;}};
+ return {root,sockets:{center:[0,.15,0],gripL:[-.13,.17,0],gripR:[.13,.17,0]},update(_,t=0){core.rotation.set(t*1.3,t*.9,0);ball.rotation.y=t*.3;}};
 }
 
 /** Wooden treasure chest; `state.open` 0..1 lifts the lid and lets the gold inside glow. */
 export function createChest({color='#b07a40'}={}){
  const root=new THREE.Group(),wood=photoMat('wood',{color,rough:.8}),band=flat('#3a3a40',{rough:.4,metal:.7});
  const W=.7,H=.36,D=.44;
- block(W,H,D,wood,{parent:root,y:H/2,tile:.5});
- for(const x of [-W*.35,W*.35])block(.05,H+.01,D+.01,band,{parent:root,x,y:H/2});
+ const wall=.018;
+ block(W,wall,D,wood,{parent:root,y:wall/2,tile:.5});
+ for(const x of [-1,1])block(wall,H,D,wood,{parent:root,x:x*(W-wall)/2,y:H/2,tile:.5});
+ for(const z of [-1,1]){
+  block(W-2*wall,H,wall,wood,{parent:root,y:H/2,z:z*(D-wall)/2,tile:.5});
+  for(const x of [-W*.35,W*.35])block(.05,H+.01,.008,band,{parent:root,x,y:H/2,z:z*D/2});
+ }
  const gold=gem(.2,flat('#ffcc30',{rough:.3,metal:.8,emissive:'#a07000',emissiveIntensity:.9}),{parent:root,y:H-.06,detail:1});gold.scale.set(1.5,.35,.9);
  const shine=coronaSprite('#ffd040',1.1,{parent:root,y:H+.15,opacity:0});
  const hinge=new THREE.Group();hinge.position.set(0,H,-D/2);root.add(hinge);
  const lidG=new THREE.CylinderGeometry(D/2,D/2,W,6,1,false,0,PI);lidG.rotateZ(PI/2);lidG.rotateX(PI/2);
  const lid=new THREE.Mesh(lidG,wood);lid.position.set(0,0,D/2);lid.castShadow=true;hinge.add(lid);
  for(const x of [-W*.35,W*.35]){const b=new THREE.Mesh(new THREE.CylinderGeometry(D/2+.01,D/2+.01,.05,6,1,false,0,PI),band);b.geometry.rotateZ(PI/2);b.geometry.rotateX(PI/2);b.position.set(x,0,D/2);hinge.add(b);}
- return {root,skipCheck:true,sockets:{center:[0,H/2,0],lidEdge:[0,H+.05,D/2],gripL:[-W/2,H*.6,0],gripR:[W/2,H*.6,0]},update(state){
+ return {root,interior:interior([-W/2+wall,wall,-D/2+wall],[W/2-wall,H,D/2-wall],[0,1,0],hinge),sockets:{center:[0,H/2,0],lidEdge:[0,H+.05,D/2],gripL:[-W/2,H*.6,0],gripR:[W/2,H*.6,0]},update(state){
   const o=state.open??0;hinge.rotation.x=-o*1.9;shine.material.opacity=o*.9;
  }};
 }
@@ -383,7 +422,7 @@ export function createWallJack({color='#e8e2d4'}={}){
  const root=new THREE.Group();
  block(.08,.12,.02,plastic(color),{parent:root,y:.06});
  block(.02,.016,.006,photoMat('rubber-cup',{rough:.9}),{parent:root,y:.05,z:.012,shadow:false});
- return {root,skipCheck:true,sockets:{center:[0,.06,.01]},ports:{port:{p:[0,.05,.012],dir:[0,0,1],size:[.012,.008]}}};
+ return {root,sockets:{center:[0,.06,.01]},ports:{port:{p:[0,.05,.012],dir:[0,0,1],size:[.012,.008]}}};
 }
 
 /**
@@ -392,14 +431,19 @@ export function createWallJack({color='#e8e2d4'}={}){
  */
 export function createDiskDrive(){
  const root=new THREE.Group(),W=.246,H=.074,D=.368;
- deviceBox(W,H,D,{py:'drive-top',pz:'drive-front',px:'drive-side',nx:'drive-side'},{parent:root,y:H/2,fill:plastic('#cfc6b0')});
+ const slotY=H*(1-30/64),slotLow=slotY-.003,slotHigh=slotY+.003;
+ const faces={py:'drive-top',pz:'drive-front',px:'drive-side',nx:'drive-side'},fill=plastic('#cfc6b0');
+ deviceBox(W,slotLow,D,faces,{parent:root,y:slotLow/2,fill});
+ deviceBox(W,H-slotHigh,D,faces,{parent:root,y:(H+slotHigh)/2,fill});
+ for(const [a,b] of [[-W/2,-.08],[.06,W/2]])block(b-a,.006,D,fill,{parent:root,x:(a+b)/2,y:slotY});
+ block(.14,.006,D-.14,fill,{parent:root,x:-.01,y:slotY,z:-.07});
  const disk=block(.13,.003,.07,plastic('#2a2a2c'),{parent:root,x:-.01,y:H*(1-30/64),z:D/2+.03});
  block(.04,.0035,.03,photoMat('paper'),{parent:disk,x:.03,z:.012});
  const on=flat('#ff3020',{emissive:'#ff3020',emissiveIntensity:3}),off=flat('#3a1410');
  const lx=W*(20/128-.5),ly=H*(1-47/64);
  const led=block(.008,.004,.003,off,{parent:root,x:lx,y:ly,z:D/2+.002,shadow:false});
  const glowS=coronaSprite('#ff4020',.07,{parent:root,x:lx,y:ly,z:D/2+.01,opacity:0});
- return {root,sockets:{top:[0,H,0],slot:[0,H*(1-30/64),D/2]},update(state){const b=(state.busy??0)>.5;led.material=b?on:off;glowS.material.opacity=b?.9:0;}};
+ return {root,interior:interior([-.08,H*(1-30/64)-.002,D/2-.14],[.06,H*(1-30/64)+.002,D/2],[0,0,1]),sockets:{top:[0,H,0],slot:[0,H*(1-30/64),D/2]},update(state){const b=(state.busy??0)>.5;led.material=b?on:off;glowS.material.opacity=b?.9:0;}};
 }
 
 /**
@@ -417,9 +461,10 @@ export function createBalloon({width=.9}={}){
   ctx.beginPath();ctx.moveTo(w*.42,h-25);ctx.lineTo(w*.5,h-4);ctx.lineTo(w*.58,h-25);ctx.stroke();
   ctx.fillStyle='#000000';ctx.font='bold 34px ui-monospace, monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,w/2,(h-24)/2+3);
  },{pixel:2});tex.set('');
- const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex.texture,transparent:true,depthWrite:false}));
- sprite.center.set(.5,0);sprite.scale.set(width,H,1);root.add(sprite);
- return {root,skipCheck:true,sockets:{tail:[0,0,0]},update(state){
+ const geometry=new THREE.PlaneGeometry(1,1);geometry.translate(0,.5,0);
+ const sprite=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({map:tex.texture,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
+ sprite.scale.set(width,H,1);root.add(sprite);
+ return {root,sockets:{tail:[0,0,0]},update(state){
   tex.set(state.text??'');const s=Math.max(.001,state.show??0);sprite.scale.set(width*s,H*s,1);sprite.visible=(state.show??0)>.01;
  }};
 }
@@ -431,10 +476,11 @@ export function createBalloon({width=.9}={}){
  */
 export function createMug({color='#e8e2d4'}={}){
  const root=new THREE.Group(),m=photoMat('painted-plaster',{color,rough:.35});
- prism(.042,.038,.1,m,{parent:root,sides:8,y:.05,tile:.1});
+ prism(.042,.038,.1,m,{parent:root,sides:8,y:.05,tile:.1,open:true});
+ prism(.038,.038,.006,m,{parent:root,sides:8,y:.003});
  block(.012,.06,.04,m,{parent:root,x:.05,y:.05,tile:.1});
- prism(.036,.036,.004,photoMat('wood',{color:'#3a2414',rough:.2}),{parent:root,sides:8,y:.096,tile:.1});
- return {root,sockets:{handle:[.062,.05,0],center:[0,.05,0],rim:[0,.1,0],lip:[0,.1,-.04]},
+ prism(.036,.032,.094,photoMat('painted-plaster',{color,rough:.4,side:THREE.BackSide}),{parent:root,sides:8,y:.053,tile:.1,open:true});
+ return {root,interior:interior([-.024,.006,-.024],[.024,.1,.024],[0,1,0]),sockets:{handle:[.062,.05,0],center:[0,.05,0],rim:[0,.1,0],lip:[0,.1,-.04]},
   palmOrientations:{handle:handBasis([-1,0,0],[0,0,1])},gripCurl:{handle:[1.25,1.15]},elbowHints:{handle:[-.4,.9,-.3]}};
 }
 
@@ -562,7 +608,7 @@ export function createSpray({color='#7a4c2a',count=240,speed=1.8,life=.9,pulses=
  // Drag on the throw, plain gravity on the fall (the drops are small and slow; this is enough to read).
  const at=(d,dt,out)=>{const e=Math.exp(-d.drag*dt);return out.copy(d.o).addScaledVector(d.v,(1-e)/d.drag).addScaledVector(down,.5*dt*dt);};
  const velAt=(d,dt,out)=>out.copy(d.v).multiplyScalar(Math.exp(-d.drag*dt)).addScaledVector(down,dt);
- return {root,skipCheck:true,sockets:{center:[0,0,0]},update(state,t=0){
+ return {root,sockets:{center:[0,0,0]},update(state,t=0){
   const dt0=t-(state.at??-99);
   root.updateMatrixWorld(true);root.getWorldQuaternion(q);inv.copy(root.matrixWorld).invert();
   // Gravity is in world space; the throw in the prop's own frame.

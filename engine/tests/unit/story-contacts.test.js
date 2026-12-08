@@ -25,6 +25,35 @@ const base={
   b:[{do:'place',p:[-6,3],ry:0}],
 };
 
+test('an oriented hand attachment uses the named palm frame and closes the grip', () => {
+  const palmFrame = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2);
+  const s = story({
+    a:[{do:'place',p:[0,0],pose:'give'}],
+    b:[{do:'place',p:[-6,3],pose:'give'}],
+    box:[{do:'attach',to:'a',socket:'handR',by:'grip',orient:true}],
+    far:[{do:'attach',to:'b',socket:'handL',by:'grip',orient:true}],
+  },{
+    setup(w){
+      for (const prop of Object.values(w.props)) {
+        prop.sockets.grip = [0,-.02,0];
+        prop.palmOrientations = {grip:palmFrame};
+        prop.gripCurl = {grip:[.42,.58]};
+      }
+    },
+  });
+  const w = world(s);
+  const timeline = createTimeline(s,w);
+  timeline.evaluate(1);
+  for (const [actor,side,prop] of [['a','R','box'],['b','L','far']]) {
+    const arm = w.actors[actor].arms[side];
+    const item = w.props[prop].root;
+    const expected = item.getWorldQuaternion(new THREE.Quaternion()).multiply(palmFrame);
+    assert.ok(arm.hand.getWorldQuaternion(new THREE.Quaternion()).angleTo(expected)<1e-6);
+    assert.ok(arm.hand.getWorldPosition(new THREE.Vector3()).distanceTo(timeline.socketWorld(prop+'.grip'))<1e-6);
+    assert.deepEqual(arm.fingers.map(finger=>finger.rotation.x),[.42,.58]);
+  }
+});
+
 test('a capsule reports overlap depth against an oriented box and clearance outside it', () => {
   const solid={box:new THREE.Box3(new THREE.Vector3(-.5,-.5,-.5),new THREE.Vector3(.5,.5,.5)),matrix:new THREE.Matrix4(),inverse:new THREE.Matrix4()};
   const through=capsuleBoxDepth(new THREE.Vector3(-1,0,0),new THREE.Vector3(1,0,0),.1,solid);
@@ -63,7 +92,7 @@ test('approach rejects a pose whose hand cannot reach without the limbs entering
 
 test('a handed-over item moves continuously through the swap', () => {
   const s=story({...base,
-    a:[{do:'place',p:[0,.75],ry:PI},{at:.2,do:'pickUp',item:'box',hands:'R',grip:'gripR',low:false,rotation:[0,0,0],dur:1},{do:'give',item:'box',to:'b',grip:'gripR',rotation:[0,0,0],dur:1}],
+    a:[{do:'place',p:[0,.75],ry:PI},{at:.2,do:'pickUp',item:'box',hands:'R',grip:'gripR',low:true,rotation:[0,0,0],dur:1},{do:'give',item:'box',to:'b',grip:'gripR',rotation:[0,0,0],dur:1}],
     b:[{do:'place',p:[-.4,-.1],ry:0}],
   });
   const timeline=createTimeline(s,world(s)),box=timeline.world.props.box.root;

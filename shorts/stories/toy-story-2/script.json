@@ -1,0 +1,57 @@
+{
+ "story": "toy-story-2",
+ "beats": [
+  {
+   "id": "hat",
+   "vo": "At Pixar in 1998, two engineers are looking at the files for Woody's hat in Toy Story 2 – when the hat disappears."
+  },
+  {
+   "id": "vanish",
+   "vo": "Then his boots. Then Woody himself, then the toys around him, and then whole scenes of the movie."
+  },
+  {
+   "id": "rmrf",
+   "vo": "Someone has run rm -rf at the top of the project, and the server is erasing the film file by file."
+  },
+  {
+   "id": "plug",
+   "vo": "Oren Jacob, one of the film's technical directors, grabs the phone and shouts at the machine room to pull the plug."
+  },
+  {
+   "id": "gone",
+   "vo": "By the time they do, ninety percent of the movie is gone. And the backup tapes turn out to be broken."
+  },
+  {
+   "id": "galyn",
+   "vo": "Then Galyn Susman, the film's supervising technical director, speaks up."
+  },
+  {
+   "id": "home",
+   "vo": "She had a baby not long ago and has been working from home – on a computer that keeps its own copy of the film."
+  },
+  {
+   "id": "wrap",
+   "vo": "So she and Oren drive to her house, wrap the computer in blankets and strap it into the back seat of her Volvo."
+  },
+  {
+   "id": "drive",
+   "vo": "They drive back at thirty-five miles an hour with the hazard lights on."
+  },
+  {
+   "id": "lot",
+   "vo": "In the parking lot, eight people are waiting with a sheet of plywood to carry it in."
+  },
+  {
+   "id": "weekend",
+   "vo": "Over one weekend, a dozen people in sleeping bags check thirty thousand files by hand and put the movie back together."
+  },
+  {
+   "id": "redo",
+   "vo": "A few months later, the directors watch it, decide it isn't good enough, and throw out almost all of the animation."
+  },
+  {
+   "id": "end",
+   "vo": "But Woody survives both the deletion and the rewrite – so does the hat."
+  }
+ ]
+}

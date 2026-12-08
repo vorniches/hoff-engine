@@ -1,3 +1,4 @@
+import { createCollegeCampus } from './locations/college-campus.js';
 import * as THREE from 'three';
 import { createNeonSign } from './neon-props.js';
 import { createActor } from './actors.js';
@@ -21,55 +22,83 @@ import { createBackRoom } from './locations/back-room.js';
 import { createPoliceOffice } from './locations/police-office.js';
 import { createCanalOffice } from './locations/canal-office.js';
 import { createGermanFlat } from './locations/german-flat.js';
+import { createHomeOffice, createNordicStudy, createDarkRoom, createLivingRoom } from './locations/home-rooms.js';
+import { createXbox360, createGamepad, createTowel, createShippingBox } from './console-props.js';
+import { createWideMonitor, createTowerPC, createDeskLamp, createSnowfall, createRouter, createKeyring, createPulseLight } from './home-props.js';
+import { createBlockExterior, createPcInterior } from './locations/outside.js';
+import { createEngineScene } from './locations/engine-scene.js';
+import { createCollegeOffice, createExecOffice, createWarehouseDock, createChipDie, createPressRoom, createMachineRoom } from './locations/nineties-rooms.js';
+import { createChalkboard, createCellTable, createChipKeychain, createRollerDoor, createCartonPallet, createCpuChip, createCameraFlash, createBlanket, createOctane, createToyCowboy, createToyHat, createPiggyBank, createToyDino, createFileServer, createPowerStrip, createTapeDrive, createTapeCartridge, createPlywood, createSleepingBag, createWasteBin } from './nineties-props.js';
 import { createPhoneShop } from './locations/phone-shop.js';
+import { createKeynoteHall } from './locations/keynote-hall.js';
+import { createIphone, createFlask, createFloorTape, createCellOnWheels } from './keynote-props.js';
+import { createOutback } from './locations/outback.js';
+import { createDust, createRoadSign, createPhoneMast, createSmartphone, createStreetDirectory, createRoadMap, createWaterBottle, createStars } from './outback-props.js';
 import { createPhoneFactory, createFactoryFront } from './locations/phone-factory.js';
-import { createLcdMonitor, createOfficeKeyboard, createCashPile, createCashWad, createPaddedEnvelope, createSimCard, createSimReader, createPhoneBox } from './era-props.js';
+import { createGameCase, createLcdMonitor, createOfficeKeyboard, createBanknote, createCashPile, createCashWad, createPaddedEnvelope, createSimCard, createSimReader, createPhoneBox, createPizzaBox, createPizzaSlice, createCoin } from './era-props.js';
 import { createConveyor, createLightRows, createRoofSign, createCrate, createPalletJack } from './factory-props.js';
-import { createCandyPhone, createPhoneCover, createPhoneBattery } from './mobile-props.js';
+import { createCandyPhone, createPhoneCover, createPhoneBattery, createMediaPlayer } from './mobile-props.js';
 import { createEnforcementCamera, createTicket, createEnvelopes, createSunDisc } from './street-props.js';
 import { createDeliveryVan, createHingedDoor, createMailbox, createPaperEnvelope, createPrintingCalculator, createScrewdriver, createSprinkler } from './hand-props.js';
 import { Timeline } from './timeline.js';
 import { SurfaceMap } from './surfaces.js';
+import { InteractionTimeline } from './interaction-timeline.js';
 import { compileStory } from './actions.js';
 import { limbIssues, reachMisses } from './contacts.js';
 import { applyLight } from './look/light.js';
 
-export const LOCATIONS={'faculty-office':createFacultyOffice,'print-room':createPrintRoom,'copier-interior':createCopierInterior,'us-street':createUsStreet,office:createOffice,bedroom:createBedroom,'toy-town':createToyTown,studio:createStudio,
- 'back-room':createBackRoom,'police-office':createPoliceOffice,'canal-office':createCanalOffice,'german-flat':createGermanFlat,'phone-shop':createPhoneShop,'phone-factory':createPhoneFactory,'factory-front':createFactoryFront,
- bungalow:createBungalow,boulevard:createBoulevard,kitchen:createKitchen,'service-counter':createServiceCounter,'back-office':createBackOffice};
-export const PROP_KINDS={wallMap:createWallMap,marker:createMarker,deskPhone:RETRO.createDeskPhone,handset:RETRO.createHandset,workstation:RETRO.createWorkstation,spray:RETRO.createSpray,copier:createCopier,lightbox:createLightbox,sheet:createSheet,stamp:createStamp,typeCase:createTypeCase,scanBar:createScanBar,paperStack:createPaperStack,glyphRain:createGlyphRain,glowCard:createGlowCard,truck:PROPS.createTruck,suv:PROPS.createSUV,package:PROPS.createPackage,case:PROPS.createForensicCase,laptop:PROPS.createLaptop,phone:PROPS.createPhone,megaphone:PROPS.createMegaphone,cable:PROPS.createCable,sedan:PROPS.createSedan,car:createCar,enforcementCamera:createEnforcementCamera,ticket:createTicket,envelopes:createEnvelopes,sunDisc:createSunDisc,neonSign:createNeonSign,table:PROPS.createFoldingTable,
+import { physicalLocations, physicalProps } from './physical-catalog.js';
+
+export const LOCATIONS=physicalLocations({outback:createOutback,'college-campus':createCollegeCampus,'faculty-office':createFacultyOffice,'print-room':createPrintRoom,'copier-interior':createCopierInterior,'us-street':createUsStreet,office:createOffice,bedroom:createBedroom,'toy-town':createToyTown,studio:createStudio,
+ 'back-room':createBackRoom,'police-office':createPoliceOffice,'canal-office':createCanalOffice,'german-flat':createGermanFlat,'home-office':createHomeOffice,'nordic-study':createNordicStudy,'dark-room':createDarkRoom,'living-room':createLivingRoom,'college-office':createCollegeOffice,'exec-office':createExecOffice,'warehouse-dock':createWarehouseDock,'chip-die':createChipDie,'press-room':createPressRoom,'keynote-hall':createKeynoteHall,'machine-room':createMachineRoom,'block-exterior':createBlockExterior,'engine-scene':createEngineScene,'pc-interior':createPcInterior,'phone-shop':createPhoneShop,'phone-factory':createPhoneFactory,'factory-front':createFactoryFront,
+ bungalow:createBungalow,boulevard:createBoulevard,kitchen:createKitchen,'service-counter':createServiceCounter,'back-office':createBackOffice});
+export const PROP_KINDS=physicalProps({dust:createDust,roadSign:createRoadSign,phoneMast:createPhoneMast,smartphone:createSmartphone,streetDirectory:createStreetDirectory,roadMap:createRoadMap,waterBottle:createWaterBottle,stars:createStars,blanket:createBlanket,banknote:createBanknote,wallMap:createWallMap,marker:createMarker,deskPhone:RETRO.createDeskPhone,handset:RETRO.createHandset,workstation:RETRO.createWorkstation,spray:RETRO.createSpray,copier:createCopier,lightbox:createLightbox,sheet:createSheet,stamp:createStamp,typeCase:createTypeCase,scanBar:createScanBar,paperStack:createPaperStack,glyphRain:createGlyphRain,glowCard:createGlowCard,truck:PROPS.createTruck,suv:PROPS.createSUV,package:PROPS.createPackage,case:PROPS.createForensicCase,laptop:PROPS.createLaptop,phone:PROPS.createPhone,megaphone:PROPS.createMegaphone,cable:PROPS.createCable,sedan:PROPS.createSedan,car:createCar,enforcementCamera:createEnforcementCamera,ticket:createTicket,envelopes:createEnvelopes,sunDisc:createSunDisc,neonSign:createNeonSign,table:PROPS.createFoldingTable,
  deliveryVan:createDeliveryVan,hingedDoor:createHingedDoor,mailbox:createMailbox,paperEnvelope:createPaperEnvelope,printingCalculator:createPrintingCalculator,screwdriver:createScrewdriver,sprinkler:createSprinkler,licensePlate:createLicensePlate,
- lcdMonitor:createLcdMonitor,officeKeyboard:createOfficeKeyboard,cashPile:createCashPile,cashWad:createCashWad,paddedEnvelope:createPaddedEnvelope,simCard:createSimCard,simReader:createSimReader,phoneBox:createPhoneBox,
+ cpuChip:createCpuChip,cameraFlash:createCameraFlash,chalkboard:createChalkboard,cellTable:createCellTable,chipKeychain:createChipKeychain,rollerDoor:createRollerDoor,cartonPallet:createCartonPallet,octane:createOctane,toyCowboy:createToyCowboy,toyHat:createToyHat,piggyBank:createPiggyBank,toyDino:createToyDino,fileServer:createFileServer,powerStrip:createPowerStrip,tapeDrive:createTapeDrive,tapeCartridge:createTapeCartridge,plywood:createPlywood,sleepingBag:createSleepingBag,wasteBin:createWasteBin,
+ router:createRouter,keyring:createKeyring,pulseLight:createPulseLight,
+ xbox360:createXbox360,gamepad:createGamepad,towel:createTowel,shippingBox:createShippingBox,
+ wideMonitor:createWideMonitor,towerPC:createTowerPC,deskLamp:createDeskLamp,snowfall:createSnowfall,
+ gameCase:createGameCase,lcdMonitor:createLcdMonitor,officeKeyboard:createOfficeKeyboard,cashPile:createCashPile,cashWad:createCashWad,paddedEnvelope:createPaddedEnvelope,simCard:createSimCard,simReader:createSimReader,phoneBox:createPhoneBox,pizzaBox:createPizzaBox,pizzaSlice:createPizzaSlice,coin:createCoin,
  conveyor:createConveyor,lightRows:createLightRows,roofSign:createRoofSign,crate:createCrate,palletJack:createPalletJack,
- candyPhone:createCandyPhone,phoneCover:createPhoneCover,phoneBattery:createPhoneBattery,
+ iphone:createIphone,flask:createFlask,floorTape:createFloorTape,cellOnWheels:createCellOnWheels,
+ candyPhone:createCandyPhone,mediaPlayer:createMediaPlayer,phoneCover:createPhoneCover,phoneBattery:createPhoneBattery,
  monkey:createMonkey,rack:createServerRack,hatch:createCeilingHatch,packet:createPacket,core:createCore,
- homeComputer:RETRO.createHomeComputer,crt:RETRO.createCrt,keyboard:RETRO.createKeyboard,modem:RETRO.createModem,printer:RETRO.createDotPrinter,
- kiosk:RETRO.createKiosk,doll:RETRO.createDoll,wallJack:RETRO.createWallJack,diskDrive:RETRO.createDiskDrive,balloon:RETRO.createBalloon,dolls:RETRO.createDollBundle,crystalBall:RETRO.createCrystalBall,chest:RETRO.createChest,mug:RETRO.createMug};
+ homeComputer:RETRO.createHomeComputer,crt:RETRO.createCrt,keyboard:RETRO.createKeyboard,mouse:RETRO.createMouse,modem:RETRO.createModem,printer:RETRO.createDotPrinter,
+ kiosk:RETRO.createKiosk,doll:RETRO.createDoll,wallJack:RETRO.createWallJack,diskDrive:RETRO.createDiskDrive,balloon:RETRO.createBalloon,dolls:RETRO.createDollBundle,crystalBall:RETRO.createCrystalBall,chest:RETRO.createChest,mug:RETRO.createMug});
 
 /**
  * Several locations in one world, for a story that cuts between places. `sets` maps a set name to
- * {location, at:[x, z], options}; each set is built by its location builder and moved to `at`, far
+ * {location, at:[x, z], ry, options}; each set is built by its location builder and moved to `at`, far
  * enough from the others that their lights and shadows do not reach each other. Anchors keep their
- * names (they must be unique across sets) and move with their set. The light of the first set is the
+ * names (they must be unique across sets; `prefix` renames those of one set) and move with their set. The light of the first set is the
  * default; stories switch light per shot with `looks`. The player lights only the set the camera is in
  * (see `setLights` in player.js); a location may name its sun's `shadowMap` size. Each set keeps its own
  * ambience (`sets[name].ambience`); the cue sheet plays it while the camera is in that set.
  */
 export function composeSets(sets,locations=LOCATIONS){
- const scene=new THREE.Scene(),anchors={},parts={};let light=null;
+ const scene=new THREE.Scene(),anchors={},doors={},parts={};let light=null;
  for(const [name,spec] of Object.entries(sets)){
   const build=locations[spec.location];if(!build)throw new Error(`Unknown location "${spec.location}" for set "${name}"`);
   const loc=build(spec.options??{}),[ax,az]=spec.at??[0,0];
-  const group=new THREE.Group();group.name=name;group.position.set(ax,0,az);
+  // `ry` turns a set about its own origin (the far side of a street built from a second block).
+  const ry=spec.ry??0,cos=Math.cos(ry),sin=Math.sin(ry);
+  const group=new THREE.Group();group.name=name;group.position.set(ax,0,az);group.rotation.y=ry;
   for(const child of [...loc.scene.children])group.add(child);
   scene.add(group);
-  for(const [key,a] of Object.entries(loc.anchors??{})){
+  // `prefix` renames the anchors of a set, so one location can stand twice (the same room by day and by night).
+  for(const [own,a] of Object.entries(loc.anchors??{})){
+   const key=(spec.prefix??'')+own;
    if(anchors[key])throw new Error(`Anchor "${key}" of set "${name}" is already defined by another set`);
-   anchors[key]={...a,p:[a.p[0]+ax,a.p[1]+az]};
+   anchors[key]={...a,p:[ax+a.p[0]*cos+a.p[1]*sin,az-a.p[0]*sin+a.p[1]*cos],...(a.ry!==undefined?{ry:a.ry+ry}:{})};
+  }
+  for(const [id,door] of Object.entries(loc.doors??{})){
+   if(doors[id])throw new Error(`Door "${id}" is already defined by another set`);
+   doors[id]=door;
   }
   parts[name]={...loc,at:[ax,az],group};light??=loc.light;
  }
- return {scene,light,anchors,sets:parts,ambience:{beds:[],extras:[]}};
+ // A set may animate parts of itself (fans, lamps) as a function of story time.
+ return {scene,light,anchors,doors,sets:parts,ambience:{beds:[],extras:[]},update(t){for(const part of Object.values(parts))part.update?.(t);}};
 }
 
 /** World box of visible meshes, ignoring the drawn outline shells. */
@@ -93,7 +122,8 @@ export function buildWorld(story,{locations=LOCATIONS,propKinds=PROP_KINDS,locat
   const p=propKinds[spec.kind](spec.options??{});props[pid]=p;scene.add(p.root);
   p.root.traverse(n=>{if(n.isMesh&&n.userData.support)surfaces.addDynamic(n,pid);});
   // Props resting on a support sit on their lowest point, wherever their origin is.
-  p.restOffset=-preciseBox(p.root).min.y;
+  p.localBounds=new THREE.Box3().setFromObject(p.root,true);
+  p.restOffset??=-preciseBox(p.root).min.y;
  }
  const world={scene,location,actors,props,surfaces,light,lightPreset,lightOverrides};
  story.setup?.(world);
@@ -111,6 +141,7 @@ const COARSE=.05,FINE=.01,NEAREST=.1,FARTHEST=1.8,SAMPLE=1/15;
  * stand-off is clear, the story is rejected: the pose does not fit the prop.
  */
 export function createTimeline(story,world,{log=null}={}){
+ if(story.intentions)return new InteractionTimeline(story,world);
  const resolved={};
  const compile=()=>{const c=compileStory(story,world.location,resolved);return {...c,timeline:new Timeline({...story,tracks:c.tracks},world)};};
  let {approaches,timeline}=compile();

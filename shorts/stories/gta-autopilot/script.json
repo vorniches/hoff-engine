@@ -1,0 +1,45 @@
+{
+ "story": "gta-autopilot",
+ "beats": [
+  {
+   "id": "street",
+   "vo": "Self-driving cars in 2016 learn to drive in GTA V. But before a car can drive, it has to see the road."
+  },
+  {
+   "id": "hand",
+   "vo": "And it learns that from street photos where people paint every pixel by hand."
+  },
+  {
+   "id": "game",
+   "vo": "An hour and a half per photo, and a car needs thousands. So a researcher in Darmstadt, Stephan Richter, picks up GTA V."
+  },
+  {
+   "id": "city",
+   "vo": "Los Santos has roads, traffic lights, crowds and sunsets. And the game knows what every pixel is, because it draws them itself."
+  },
+  {
+   "id": "tap",
+   "vo": "So with a colleague from Intel, he wiretaps the line between the game and the graphics card."
+  },
+  {
+   "id": "labelled",
+   "vo": "And every frame the game draws comes out already painted."
+  },
+  {
+   "id": "frames",
+   "vo": "They collect twenty-five thousand frames at seven seconds each – while the annotator is still on her first."
+  },
+  {
+   "id": "works",
+   "vo": "And it works. A network trained on Los Santos needs only a third of the real photos to beat one trained on all of them."
+  },
+  {
+   "id": "school",
+   "vo": "Soon self-driving cars are learning to drive in Los Santos – at OpenAI, at Princeton."
+  },
+  {
+   "id": "end",
+   "vo": "So the autopilots of the future learn to drive in a city where a red light is a suggestion – and the sidewalk is a spare lane."
+  }
+ ]
+}

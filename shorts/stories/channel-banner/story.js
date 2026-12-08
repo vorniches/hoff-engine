@@ -81,7 +81,9 @@ export default {
   id:'channel-banner', title:'Channel banner', duration, beats,
   size:{width:2560, height:1440},
   location:'boulevard',
-  locationOptions:{dusk:true},
+  // The street's stores, renamed for the channel: tokens bought for cash, windows sold by the token.
+  // The left sign stands on the roof, high enough to stay inside the desktop crop of the YouTube banner.
+  locationOptions:{dusk:true, signs:{'TAX SERVICE':{text:'TOKENS 4 CASH', roof:1.2}, 'AUTO PARTS':'CONTEXT WINDOWS'}},
   cast:{},
   post:{vhs:.7},
   props:{

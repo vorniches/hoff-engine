@@ -1,0 +1,386 @@
+{
+  "episode": "xz-backdoor",
+  "script": "script.md",
+  "stage": "Pre-recording edit plan",
+  "alignment": "Match each passage and cue by meaning to the selected recording. The spoken take supplies final wording and timecodes. Use the revised time-zone passage discussed in review, beginning with the researchers' question.",
+  "recording": "Continuous read or long takes on iPhone in Cinematic mode, with BOYA audio on Mac. Retain camera audio and clap for sync. Use BOYA throughout host shots and inserts.",
+  "sound": "Select a sparse instrumental bed during assembly and mix below speech. Let the two timings and the reading of Lasse's reply play over room tone. Bring the bed down for the closing line.",
+  "assets": {
+    "disclosure": {
+      "source": "research/disclosure.html",
+      "task": "Prepare crops of the email header and timing comparison."
+    },
+    "statement": {
+      "source": "research/project-statement.html",
+      "task": "Prepare the facts section and the repository note."
+    },
+    "patch": {
+      "source": "research/first-patch.html",
+      "task": "Crop the sender, date and subject."
+    },
+    "pressure": {
+      "source": "research/maintainer-pressure.html",
+      "task": "Crop the June 14 message and sender."
+    },
+    "reply": {
+      "source": "research/maintainer-reply.html",
+      "task": "Capture Dennis's quoted suggestion and Lasse's June 29 response."
+    },
+    "timeline": {
+      "source": "research/timeline.html",
+      "task": "Crop the March 27 and 28 distribution entries."
+    },
+    "debian_request": {
+      "source": "https://bugs.debian.org/1067708",
+      "task": "Retrieve and crop the original request, sender and date."
+    },
+    "interview": {
+      "source": "https://www.wired.com/story/jia-tan-xz-backdoor/",
+      "task": "Prepare a short readable excerpt of Raiu's attributed remarks."
+    },
+    "time_study": {
+      "source": "https://rheaeve.substack.com/p/xz-backdoor-times-damned-times-and",
+      "task": "Capture the time-zone study and Joey Hess's comment from the same thread."
+    },
+    "ssh_diagram": {
+      "source": "research/disclosure.html",
+      "task": "Build one continuous character-free Hoff diagram with two cueable states: library loading and privilege before login. Render to the selected voice take after timing is known."
+    },
+    "test_evidence": {
+      "source": "https://www.fhnw.ch/plattformen/imvs/wp-content/uploads/sites/329/Cybererdbeben_openssh.pdf#page=21",
+      "reference": "https://www.youtube.com/watch?v=vV_WdTBbww4",
+      "task": "Prepare a readable crop of the passage on slide 21 identifying the demonstration and the replacement key. Keep the source attribution visible."
+    },
+    "test_result": {
+      "source": "https://youtu.be/vV_WdTBbww4?t=492",
+      "task": "Frame the result file at 8:12 so uid=0(root) is legible."
+    },
+    "debian_advisory": {
+      "source": "https://lists.debian.org/debian-security-announce/2024/msg00057.html",
+      "task": "Crop the March 29 advisory around the stable release assessment and the affected branches."
+    },
+    "channel_intro": {
+      "source": "../channel/intro/intro.mp4",
+      "task": "Use the rendered XZ intro after the opening line. For another episode, set its title on the separate overlay.",
+      "cleanPicture": "../channel/intro/picture.mp4",
+      "titleLayer": "../channel/intro/title.ass"
+    },
+    "channel_outro": {
+      "source": "../channel/outro/outro.mp4",
+      "task": "Use the rendered rooftop pass and mix the approved channel sign-off when recorded.",
+      "cleanPicture": "../channel/outro/picture.mp4",
+      "titleLayer": "../channel/outro/title.ass"
+    },
+    "outro_voice": {
+      "source": "../PIPELINE.md#channel-intro-and-outro",
+      "task": "Record the approved English sign-off once and reuse the clean audio."
+    }
+  },
+  "sequence": [
+    {
+      "id": "opening",
+      "passage": "Half a second, the update and the two opening questions",
+      "shots": [
+        {
+          "cue": "The delayed refusal",
+          "mode": "host_on_camera",
+          "picture": "Open straight on the host. Stay with the delivery through the mention of Debian unstable."
+        },
+        {
+          "cue": "Jia's signature and the questions about trust and motive",
+          "mode": "host_on_camera",
+          "picture": "Hold on the host through the end of Let's find out."
+        },
+        {
+          "cue": "After Let's find out, before the introduction of Freund",
+          "mode": "channel_intro",
+          "asset": "channel_intro",
+          "titleFrom": "script.md#first-heading",
+          "picture": "Rise from the boulevard to reveal the episode title against the sky. Cut back to the host as the main story begins."
+        }
+      ],
+      "scriptParagraphs": 3
+    },
+    {
+      "id": "freund",
+      "passage": "Freund's background and the noisy benchmark",
+      "shots": [
+        {
+          "cue": "Introduction of Andres Freund",
+          "mode": "host_on_camera",
+          "picture": "Use the start of the main-story take. Stay on the host as the inconsistent results, SSH CPU usage and earlier memory errors become connected."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "timings",
+      "passage": "Freund's local test and the two refusals",
+      "shots": [
+        {
+          "cue": "The March 29 email",
+          "mode": "host_voice_over",
+          "asset": "disclosure",
+          "picture": "Open on sender, date and subject. Move to the comparison as the host describes the test. Frame both elapsed times and the refused login together; hold through the question about compression."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "dependencies",
+      "passage": "How XZ code came to run inside the SSH server",
+      "shots": [
+        {
+          "cue": "The server loads libsystemd",
+          "mode": "host_voice_over",
+          "asset": "ssh_diagram",
+          "picture": "Trace the dependencies from sshd to libsystemd to liblzma. Keep sshd in view as the library loads into its process."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "privileges",
+      "passage": "Why a command could run before login",
+      "shots": [
+        {
+          "cue": "The operator holds a private key",
+          "mode": "host_voice_over",
+          "asset": "ssh_diagram",
+          "picture": "Continue in the same frame. Follow an incoming request to the privileged part of the server. Show that the command runs while the ordinary login is still pending. Hold that state until the host asks how researchers tested it."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "test-key",
+      "passage": "How researchers verified the capability on a test server",
+      "shots": [
+        {
+          "cue": "How could researchers test this?",
+          "mode": "host_on_camera",
+          "picture": "Cut from the diagram to the host for the question about the private key."
+        },
+        {
+          "cue": "The test copy trusts the researchers’ key",
+          "mode": "host_voice_over",
+          "asset": "test_evidence",
+          "picture": "Hold the excerpt while the host explains which key the test copy trusts."
+        },
+        {
+          "cue": "He opens the result file",
+          "mode": "host_voice_over",
+          "asset": "test_result",
+          "picture": "Reveal the result on the spoken word root."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "signature",
+      "passage": "The compromised archives and the first small patch",
+      "shots": [
+        {
+          "cue": "Who put it there?",
+          "mode": "host_on_camera",
+          "picture": "Come back to the host for the change from technical discovery to authorship."
+        },
+        {
+          "cue": "The two releases have a signature",
+          "mode": "host_voice_over",
+          "asset": "statement",
+          "picture": "Frame the maintainer's statement naming both versions and their signer."
+        },
+        {
+          "cue": "What Jia first offered to change",
+          "mode": "host_voice_over",
+          "asset": "patch",
+          "picture": "Cut directly from the signature to the sender and subject of the editor configuration patch. Keep its date visible into the next passage."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "trust",
+      "passage": "Lasse accepts patches and the first complaint arrives",
+      "shots": [
+        {
+          "cue": "Lasse starts accepting Jia's fixes",
+          "mode": "host_on_camera",
+          "picture": "Return to the host for the introductions of Lasse and Jigar. Tell the public complaint and private help as one thought."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "letters",
+      "passage": "Pressure to step down and Lasse's explanation",
+      "shots": [
+        {
+          "cue": "Jigar calls for a new maintainer",
+          "mode": "host_voice_over",
+          "asset": "pressure",
+          "picture": "Hold on the writer's name and the question about changing maintainer."
+        },
+        {
+          "cue": "Lasse explains what he can take on",
+          "mode": "host_on_camera",
+          "picture": "Return to the host for Lasse's health, unpaid work and Dennis's suggestion."
+        },
+        {
+          "cue": "Lasse's own reply",
+          "mode": "host_voice_over",
+          "asset": "reply",
+          "picture": "Show the quoted suggestion from Dennis, then move down to Lasse's words about help off-list. Leave the attribution and the sentence together during the reading."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "coordination",
+      "passage": "What the surviving correspondence establishes",
+      "shots": [
+        {
+          "cue": "Were the complaints part of the operation?",
+          "mode": "host_on_camera",
+          "picture": "Stay on the host from the question about coordination through the limits of what the letters establish."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "release",
+      "passage": "From shared maintainership to release authority",
+      "shots": [
+        {
+          "cue": "November 2022 and the following March",
+          "mode": "host_on_camera",
+          "picture": "Let the host carry the jump from listed co-maintainer to release signer."
+        },
+        {
+          "cue": "The project's test archives",
+          "mode": "host_voice_over",
+          "asset": "disclosure",
+          "picture": "Frame the passage identifying the test files while the host explains why a decompressor needs damaged samples."
+        },
+        {
+          "cue": "The repository and the release archive differ",
+          "mode": "host_voice_over",
+          "asset": "statement",
+          "picture": "Frame the project note about the trigger code in the archives, then return to the signature line when the narrator identifies who prepared them."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "distribution",
+      "passage": "March 25 to the March 29 disclosure",
+      "shots": [
+        {
+          "cue": "Debian receives the request",
+          "mode": "host_voice_over",
+          "asset": "debian_request",
+          "picture": "Show the request and its sender. On the update reaching unstable, switch to the next source."
+        },
+        {
+          "cue": "Debian updates on March 27",
+          "mode": "host_voice_over",
+          "asset": "timeline",
+          "picture": "Use the dated Debian and Ubuntu entries in order. Keep the distinction between an update and a request visible."
+        },
+        {
+          "cue": "Freund's email goes public",
+          "mode": "host_voice_over",
+          "asset": "disclosure",
+          "picture": "Match the final date to the email header now familiar from the timing test."
+        },
+        {
+          "cue": "Debian reports where the packages landed",
+          "mode": "host_voice_over",
+          "asset": "debian_advisory",
+          "picture": "Keep the affected branch names and the dated assessment for stable visible together."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "motive",
+      "passage": "Selective access and the key theft hypothesis",
+      "shots": [
+        {
+          "cue": "Why invest years?",
+          "mode": "host_on_camera",
+          "picture": "Return to the host. Keep the operator's key, the possible theft of a target's keys, and the unknown targets in the same passage."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "china",
+      "passage": "Name, time zone and Singapore VPN",
+      "shots": [
+        {
+          "cue": "Where the China theory came from",
+          "mode": "host_on_camera",
+          "picture": "Stay on the host for the observed name, offset and IP. Give the point about the VPN endpoint room to land before discussing groups."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "attribution",
+      "passage": "Raiu and Aitel weigh earlier operations",
+      "shots": [
+        {
+          "cue": "Raiu explains why the preparation suggests state backing",
+          "mode": "host_voice_over",
+          "asset": "interview",
+          "picture": "Frame the attributed passage with Raiu's name and his candidate groups."
+        },
+        {
+          "cue": "Aitel draws a comparison with SolarWinds",
+          "mode": "host_on_camera",
+          "picture": "Return to the host for the second expert and the difference in reasoning."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "clocks",
+      "passage": "Researchers examine time zones and Hess checks two entries",
+      "shots": [
+        {
+          "cue": "Researchers try to place Jia from commit times",
+          "mode": "host_voice_over",
+          "asset": "time_study",
+          "picture": "Frame the byline and the time-zone observation. Scroll to Hess's comment when his check is introduced. Hold both commit references and his explanation through the distinction between author and committer."
+        },
+        {
+          "cue": "Whose clock does the time zone represent?",
+          "mode": "host_on_camera",
+          "picture": "Return to the host on the limit of the inference. Use the delivery that proceeds directly into the timing callback."
+        }
+      ],
+      "scriptParagraphs": 1
+    },
+    {
+      "id": "close",
+      "passage": "Freund knows whose computer it was and the host signs off",
+      "shots": [
+        {
+          "cue": "Freund had it easier",
+          "mode": "host_on_camera",
+          "picture": "Carry the same shot through the callback and That is all. End after the host finishes."
+        },
+        {
+          "cue": "After That is all",
+          "mode": "channel_outro",
+          "asset": "channel_outro",
+          "voiceAsset": "outro_voice",
+          "picture": "Cut to the rooftop glide. Hold Thanks for watching in place as the street moves beneath it. Keep the area for recommendations clear through the shared sign-off and fade."
+        }
+      ],
+      "scriptParagraphs": 2
+    }
+  ]
+}

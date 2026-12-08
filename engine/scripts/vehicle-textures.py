@@ -215,6 +215,108 @@ CARS = {
         'paint': {'photo': 'USPS-Mail-Truck.jpg', 'side_box': (.11,.23,.22,.38), 'size': (64, 16)},
         'colours': 40,
     },
+    # Volvo 240 GL sedan (1986-1993 face), US market. Wheel base 2.64 m, tyres 185/70 R14 (0.615 m).
+    # Side, front, glass and paint: IFCAR, "Volvo 240 sedan 1.jpg" (public domain, 1882 x 1085).
+    'volvo240': {
+        'side': {
+            'photo': 'Volvo_240_sedan_1.jpg',
+            'world': [(1.32, .615), (1.32, 0), (-1.32, .615), (-1.32, 0)],
+            'image': [(1100, 692), (1035, 1020), (1668, 553), (1640, 785)],
+            'region': (-2.58, 2.24, .2, 1.46),
+            'belt': .98,
+            'size': (512, 136),
+            # lamps wrapping round the corners and the grey sill trim stay as photographed
+            'keep': [(2.0, 2.24, .5, .82), (-2.58, -2.42, .58, .92), (-2.58, 2.24, .2, .4)],
+        },
+        'front': {
+            'photo': 'Volvo_240_sedan_1.jpg',
+            'strips': [
+                # u = 0 on the badge (the grille's centre line); the tops sit above the lamp chrome
+                ((0, .4), [(357, 528), (528, 556), (525, 915), (360, 900)]),
+                ((.4, .75), [(528, 556), (735, 582), (730, 935), (525, 915)]),
+                ((.75, 1), [(735, 582), (845, 592), (905, 925), (730, 935)]),
+            ],
+            'size': (256, 112),
+            'paint': [],
+            # grille, lamps and the black bumper: almost the whole face is not paint
+            'keep': [(0, 1, 0, 1)],
+        },
+        # Rear: OSX, "1991 Volvo 240 GL sedan (2015-11-13) 02.jpg" (public domain), rear left. The plate
+        # and the model lettering are painted out.
+        'rear': {
+            'photo': '1991_Volvo_240_GL_sedan__2015-11-13__02.jpg',
+            'strips': [
+                ((0, .5), [(440, 645), (690, 700), (690, 995), (445, 965)]),
+                ((.5, 1), [(690, 700), (900, 745), (905, 1015), (690, 995)]),
+            ],
+            'size': (256, 112),
+            'paint': [(70, 14, 186, 62, 40, 6), (176, 0, 226, 24, 40, 6)],
+            'keep': [(0, 1, 0, .3), (.55, 1, .3, .78)],
+        },
+        'wheel': {'center': (1.32, .3075), 'radius': .315, 'size': 48},
+        'glass': {'photo': 'Volvo_240_sedan_1.jpg', 'image': [(805, 168), (1290, 195), (1260, 410), (650, 350)], 'size': (96, 48)},
+        'paint': {'photo': 'Volvo_240_sedan_1.jpg', 'box': (520, 430, 900, 500), 'size': (64, 16)},
+        'colours': 40,
+    },
+
+    # Isuzu NPR box truck (1995-2004 cab), 4.17 m wheel base, tyres 215/85 R16 (0.77 m).
+    # Side: "Conlin's Furniture branded Isuzu NPR truck in Gillette, Wyoming.jpg" (CC0, Mr. Satterly), lettering
+    # painted out; front and glass: "Isuzu N-Series. Refrigerated box rigid truck. Spielvogel 2013.jpg" (CC0).
+    'npr': {
+        'side': {
+            'photo': 'npr-side-cc0.jpg',
+            'world': [(2.08, .772), (2.08, 0), (-2.08, .772), (-2.08, 0)],
+            'image': [(400, 793), (400, 957), (1282, 793), (1282, 957)],
+            'region': (-4.45, 3.35, .16, 3.5),
+            'belt': 1.46,
+            'size': (512, 220),
+            'keep': [(3.0, 3.35, .85, 1.1), (-4.45, -4.3, .7, 1.1)],
+            'paint': [(58, 29, 333, 154, 30, 90), (405, 125, 492, 170, 455, 110)],
+        },
+        'front': {
+            'photo': 'npr-front-cc0.jpg',
+            'strips': [((0, 1), [(1117, 637), (737, 637), (703, 1043), (1117, 1043)])],
+            'size': (256, 144),
+            'paint': [(99, 119, 157, 137, 100, 108), (102, 14, 154, 29, 160, 22)],
+            'keep': [(.62, 1, .35, .62), (0, .38, .35, .62)],
+        },
+        'wheel': {'center': (2.08, .386), 'radius': .38, 'size': 48},
+        'glass': {'photo': 'npr-front-cc0.jpg', 'image': [(750, 385), (1484, 385), (1484, 637), (750, 637)], 'size': (96, 48)},
+        'paint': {'photo': 'npr-side-cc0.jpg', 'side_box': (.08, .1, .14, .2), 'size': (64, 16)},
+        'colours': 40,
+    },
+
+    # Toyota Land Cruiser 70 Troop Carrier (VDJ78R, 2007-), the four-wheel drive of country police and
+    # parks. Wheel base 2.98 m, tyres 7.50 R16 (0.80 m). OSX, "2008 Toyota Land Cruiser (VDJ78R) WorkMate
+    # Troop Carrier 3-door wagon (2009-08-21).jpg" (public domain), saved as troopy.jpg.
+    'troopy': {
+        'side': {
+            'photo': 'troopy.jpg',
+            'world': [(1.49, .8), (1.49, 0), (-1.49, .8), (-1.49, 0)],
+            'image': [(1232, 842), (1236, 1496), (1742, 630), (1734, 924)],
+            'region': (-2.82, 2.5, .2, 2.0),
+            'belt': 1.3,
+            'size': (512, 174),
+            'keep': [(2.25, 2.5, .85, 1.4), (-2.82, -2.7, .8, 1.25)],
+        },
+        'front': {
+            'photo': 'troopy.jpg',
+            # the grille from the centre line to its edge, then the headlamp and the indicator to the corner
+            'strips': [
+                ((0, .52), [(340, 533), (652, 612), (648, 1188), (332, 1182)]),
+                ((.52, 1), [(652, 612), (1122, 632), (1112, 1186), (648, 1188)]),
+            ],
+            'size': (256, 144),
+            # the Toyota badge in the grille and the reference car's plate
+            'paint': [(119, 26, 137, 48, 112, 37), (106, 84, 150, 121, 98, 100)],
+            'keep': [(0, .55, .55, 1), (.55, 1, .6, .97), (0, 1, 0, .5)],
+            'floor': .5,
+        },
+        'wheel': {'center': (1.49, .4), 'radius': .4, 'size': 48},
+        'glass': {'photo': 'troopy.jpg', 'image': [(852, 172), (1445, 118), (1412, 404), (762, 396)], 'size': (96, 48)},
+        'paint': {'photo': 'troopy.jpg', 'side_box': (.5, .58, .58, .68), 'size': (64, 16)},
+        'colours': 40,
+    },
 }
 
 

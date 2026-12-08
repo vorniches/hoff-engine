@@ -1,0 +1,61 @@
+{
+ "story": "pentium-fdiv",
+ "beats": [
+  {
+   "id": "open",
+   "vo": "In June 1994, a math professor in Virginia, Thomas Nicely,"
+  },
+  {
+   "id": "sum",
+   "vo": "is adding up the reciprocals of twin primes on a row of PCs in his office."
+  },
+  {
+   "id": "new",
+   "vo": "He's just added a brand-new Pentium, and its answers don't match the others."
+  },
+  {
+   "id": "hunt",
+   "vo": "For months he hunts for his own mistake – in his code, his compiler, everywhere."
+  },
+  {
+   "id": "october",
+   "vo": "By October, only one suspect is left: the chip itself gets some divisions wrong."
+  },
+  {
+   "id": "report",
+   "vo": "He reports it to Intel, and a week later he emails a few colleagues: please check your machines."
+  },
+  {
+   "id": "soon",
+   "vo": "Within weeks, half the internet is dividing 4,195,835 by 3,145,727,"
+  },
+  {
+   "id": "says",
+   "vo": "and the Pentium says 1.33373 instead of 1.33382."
+  },
+  {
+   "id": "knew",
+   "vo": "Intel says it knew, and a spreadsheet user would hit it once in 27,000 years."
+  },
+  {
+   "id": "ibm",
+   "vo": "IBM runs its own numbers – once every 24 days – and stops shipping its Pentium PCs."
+  },
+  {
+   "id": "later",
+   "vo": "A week later, Intel gives in: a new chip for anyone who asks."
+  },
+  {
+   "id": "bill",
+   "vo": "The bill comes to 475 million dollars."
+  },
+  {
+   "id": "cells",
+   "vo": "All for five empty cells in a table of 1,066 inside the chip."
+  },
+  {
+   "id": "keychain",
+   "vo": "Intel sets some of the rejected chips in keychains – the most expensive keychains ever made."
+  }
+ ]
+}

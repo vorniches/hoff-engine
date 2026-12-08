@@ -7,7 +7,11 @@ import { ClaudeTerminal } from './ClaudeTerminal.jsx';
 // face towards where it is heading (within limits, so its back never shows) and banks into each turn.
 // URL: ?saver=1 [&scene=<player url>] [&size=<monitor width as a fraction of the screen>].
 // Click or F toggles fullscreen.
-const DEFAULT_SCENE = 'http://localhost:5181/?story=channel-banner&clean=1&autoplay=1&loop=1';
+// The scene comes from the same host as this page: the screensaver host on 5183 (scripts/saver-server.js)
+// serves this page at /saver/ and the story player at /. Opened elsewhere (the avatar dev server), it
+// still takes the scene from 5183.
+const SCENE_HOST = location.pathname.startsWith('/saver') ? '' : 'http://localhost:5183';
+const DEFAULT_SCENE = `${SCENE_HOST}/?story=channel-banner&clean=1&autoplay=1&loop=1`;
 
 export function Saver() {
   const params = new URLSearchParams(location.search);

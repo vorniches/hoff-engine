@@ -78,7 +78,7 @@ export function createNeonSign({strokes=[],board=null,tube=.035,spin=0,reflect=n
  let lamp=null;
  if(light){lamp=new THREE.PointLight(light.color??main,light.intensity??6,light.distance??8,2);lamp.position.set(center.x,center.y,.8);root.add(lamp);}
  const hash=n=>{const x=Math.sin(n*127.1+seed*311.7)*43758.5453;return x-Math.floor(x);};
- return {root,skipCheck:true,sockets:{center:[center.x,center.y,0]},update(state,t=0){
+ return {root,sockets:{center:[center.x,center.y,0]},update(state,t=0){
   let on=Math.min(1,Math.max(0,state.on??1));
   const flicker=state.flicker??0;
   if(flicker>0){const slot=Math.floor(t*14);if(hash(slot)<flicker*.35)on*=hash(slot+.5)<.5?.08:.45;}

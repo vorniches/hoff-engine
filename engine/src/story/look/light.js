@@ -125,6 +125,48 @@ export const LIGHT_PRESETS=Object.freeze({
   exposure:1.0,
   post:{saturation:1.05,contrast:1.12,bloomStrength:0,vignette:.3,grain:.03},
  }),
+ // Victorian mallee at midday in summer: a hard white sun almost overhead, a deep blue sky, red sand
+ // bouncing warm light up into the shade, thin haze only towards the horizon.
+ 'outback-noon':Object.freeze({
+  sun:{elevation:66,azimuth:60,color:'#fff4e0',intensity:3.4},
+  sky:{color:'#b8cfee',ground:'#b2705a',intensity:1.35},
+  haze:{color:'#d6dbe0',density:.0018},
+  dome:{top:'#2f6fd2',horizon:'#cfdbe6',glow:'#fffaf0',glowSize:.04},
+  environment:.2,
+  exposure:1.0,
+  post:{saturation:1.06,contrast:1.07},
+ }),
+ // The same country an hour after sunrise: low gold sun from -X, long shadows, a pale warm horizon.
+ 'outback-morning':Object.freeze({
+  sun:{elevation:13,azimuth:180,color:'#ffd49c',intensity:3.3},
+  sky:{color:'#a6bad6',ground:'#8a5a44',intensity:1.15},
+  haze:{color:'#e6cfb6',density:.0024},
+  dome:{top:'#4d7cc4',horizon:'#f0d2ac',glow:'#ffe0b0',glowSize:.22},
+  environment:.2,
+  exposure:1.0,
+  post:{saturation:1.05,contrast:1.06},
+ }),
+ // Sunset at the +X end of the road: the sun on the horizon, orange sky under violet, red sand glowing.
+ 'outback-sunset':Object.freeze({
+  sun:{elevation:4.5,azimuth:0,color:'#ff8c46',intensity:3.5},
+  sky:{color:'#8a80b8',ground:'#6a3a2a',intensity:1.1},
+  haze:{color:'#d8966a',density:.0032},
+  dome:{top:'#33357e',horizon:'#ff8640',glow:'#ffc070',glowSize:.4},
+  environment:.25,
+  exposure:1.05,
+  post:{saturation:1.15,contrast:1.06},
+ }),
+ // Night in the scrub: cold moonlight from high up, a deep blue sky fill so the sand and the car still
+ // read, black horizon. Stars are the `stars` prop.
+ 'outback-night':Object.freeze({
+  sun:{elevation:42,azimuth:120,color:'#8ea4dc',intensity:1.1},
+  sky:{color:'#34407a',ground:'#1c1612',intensity:.75},
+  haze:{color:'#070a14',density:.0022},
+  dome:{top:'#020309',horizon:'#0e1630',glow:'#0e1630',glowSize:0},
+  environment:0,
+  exposure:1.1,
+  post:{saturation:1.0,contrast:1.08},
+ }),
  // Low warm sun from the south-west across the street, cool sky fill, warm grey haze down the street.
  'late-afternoon':Object.freeze({
   sun:{elevation:27,azimuth:125,color:'#ffd3a3',intensity:3.3},

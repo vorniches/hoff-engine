@@ -48,7 +48,7 @@ function leafMaterial(){
  * Options: seed, trunkHeight (height of the fork above the base).
  */
 export function createStreetTree(parent,{base,crown,size=[1.5,1,1.1],seed=1,trunkHeight=2.7}){
- const random=rng(seed*977+31),group=new THREE.Group();parent.add(group);
+ const random=rng(seed*977+31),group=new THREE.Group();group.userData.label='vegetation';parent.add(group);
  const bark=surface('concrete',{color:'#5a4a3c',seed:14}),inside=surface('foliage',{color:'#3f6530',seed:seed%7});
  const fork=new THREE.Vector3(base.x,base.y+trunkHeight,base.z);
  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,trunkHeight,10),bark);trunk.position.set(base.x,base.y+trunkHeight/2,base.z);

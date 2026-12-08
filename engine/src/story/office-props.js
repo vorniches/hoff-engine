@@ -64,7 +64,7 @@ export function createStatusScreen({width=.48,label='API',down=['503','API DOWN'
 export function createCeilingHatch({size=.6,color='#ecebe6'}={}){
  const root=new THREE.Group(),tile=new THREE.Group();root.add(tile);
  box(size-.01,.018,size-.01,mat(color,{rough:.95}),{parent:tile,y:.009,shadow:false});
- return {root,skipCheck:true,sockets:{out:[0,0,0]},update(state){const o=state.open??0;tile.position.set(o*size*.95,Math.min(1,o*5)*.05,0);}};
+ return {root,passage:{leaf:tile,axis:[1,0,0],hinge:null,portal:new THREE.Box3(new THREE.Vector3(-size/2,-.01,-size/2),new THREE.Vector3(size/2,.01,size/2))},sockets:{out:[0,0,0]},update(state){const o=state.open??0;tile.position.set(o*size*.95,Math.min(1,o*5)*.05,0);}};
 }
 
 /**
@@ -79,5 +79,5 @@ export function createPacket({size=.08}={}){
  const v=size*.1;
  const flap=new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-size/2,size*.62,v),new THREE.Vector3(size/2,size*.62,v),new THREE.Vector3(0,size*.25,v)]),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.6,side:THREE.DoubleSide}));spin.add(flap);
  const glow=new THREE.PointLight('#4fb8ff',.3,.8,2);glow.position.y=size*.3;root.add(glow);
- return {root,skipCheck:true,sockets:{center:[0,size*.31,0]},update(state,t=0){const fake=state.kind==='fake';body.material=fake?green:blue;glow.color.set(fake?'#39ff7a':'#4fb8ff');spin.rotation.y=Math.sin(t*6)*.3;}};
+ return {root,sockets:{center:[0,size*.31,0]},update(state,t=0){const fake=state.kind==='fake';body.material=fake?green:blue;glow.color.set(fake?'#39ff7a':'#4fb8ff');spin.rotation.y=Math.sin(t*6)*.3;}};
 }

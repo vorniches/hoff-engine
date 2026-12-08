@@ -1,3 +1,4 @@
+import { interior } from './physical.js';
 import * as THREE from 'three';
 import { canvasTexture } from './kit.js';
 import { block, panel, photoMat, prism } from './look/blocks.js';
@@ -9,17 +10,20 @@ const black=photoMat('plastic',{color:'#343538'});
 
 /** A hinged entrance door. The root is at the hinge, with the shut door extending right. */
 export function createHingedDoor({width=.94,height=2.14}={}) {
-  const root=new THREE.Group(),leaf=new THREE.Group();
-  root.add(leaf);
-  const wood=photoMat('wood',{color:'#85614c'});
-  const recess=photoMat('wood',{color:'#735140'});
-  block(width,height,.064,wood,{parent:leaf,x:width/2,y:height/2,tile:.65});
-  for(const x of [width*.27,width*.73])for(const y of [.51,1.51]){
-    block(width*.34,.68,.018,recess,{parent:leaf,x,y,z:.036,tile:.5});
-  }
-  prism(.031,.024,.044,steel,{parent:leaf,x:width-.12,y:1.04,z:.064,rx:PI/2,sides:8});
-  return {root,skipCheck:true,sockets:{knob:[width-.12,1.04,.08]},update(state){
-    leaf.rotation.y=(state.open??0)*PI*.57;
+  const root=new THREE.Group(),leaf=new THREE.Group(),sockets={};root.add(leaf);
+  const wood=photoMat('wood',{color:'#85614c'}),jamb=photoMat('metal-panels',{color:'#858a8d',rough:.9});
+  const slab=block(width-.012,height-.012,.048,wood,{parent:leaf,x:width/2,y:height/2,tile:.65});
+  for(const x of [width*.27,width*.73])for(const y of [height*.25,height*.73])
+    block(width*.34,height*.30,.012,photoMat('wood',{color:'#735140'}),{parent:leaf,x,y,z:.03,tile:.5});
+  prism(.031,.024,.044,steel,{parent:leaf,x:width-.12,y:height*.48,z:.064,rx:PI/2,sides:8});
+  for(const x of [-.045,width+.045])block(.09,height+.09,.15,jamb,{parent:root,x,y:(height+.09)/2,z:-.015});
+  block(width,.09,.15,jamb,{parent:root,x:width/2,y:height+.045,z:-.015});
+  block(width,.006,.15,jamb,{parent:root,x:width/2,y:.003,z:-.015});
+  for(const y of [height*.18,height*.78])prism(.012,.012,.09,steel,{parent:root,x:0,y,z:0,sides:8});
+  return {root,sockets,passage:{leaf,axis:[0,1,0],hinge:[0,0,0],portal:new THREE.Box3(new THREE.Vector3(0,0,-.08),new THREE.Vector3(width,height,.08))},barriers:[{mesh:slab}],floorAnchor:[0,0,0],restOffset:0,update(state){
+    leaf.rotation.y=Math.max(0,Math.min(1,state.open??0))*PI*.57;
+    leaf.updateMatrix();
+    sockets.knob=new THREE.Vector3(width-.12,height*.48,.086).applyMatrix4(leaf.matrix).toArray();
   }};
 }
 
@@ -38,7 +42,10 @@ export function createPaperEnvelope({width=.36,height=.20,depth=.012,label='',ti
   const root=new THREE.Group(),strip=new THREE.Group(),sockets={};
   const stock=photoMat('paper',{color:tint,rough:.9});
   const edge=photoMat('paper',{color:'#c9c2b0'});
-  block(width,height,depth,stock,{parent:root,tile:.16});
+  const wall=Math.min(.001,depth/5);
+  for(const z of [-1,1])block(width,height,wall,stock,{parent:root,z:z*(depth-wall)/2,tile:.16});
+  for(const y of [-1,1])block(width,wall,depth,stock,{parent:root,y:y*(height-wall)/2,tile:.16});
+  block(wall,height,depth,stock,{parent:root,x:-(width-wall)/2,tile:.16});
   // The flap's edge on the back and the glued seam at the bottom.
   block(width-.01,.0015,.0015,edge,{parent:root,y:height*.18,z:-depth/2-.0008,shadow:false});
   block(.022,height,depth*.9,stock,{parent:strip});
@@ -65,7 +72,7 @@ export function createPaperEnvelope({width=.36,height=.20,depth=.012,label='',ti
   panel(width,height,new THREE.MeshStandardMaterial({map:art.texture,transparent:true,roughness:.95}),{parent:root,z:depth/2+.0006});
   // Hands at the short edges: palm towards the middle, fingers back behind the envelope.
   const palmOrientations={left:handBasis([0,.15,1],[1,0,0]),right:handBasis([0,.15,1],[-1,0,0])};
-  return {root,sockets,skipCheck:true,palmOrientations,gripCurl:{left:[.9,1.05],right:[.9,1.05]},elbowDirections:{left:[.32,-1,-.28],right:[.32,-1,-.28]},update(state){
+  return {root,sockets,interior:interior([-width/2+wall,-height/2+wall,-depth/2+wall],[width/2,height/2-wall,depth/2-wall],[1,0,0],strip),palmOrientations,gripCurl:{left:[.9,1.05],right:[.9,1.05]},elbowDirections:{left:[.32,-1,-.28],right:[.32,-1,-.28]},update(state){
     const tear=state.tear??0,pull=state.pull??0;
     strip.position.set(width*.5-.011+.15*tear,.09*tear,.025*tear);
     strip.rotation.z=-tear*.59;
@@ -88,7 +95,7 @@ export function createScrewdriver(){
   block(.006,.004,.014,steel,{parent:tool,z:.007});
   prism(.016,.018,.098,handle,{parent:tool,z:.138,rx:PI/2,sides:7,tile:.12});
   for(const x of [-.013,.013])block(.007,.011,.075,black,{parent:tool,x,z:.138});
-  return {root,sockets,gripCurl:{grip:[1.15,1.35]},skipCheck:true,update(state){
+  return {root,sockets,gripCurl:{grip:[1.15,1.35]},update(state){
     tool.position.z=state.advance??0;
     tool.rotation.z=state.turn??0;
     sockets.grip=[0,0,.14+tool.position.z];
@@ -118,7 +125,7 @@ export function createMailbox(){
   const red=photoMat('metal-panels',{color:'#b5462c'});
   block(.019,.22,.022,red,{parent:flag,y:.10});
   block(.021,.08,.105,red,{parent:flag,y:.196,z:.032});
-  return {root,sockets,skipCheck:true,update(state){
+  return {root,sockets,interior:interior([-.12,1.044,-.21],[.12,1.16,.235],[0,0,1],door),update(state){
     door.rotation.x=(state.open??0)*PI*.48;
     flag.rotation.x=(1-(state.flag??0))*-PI/2;
     sockets.latch=[0,1.04+Math.cos(door.rotation.x)*.19,.25+Math.sin(door.rotation.x)*.19];
@@ -149,7 +156,7 @@ export function createDeliveryVan(){
       prism(.198,.198,.021,steel,{parent:root,x,y:.35,z:z*1.115,rx:PI/2,sides:10});
     }
   }
-  return {root,skipCheck:true,update(state){for(const wheel of wheels)wheel.rotation.z=(state.distance??0)/.35;}};
+  return {root,update(state){for(const wheel of wheels)wheel.rotation.z=(state.distance??0)/.35;}};
 }
 
 /** Printing desktop calculator with movable keys and a paper strip that emerges from its slot. */
@@ -182,9 +189,12 @@ export function createPrintingCalculator({drawTape}={}){
   block(.135,.009,.019,black,{parent:root,y:.105,z:-.080});
   const tape=canvasTexture(256,320,drawTape??((ctx,_,w,h)=>{ctx.fillStyle='#efe8d6';ctx.fillRect(0,0,w,h);}));tape.set('receipt');
   const sections=16,geometry=new THREE.PlaneGeometry(1,1,1,sections),p=geometry.attributes.position,uv=geometry.attributes.uv;
-  const strip=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({map:tape.texture,side:THREE.DoubleSide,roughness:.92}));
+  // The printed face is the upper side of the curled stock. The reverse is blank.
+  const indices=geometry.index;for(let i=0;i<indices.count;i+=3){const b=indices.getX(i+1);indices.setX(i+1,indices.getX(i+2));indices.setX(i+2,b);}
+  const strip=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({map:tape.texture,side:THREE.FrontSide,roughness:.92}));
+  const reverse=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:'#e4d7b6',side:THREE.BackSide,roughness:.92}));reverse.frustumCulled=false;root.add(reverse);
   strip.frustumCulled=false;root.add(strip);
-  return {root,sockets,skipCheck:true,update(state){
+  return {root,sockets,update(state){
     const feed=Math.max(0,Math.min(1,state.feed??0));
     // Advance a constant-width strip around the guide. Printed characters keep
     // their physical size as successive rows clear the slot.
@@ -193,10 +203,10 @@ export function createPrintingCalculator({drawTape}={}){
       for(let edge=0;edge<2;edge++){
         const i=row*2+edge;
         p.setXYZ(i,(edge-.5)*.112,.108+.14*Math.sin(theta),-.080+.096*(1-Math.cos(theta)));
-        uv.setXY(i,edge,1-feed+length);
+        uv.setXY(i,1-edge,1-feed+length);
       }
     }
-    strip.visible=feed>.001;p.needsUpdate=true;uv.needsUpdate=true;geometry.computeVertexNormals();
+    strip.visible=reverse.visible=feed>.001;p.needsUpdate=true;uv.needsUpdate=true;geometry.computeVertexNormals();
     spool.rotation.x=-feed*4.4;
     keys.forEach((g,i)=>{g.position.y=.004-(state.key===String(i)?.005:0);});
   }};
@@ -213,7 +223,7 @@ export function createSprinkler() {
     const mesh=panel(.012,.065,water,{parent:spray});
     particles.push({mesh,angle:(i%7-3)*.17,phase:(i*17%43)/43});
   }
-  return {root,skipCheck:true,update(state,t){
+  return {root,update(state,t){
     spray.visible=Boolean(state.on);
     if(!spray.visible)return;
     for(const {mesh,angle,phase} of particles){

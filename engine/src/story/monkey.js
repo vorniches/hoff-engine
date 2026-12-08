@@ -264,5 +264,5 @@ export function createMonkey({tint='#ffffff',skin='#ffffff',hands='#ffffff',scal
   head.getWorldPosition(tmp);root.worldToLocal(tmp);sockets.head=tmp.toArray();
  }
  update({},0);
- return {root,sockets,skipCheck:true,update};
+ return {root,sockets,update};
 }

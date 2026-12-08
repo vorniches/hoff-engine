@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { block, gable, glow, panel, photoMat, prism } from '../look/blocks.js';
+import { block, coronaSprite, gable, glow, panel, photoMat, prism } from '../look/blocks.js';
 
 const PI = Math.PI;
 import { canvasTexture } from '../kit.js';
@@ -57,8 +57,13 @@ function table(parent,x,y,z,w,d,name) {
   }
 }
 
-/** Domestic kitchen with a real window opening and a seated table anchor. */
-export function createKitchen() {
+/**
+ * Domestic kitchen with a real window opening and a seated table anchor. Options: `view` (the photo
+ * behind the window, default 'view-day'; 'view-night' after dark), `ceiling` (a ceiling with a dome
+ * light, and wall cabinets either side of the window; off by default so older stories keep their look),
+ * `lamp` (the dome light is on: a bulb glow and a warm point light over the table).
+ */
+export function createKitchen({view='view-day',ceiling=false,lamp=false}={}) {
   const wall=photoMat('painted-plaster',{color:'#dbcfab'});
   const scene=room(photoMat('wood-floor',{color:'#c8ae88'}),wall);
   const wood=photoMat('wood',{color:'#a47f5b'});
@@ -67,11 +72,11 @@ export function createKitchen() {
   for(const [w,h,x,y] of [[7,1.14,0,.57],[7,.37,0,2.665],[2.25,1.34,-2.375,1.81],[2.25,1.34,2.375,1.81]]){
     block(w,h,.12,wall,{parent:scene,x,y,z:-2.45,tile:1.5});
   }
-  panel(7,3,new THREE.MeshBasicMaterial({map:photoTexture('view-day')}),{parent:scene,y:1.5,z:-3.2});
+  panel(7,3,new THREE.MeshBasicMaterial({map:photoTexture(view)}),{parent:scene,y:1.5,z:-3.2});
   for(const x of [-1.25,0,1.25])block(.065,1.34,.10,white,{parent:scene,x,y:1.81,z:-2.37});
   for(const y of [1.14,2.48])block(2.56,.075,.22,white,{parent:scene,y,z:-2.37});
   block(3.9,.87,.61,wood,{parent:scene,x:-.56,y:.435,z:-2.04});
-  block(3.98,.045,.67,concrete,{parent:scene,x:-.56,y:.887,z:-2.02});
+  block(3.98,.045,.67,concrete,{parent:scene,x:-.56,y:.887,z:-2.02,surface:'kitchen.counter'});
   for(const x of [-2.2,-1.56,-.92,-.28,.36,1]){
     block(.56,.68,.045,wood,{parent:scene,x,y:.4,z:-1.71});
     block(.14,.02,.033,trim,{parent:scene,x:x+.11,y:.64,z:-1.68});
@@ -80,6 +85,22 @@ export function createKitchen() {
   block(.42,.055,.4,wood,{parent:scene,y:.45,z:-.64,surface:'kitchen.seat'});
   block(.42,.44,.038,wood,{parent:scene,y:.70,z:-.83});
   for(const x of [-.17,.17])for(const z of [-.80,-.48])block(.037,.43,.037,wood,{parent:scene,x,y:.215,z});
+  if(ceiling){
+    block(7.2,.1,6.2,photoMat('plaster',{color:'#ece6d6'}),{parent:scene,y:2.9,z:.5,tile:1.2});
+    // Wall cabinets either side of the window, doors with a pull each.
+    for(const x of [-2.35,2.35]){
+      block(1.9,.72,.34,wood,{parent:scene,x,y:2.06,z:-2.22});
+      for(const dx of [-.47,.47]){block(.9,.66,.02,wood,{parent:scene,x:x+dx,y:2.06,z:-2.04});block(.02,.12,.025,trim,{parent:scene,x:x+dx+(dx<0?.38:-.38),y:1.82,z:-2.02});}
+    }
+    // A flush dome light over the table.
+    const shade=new THREE.MeshStandardMaterial({color:'#f4ead4',emissive:'#ffe2b0',emissiveIntensity:lamp?.9:0,roughness:.6,flatShading:true});
+    prism(.16,.2,.09,shade,{parent:scene,sides:10,y:2.8,z:.26});
+    prism(.05,.05,.02,photoMat('metal-grime',{color:'#b8a878',metal:.5}),{parent:scene,sides:8,y:2.84,z:.26});
+    if(lamp){
+      coronaSprite('#ffd9a0',.7,{parent:scene,y:2.74,z:.26,opacity:.55});
+      const bulb=new THREE.PointLight('#ffd6a0',3.2,7,1.4);bulb.position.set(0,2.55,.26);scene.add(bulb);
+    }
+  }
   return {scene,light:'midday',shadowMap:2048,anchors:{'kitchen.chair':{p:[0,-.64],ry:0,support:'kitchen.seat'}}};
 }
 

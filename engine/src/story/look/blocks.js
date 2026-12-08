@@ -66,11 +66,16 @@ let corona=null;
 /** Soft round light texture for coronas and halos. */
 export function coronaTexture(){
  if(corona)return corona;
- const t=canvasTexture(32,32,(ctx,_,w,h)=>{
-  const g=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
-  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');
-  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
- });t.set(1);return corona=t.texture;
+ // The radial gradient computed directly (white, alpha 1 → .55 at a quarter → 0 at the rim), so a car
+ // with lamps can also be built where there is no canvas (the unit tests run in Node).
+ const n=32,data=new Uint8Array(n*n*4);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const r=Math.hypot(x+.5-n/2,y+.5-n/2)/(n/2),a=r<.25?1-r/.25*.45:r<1?.55*(1-(r-.25)/.75):0,i=(y*n+x)*4;
+  data[i]=data[i+1]=data[i+2]=255;data[i+3]=Math.round(a*255);
+ }
+ corona=new THREE.DataTexture(data,n,n,THREE.RGBAFormat);corona.colorSpace=THREE.SRGBColorSpace;
+ corona.magFilter=THREE.LinearFilter;corona.minFilter=THREE.LinearFilter;corona.needsUpdate=true;
+ return corona;
 }
 /** Corona sprite: a lamp's glow as additive geometry. */
 export function coronaSprite(color,size,{x=0,y=0,z=0,parent=null,opacity=1}={}){

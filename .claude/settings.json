@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/engine-reuse-gate.py\"",
+            "timeout": 30,
+            "statusMessage": "Engine reuse gate"
+          }
+        ]
+      }
+    ]
+  }
+}
