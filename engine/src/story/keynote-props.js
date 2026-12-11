@@ -85,8 +85,8 @@ export function createIphone({drawScreen=null}={}){
   // Device states: what the screen shows and its backlight. A fingertip presses the screen.
   states:['screen','light'],pressNormals:{screen:[0,1,0]},sounds:{press:'iphone-tap'},
   fingertipSockets:['tap','tapUp'],
-  palmOrientations:{grip:palmFrame([1,0,0],[0,1,0]),tap:tapPalm,tapUp:tapPalm},
-  gripCurl:{grip:[.42,.58],tap:[.1,.18],tapUp:[.1,.18]},
+  palmOrientations:{grip:palmFrame([1,0,0],[0,1,0]),backGrip:palmFrame([0,0,-1],[0,1,0]),tap:tapPalm,tapUp:tapPalm},
+  gripCurl:{grip:[.42,.58],backGrip:[.28,.4],tap:[.1,.18],tapUp:[.1,.18]},
   // Two holds by the long edges, thumb on one, the fingers' pads on the other, the fingers pointing along
   // the phone: `base` round the lower end (fingers towards the earpiece), `head` round the upper end.
   grasps:{
@@ -98,7 +98,9 @@ export function createIphone({drawScreen=null}={}){
    tap:[.008,T+.003,.013],tapUp:[.008,T+.042,.013],
    // Where a scripted hand holds it (`reach` to `phone.grip`, `attach … by:'grip'`): the lower half of the back.
    grip:[-.009,-.023,L*.18],
-   // The earpiece, for a call: raiseToEar puts this socket at the actor's ear.
+   // Fingers follow the long axis behind the case; the screen stays unobstructed.
+   backGrip:[0,-.042,L*.36],
+   // Earpiece contact point for phone poses.
    ear:[0,T,IP.ear],
   },
   update(state){
@@ -110,7 +112,7 @@ export function createIphone({drawScreen=null}={}){
 // ---------------------------------------------------------------------------------------------- flask
 const FL={W:.068,H:.086,D:.014,bow:0,neck:.009,neckH:.006,cap:.0115,capH:.01};
 
-export function createFlask(){
+export function createFlask({openSound='flask-cap'}={}){
  const {W,H,D,bow}=FL,root=new THREE.Group(),body=new THREE.Group();root.add(body);
  // Outline in XY: straight sides, rounded bottom corners, shoulders rising to the neck.
  // The outline is drawn inside by the chamfer, which the extrusion adds back outside: the narrow sides are
@@ -137,12 +139,12 @@ export function createFlask(){
  const strap=block(.02,.0016,.006,polished,{parent:capPivot,x:.009,y:FL.neckH*.6,z:0});
  block(.004,.006,.009,polished,{parent:capPivot,y:.001});
  return {root,
-  // A container: the spirit inside the body, the cap on its hinge strap closes the neck. A hand opens
-  // the cap at its rim (`lidEdge`); drink brings `mouth` to the lips.
+  // The hinged cap closes the neck. The lidEdge socket marks the cap rim and mouth marks the neck.
   interior:interior([-W/2+.005,.005,-D/2+.004],[W/2-.005,H-.006,D/2-.004],[0,1,0],capPivot),
-  sounds:{open:'flask-cap',drink:'flask-swig'},
-  palmOrientations:{grip:palmFrame([-1,0,0],[0,0,1]),gripL:palmFrame([1,0,0],[0,0,1])},
-  gripCurl:{grip:[.55,.72],gripL:[.55,.72]},
+  sounds:{open:openSound},
+  palmOrientations:{grip:palmFrame([-1,0,0],[0,0,1]),gripL:palmFrame([1,0,0],[0,0,1]),sideR:palmFrame([0,1,0],[-1,0,0]),sideL:palmFrame([0,1,0],[1,0,0]),wrapR:palmFrame([0,0,1],[-1,0,0]),wrapL:palmFrame([0,0,1],[1,0,0])},
+  gripCurl:{grip:[.55,.72],gripL:[.55,.72],sideR:[.9,1.05],sideL:[.9,1.05],wrapR:[1.05,1.2],wrapL:[1.05,1.2]},
+  elbowHints:{wrapR:[.25,-1,-.2],wrapL:[.25,-1,-.2],sideR:[.85,-1,.3],sideL:[.85,-1,.3]},
   grasps:{
    base:{thumb:[-W/2,.03,0],finger:[W/2,.03,0],forward:[0,1,0]},
    head:{thumb:[-W/2,.064,0],finger:[W/2,.064,0],forward:[0,-1,0]},
@@ -151,7 +153,10 @@ export function createFlask(){
    center:[0,.05,0],
    // Where a scripted hand holds it: the lower body.
    grip:[.012,.035,-D/2-.022],gripL:[-.012,.035,-D/2-.022],
-   mouth:[0,top+FL.neckH,cz],
+   // Upright fingers curl round the narrow edge; the wrist stays below the flask.
+   sideR:[W/2+.017,.025,0],sideL:[-W/2-.017,.025,0],
+   // A thumb-up grasp: fingers run across the flask's depth and curl around its edge.
+   wrapR:[W/2+.022,.045,-.022],wrapL:[-W/2-.022,.045,-.022],   mouth:[0,top+FL.neckH,cz],
    lidEdge:[FL.cap,top+FL.neckH+FL.capH*.5,cz],
   },
   update(state){

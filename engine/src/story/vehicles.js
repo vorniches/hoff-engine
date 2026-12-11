@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { canvasTexture } from './kit.js';
 import { photoMat, flat, block, prism, panel, coronaSprite, coronaTexture, glow } from './look/blocks.js';
 import { photoTexture } from './look/photo.js';
+import { streakAlpha } from './look/materials.js';
 
 /**
  * Cars of the early 2000s, built the way games of that time built them: a side profile extruded across
@@ -111,6 +112,50 @@ export const MODELS={
   barnDoors:{w:1.5,h:1.3,y:1.22},
   rearDoor:true,
  },
+ // Jeep Cherokee (KL) 2014: 4.62 m long, 1.86 m wide, 1.67 m high, 2.70 m wheel base, 225/60 R17 tyres.
+ // A crossover: a long sloping bonnet, a high belt rising to the tail, a short raked tailgate.
+ cherokee:{
+  textures:'cherokee',side:[-2.36,2.44,.16,1.74],halfWidth:.93,
+  axles:[1.35,-1.35],track:1.57,tyre:{r:.35,w:.225},arch:.5,
+  body:[[-2.22,.42],[-2.3,.6],[-2.33,.95],[-2.3,1.2],[-2.22,1.28],[-1.9,1.28],[-1.0,1.22],[0,1.17],[.95,1.14],[1.5,1.1],[2.0,1.03],[2.3,.96],[2.36,.9],[2.39,.72],[2.37,.5],[2.28,.38],[1.87,.4],
+   'arch:0',[.83,.42],[-.83,.42],'arch:1',[-1.87,.42]],
+  cabin:[[-2.2,1.18],[-2.2,1.28],[-2.25,1.55],[-2.05,1.66],[-1.0,1.69],[.25,1.67],[.95,1.14],[1.0,1.08]],
+  cabinWidth:[.86,.7],roof:[.25,-2.05],
+  plan:[[-2.33,.86],[-2.2,.95],[-1.9,1],[1.9,1],[2.2,.93],[2.39,.8]],
+  front:[.38,.96],plates:{front:[2.39,.58],rear:[-2.335,.67]},rear:[.42,1.28],lamps:{rear:{y:[1.1,1.28],z:[.45,.9]}},
+  // Side window openings (x0, x1) for the interior: front door, rear door, quarter light.
+  windows:[[.1,.86],[-1.52,-.05],[-2.02,-1.62]],privacyFrom:1,
+  // Seats low enough that a seated adult's head clears the 1.69 m roof.
+  cockpit:{seatY:.56,floor:.38,wheel:[.2,.93]},
+ },
+ // Toyota Prius (XW30) 2010: 4.48 m long, 1.745 m wide, 1.49 m high, 2.70 m wheel base, 195/65 R15.
+ // A wedge: a short low bonnet, a long raked windscreen, the roof peaking over the B-pillar and falling
+ // to a cut-off tail with a spoiler; the belt rises towards the back.
+ prius:{
+  textures:'prius',side:[-2.14,2.30,.14,1.56],halfWidth:.87,
+  axles:[1.35,-1.35],track:1.52,tyre:{r:.317,w:.195},arch:.45,
+  body:[[-2.08,.3],[-2.13,.55],[-2.13,.95],[-2.1,1.12],[-2.05,1.22],[-1.6,1.23],[-1.0,1.2],[0,1.13],[.6,1.08],[1.25,1.02],[1.55,.98],[1.95,.9],[2.2,.83],[2.28,.72],[2.29,.45],[2.22,.28],[1.8,.3],
+   'arch:0',[.9,.31],[-.9,.31],'arch:1',[-1.8,.3]],
+  cabin:[[-2.05,1.16],[-2.05,1.22],[-1.95,1.26],[-1.2,1.42],[-.3,1.49],[.35,1.47],[1.25,1.02],[1.3,.97]],
+  cabinWidth:[.8,.6],roof:[.35,-1.2],
+  plan:[[-2.13,.85],[-1.9,.97],[-1.4,1],[1.6,1],[2.0,.93],[2.29,.78]],
+  front:[.28,.86],plates:{front:[2.29,.5],rear:[-2.135,.98]},rear:[.28,1.22],lamps:{rear:{y:[1.0,1.18],z:[.5,.8]}},
+  windows:[[.02,1.12],[-1.12,-.15],[-1.5,-1.2]],
+  cockpit:{seatX:-.42,seatY:.46,floor:.3,wheel:[.3,.84]},
+ },
+ // Freightliner Cascadia sleeper tractor: about 7.6 m long, 2.5 m wide, 4.1 m to the roof fairing,
+ // 11R22.5 tyres, a steer axle and a drive tandem. The windscreen is in the body outline, like the vans;
+ // the roof fairing above it is painted (`windscreenTop`). Option `trailer` of createCar hitches a 53 ft
+ // dry van behind it.
+ cascadia:{
+  textures:'cascadia',side:[-4.35,4.35,.3,4.2],halfWidth:1.26,
+  axles:[2.9,-2.35,-3.65],track:2.05,tyre:{r:.525,w:.3},arch:.64,
+  body:[[-4.3,.95],[-4.3,1.25],[-1.3,1.25],[-1.25,4.08],[1.2,4.12],[2.2,3.75],[2.75,3.08],[3.35,2.2],[4.12,1.84],[4.3,1.3],[4.33,.55],[4.2,.4],[3.6,.45],
+   'arch:0',[2.2,.6],[-1.6,.6],'arch:1','arch:2',[-4.3,.75]],
+  windscreen:2.15,windscreenTop:3.1,bonnetSeam:4.1,tailSeam:-4.25,
+  plan:[[-4.3,1],[3.6,1],[4.33,.9]],
+  front:[.4,1.9],plates:{front:[4.34,.75],rear:[-4.31,.9]},lamps:{rear:{y:[.8,1.0],z:[.7,1.0]}},
+ },
  llv:{
   textures:'llv',side:[-2.15,2.72,.16,2.5],halfWidth:.9,
   axles:[1.27,-1.27],track:1.5,tyre:{r:.335,w:.2},arch:.44,
@@ -214,10 +259,10 @@ function buildFascia(section,width,nose,bottom,top,front,paint,under,lamps=null)
 
 /** Material with a photo texture whose alpha marks paint: paint texels are tinted with `paint`, the rest show as photographed. */
 const paintCache=new Map();
-function paintMat(name,paint,{rough=.6,metal=0,flat=true}={}){
- const key=[name,paint,rough,metal,flat].join('|');
+function paintMat(name,paint,{rough=.6,metal=0,flat=true,side=THREE.FrontSide}={}){
+ const key=[name,paint,rough,metal,flat,side].join('|');
  if(paintCache.has(key))return paintCache.get(key);
- const m=new THREE.MeshStandardMaterial({map:photoTexture(name),roughness:rough,metalness:metal,flatShading:flat});
+ const m=new THREE.MeshStandardMaterial({map:photoTexture(name),roughness:rough,metalness:metal,flatShading:flat,side});
  const tint=new THREE.Color(paint);
  m.onBeforeCompile=shader=>{
   shader.uniforms.paint={value:tint};
@@ -297,6 +342,20 @@ function plateTexture(text,style='california'){
    ctx.font='bold 15px Arial, sans-serif';ctx.fillText('VICTORIA - THE PLACE TO BE',w/2,114);
    return;
   }
+  // Missouri of 2008–2019 (a CC0 scan of a 2008 plate): white fading to teal at the foot, the state name
+  // in green over a blue wave, navy characters split by the month and year stickers, the slogan below.
+  if(style==='missouri'){
+   const fade=ctx.createLinearGradient(0,h*.45,0,h);fade.addColorStop(0,'#eef1f0');fade.addColorStop(.6,'#bfe0e4');fade.addColorStop(1,'#1f9a86');
+   ctx.fillStyle=fade;ctx.fillRect(0,0,w,h);
+   ctx.strokeStyle='#9a9ca2';ctx.lineWidth=5;ctx.strokeRect(3,3,w-6,h-6);
+   ctx.textAlign='center';ctx.fillStyle='#1d8a4a';ctx.font='bold 22px Georgia, serif';ctx.fillText('MISSOURI',w/2,28);
+   ctx.strokeStyle='#22308a';ctx.lineWidth=2.5;ctx.beginPath();for(let x=78;x<=178;x+=2)ctx.lineTo(x,35+Math.sin(x*.19)*1.6);ctx.stroke();
+   const [a,b]=text.split(' ');ctx.fillStyle='#1c2366';ctx.font='bold 64px "Arial Narrow", Arial, sans-serif';
+   ctx.textAlign='right';ctx.fillText(a,w/2-12,98);ctx.textAlign='left';ctx.fillText(b??'',w/2+12,98);
+   ctx.fillStyle='#3aa8e0';ctx.fillRect(w/2-9,46,18,24);ctx.fillStyle='#e0442a';ctx.fillRect(w/2-9,74,18,22);
+   ctx.textAlign='center';ctx.fillStyle='#1c2366';ctx.font='bold 15px Arial, sans-serif';ctx.fillText('SHOW-ME STATE',w/2,120);
+   return;
+  }
   ctx.strokeStyle='#8c8f96';ctx.lineWidth=6;ctx.strokeRect(3,3,w-6,h-6);
   ctx.fillStyle='#b3242a';ctx.font='italic bold 26px Georgia, serif';ctx.textAlign='center';ctx.fillText('California',w/2,34);
   ctx.fillStyle='#1c2a6b';ctx.font='bold 72px "Arial Narrow", Arial, sans-serif';ctx.fillText(text,w/2,108);
@@ -320,12 +379,250 @@ export function createLicensePlate({text='NULL'}={}){
  }};
 }
 
+/* ---------------- Interior (option `interior`) ---------------- */
+
+/** Remove the triangles for which `drop([a, b, c])` holds from a non-indexed geometry with groups. */
+function dropTriangles(g,drop){
+ const pos=g.attributes.position,keep=[],groups=g.groups.map(x=>({...x}));g.clearGroups();
+ let offset=0;
+ for(const gr of groups){
+  let count=0;
+  for(let i=gr.start;i<gr.start+gr.count;i+=3){
+   const tri=[0,1,2].map(j=>new THREE.Vector3().fromBufferAttribute(pos,i+j));
+   if(!drop(tri)){keep.push(i,i+1,i+2);count+=3;}
+  }
+  if(count)g.addGroup(offset,count,gr.materialIndex);offset+=count;
+ }
+ g.setIndex(keep);
+}
+
+/**
+ * The black ceramic band round a glass pane from cabin outline point `a` (bottom) to `b` (top), half
+ * widths `wa` and `wb` there: a trapezoid ring just outside the glass, which reads as the pillars and
+ * the glass edge when the pane is clear.
+ */
+function glassBand(root,a,b,wa,wb,out,{side=.075,edge=.05}={}){
+ const up=new THREE.Vector3(b[0]-a[0],b[1]-a[1],0),len=up.length();up.normalize();
+ const normal=new THREE.Vector3(up.y,-up.x,0);if(Math.sign(normal.x)!==Math.sign(out))normal.negate();
+ const shape=new THREE.Shape([[ -wa,0],[wa,0],[wb,len],[-wb,len]].map(([x,y])=>new THREE.Vector2(x,y)));
+ const ia=wa-side,ib=wb-side;
+ shape.holes.push(new THREE.Path([[-ia,edge],[-ib,len-edge],[ib,len-edge],[ia,edge]].map(([x,y])=>new THREE.Vector2(x,y))));
+ const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape),flat('#0b0c0e',{rough:.35,side:THREE.DoubleSide}));
+ const across=new THREE.Vector3(0,0,1);
+ mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(across,up,new THREE.Vector3().crossVectors(across,up)));
+ mesh.position.set(a[0],a[1],0).addScaledVector(normal,.004);
+ mesh.userData.decal=true;mesh.castShadow=false;root.add(mesh);
+ return mesh;
+}
+
+// A hand's orientation from the direction its fingers point and the direction its palm faces.
+const handBasis=(fingers,palm)=>{const y=new THREE.Vector3(...fingers).normalize().negate(),z=new THREE.Vector3(...palm).normalize().negate(),x=new THREE.Vector3().crossVectors(y,z);
+ return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));};
+
+/** Clip a polygon [[x, y]] to the half plane where `inside(p)` holds, `cut(a, b)` giving the crossing. */
+function clipPolygon(points,inside,cut){
+ const out=[];
+ for(let i=0;i<points.length;i++){
+  const a=points[i],b=points[(i+1)%points.length],ia=inside(a),ib=inside(b);
+  if(ia)out.push(a);
+  if(ia!==ib)out.push(cut(a,b));
+ }
+ return out;
+}
+const cutX=x=>(a,b)=>[x,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])];
+const cutY=y=>(a,b)=>[a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]),y];
+
+/** Window openings in the greenhouse side: the cabin outline between x0 and x1 above the belt, drawn in a little. */
+function windowShapes(M){
+ const belt=M.cabin[1][1];
+ return (M.windows??[]).map(([a,b])=>{
+  const roof=Math.max(...M.cabin.map(q=>q[1]))-.07;
+  let p=clipPolygon(M.cabin,q=>q[0]>=a,cutX(a));p=clipPolygon(p,q=>q[0]<=b,cutX(b));p=clipPolygon(p,q=>q[1]>=belt+.02,cutY(belt+.02));p=clipPolygon(p,q=>q[1]<=roof,cutY(roof));
+  const cx=p.reduce((s,q)=>s+q[0],0)/p.length,cy=p.reduce((s,q)=>s+q[1],0)/p.length;
+  return p.map(([x,y])=>[cx+(x-cx)*.97,cy+(y-cy)*.93]);
+ });
+}
+
+/**
+ * The inside of a car for shots from the driver's seat and through its windows: floor, door cards and
+ * headliner, a dashboard with an instrument cluster, a centre stack with a touch screen (`drawScreen`
+ * draws it from the `screen` state), air vents, knobs and a USB port, a steering wheel with grips at nine
+ * and three, front seats and a rear bench. Left-hand drive: the driver sits on -Z. Surfaces are photo
+ * textures (plastic, leather, fabric, carpet) on few boxes, like the rest of the car; the screen and the
+ * gauges are canvas, the only words being the ones a car shows. Nothing inside is a contact solid
+ * (`decal`): people sit in it.
+ */
+function buildInterior(root,M,{drawScreen=null,sill=()=>M.cabin[1][1]}={}){
+ const W=M.halfWidth,belt=M.cabin[1][1],top=Math.max(...M.cabin.map(p=>p[1]));
+ const [bx,by]=M.cabin[M.cabin.length-2];
+ const C={floor:.44,seatX:bx-1.3,seatY:.68,seatZ:W*.42,wheel:[bx-.8,1.0],tilt:.42,...M.cockpit};
+ const group=new THREE.Group();root.add(group);
+ const plastic=photoMat('plastic',{color:'#2c2d30',rough:.75}),soft=photoMat('leather',{color:'#3a3a3c',rough:.8}),trimLight=photoMat('plastic',{color:'#5a5b5e',rough:.7});
+ const seatMat=photoMat('cloth',{color:'#3c3d42',rough:1}),carpet=photoMat('carpet',{color:'#2a2a2c',rough:1}),head=photoMat('cloth',{color:'#8a867e',rough:1});
+ const chrome=photoMat('metal-panels',{color:'#b8bcc2',metal:.7,rough:.3});
+ const add=(m)=>{m.userData.decal=true;m.castShadow=false;return m;};
+ const B=(w,h,d,mat,place)=>add(block(w,h,d,mat,{parent:group,...place}));
+ // Floor (a support for the feet), door cards, headliner, a wall behind the load space.
+ const xa=M.cabin[0][0]+.1,len=bx-xa;
+ const floor=B(len,.04,2*W-.16,carpet,{x:xa+len/2,y:C.floor-.02});floor.userData.support=true;
+ for(const s of [-1,1]){
+  B(len-.1,belt-C.floor+.02,.04,trimLight,{x:xa+len/2,y:(belt+C.floor)/2,z:s*(W-.1)});
+  B(len-.3,.04,.12,plastic,{x:xa+len/2-.1,y:.86,z:s*(W-.16)});
+ }
+ // The headliner spans the roof only, from the rear window to the windscreen's top.
+ const [hf,hb]=M.roof;B(hf-hb,.02,2*W*.72,head,{x:(hf+hb)/2,y:top-.05});
+ // Daylight through the glass: a soft fill under the roof, `cabinLight` 0..1 (1 by day, low at night).
+ const fill=new THREE.PointLight('#e8eef6',1.4,2.8,1.4);fill.position.set(bx-.7,top-.3,0);group.add(fill);
+ // Dashboard: the top under the windscreen, its face, the binnacle over the cluster, the centre stack.
+ const dashY=by-.06,face=bx-.5;
+ B(.46,.08,2*W-.14,soft,{x:bx-.24,y:dashY,tile:.4});
+ B(.1,.42,2*W-.16,plastic,{x:face,y:dashY-.25,tile:.4});
+ B(.5,dashY-.25-C.floor,2*W-.16,plastic,{x:face+.25,y:(dashY-.25+C.floor)/2});
+ const dz=-C.seatZ;
+ B(.18,.07,.4,soft,{x:face-.06,y:dashY+.02,z:dz});
+ const stack=B(.12,.4,.32,plastic,{x:face-.06,y:dashY-.26});
+ stack.rotation.z=-.12;
+ // Instrument cluster: two dials and a small screen between them (needles from `rpm` 0..1 and `speed`, mph).
+ const gauges=canvasTexture(256,96,(ctx,key,w,h)=>{
+  const [rpm,speed]=key.split('|').map(Number);
+  ctx.fillStyle='#08090b';ctx.fillRect(0,0,w,h);
+  const dial=(cx,max,step,value,label)=>{
+   const r=h*.42;ctx.strokeStyle='#5a6068';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,h*.55,r,PI*.75,PI*2.25);ctx.stroke();
+   ctx.fillStyle='#d8dce2';ctx.font=`bold ${h*.11}px Arial, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+   for(let v=0;v<=max;v+=step){const a=PI*.75+v/max*PI*1.5;ctx.fillText(String(v),cx+Math.cos(a)*r*.72,h*.55+Math.sin(a)*r*.72);}
+   const a=PI*.75+Math.min(1,value/max)*PI*1.5;ctx.strokeStyle='#ff5a1e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,h*.55);ctx.lineTo(cx+Math.cos(a)*r*.92,h*.55+Math.sin(a)*r*.92);ctx.stroke();
+   ctx.fillStyle='#8a9098';ctx.font=`${h*.09}px Arial, sans-serif`;ctx.fillText(label,cx,h*.86);
+  };
+  dial(w*.2,8,1,rpm*8,'x1000');dial(w*.8,140,20,speed,'MPH');
+  ctx.fillStyle='#1a2a3a';ctx.fillRect(w*.39,h*.25,w*.22,h*.5);ctx.fillStyle='#cfe4ff';ctx.font=`bold ${h*.2}px Arial, sans-serif`;ctx.fillText(String(Math.round(speed)),w*.5,h*.5);
+ },{pixel:1});gauges.set('0.1|0');
+ const clusterMat=new THREE.MeshStandardMaterial({map:gauges.texture,emissive:'#ffffff',emissiveMap:gauges.texture,emissiveIntensity:.7,roughness:.4});
+ add(panel(.3,.11,clusterMat,{parent:group,x:face-.055,y:dashY-.08,z:dz,ry:-PI/2}));
+ // The touch screen in the stack, tilted back with it.
+ const art=canvasTexture(400,240,(ctx,state,w,h)=>{ctx.fillStyle='#030405';ctx.fillRect(0,0,w,h);if(state!=='off')drawScreen?.(ctx,state,w,h);},{pixel:1});art.set('off');
+ const screenMat=new THREE.MeshStandardMaterial({map:art.texture,emissive:'#ffffff',emissiveMap:art.texture,emissiveIntensity:.9,roughness:.2});
+ const sx=face-.125,sy=dashY-.17;
+ const scr=add(panel(.2,.12,screenMat,{parent:group,x:sx,y:sy,ry:-PI/2}));scr.rotation.order='YXZ';scr.rotation.x=-.12;
+ add(block(.01,.135,.215,plastic,{parent:group,x:sx+.007,y:sy}));
+ // Vents either side of the screen and at the ends of the dash: slatted grilles.
+ const ventMat=photoMat('copier-vent',{color:'#6a6c70',rough:.6});
+ const vents=[[0,-.165],[0,.165],[.04,-(W-.24)],[.04,W-.24]].map(([ox,z])=>[face-.07+ox,sy+.01,z]);
+ for(const [x,y,z] of vents)add(panel(.06,.07,ventMat,{parent:group,x:x-.001,y,z,ry:-PI/2}));
+ // Knobs under the screen (volume on the driver's side), climate buttons, the USB port under them.
+ const knobY=sy-.11,knobX=face-.13;
+ for(const z of [-.075,.075])add(prism(.019,.02,.03,chrome,{parent:group,x:knobX,y:knobY,z,rz:PI/2,sides:12}));
+ add(block(.01,.035,.22,trimLight,{parent:group,x:knobX+.012,y:knobY-.05}));
+ const usbY=knobY-.12;
+ add(block(.012,.045,.12,flat('#0c0c0e',{rough:.6}),{parent:group,x:knobX+.006,y:usbY}));
+ add(block(.004,.006,.014,flat('#3a3c40',{rough:.4}),{parent:group,x:knobX-.001,y:usbY,z:.02}));
+ // The diagnostic (OBD-II) port under the dash, left of the steering column at knee height.
+ const obd=[face-.03,C.floor+.3,dz-.2];
+ add(block(.03,.025,.05,flat('#101012',{rough:.6}),{parent:group,x:obd[0],y:obd[1],z:obd[2]}));
+ // Console, shifter.
+ B(.9,.22,.22,plastic,{x:C.seatX+.25,y:C.floor+.11});
+ add(prism(.025,.03,.16,soft,{parent:group,x:face-.32,y:C.floor+.3,sides:8}));
+ // Steering wheel: column from the dash, a ring of eight facets, three spokes and a hub; the plane of
+ // the ring faces the driver, its top leaning towards the windscreen by `tilt`.
+ const wheel=new THREE.Group();wheel.position.set(C.wheel[0],C.wheel[1],dz);wheel.rotation.z=-C.tilt;group.add(wheel);
+ const face0=new THREE.Group();face0.rotation.y=-PI/2;wheel.add(face0);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.185,.018,6,16),soft);ring.material=photoMat('leather',{color:'#1e1e20',rough:.7});add(ring);face0.add(ring);
+ for(const a of [PI,0,-PI/2])add(block(.15,.03,.012,plastic,{parent:face0,x:Math.cos(a)*.1,y:Math.sin(a)*.1,rz:a}));
+ add(prism(.06,.065,.045,plastic,{parent:face0,z:.01,rx:PI/2,sides:10}));
+ add(prism(.03,.035,.3,plastic,{parent:wheel,x:.17,rz:PI/2,sides:8}));
+ // Front seats and the rear bench.
+ const seat=(x,z,w)=>{
+  B(.5,.12,w,seatMat,{x,y:C.seatY-.06,z,tile:.4});
+  const back=B(.12,.62,w,seatMat,{x:x-.3,y:C.seatY+.28,z,tile:.4});back.rotation.z=.2;
+  B(.1,.18,w*.5,seatMat,{x:x-.38,y:C.seatY+.67,z});
+  B(.4,C.seatY-.12-C.floor,w*.8,plastic,{x,y:(C.seatY-.12+C.floor)/2,z});
+ };
+ seat(C.seatX,-C.seatZ,.5);seat(C.seatX,C.seatZ,.5);
+ B(.5,.14,2*W-.3,seatMat,{x:C.seatX-.95,y:C.seatY-.05,tile:.4});
+ const rearBack=B(.12,.58,2*W-.3,seatMat,{x:C.seatX-1.24,y:C.seatY+.28,tile:.4});rearBack.rotation.z=.18;
+ // Rear-view mirror: hung from the headliner at the windscreen's top edge.
+ const mirX=(M.roof?.[0]??bx-.3)-.04,mirY=top-.13;
+ add(block(.03,.06,.22,plastic,{parent:group,x:mirX,y:mirY}));
+ add(block(.02,.07,.02,plastic,{parent:group,x:mirX+.01,y:mirY+.06}));
+ // Door mirrors: with the windows open the photographed mirrors on the glass are gone, so they are built.
+ const mirrorMat=photoMat(`${M.textures}-paint`,{rough:.6});
+ const mx=bx-.32,my=sill(mx);
+ for(const s of [-1,1]){
+  // Housing on a short black arm at the front corner of the door glass, its glass facing back.
+  const arm=block(.1,.05,.08,plastic,{parent:root,x:mx+.02,y:my+.04,z:s*(W-.01)});arm.userData.decal=true;
+  const cap=block(.12,.13,.2,mirrorMat,{parent:root,x:mx,y:my+.1,z:s*(W+.12)});cap.userData.decal=true;
+  const face=block(.01,.11,.18,flat('#5d6870',{rough:.1,metal:.6}),{parent:root,x:mx-.062,y:my+.1,z:s*(W+.12)});face.userData.decal=true;
+ }
+ // Sockets in the car's frame (the steering wheel's grips computed through its transform).
+ root.updateMatrixWorld(true);
+ const at=(obj,x,y,z)=>{const v=new THREE.Vector3(x,y,z);obj.localToWorld(v);root.worldToLocal(v);return v.toArray().map(n=>+n.toFixed(4));};
+ const n=new THREE.Vector3(-Math.cos(C.tilt),Math.sin(C.tilt),0);
+ const grip=a=>{const v=new THREE.Vector3(...at(face0,Math.cos(a)*.185,Math.sin(a)*.185,0)).addScaledVector(n,.035);return v.toArray();};
+ const sockets={
+  wheelL:grip(PI*.93),wheelR:grip(PI*.07),wheelTop:grip(PI*.5),
+  seat:[C.seatX,C.seatY,-C.seatZ],seatPassenger:[C.seatX,C.seatY,C.seatZ],
+  eye:[C.seatX-.12,C.seatY+.78,-C.seatZ],
+  screen:[sx-.005,sy,0],knob:[knobX-.03,knobY,-.075],knobFace:[knobX-.012,knobY,-.075],usb:[knobX-.006,usbY,.02],usbNear:[knobX-.08,usbY,.02],
+  ventL:vents[2],ventC:[vents[0][0],vents[0][1],0],ventR:vents[3],ventCL:vents[0],ventCR:vents[1],
+  mirror:[mirX-.01,mirY,0],dash:[bx-.24,dashY+.04,0],obd:[obd[0]-.02,obd[1],obd[2]],
+ };
+ // The left hand (rig R, on the actor's left) at nine, the right at three: palms towards the rim, fingers round it.
+ const fwd=n.clone().negate().toArray();
+ const palmOrientations={wheelL:handBasis([0,0,-1],fwd),wheelR:handBasis([0,0,1],fwd),knob:handBasis([1,0,0],[0,0,1]),knobFace:handBasis([1,0,0],[1,0,0]),
+  usb:handBasis([1,0,0],[0,-1,0]),usbNear:handBasis([1,0,0],[0,-1,0])};
+ const gripCurl={wheelL:[.95,1.1],wheelR:[.95,1.1],knob:[.6,.8],knobFace:[.2,.3],usb:[.8,.9],usbNear:[.8,.9]};
+ return {sockets,palmOrientations,gripCurl,update(state){
+  fill.intensity=1.4*(state.cabinLight??1);
+  art.set(state.screen??'off');screenMat.emissiveIntensity=state.screenGlow??.9;
+  gauges.set(`${(state.rpm??.1).toFixed(2)}|${Math.round(state.speed??0)}`);
+ }};
+}
+
+/**
+ * Wipers on the windscreen and the washer: two arms parked along its base that sweep while `wipe` is 1
+ * (about one stroke a second, on story time), and a film of washer fluid running down the glass with
+ * `wash` 0..1. Built from the cabin outline, so any model with a windscreen gets them.
+ */
+function buildWipers(root,M){
+ const [bx,by]=M.cabin[M.cabin.length-2],topIdx=M.cabin.findIndex(p=>p[0]===M.roof[0]),[tx,ty]=M.cabin[topIdx]??[M.roof[0],Math.max(...M.cabin.map(p=>p[1]))];
+ const up=new THREE.Vector3(tx-bx,ty-by,0).normalize(),across=new THREE.Vector3(0,0,-1),normal=new THREE.Vector3(up.y,-up.x,0).negate();
+ if(normal.x<0)normal.negate();
+ const [wb,wr]=M.cabinWidth,len=Math.hypot(tx-bx,ty-by);
+ const arm=photoMat('plastic',{color:'#18181a',rough:.6});
+ const wipers=[[.08,len*.92],[wb*.72,len*.8]].map(([z,reach])=>{
+  const pivot=new THREE.Group();
+  pivot.position.set(bx,by,z).addScaledVector(up,.04).addScaledVector(normal,.03);
+  // The arm's frame: x along the arm, y the glass normal.
+  pivot.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(across,normal,new THREE.Vector3().crossVectors(across,normal)));
+  root.add(pivot);
+  const swing=new THREE.Group();pivot.add(swing);
+  const a=block(reach*.55,.012,.02,arm,{parent:swing,x:reach*.275,y:.008});a.userData.decal=true;
+  const blade=block(reach*.62,.018,.012,arm,{parent:swing,x:reach*.62,y:.004});blade.userData.decal=true;
+  return {swing,reach};
+ });
+ // Washer film: running streaks over the windscreen, its opacity the `wash` state.
+ const film=new THREE.MeshBasicMaterial({color:'#dfeefa',alphaMap:streakAlpha(),transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide});
+ const sheet=new THREE.Mesh(new THREE.PlaneGeometry(len*.95,wb*1.85),film);
+ sheet.position.set((bx+tx)/2,(by+ty)/2,0).addScaledVector(normal,.006);
+ sheet.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(up,new THREE.Vector3(0,0,1),normal));
+ sheet.userData.decal=true;sheet.renderOrder=3;root.add(sheet);
+ const nozzles=[-.3,.3].map(z=>[bx+.28,by-.02,z]);
+ return {nozzles,update(state,t){
+  const on=(state.wipe??0)>0;
+  wipers.forEach(({swing},i)=>{
+   // Parked along the base; a stroke goes up to ~95 degrees and back in 1.1 s.
+   const ph=on?((t*0.91+i*.02)%1):0,a=on?.06+1.6*Math.sin(PI*ph)**1.4:.06;
+   swing.rotation.y=-a;
+  });
+  film.opacity=Math.max(0,Math.min(1,state.wash??0))*.75;
+ }};
+}
+
 /**
  * A car of `model` in `color`. Options: `plate` (text of both plates, null for none: an empty plate
  * holder), `sounds` (the prop's sound description; default a sedan passing). State: `distance` (metres driven; turns the wheels), `wheelSpin` (extra metres the front tyres turn on the spot, a car bogged in sand). Sockets: `plateFront`,
  * `plateRear`, `roof`, `hood` (centre of the bonnet), `hoodL`, `hoodR` (its left and right edge).
  */
-export function createCar({model='camry',color='#e8e6df',plate=null,plateStyle='california',frontPlate=true,lights=false,cargo=false,contactShadow=false,roofRig=false,topper=null,lightbar=false,livery=null,sounds={pass:'sedan-pass'}}={}){
+export function createCar({model='camry',color='#e8e6df',plate=null,plateStyle='california',frontPlate=true,lights=false,cargo=false,contactShadow=false,roofRig=false,topper=null,lightbar=false,livery=null,interior=false,drawScreen=null,wipers=interior,trailer=false,sounds={pass:'sedan-pass'}}={}){
  const M=MODELS[model],root=new THREE.Group(),T=M.textures,[x0,x1,y0,y1]=M.side;
  const paint=paintMat(`${T}-side`,color,{flat:false}),front=paintMat(`${T}-front`,color),top=photoMat(`${T}-paint`,{color,rough:.75});
  const rear=M.rear?paintMat(`${T}-rear`,color):top;
@@ -347,7 +644,7 @@ export function createCar({model='camry',color='#e8e6df',plate=null,plateStyle='
  const body=assign(lower,(n,_,isCap)=>{
   if(isCap)return [0,v=>sideUV({x:Math.max(-tail.seam+.06,Math.min(v.x,section.seam-(M.windscreen?0:.14))),y:v.y})];
   const cy=(_[0].y+_[1].y+_[2].y)/3;
-  if(M.windscreen&&n.x>.3&&cy>M.windscreen)return [5,v=>[.5-v.z/(2*frontHalf),(v.y-M.windscreen)/(Math.max(...M.body.filter(p=>typeof p!=='string').map(p=>p[1]))-M.windscreen)]]; // windscreen (no separate cabin)
+  if(M.windscreen&&n.x>.3&&cy>M.windscreen&&cy<(M.windscreenTop??Infinity))return [5,v=>[.5-v.z/(2*frontHalf),(v.y-M.windscreen)/(Math.max(...M.body.filter(p=>typeof p!=='string').map(p=>p[1]))-M.windscreen)]]; // windscreen (no separate cabin)
   if(n.x>.45&&n.y<.75)return [1,v=>[clamp01(.5-v.z/(2*frontHalf)),(v.y-f0)/(f1-f0)]]; // nose
   if(n.y>.5)return [2,v=>[v.x/1.2,v.z/1.2]];                              // bonnet, boot lid
   if(n.x<-.45)return M.rear?[3,v=>[clamp01(.5+v.z/(2*backHalf)),(v.y-M.rear[0])/(M.rear[1]-M.rear[0])]]:[3,v=>[v.z,v.y]]; // tail
@@ -365,6 +662,12 @@ export function createCar({model='camry',color='#e8e6df',plate=null,plateStyle='
   for(const g of groups){const count=keep.filter(i=>i>=g.start&&i<g.start+g.count).length;if(count)body.addGroup(offset,count,g.materialIndex);offset+=count;}
   body.setIndex(keep);
  }
+ // With the interior on, the body's top between the windscreen and the tailgate goes: the lower body is
+ // a solid to the belt line, and people sit below it.
+ if(interior&&M.cabin){
+  const [xa,xb]=[M.cabin[0][0]-.05,M.cabin[M.cabin.length-2][0]+.01],belt=M.cabin[1][1]-.25;
+  dropTriangles(body,tri=>tri.every(v=>v.x>=xa&&v.x<=xb&&v.y>belt)&&new THREE.Vector3().subVectors(tri[2],tri[1]).cross(new THREE.Vector3().subVectors(tri[0],tri[1])).y>0);
+ }
  const bodyMesh=new THREE.Mesh(body,[paint,front,top,rear,dark,glass]);
  bodyMesh.castShadow=true;bodyMesh.receiveShadow=true;
  const fascia=buildFascia(section,W*lerpTable(M.plan,seam),M.plates.front[0]-.009,f0,f1,front,top,dark);
@@ -372,6 +675,8 @@ export function createCar({model='camry',color='#e8e6df',plate=null,plateStyle='
  const trunk=buildFascia(tail,W*lerpTable(M.plan,-tail.seam),-M.plates.rear[0]-.009,tailBottom,tailTop,rear,top,dark,M.rear?null:M.lamps.rear);
  trunk.rotation.y=PI;
  for(const mesh of [bodyMesh,fascia,...(cargo&&M.rollDoor?[]:[trunk])]){root.add(mesh);vehicleContactBoxes(mesh);}
+ // With the interior on, people sit inside: only the bonnet and the tail stay solid.
+ if(interior&&M.cabin){const xa=M.cabin[0][0]+.1,xb=M.cabin[M.cabin.length-2][0]-.05;bodyMesh.userData.contactBoxes=bodyMesh.userData.contactBoxes.filter(b=>b.min.x>=xb||b.max.x<=xa);}
  if(cargo&&M.rollDoor){
   // Cargo space is hollow. The sedan's solid cross-sections would fill the opening.
   const box=(a,b)=>new THREE.Box3(new THREE.Vector3(...a),new THREE.Vector3(...b));
@@ -384,14 +689,38 @@ export function createCar({model='camry',color='#e8e6df',plate=null,plateStyle='
  if(M.cabin){
  const cabin=extrude(M.cabin,1),[wb,wr]=M.cabinWidth;
  {const pos=cabin.attributes.position;for(let i=0;i<pos.count;i++){const y=pos.getY(i),k=Math.min(1,Math.max(0,(y-yb)/(yr-yb)));pos.setZ(i,pos.getZ(i)*(wb+(wr-wb)*k));}}
+ const open=interior&&M.windows;
  const cab=assign(cabin,(n,c,isCap)=>{
-  if(isCap)return [0,sideUV];
+  if(isCap)return [open?3:0,sideUV];
   const cx=(c[0].x+c[1].x+c[2].x)/3;
   if(cx>M.roof[0]&&n.x>0)return [2,v=>[.5-v.z/(2*wb),(v.y-yb)/(yr-yb)]];
   if(cx<M.roof[1]&&n.x<0)return [2,v=>[.5+v.z/(2*wb),(v.y-yb)/(yr-yb)]];
   return [1,v=>[v.x/1.2,v.z/1.2]];
- },3);
- const cabMesh=new THREE.Mesh(cab,[paint,top,glass]);cabMesh.castShadow=true;cabMesh.receiveShadow=true;root.add(cabMesh);vehicleContactBoxes(cabMesh);
+ },4);
+ // With the interior on, the windscreen and rear window are clear glass and the sides are a frame with
+ // the window openings cut out and panes in them (`windows` of the model), so the inside shows.
+ const clear=new THREE.MeshStandardMaterial({color:'#3a4550',transparent:true,opacity:.42,roughness:.06,metalness:.35,side:THREE.DoubleSide,depthWrite:false});
+ // Privacy glass behind the front doors (`privacyFrom`: the first window index with it).
+ const privacy=new THREE.MeshStandardMaterial({color:'#15191d',transparent:true,opacity:.82,roughness:.06,metalness:.35,side:THREE.DoubleSide,depthWrite:false});
+ const cabMesh=new THREE.Mesh(cab,[paint,top,open?clear:glass,new THREE.MeshBasicMaterial({visible:false})]);cabMesh.castShadow=true;cabMesh.receiveShadow=true;root.add(cabMesh);
+ if(open){
+  cabMesh.userData.contactBoxes=[];
+  const frameMat=paintMat(`${T}-side`,color,{flat:false,side:THREE.DoubleSide}),holes=windowShapes(M);
+  const lift=(g,s,inset=1)=>{const pos=g.attributes.position,uv=g.attributes.uv;
+   for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i),k=Math.min(1,Math.max(0,(y-yb)/(yr-yb)));pos.setZ(i,s*(wb+(wr-wb)*k)*inset);const [u,v]=sideUV({x,y});uv.setXY(i,u,v);}
+   g.computeVertexNormals();if(s<0){const nn=g.attributes.normal;for(let i=0;i<nn.count;i++)nn.setZ(i,-nn.getZ(i));}return g;};
+  for(const s of [-1,1]){
+   const shape=new THREE.Shape(M.cabin.map(([x,y])=>new THREE.Vector2(x,y)));
+   for(const h of holes)shape.holes.push(new THREE.Path(h.map(([x,y])=>new THREE.Vector2(x,y))));
+   const frame=new THREE.Mesh(lift(new THREE.ShapeGeometry(shape),s),frameMat);frame.castShadow=true;frame.receiveShadow=true;frame.userData.decal=true;root.add(frame);
+   holes.forEach((h,i)=>{const pane=new THREE.Mesh(lift(new THREE.ShapeGeometry(new THREE.Shape(h.map(([x,y])=>new THREE.Vector2(x,y)))),s,.995),i>=(M.privacyFrom??99)?privacy:clear);pane.userData.decal=true;pane.renderOrder=2;root.add(pane);});
+  }
+  // Black bands round the windscreen and the rear window (the A-pillars and the glass edge).
+  const halfAt=y=>wb+(wr-wb)*Math.min(1,Math.max(0,(y-yb)/(yr-yb)));
+  const n=M.cabin.length,ws=[M.cabin[n-2],M.cabin.find(p=>p[0]===M.roof[0])],rw=[M.cabin[1],M.cabin.find(p=>p[0]===M.roof[1])];
+  glassBand(root,ws[0],ws[1],halfAt(ws[0][1]),halfAt(ws[1][1]),1);
+  glassBand(root,rw[0],rw[1],halfAt(rw[0][1]),halfAt(rw[1][1]),-1,{side:.06,edge:.04});
+ }else vehicleContactBoxes(cabMesh);
  }
 
  // Arch linings: dark boxes inside each arch, so the cut does not show through the car.
@@ -444,6 +773,34 @@ export function createCar({model='camry',color='#e8e6df',plate=null,plateStyle='
   const g=new THREE.CylinderGeometry(r,r,w,14,1);g.rotateX(PI/2);
   const wheel=new THREE.Mesh(g,[rubber,wheelFace,wheelFace]);wheel.castShadow=true;
   wheel.position.set(x,r,s*(M.track/2));if(s<0)wheel.rotation.y=PI;root.add(wheel);wheels.push(wheel);
+ }
+
+ // A 53 ft dry van (`trailer`) on the fifth wheel: white sheet-panel sides on a dark rail, red and white
+ // reflective tape along the foot, rear doors with lock bars, a rear bumper bar, landing legs, a tandem.
+ if(trailer){
+  const L=16.15,front=(M.axles.at(-1)??0)+2.0,back=front-L,y0=1.32,H=2.75,half=1.3;
+  // Painted aluminium sides riveted to posts every 1.2 m, a top rail; dark steel underneath.
+  const skin=flat('#ecebe6',{rough:.45}),post=flat('#d4d3ce',{rough:.4}),rail=photoMat('metal-panels',{color:'#3a3c40',rough:.6});
+  block(L,H,2*half,skin,{parent:root,x:front-L/2,y:y0+H/2});
+  for(const s of [-1,1]){
+   for(let x=back+.6;x<front-.3;x+=1.2)block(.05,H-.06,.012,post,{parent:root,x,y:y0+H/2,z:s*(half+.006),shadow:false});
+   block(L,.08,.02,post,{parent:root,x:front-L/2,y:y0+H-.04,z:s*(half+.01),shadow:false});
+  }
+  block(L,.2,2*half+.04,rail,{parent:root,x:front-L/2,y:y0+.1});
+  const red=flat('#c02020',{rough:.4}),white=flat('#f2f2ee',{rough:.4});
+  for(const s of [-1,1])for(let x=back+.2,k=0;x<front-.3;x+=.6,k++)block(.3,.05,.01,k%2?red:white,{parent:root,x,y:y0+.1,z:s*(half+.025),shadow:false});
+  const door=photoMat('metal-panels',{color:'#d8d8d4',rough:.6});
+  for(const z of [-.64,.64])block(.04,H-.1,1.24,door,{parent:root,x:back-.02,y:y0+H/2,z});
+  for(const z of [-1.0,-.35,.35,1.0])prism(.018,.018,H-.3,rail,{parent:root,x:back-.06,y:y0+H/2,z,sides:6});
+  block(.12,.12,2.4,rail,{parent:root,x:back+.3,y:.62});
+  for(const s of [-1,1])block(.06,.06,.55,rail,{parent:root,x:back+.3,y:.92,z:s*.9,rx:0});
+  for(const z of [-.9,.9])block(.1,1.0,.1,rail,{parent:root,x:front-3.5,y:.82,z});
+  const {r:tr,w:tw}=M.tyre,face=photoMat(`${T}-wheel`,{rough:.6});
+  for(const x of [back+2.2,back+3.5])for(const s of [-1,1]){
+   const g=new THREE.CylinderGeometry(tr,tr,tw,14,1);g.rotateX(PI/2);
+   const w=new THREE.Mesh(g,[rubber,face,face]);w.castShadow=true;w.position.set(x,tr,s*M.track/2);if(s<0)w.rotation.y=PI;root.add(w);wheels.push(w);
+  }
+  block(2.6,.5,2*half-.3,rail,{parent:root,x:back+2.85,y:1.05});
  }
 
  // Plates: a holder on each end; with text, a California plate in it.
@@ -576,7 +933,13 @@ export function createCar({model='camry',color='#e8e6df',plate=null,plateStyle='
    m.receiveShadow=true;root.add(m);
   }
  }
- return {root,sounds,sockets,vehicle:true,wheels,restOffset:0,barriers:cargoDoor?[{mesh:cargoDoor.children[0]}]:[],update(state,t=0){
+ const inside=interior&&M.cabin?buildInterior(root,M,{drawScreen,sill:topAt}):null;
+ const wiping=wipers&&M.cabin?buildWipers(root,M):null;
+ if(inside)Object.assign(sockets,inside.sockets);
+ if(wiping)wiping.nozzles.forEach((p,i)=>{sockets[`washer${i}`]=p;});
+ return {root,sounds,sockets,vehicle:true,wheels,restOffset:0,barriers:cargoDoor?[{mesh:cargoDoor.children[0]}]:[],
+  ...(inside?{palmOrientations:inside.palmOrientations,gripCurl:inside.gripCurl}:{}),update(state,t=0){
+  inside?.update(state);wiping?.update(state,t);
   if(cargoDoor){const open=Math.max(0,Math.min(1,state.cargoOpen??0));cargoDoor.scale.y=Math.max(.001,1-open);cargoDoor.position.y=3.3*open;cargoDoor.visible=open<.99;cargoRamp.visible=open>.99;}
   const blink=(state.hazard??0)>0&&(t*1.4)%1<.5;for(const f of flashers){f.visible=blink;f.material.opacity=blink?.95:0;}
   // Light bar: red and blue in turn, two quick flashes each, 2 cycles a second.

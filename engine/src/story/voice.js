@@ -89,7 +89,8 @@ export function lineEdges(take,span,env,{pre=.3,post=.35,drop=26,tailDrop=30}={}
    let k=i(to);while(k>z&&db[k]<tail)k--;z=k;
   }else while(z<i(to)&&db[z+1]>=tail)z++;
   // Never closer than 0.15 s to the last heard word: its decay is part of it.
-  from=Math.max(from,a/rate-.05);to=Math.min(to,Math.max(z/rate+.1,span.end+.15));
+  // 80 ms of the pause before the onset, so the clip's fade-in (sound.js) lands on silence, not on the line.
+  from=Math.max(from,a/rate-.08);to=Math.min(to,Math.max(z/rate+.1,span.end+.15));
  }
  // A beat take holds one line: its trim is where that line starts and ends. A whole-script take holds them
  // all: its trim only bounds the usable part (the first line starts no earlier, the last ends no later).

@@ -15,9 +15,10 @@ import { photoTexture } from '../look/photo.js';
  * to read what comes out of it.
  */
 export const STUDIO={deskY:.74,deskZ:-1.0,chair:[0,-.3],side:[1.35,-1.05],reader:[1.35,-.35]};
-const X0=-3.5,X1=3.5,Z0=-2.5,Z1=2.5,CEIL=2.7,PI=Math.PI,PI2=Math.PI/2;
+const CEIL=2.7,PI=Math.PI,PI2=Math.PI/2;
 
-export function createStudio(){
+export function createStudio({width=7,depth=5,seats=[]}={}){
+ const X0=-width/2,X1=width/2,Z0=-depth/2,Z1=depth/2;
  const scene=new THREE.Scene(),random=rng(31);
  const carpet=photoMat('carpet',{color:'#8a7a6a',rough:.95}),paint=photoMat('painted-plaster',{color:'#e8e0cc',rough:.9}),paneling=photoMat('wood-paneling',{color:'#b08460',rough:.8});
  const ceil=photoMat('ceiling-tiles',{color:'#f0ece0',rough:.9}),wood=photoMat('wood',{color:'#c09060',rough:.7}),trim=photoMat('wood',{color:'#5a3a24',rough:.7}),metal=photoMat('metal-panels',{color:'#9aa0a0',rough:.5,metal:.4});
@@ -79,12 +80,18 @@ export function createStudio(){
  clock.rotation.set(-PI2,0,0);clock.rotateY(-PI2);clock.position.set(.4,2.05,Z1-.02);scene.add(clock);
  scene.traverse(n=>{if(n.isMesh)n.receiveShadow=true;});
  const anchors={'studio.chair':{p:S.chair,ry:Math.PI,kind:'seat',support:'studio.chair'},'studio.reader':{p:S.reader,ry:Math.PI,kind:'spot'}};
+ for(const {id,p,heading=0,color='#756452'} of seats){
+  const support='studio.'+id;
+  const seat=chair(scene,p,photoMat('fabric',{color,rough:.9}),metal,support);
+  seat.rotation.y=heading+PI;
+  anchors[support]={p,ry:heading,kind:'seat',support};
+ }
  return {scene,light:'office-morning',shadowMap:2048,ambience:{beds:[{sound:'amb-office-hall',gain:.3}],extras:[]},anchors,layout:{...STUDIO}};
 }
 
-function chair(scene,[x,z],fabric,metal){
+function chair(scene,[x,z],fabric,metal,surface='studio.chair'){
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- block(.48,.07,.46,fabric,{parent:g,y:.44,tile:.5,surface:'studio.chair'});
+ block(.48,.07,.46,fabric,{parent:g,y:.44,tile:.5,surface});
  block(.46,.5,.06,fabric,{parent:g,y:.78,z:.24,tile:.5});
  prism(.025,.025,.38,metal,{parent:g,y:.22,sides:6});
  for(let k=0;k<5;k++){const a=k/5*PI*2,leg=block(.3,.03,.04,metal,{parent:g,y:.05});leg.geometry.translate(.15,0,0);leg.rotation.y=a;}

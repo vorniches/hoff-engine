@@ -28,37 +28,37 @@ import { createWideMonitor, createTowerPC, createDeskLamp, createSnowfall, creat
 import { createBlockExterior, createPcInterior } from './locations/outside.js';
 import { createEngineScene } from './locations/engine-scene.js';
 import { createCollegeOffice, createExecOffice, createWarehouseDock, createChipDie, createPressRoom, createMachineRoom } from './locations/nineties-rooms.js';
-import { createChalkboard, createCellTable, createChipKeychain, createRollerDoor, createCartonPallet, createCpuChip, createCameraFlash, createBlanket, createOctane, createToyCowboy, createToyHat, createPiggyBank, createToyDino, createFileServer, createPowerStrip, createTapeDrive, createTapeCartridge, createPlywood, createSleepingBag, createWasteBin } from './nineties-props.js';
+import { createChalkboard, createCellTable, createChipKeychain, createRollerDoor, createCartonPallet, createCpuChip, createCameraFlash, createBlanket, createOctane, createToyCowboy, createToyHat, createPiggyBank, createToyDino, createFurby, createFileServer, createPowerStrip, createTapeDrive, createTapeCartridge, createPlywood, createSleepingBag, createWasteBin } from './nineties-props.js';
 import { createPhoneShop } from './locations/phone-shop.js';
 import { createKeynoteHall } from './locations/keynote-hall.js';
 import { createIphone, createFlask, createFloorTape, createCellOnWheels } from './keynote-props.js';
 import { createOutback } from './locations/outback.js';
+import { createInterstate } from './locations/interstate.js';
 import { createDust, createRoadSign, createPhoneMast, createSmartphone, createStreetDirectory, createRoadMap, createWaterBottle, createStars } from './outback-props.js';
 import { createPhoneFactory, createFactoryFront } from './locations/phone-factory.js';
-import { createGameCase, createLcdMonitor, createOfficeKeyboard, createBanknote, createCashPile, createCashWad, createPaddedEnvelope, createSimCard, createSimReader, createPhoneBox, createPizzaBox, createPizzaSlice, createCoin } from './era-props.js';
+import { createGameCase, createLcdMonitor, createOfficeKeyboard, createBanknote, createCashPile, createCashWad, createPaddedEnvelope, createUsbStick, createSimCard, createSimReader, createPhoneBox, createPizzaBox, createPizzaSlice, createCoin } from './era-props.js';
 import { createConveyor, createLightRows, createRoofSign, createCrate, createPalletJack } from './factory-props.js';
 import { createCandyPhone, createPhoneCover, createPhoneBattery, createMediaPlayer } from './mobile-props.js';
 import { createEnforcementCamera, createTicket, createEnvelopes, createSunDisc } from './street-props.js';
 import { createDeliveryVan, createHingedDoor, createMailbox, createPaperEnvelope, createPrintingCalculator, createScrewdriver, createSprinkler } from './hand-props.js';
 import { Timeline } from './timeline.js';
 import { SurfaceMap } from './surfaces.js';
-import { InteractionTimeline } from './interaction-timeline.js';
 import { compileStory } from './actions.js';
 import { limbIssues, reachMisses } from './contacts.js';
 import { applyLight } from './look/light.js';
 
 import { physicalLocations, physicalProps } from './physical-catalog.js';
 
-export const LOCATIONS=physicalLocations({outback:createOutback,'college-campus':createCollegeCampus,'faculty-office':createFacultyOffice,'print-room':createPrintRoom,'copier-interior':createCopierInterior,'us-street':createUsStreet,office:createOffice,bedroom:createBedroom,'toy-town':createToyTown,studio:createStudio,
+export const LOCATIONS=physicalLocations({outback:createOutback,interstate:createInterstate,'college-campus':createCollegeCampus,'faculty-office':createFacultyOffice,'print-room':createPrintRoom,'copier-interior':createCopierInterior,'us-street':createUsStreet,office:createOffice,bedroom:createBedroom,'toy-town':createToyTown,studio:createStudio,
  'back-room':createBackRoom,'police-office':createPoliceOffice,'canal-office':createCanalOffice,'german-flat':createGermanFlat,'home-office':createHomeOffice,'nordic-study':createNordicStudy,'dark-room':createDarkRoom,'living-room':createLivingRoom,'college-office':createCollegeOffice,'exec-office':createExecOffice,'warehouse-dock':createWarehouseDock,'chip-die':createChipDie,'press-room':createPressRoom,'keynote-hall':createKeynoteHall,'machine-room':createMachineRoom,'block-exterior':createBlockExterior,'engine-scene':createEngineScene,'pc-interior':createPcInterior,'phone-shop':createPhoneShop,'phone-factory':createPhoneFactory,'factory-front':createFactoryFront,
  bungalow:createBungalow,boulevard:createBoulevard,kitchen:createKitchen,'service-counter':createServiceCounter,'back-office':createBackOffice});
 export const PROP_KINDS=physicalProps({dust:createDust,roadSign:createRoadSign,phoneMast:createPhoneMast,smartphone:createSmartphone,streetDirectory:createStreetDirectory,roadMap:createRoadMap,waterBottle:createWaterBottle,stars:createStars,blanket:createBlanket,banknote:createBanknote,wallMap:createWallMap,marker:createMarker,deskPhone:RETRO.createDeskPhone,handset:RETRO.createHandset,workstation:RETRO.createWorkstation,spray:RETRO.createSpray,copier:createCopier,lightbox:createLightbox,sheet:createSheet,stamp:createStamp,typeCase:createTypeCase,scanBar:createScanBar,paperStack:createPaperStack,glyphRain:createGlyphRain,glowCard:createGlowCard,truck:PROPS.createTruck,suv:PROPS.createSUV,package:PROPS.createPackage,case:PROPS.createForensicCase,laptop:PROPS.createLaptop,phone:PROPS.createPhone,megaphone:PROPS.createMegaphone,cable:PROPS.createCable,sedan:PROPS.createSedan,car:createCar,enforcementCamera:createEnforcementCamera,ticket:createTicket,envelopes:createEnvelopes,sunDisc:createSunDisc,neonSign:createNeonSign,table:PROPS.createFoldingTable,
  deliveryVan:createDeliveryVan,hingedDoor:createHingedDoor,mailbox:createMailbox,paperEnvelope:createPaperEnvelope,printingCalculator:createPrintingCalculator,screwdriver:createScrewdriver,sprinkler:createSprinkler,licensePlate:createLicensePlate,
- cpuChip:createCpuChip,cameraFlash:createCameraFlash,chalkboard:createChalkboard,cellTable:createCellTable,chipKeychain:createChipKeychain,rollerDoor:createRollerDoor,cartonPallet:createCartonPallet,octane:createOctane,toyCowboy:createToyCowboy,toyHat:createToyHat,piggyBank:createPiggyBank,toyDino:createToyDino,fileServer:createFileServer,powerStrip:createPowerStrip,tapeDrive:createTapeDrive,tapeCartridge:createTapeCartridge,plywood:createPlywood,sleepingBag:createSleepingBag,wasteBin:createWasteBin,
+ cpuChip:createCpuChip,cameraFlash:createCameraFlash,chalkboard:createChalkboard,cellTable:createCellTable,chipKeychain:createChipKeychain,rollerDoor:createRollerDoor,cartonPallet:createCartonPallet,octane:createOctane,toyCowboy:createToyCowboy,toyHat:createToyHat,piggyBank:createPiggyBank,toyDino:createToyDino,furby:createFurby,fileServer:createFileServer,powerStrip:createPowerStrip,tapeDrive:createTapeDrive,tapeCartridge:createTapeCartridge,plywood:createPlywood,sleepingBag:createSleepingBag,wasteBin:createWasteBin,
  router:createRouter,keyring:createKeyring,pulseLight:createPulseLight,
  xbox360:createXbox360,gamepad:createGamepad,towel:createTowel,shippingBox:createShippingBox,
  wideMonitor:createWideMonitor,towerPC:createTowerPC,deskLamp:createDeskLamp,snowfall:createSnowfall,
- gameCase:createGameCase,lcdMonitor:createLcdMonitor,officeKeyboard:createOfficeKeyboard,cashPile:createCashPile,cashWad:createCashWad,paddedEnvelope:createPaddedEnvelope,simCard:createSimCard,simReader:createSimReader,phoneBox:createPhoneBox,pizzaBox:createPizzaBox,pizzaSlice:createPizzaSlice,coin:createCoin,
+ gameCase:createGameCase,lcdMonitor:createLcdMonitor,officeKeyboard:createOfficeKeyboard,cashPile:createCashPile,cashWad:createCashWad,paddedEnvelope:createPaddedEnvelope,usbStick:createUsbStick,simCard:createSimCard,simReader:createSimReader,phoneBox:createPhoneBox,pizzaBox:createPizzaBox,pizzaSlice:createPizzaSlice,coin:createCoin,
  conveyor:createConveyor,lightRows:createLightRows,roofSign:createRoofSign,crate:createCrate,palletJack:createPalletJack,
  iphone:createIphone,flask:createFlask,floorTape:createFloorTape,cellOnWheels:createCellOnWheels,
  candyPhone:createCandyPhone,mediaPlayer:createMediaPlayer,phoneCover:createPhoneCover,phoneBattery:createPhoneBattery,
@@ -141,7 +141,6 @@ const COARSE=.05,FINE=.01,NEAREST=.1,FARTHEST=1.8,SAMPLE=1/15;
  * stand-off is clear, the story is rejected: the pose does not fit the prop.
  */
 export function createTimeline(story,world,{log=null}={}){
- if(story.intentions)return new InteractionTimeline(story,world);
  const resolved={};
  const compile=()=>{const c=compileStory(story,world.location,resolved);return {...c,timeline:new Timeline({...story,tracks:c.tracks},world)};};
  let {approaches,timeline}=compile();

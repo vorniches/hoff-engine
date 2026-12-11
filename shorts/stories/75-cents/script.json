@@ -1,0 +1,37 @@
+{
+  "story": "75-cents",
+  "beats": [
+    {
+      "id": "bill",
+      "vo": "An American research lab is short seventy-five cents. In 1986, that is enough to start a spy hunt."
+    },
+    {
+      "id": "cliff",
+      "vo": "Cliff Stoll is an astronomer at Lawrence Berkeley Lab who also looks after its computers. The money is for time on one of them."
+    },
+    {
+      "id": "account",
+      "vo": "Stoll follows the charge back to an account with no billing address. Someone from outside has been using the lab's computer."
+    },
+    {
+      "id": "printer",
+      "vo": "So Stoll hooks up a printer and waits. The next time the intruder comes back, the printer records every key he presses."
+    },
+    {
+      "id": "trail",
+      "vo": "And out comes a list of the places he's trying to get into. The lab is just a stop on his way to American military computers."
+    },
+    {
+      "id": "bait",
+      "vo": "Stoll's team leaves him some fake Star Wars defense memos. He spends over an hour reading them, long enough for phone technicians to trace the call."
+    },
+    {
+      "id": "hess",
+      "vo": "The trace leads to West Germany, where police arrest Markus Hess, a programmer who has been passing stolen information to the Soviets."
+    },
+    {
+      "id": "receipt",
+      "vo": "Seventy-five cents in computer time. Berkeley got a very long receipt."
+    }
+  ]
+}

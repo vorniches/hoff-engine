@@ -122,15 +122,17 @@ export function createSimReader(){
 }
 
 /** A retail phone box (printed card), 0.1 × 0.2 × 0.06 m, standing upright, front +Z. */
-export function createPhoneBox(){
- const root=new THREE.Group();
- const card=phoneBoxMaterials(),wall=.0015;
- for(const x of [-1,1])block(wall,.2,.06,card,{parent:root,x:x*(.1-wall)/2,y:.1});
- for(const z of [-1,1])block(.1-2*wall,.2,wall,card,{parent:root,y:.1,z:z*(.06-wall)/2});
- block(.1,wall,.06,card,{parent:root,y:wall/2});
- const lid=new THREE.Group();lid.position.set(0,.2,-.03);root.add(lid);
- block(.1,wall,.06,card,{parent:lid,y:wall/2,z:.03});
- return {root,lid,interior:interior([-.05+wall,wall,-.03+wall],[.05-wall,.2,.03-wall],[0,1,0],lid),update(state){lid.rotation.x=-(state.open??0)*Math.PI*.65;},sockets:{grip:[0,.1,-.03],gripR:[.05,.1,0],gripL:[-.05,.1,0],center:[0,.1,0]},
+export function createPhoneBox({print=null,size=[.1,.2,.06]}={}){
+ const root=new THREE.Group(),[W,H,D]=size;
+ const card=phoneBoxMaterials(print),wall=.0015;
+ for(const x of [-1,1])block(wall,H,D,card,{parent:root,x:x*(W-wall)/2,y:H/2});
+ // The front carries the whole print; the back is plain card.
+ block(W-2*wall,H,wall,card,{parent:root,y:H/2,z:(D-wall)/2});
+ block(W-2*wall,H,wall,card[0],{parent:root,y:H/2,z:-(D-wall)/2});
+ block(W,wall,D,card,{parent:root,y:wall/2});
+ const lid=new THREE.Group();lid.position.set(0,H,-D/2);root.add(lid);
+ block(W,wall,D,card,{parent:lid,y:wall/2,z:D/2});
+ return {root,lid,interior:interior([-W/2+wall,wall,-D/2+wall],[W/2-wall,H,D/2-wall],[0,1,0],lid),update(state){lid.rotation.x=-(state.open??0)*Math.PI*.65;},sockets:{grip:[0,H/2,-D/2],gripR:[W/2,H/2,0],gripL:[-W/2,H/2,0],center:[0,H/2,0],top:[0,H,0]},
   palmOrientations:{gripR:basis([0,1,0],[-1,0,0]),gripL:basis([0,1,0],[1,0,0])},gripCurl:{gripR:[.9,1],gripL:[.9,1]}};
 }
 
@@ -314,4 +316,23 @@ export function createCoin({radius=.02,thick=.003,symbol='₿',legend='',color='
  m.position.y=thick/2;m.castShadow=true;m.receiveShadow=true;root.add(m);
  return {root,sockets:{base:[0,0,0],top:[0,thick,0],center:[0,thick/2,0],edge:[0,thick/2,radius],grip:[0,thick/2,-radius]},
   palmOrientations:{grip:basis([0,0,1],[0,-1,0])},gripCurl:{grip:[.5,.6]}};
+}
+
+/**
+ * A USB flash drive as mailed with Chrysler's 2015 recall letter: a black plastic body 45 × 18 mm with a
+ * bare metal type-A plug at +X. `grip` is where finger and thumb hold it, `plug` the tip of the plug (what
+ * goes against a port's opening), `center` its middle. Attach it by `plug` to a port facing -X with no
+ * rotation and it sits pushed in.
+ */
+export function createUsbStick({color='#16171a'}={}){
+ const root=new THREE.Group(),L=.045,H=.008,D=.018,P=.012;
+ block(L,H,D,plastic(color),{parent:root,y:H/2});
+ // The plug: a steel shell with its tongue and two square holes on top.
+ const steel=photoMat('metal-panels',{color:'#c8ccd2',metal:.8,rough:.3});
+ block(P,.0045,.012,steel,{parent:root,x:L/2+P/2,y:H/2});
+ for(const z of [-.0028,.0028])block(.0025,.0003,.0022,flat('#202226'),{parent:root,x:L/2+P*.62,y:H/2+.0024,z});
+ // A key-ring loop at the back.
+ block(.004,H*.6,.008,plastic(color),{parent:root,x:-L/2-.002,y:H/2});
+ return {root,sockets:{grip:[-.008,H+.001,0],plug:[L/2+P,H/2,0],center:[0,H/2,0]},
+  palmOrientations:{grip:basis([1,0,0],[0,-1,0])},gripCurl:{grip:[.85,.95]}};
 }

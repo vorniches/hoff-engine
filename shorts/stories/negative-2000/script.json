@@ -1,0 +1,29 @@
+{
+  "story": "negative-2000",
+  "beats": [
+    {
+      "id": "metric",
+      "vo": "In 1982, managers on the Apple Lisa team started asking engineers to count the lines of code they wrote."
+    },
+    {
+      "id": "form",
+      "vo": "Every Friday, you had to put the number on a form."
+    },
+    {
+      "id": "rewrite",
+      "vo": "Bill Atkinson, who wrote the graphics software that drew the Lisa's interface, had something to report."
+    },
+    {
+      "id": "faster",
+      "vo": "He'd rewritten part of it, and those graphics operations now ran almost six times faster."
+    },
+    {
+      "id": "minus",
+      "vo": "The rewrite also took out about two thousand lines. So in the box for lines written, he put minus two thousand."
+    },
+    {
+      "id": "end",
+      "vo": "A couple of weeks later, they stopped asking Bill to fill out the form. He was happy to oblige."
+    }
+  ]
+}

@@ -40,10 +40,8 @@ export function buildCueSheet(timeline,{rate=30,library={}}={}){
    }
   }
  }
- // World actions emit contact cues at the solved motion boundaries.
- for(const span of timeline.spans??[])events.push(...span.sounds);
  const prev={};
- const samples=timeline.spans?-1:Math.ceil(duration*rate);
+ const samples=Math.ceil(duration*rate);
  for(let i=0;i<=samples;i++){
   const t=Math.min(duration,i*step);
   // Actors: footsteps, typing, pose sounds. Uses transforms only, no full evaluation.
@@ -161,7 +159,16 @@ export function startVoice(ctx,dest,def,buf,gain,{loop=false,offset=0,variant=0,
  g.gain.value=gain*(def.gain??1);src.connect(g).connect(pos).connect(pan).connect(dest);
  const [start,dur]=clipOf(def,variant);
  if(loop){src.loop=true;src.loopStart=start;src.loopEnd=dur?start+dur:buf.duration;src.start(when,start+(offset%((dur??buf.duration-start)||1)));}
- else src.start(when,start+offset,dur!==undefined?Math.max(.01,dur-offset):undefined);
+ else{
+  const len=Math.max(.01,(dur??buf.duration-start)-offset);
+  src.start(when,start+offset,dur!==undefined?len:undefined);
+  // `fade` (s): linear ramps at both ends of a clip cut out of a longer recording, so its edges do not click
+  // and its room noise does not switch on and off.
+  const f=Math.min(def.fade??0,len/2);
+  if(f>0){const v=g.gain.value,t0=Math.max(when,ctx.currentTime);
+   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+f);
+   g.gain.setValueAtTime(v,t0+len-f);g.gain.linearRampToValueAtTime(0,t0+len);}
+ }
  return {src,pos,pan,g,ref:def.ref??3};
 }
 

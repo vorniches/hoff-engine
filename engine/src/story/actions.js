@@ -17,7 +17,7 @@
  * Durations default per verb; walks derive theirs from distance and speed.
  * Positions: [x,z] (height from supports), [x,y,z], or '@anchor'.
  *
- * Actor verbs: place, walk, approach, sit, stand, pose, wait, turn, look, reach, push, type, pickUp, putDown, putOn, give, receive.
+ * Actor verbs: place, walk, approach, sit, stand, pose, wait, turn, look, reach, push, type, pickUp, putDown, putOn, give, receive, raiseToMouth.
  *
  * `approach` walks up to a resting prop and takes a pose there, optionally with hands on its sockets:
  *   {do:'approach', to:'box1', pose:'crouch', reach:{R:'box1.lidEdge'}, ry:Math.PI}
@@ -31,8 +31,10 @@
  * It is in flight the whole way, so a block carried in two hands or tossed onto a pile is not floating:
  *   {at:31.85, do:'move', to:[1297.6,.6,4.4], ry:.9, dur:.42, arc:.35}
  */
+import { MOUTH_GESTURE_DURATION } from './mouth-gesture.js';
+
 const PI=Math.PI;
-const WALK_SPEED=1.3;
+export const WALK_SPEED=1.3, WALK_BLEND_IN=.25, WALK_BLEND_OUT=.3;
 
 export function compileActions(story,location,resolved={}){return compileStory(story,location,resolved).tracks;}
 
@@ -76,9 +78,9 @@ export function compileStory(story,location,resolved={}){
     }
     case 'walk':{
      const points=[...(a.via??[]),a.to].map(pos);let tt=t;
-     push(id,clearReach({t:tt,pose:a.pose??'walk',blend:.25}));
+     push(id,clearReach({t:tt,pose:a.pose??'walk',blend:WALK_BLEND_IN}));
      for(const p of points){const q=xz(p),d=Math.hypot(q[0]-s.at[0],q[1]-s.at[1]);tt+=d/(a.speed??WALK_SPEED);s.ry=Math.atan2(q[0]-s.at[0],q[1]-s.at[1]);push(id,{t:tt,p,ease:'linear',planted:a.planted===true});s.at=q;}
-     push(id,{t:tt,pose:a.endPose??'stand',blend:.3});
+     push(id,{t:tt,pose:a.endPose??'stand',blend:WALK_BLEND_OUT});
      if(a.ry!==undefined){push(id,{t:tt+.01,ry:a.ry});s.ry=a.ry;}
      s.t=tt+(a.settle??.15);break;
     }
@@ -137,11 +139,17 @@ export function compileStory(story,location,resolved={}){
      push(id,{t,pose:a.low===false?'stand':'crouch',blend:dur*.4,reach:grips,reachBlend:dur*.4});
      const grab=t+dur*.5;
      // The item turns from how it lay into the hold while the hand lifts it.
-     push(a.item,{t:grab,travel:dur*.12,travelArc:.025,attach:{to:id,socket:hold,by:a.by??(hold==='carry'?'center':a.grip??'handle'),rotation:a.rotation??(hold==='carry'?[0,0,0]:[-PI/2,0,0]),settle:{at:grab,dur:dur*.45}},visible:true});
+     push(a.item,{t:grab,travel:dur*.12,travelArc:.025,attach:{to:id,socket:hold,by:a.by??(hold==='carry'?'center':a.grip??'handle'),...(a.orient?{orient:true,rotation:a.rotation}:{rotation:a.rotation??(hold==='carry'?[0,0,0]:[-PI/2,0,0])}),settle:{at:grab,dur:dur*.45}},visible:true});
      s.holding={item:a.item,hold,rotation:a.rotation??(hold==='carry'?[0,0,0]:[-PI/2,0,0])};
      if(hold==='carry'){push(id,{t:grab+.05,pose:'carry',blend:dur*.45});s.reaching=true;}
      else{push(id,{t:grab+.05,pose:'holdR',blend:dur*.45,reach:null,reachBlend:.25});s.reaching=false;}
      s.t=t+dur;break;
+    }
+    case 'raiseToMouth':{
+     const item=a.item??s.holding?.item;
+     if(!item)throw new Error(`"${id}" needs a held item to raise to their mouth`);
+     push(id,{t,mouthGesture:item});
+     s.t=t+MOUTH_GESTURE_DURATION;break;
     }
     case 'putDown':{
      const dur=a.dur??1.1,release=t+dur*.55;

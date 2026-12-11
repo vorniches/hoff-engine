@@ -9,7 +9,7 @@
 const PI=Math.PI;
 const cuts=[
  ['hook',9.0],['broken',7.0],['path',5.8],['order',6.8],['bars',7.2],['spares',6.0],
- ['flask',6.4],['shots',5.2],['call',7.0],['finale',7.8],['end',9.0],
+ ['flask',6.4],['shots',5.2],['call',7.0],['finale',7.8],['end',9.0],['punch',3.6],
 ];
 let clock=0;
 const beats=cuts.map(([id,len])=>{const t=clock;clock+=len;return {id,t,end:clock};});
@@ -107,19 +107,28 @@ const bigScreen=(ctx,face,w,h)=>{
 };
 
 // ---- Times of things that happen.
-const HOOK_CUT=at('hook',5.3),PASS=at('hook',6.4);
+const HOOK_CUT=at('hook',5.3),PASS=at('hook',6.9);
+// The flask changes hands between seats 0 and 1 of the fifth row, in front of the armrest.
+// The next engineer holds his hand out (pose sit); Grignon brings the flask to it.
+const PASS_AT=[-8.0,.78,6.83],BACK_AT=[-7.9,.84,6.86];
+// On the day Grignon holds the flask up in front of him while he unscrews it.
+const SHOW_AT=[-7.86,.93,6.86];
 const FREEZE=at('broken',1.4),DEAD=at('broken',2.5),SWAP_CUT=at('broken',3.4),SWAP=at('broken',5.2);
 const RETRY=at('path',2.2);
 const MAIL=at('order',.9),WEB=at('order',2.5),BACK_CUT=at('order',3.65),REVERSE_WEB=at('order',4.25),CRASH=at('order',5.4);
 const LOCK=at('bars',2.2),TOWER_CUT=at('bars',3.0);
 const SET_DOWN=at('spares',2.6);
 const FLASK_CUT=at('flask',3.1),UNSCREW=at('flask',3.6);
-const SHOT_CUT=at('shots',2.1),SWIG1=at('shots',2.6),BACK_TO_G=at('shots',4.2);
+const SHOT_CUT=at('shots',2.1),SWIG1=at('shots',2.6);
 const RING=at('call',.6),ROW_CUT=at('call',3.7),SWIG2=at('call',4.4);
 const FINALE=[0,.7,1.4,2.1,2.8,3.5].map(d=>at('finale',.3+d)),HOLD_CUT=at('finale',4.3),RELIEF=at('finale',6.6);
 const DRAIN=at('end',.4),JUNE_CUT=at('end',4.3);
+// punch: back in the hall, one swig at the very end; it starts so the beat ends with the neck at his lips.
+const PUNCH=at('punch'),PUNCH_LAST=at('punch',3.6-.72);
 // Phone at the holder's eyes: in the hand in front of the chest, screen up to the face, top up.
-const LOOK=[-1.0,PI-.12,0],EAR_R=[2.0,0,-PI/2],SIP=[-1.35,0,0],DRAIN_TILT=[-2.2,0,0];
+const LOOK=[-1.0,PI-.12,0],EAR_R=[PI/2,0,PI/2];
+// raiseToMouth: the neck reaches the lips this long after the gesture starts.
+const LIPS=.65;
 
 // Engineers in the fifth row (z = 7.2): seats 0 to 5 of the centre block, x = -8.41 + s * .58, by the left
 // aisle; row 4 in front of them is free, so the row shots stand there.
@@ -134,7 +143,7 @@ const SHOW={light:{preset:'room-night',sky:{color:'#3a4870',ground:'#1a1612',int
  JUNE={light:{preset:'midday'},exposure:1.0};
 const looks=[
  {t:0,...SHOW},{t:at('broken'),...REHEARSAL},{t:TOWER_CUT,...DAWN},{t:at('spares'),...REHEARSAL},
- {t:at('flask'),...SHOW},{t:JUNE_CUT,...JUNE},
+ {t:at('flask'),...SHOW},{t:JUNE_CUT,...JUNE},{t:PUNCH,...SHOW},
 ];
 
 const TEST_PHONE=[RH+3.4,-2.25];
@@ -178,7 +187,7 @@ export default {
   phone2:{kind:'iphone',options:{drawScreen:phoneScreen}},
   ...Object.fromEntries([0,1,2,3,4].map(i=>[`spare${i}`,{kind:'iphone',options:{drawScreen:phoneScreen}}])),
   ...Object.fromEntries([1,2,3].map(i=>[`pp${i}`,{kind:'iphone',options:{drawScreen:phoneScreen}}])),
-  flask:{kind:'flask'},
+  flask:{kind:'flask',options:{openSound:'flask-pop'}},
   cow:{kind:'cellOnWheels'},
  },
  actions:{
@@ -195,10 +204,10 @@ export default {
    {at:4.6,do:'pose',pose:'give',blend:.55},
    // Carry the failed handset to the demo table and leave it beside the replacement.
    {at:at('broken'),do:'place',p:stg(RH,-2.4),ry:.24,pose:'holdR'},
-   {at:at('broken'),do:'look',at:'phone.screen'},{at:at('broken'),do:'reach',R:'phone.grip',blend:.001},
-   {at:FREEZE-.35,do:'pose',pose:'lookDown',reach:{R:'phone.grip'},blend:.3},
+   {at:at('broken'),do:'look',at:'phone.screen'},{at:at('broken'),do:'reach',R:'phone.backGrip',blend:.001},
+   {at:FREEZE-.35,do:'pose',pose:'lookDown',reach:{R:'phone.backGrip'},blend:.3},
    {at:SWAP_CUT,do:'place',p:TEST_JOBS,ry:PI,pose:'give'},
-   {at:SWAP_CUT,do:'look',at:'phone.screen'},{at:SWAP_CUT,do:'reach',R:'phone.grip',blend:.001},
+   {at:SWAP_CUT,do:'look',at:'phone.screen'},{at:SWAP_CUT,do:'reach',R:'phone.backGrip',blend:.001},
    {at:SWAP-.45,do:'look',at:'phone2.screen'},
    {at:SWAP+.42,do:'reach',blend:.4},
    // Try the same two operations in opposite orders, with a reset between takes.
@@ -211,31 +220,31 @@ export default {
    {at:at('bars'),do:'hide'},
    // The live demo, framed from the stage edge.
    {at:at('flask'),do:'place',p:stg(-1.2,-2.4),ry:.15,pose:'holdR'},
-   {at:at('flask'),do:'look',at:null},{at:at('flask'),do:'reach',R:'phone.grip',blend:.001},
-   {at:at('shots'),do:'pose',pose:'give',reach:{R:'phone.grip'},blend:.36},
-   {at:RING-.3,do:'pose',pose:'phone',reach:{R:'phone.grip'},blend:.4},
-   {at:at('finale'),do:'pose',pose:'holdR',reach:{R:'phone.grip'},blend:.4},
+   {at:at('flask'),do:'look',at:null},{at:at('flask'),do:'reach',R:'phone.backGrip',blend:.001},
+   {at:at('shots'),do:'pose',pose:'give',reach:{R:'phone.backGrip'},blend:.36},
+   {at:RING-.3,do:'pose',pose:'phone',reach:{R:'phone.backGrip'},blend:.4},
+   {at:at('finale'),do:'pose',pose:'holdR',reach:{R:'phone.backGrip'},blend:.4},
    {at:at('finale'),do:'look',at:'phone.screen'},
-   {at:FINALE[1],do:'look',at:null},{at:FINALE[1],do:'pose',pose:'phone',reach:{R:'phone.grip'},blend:.45},
-   {at:FINALE[3],do:'pose',pose:'give',reach:{R:'phone.grip'},blend:.6},{at:FINALE[3],do:'look',at:'phone.screen'},
-   {at:FINALE[5],do:'pose',pose:'lookDown',reach:{R:'phone.grip'},blend:.35},
+   {at:FINALE[1],do:'look',at:null},{at:FINALE[1],do:'pose',pose:'phone',reach:{R:'phone.backGrip'},blend:.45},
+   {at:FINALE[3],do:'pose',pose:'give',reach:{R:'phone.backGrip'},blend:.6},{at:FINALE[3],do:'look',at:'phone.screen'},
+   {at:FINALE[5],do:'pose',pose:'lookDown',reach:{R:'phone.backGrip'},blend:.35},
    {at:HOLD_CUT,do:'look',at:null},
    {at:JUNE_CUT,do:'hide'}],
   phone:[{do:'attach',to:'jobs',socket:'handR',by:'grip',orient:true},set(0,{screen:'home',light:1}),
-   {at:at('broken'),do:'attach',to:'jobs',socket:'photoR',by:'grip',rotation:LOOK,orient:true},
+   {at:at('broken'),do:'attach',to:'jobs',socket:'photoR',by:'backGrip',rotation:LOOK,orient:true},
    set(FREEZE,{screen:'frozen'}),set(DEAD,{screen:'off'}),
    // Both devices share the table briefly so the swap is visible.
-   {at:SWAP_CUT,do:'attach',to:'jobs',socket:'photoR',by:'grip',rotation:LOOK,orient:true},
+   {at:SWAP_CUT,do:'attach',to:'jobs',socket:'photoR',by:'backGrip',rotation:LOOK,orient:true},
    {at:SWAP-.56,do:'place',p:[RH+3.12,-2.3],ry:.09,travel:.35,arc:0},
    {at:at('path'),do:'hide'},
-   {at:at('bars'),do:'attach',to:'grignon',socket:'photoR',by:'grip',rotation:LOOK,orient:true},
+   {at:at('bars'),do:'attach',to:'grignon',socket:'photoR',by:'backGrip',rotation:LOOK,orient:true},
    ...[1,3,0,2,1,5].map((b,i)=>set(at('bars',.2+i*.33),{screen:`bars:${b}`})),
-   {at:at('flask'),do:'attach',to:'jobs',socket:'photoR',by:'grip',rotation:LOOK,orient:true},set(at('flask'),{screen:'home'}),
+   {at:at('flask'),do:'attach',to:'jobs',socket:'photoR',by:'backGrip',rotation:LOOK,orient:true},set(at('flask'),{screen:'home'}),
    set(at('call'),{screen:'map'}),
    {at:RING-.3,do:'attach',to:'jobs',socket:'earR',by:'ear',rotation:EAR_R,orient:true,travel:.5,arc:.04},set(RING,{screen:'call'}),
-   {at:at('finale'),do:'attach',to:'jobs',socket:'photoR',by:'grip',rotation:LOOK,orient:true,travel:.5},
+   {at:at('finale'),do:'attach',to:'jobs',socket:'photoR',by:'backGrip',rotation:LOOK,orient:true,travel:.5},
    {at:FINALE[1],do:'attach',to:'jobs',socket:'earR',by:'ear',rotation:EAR_R,orient:true,travel:.45,arc:.03},
-   {at:FINALE[3],do:'attach',to:'jobs',socket:'photoR',by:'grip',rotation:LOOK,orient:true,travel:.45,arc:.03},
+   {at:FINALE[3],do:'attach',to:'jobs',socket:'photoR',by:'backGrip',rotation:LOOK,orient:true,travel:.45,arc:.03},
    ...['music','call','call2','photo','web','music'].map((f,i)=>set(FINALE[i],{screen:f})),
    {at:JUNE_CUT,do:'hide'}],
   phone2:[{do:'hide'},{at:SWAP_CUT,do:'place',p:[RH+3.75,-2.16],ry:0,set:{screen:'home'}},
@@ -245,7 +254,7 @@ export default {
    set(REVERSE_WEB,{screen:'web'}),set(CRASH,{screen:'frozen:mail'}),set(CRASH+.7,{screen:'off'}),
    {at:at('bars'),do:'hide'}],
   // ---- The engineer slides the spare towards Jobs, then watches the retry.
-  e1:[{do:'place',seat:'keynote.r5s2',pose:'sit'},{at:at('broken'),do:'hide'},
+  e1:[{do:'place',seat:'keynote.r5s2',pose:'sitAudience'},{at:at('broken'),do:'hide'},
    {at:SWAP_CUT,do:'place',p:stg(RH+5.0,-2.12),ry:-PI/2,pose:'holdR'},
    {at:SWAP_CUT+.02,do:'walk',to:stg(RH+3.92,-1.62),speed:1.55,pose:'holdRWalk',endPose:'give',ry:PI+.2},
    {at:SWAP-.8,do:'look',at:'phone2.screen'},
@@ -261,7 +270,7 @@ export default {
    {at:SET_DOWN-.35,do:'pose',pose:'give',reach:{R:'spare4.grip'},blend:.45},
    {at:SET_DOWN+.6,do:'reach',blend:.35},
    // the day: fifth row.
-   {at:at('flask'),do:'place',seat:'keynote.r5s2',pose:'sit'}],
+   {at:at('flask'),do:'place',seat:'keynote.r5s2',pose:'sitAudience'},{at:RELIEF,do:'pose',pose:'sitAudience',blend:.6}],
   ...Object.fromEntries([0,1,2,3].map(i=>[`spare${i}`,[{do:'hide'},{at:at('spares'),do:'place',p:[RH+2.95+i*.2,-2.45+(i%2)*.04],ry:.05*(i-2),set:{screen:'home',light:.9}}]])),
   spare4:[{do:'hide'},{at:at('spares'),do:'attach',to:'e1',socket:'photoR',by:'grip',rotation:LOOK,orient:true},set(at('spares'),{screen:'home',light:.9}),
    {at:SET_DOWN,do:'place',p:[RH+3.75,-2.45],ry:PI,travel:.45,arc:0}],
@@ -269,47 +278,42 @@ export default {
   cow:[{do:'place',p:[ST-12,9.5],ry:0,set:{raise:0,guys:0,beacon:0}},set(TOWER_CUT+.2,{raise:1},3.4),set(TOWER_CUT+3.2,{beacon:1}),{at:JUNE_CUT,do:'hide'}],
   tech:[{do:'hide'},{at:TOWER_CUT,do:'place',p:[ST-9.2,11.4],ry:-PI/2-.4,pose:'stand'},{at:TOWER_CUT+.2,do:'look',at:'cow.top'},{at:at('spares'),do:'hide'}],
   // ---- Grignon: the bars close-up, then the fifth row with the flask.
-  grignon:[{do:'place',seat:'keynote.r5s1',pose:'sit'},
-   {at:at('bars'),do:'place',p:stg(RH-12.6,-4.6),ry:PI/2,pose:'holdR'},{at:at('bars'),do:'reach',R:'phone.grip',blend:.001},{at:at('bars'),do:'look',at:'phone.screen'},
-   {at:at('flask'),do:'place',seat:'keynote.r5s1',pose:'sit'},{at:at('flask'),do:'look',at:null},
-   {at:at('flask'),do:'reach',R:'flask.grip',blend:.001},
-   {at:UNSCREW-.2,do:'reach',R:'flask.grip',L:'flask.lidEdge',blend:.3},{at:UNSCREW+.8,do:'reach',R:'flask.grip',blend:.3},
-   {at:at('shots'),do:'reach',blend:.4},
-   {at:BACK_TO_G,do:'reach',R:'flask.grip',blend:.3},
-   {at:SWIG2-.3,do:'pose',pose:'sitSip',reach:{R:'flask.grip'},blend:.5},{at:SWIG2+1.6,do:'pose',pose:'sit',reach:{R:'flask.grip'},blend:.5},
-   {at:at('finale'),do:'pose',pose:'sit',reach:{R:'flask.grip'},blend:.3},
-   {at:DRAIN,do:'pose',pose:'sitSip',reach:{R:'flask.grip'},blend:.5}],
-  flask:[{do:'attach',to:'grignon',socket:'pocketR',by:'center',rotation:[0,0,0],orient:true,visible:false},
-   // hook: passed along the row to the next engineer.
-   {at:at('hook'),do:'attach',to:'grignon',socket:'handR',by:'grip',orient:true},
-   {at:PASS,do:'attach',to:'e2',socket:'handL',by:'gripL',orient:true,travel:.7,arc:.04},
-   // flask: out of his jacket, the cap off.
-   {at:at('flask'),do:'attach',to:'grignon',socket:'restR',by:'grip',visible:true},set(at('flask'),{open:0}),
-   set(UNSCREW,{open:1},.7),
-   // shots: the engineer beside him takes a swig and hands it back.
-   {at:SHOT_CUT,do:'attach',to:'e2',socket:'handL',by:'gripL',orient:true},
-   {at:SWIG1,do:'attach',to:'e2',socket:'mouth',by:'mouth',rotation:SIP,orient:true,travel:.45},
-   {at:SWIG1+1.0,do:'attach',to:'e2',socket:'handL',by:'gripL',orient:true,travel:.4},
-   {at:BACK_TO_G,do:'attach',to:'grignon',socket:'handR',by:'grip',orient:true,travel:.6,arc:.04},
-   // call: his own shot.
-   {at:SWIG2,do:'attach',to:'grignon',socket:'mouth',by:'mouth',rotation:SIP,orient:true,travel:.45},
-   {at:SWIG2+1.4,do:'attach',to:'grignon',socket:'handR',by:'grip',orient:true,travel:.45},
-   // end: the flask goes up and stays up until it is empty.
-   {at:DRAIN,do:'attach',to:'grignon',socket:'mouth',by:'mouth',rotation:DRAIN_TILT,orient:true,travel:.6},
-   {at:JUNE_CUT,do:'hide'}],
-  e2:[{do:'place',seat:'keynote.r5s0',pose:'sit'},
-   {at:PASS-.4,do:'reach',L:'flask.gripL',blend:.4},
+  grignon:[{do:'place',seat:'keynote.r5s1',pose:'sitAudienceHoldR'},
+   // hook, close on the hands: he holds the flask out and lets go once the next engineer has it.
+   {at:PASS-1.35,do:'reach',R:PASS_AT,blend:.7},{at:PASS+.1,do:'reach',R:BACK_AT,blend:.3},{at:PASS+.8,do:'pose',pose:'sitAudience',blend:.5},
+   {at:at('bars'),do:'place',p:stg(RH-12.6,-4.6),ry:PI/2,pose:'holdR'},{at:at('bars'),do:'reach',R:'phone.backGrip',blend:.001},{at:at('bars'),do:'look',at:'phone.screen'},
+   // the day: he sits with the flask in his right hand; every swig is the engine's raiseToMouth.
+   {at:at('flask'),do:'place',seat:'keynote.r5s1',pose:'sitAudienceHoldR'},{at:at('flask'),do:'look',at:'flask.center'},
+   {at:at('flask'),do:'reach',R:SHOW_AT,blend:.001},
+   {at:at('shots'),do:'pose',pose:'sitAudience',blend:.001},{at:at('shots'),do:'look',at:null},
+   {at:at('call'),do:'pose',pose:'sitAudienceHoldR',blend:.001},
+   {at:SWIG2,do:'raiseToMouth',item:'flask'},
+   {at:DRAIN,do:'raiseToMouth',item:'flask'},{at:DRAIN+1.5,do:'raiseToMouth',item:'flask'},
+   {at:PUNCH,do:'place',seat:'keynote.r5s1',pose:'sitAudienceHoldR'},{at:PUNCH,do:'look',at:null},
+   {at:PUNCH_LAST,do:'raiseToMouth',item:'flask'}],
+  flask:[{do:'attach',to:'grignon',socket:'handR',by:'wrapR',orient:true},
+   // hook: from hand to hand between the seats.
+   {at:PASS,do:'attach',to:'e2',socket:'handL',by:'wrapL',orient:true,travel:.25},
+   // flask: Grignon has it again; the cap snaps open on the close-up.
+   {at:at('flask'),do:'attach',to:'grignon',socket:'handR',by:'wrapR',orient:true},set(at('flask'),{open:0}),
+   set(UNSCREW,{open:1},.08),
+   // shots: the engineer beside him has it; call: back with Grignon. The hand-offs fall on the cuts to Jobs.
+   {at:at('shots'),do:'attach',to:'e2',socket:'handR',by:'wrapR',orient:true},
+   {at:at('call'),do:'attach',to:'grignon',socket:'handR',by:'wrapR',orient:true},
+   {at:JUNE_CUT,do:'hide'},{at:PUNCH,do:'attach',to:'grignon',socket:'handR',by:'wrapR',orient:true}],
+  e2:[{do:'place',seat:'keynote.r5s0',pose:'sitAudience'},
+   {at:PASS-.9,do:'pose',pose:'sit',blend:.6},{at:PASS+.35,do:'pose',pose:'sitAudienceHoldL',blend:.7},
    {at:at('broken'),do:'hide'},
-   {at:at('flask'),do:'place',seat:'keynote.r5s0',pose:'sit'},
-   {at:SHOT_CUT,do:'reach',L:'flask.gripL',blend:.001},
-   {at:SWIG1-.2,do:'pose',pose:'sitSip',reach:{L:'flask.gripL'},blend:.45},{at:SWIG1+1.0,do:'pose',pose:'sit',reach:{L:'flask.gripL'},blend:.4},
-   {at:BACK_TO_G+.05,do:'reach',blend:.35}],
-  e3:[{do:'place',seat:'keynote.r5s5',pose:'sitThink'},{at:at('broken'),do:'hide'},{at:at('flask'),do:'place',seat:'keynote.r5s5',pose:'sitThink'},
-   {at:at('finale'),do:'pose',pose:'sitShock',blend:.5},{at:RELIEF,do:'pose',pose:'sitRest',blend:.6}],
-  e4:[{do:'place',seat:'keynote.r5s3',pose:'sit'},{at:at('broken'),do:'hide'},{at:at('flask'),do:'place',seat:'keynote.r5s3',pose:'sit'},
-   {at:at('finale'),do:'pose',pose:'sitShock',blend:.5},{at:RELIEF,do:'pose',pose:'sitRest',blend:.6}],
-  e5:[{do:'place',seat:'keynote.r5s4',pose:'sitSmug'},{at:at('broken'),do:'hide'},{at:at('flask'),do:'place',seat:'keynote.r5s4',pose:'sit'},
-   {at:at('finale'),do:'pose',pose:'sitShock',blend:.5},{at:RELIEF,do:'pose',pose:'sitRest',blend:.6}],
+   {at:at('flask'),do:'place',seat:'keynote.r5s0',pose:'sitAudience'},
+   {at:at('shots'),do:'pose',pose:'sitAudienceHoldR',blend:.001},
+   {at:SWIG1,do:'raiseToMouth',item:'flask'},
+   {at:at('call'),do:'pose',pose:'sitAudience',blend:.001}],
+  e3:[{do:'place',seat:'keynote.r5s5',pose:'sitAudience'},{at:at('broken'),do:'hide'},{at:at('flask'),do:'place',seat:'keynote.r5s5',pose:'sitAudience'},
+   {at:at('finale'),do:'pose',pose:'sitAudience',blend:.5},{at:RELIEF,do:'pose',pose:'sitAudience',blend:.6}],
+  e4:[{do:'place',seat:'keynote.r5s3',pose:'sitAudience'},{at:at('broken'),do:'hide'},{at:at('flask'),do:'place',seat:'keynote.r5s3',pose:'sitAudience'},
+   {at:at('finale'),do:'pose',pose:'sitAudience',blend:.5},{at:RELIEF,do:'pose',pose:'sitAudience',blend:.6}],
+  e5:[{do:'place',seat:'keynote.r5s4',pose:'sitAudience'},{at:at('broken'),do:'hide'},{at:at('flask'),do:'place',seat:'keynote.r5s4',pose:'sitAudience'},
+   {at:at('finale'),do:'pose',pose:'sitAudience',blend:.5},{at:RELIEF,do:'pose',pose:'sitAudience',blend:.6}],
   // ---- June: the free arm swings while the right hand steadies the phone.
   ...Object.fromEntries([1,2,3].map(i=>{
    const begin=JUNE_CUT+.1+i*.2,x=ST-14+i*3.1,z=3.2+(i%2)*.8,dir=i===2?-1:1;
@@ -329,7 +333,7 @@ export default {
    {sound:'keynote-music',gain:.3,during:[[at('shots'),SHOT_CUT+.4],[FINALE[0],FINALE[1]],[FINALE[5],at('end',2.5)]]}],extras:[]},
   rehearsal:{beds:[{sound:'amb-hall-empty',gain:.55}],extras:[]},
   street:{beds:[{sound:'amb-sf-morning',gain:.4,during:[[TOWER_CUT,at('spares')]]},{sound:'generator-hum',gain:.35,during:[[TOWER_CUT,at('spares')]]},
-   {sound:'amb-sf-june',gain:.45,during:[[JUNE_CUT,clock]]}],extras:[]},
+   {sound:'amb-sf-june',gain:.45,during:[[JUNE_CUT,PUNCH]]}],extras:[]},
  },
  sounds:[
   // hook: the hall cheers him on; the cut to the fifth row.
@@ -347,27 +351,29 @@ export default {
   {t:TOWER_CUT+.15,sound:'mast-winch',at:'cow',gain:.8},
   // spares: the last spare laid down on the table.
   {t:SET_DOWN+.3,sound:'iphone-tap',at:'spare4',gain:.35},
-  // flask: the cap comes off.
+  // flask: the cap snaps open on the close-up.
   {t:FLASK_CUT-.1,sound:'whoosh-keynote',gain:.3},
   // shots: a part goes through, the hall claps, a swig.
   {t:at('shots',.75),sound:'iphone-tap',at:'phone',gain:.4},{t:at('shots',1.2),sound:'crowd-applause',gain:.4},{t:SHOT_CUT-.1,sound:'whoosh-keynote',gain:.25},
-  {t:SWIG1+.25,sound:'flask-swig',at:'flask',gain:.7},
+  {t:SWIG1+LIPS,sound:'flask-swig',at:'flask',gain:.7},
   // call: the ringback in the hall's speakers, the order, the laugh; Grignon's own shot.
   {t:RING,sound:'ringback-us',gain:.5},{t:RING+3.0,sound:'crowd-laugh',gain:.6},
-  {t:ROW_CUT-.1,sound:'whoosh-keynote',gain:.25},{t:SWIG2+.25,sound:'flask-swig',at:'flask',gain:.7},
+  {t:ROW_CUT-.1,sound:'whoosh-keynote',gain:.25},{t:SWIG2+LIPS,sound:'flask-swig',at:'flask',gain:.7},
   // A ring during the final demo, a pause, then the hall erupts.
   {t:FINALE[1]+.1,sound:'ringback-us',gain:.3},
   {t:HOLD_CUT-.1,sound:'whoosh-keynote',gain:.3},{t:RELIEF-1.6,sound:'riser-keynote',gain:.4},
   {t:RELIEF,sound:'crowd-applause',gain:.8},{t:RELIEF+.25,sound:'crowd-cheer',gain:.5},
   // end: the applause rolls on while the flask is drained; June, a street of people tapping.
-  {t:at('end',.3),sound:'crowd-applause',gain:.55},{t:DRAIN+.35,sound:'flask-swig',at:'flask',gain:.75},{t:DRAIN+1.5,sound:'flask-swig',at:'flask',gain:.6},
+  {t:at('end',.3),sound:'crowd-applause',gain:.55},{t:DRAIN+LIPS,sound:'flask-swig',at:'flask',gain:.75},{t:DRAIN+1.5+LIPS,sound:'flask-swig',at:'flask',gain:.6},
   {t:JUNE_CUT-.1,sound:'whoosh-keynote',gain:.35},
+  // punch: a hard cut back to the hall and his swigs.
+  {t:PUNCH-.1,sound:'whoosh-keynote',gain:.3},{t:PUNCH_LAST+LIPS,sound:'flask-swig',at:'flask',gain:.75},
   ...[0,1,2,3,4,5].map(k=>({t:JUNE_CUT+.4+k*.62,sound:'iphone-tap',at:`pp${1+k%3}`,gain:.3})),
  ],
  camera:[
-  // Track Jobs from the wing to the light, then cut to the engineers.
+  // Track Jobs from the wing to the light, then close on the fifth row: the flask goes from hand to hand.
   shot(at('hook'),view([1.25,2.03,1.35],[.25,2.02,-2.8],34),view([.9,2.08,.75],[.08,2.06,-2.4],32),{follow:'jobs',track:'x'}),
-  shot(HOOK_CUT,view([-9.15,1.3,5.5],[-7.70,1.0,7.25],44),view([-9.10,1.28,5.7],[-7.80,1.0,7.25],40)),
+  shot(HOOK_CUT,view([-8.0,.98,6.42],[-8.07,.74,6.86],44),view([-8.01,.97,6.48],[-8.07,.74,6.86],41)),
   // See the phone go dark in Jobs's hands, then follow the swap across the demo table.
   shot(at('broken'),view([RH+.27,2.83,-2.54],'phone.screen',24),view([RH+.25,2.78,-2.49],'phone.screen',24)),
   shot(SWAP_CUT,view([RH+3.34,2.78,-4.75],[RH+3.86,2.28,-1.81],48),view([RH+3.33,2.69,-3.96],[RH+3.54,2.14,-1.85],45)),
@@ -383,18 +389,20 @@ export default {
   shot(at('spares'),view([RH+1.5,2.45,-4.1],[RH+3.4,2.05,-2.1],42),view([RH+1.9,2.4,-4.0],[RH+3.5,2.05,-2.1],38)),
   // flask: the full hall goes dark; Grignon takes out the flask; close on the cap.
   shot(at('flask'),view([-9.15,1.45,5.0],[-7.40,1.0,7.25],46),view([-9.10,1.4,5.3],[-7.60,1.0,7.25],42)),
-  shot(FLASK_CUT,view([-8.07,1.36,6.53],'flask.center',31),view([-8.02,1.35,6.61],'flask.center',29)),
+  shot(FLASK_CUT,view([-7.45,1.1,6.45],'flask.center',34),view([-7.48,1.09,6.5],'flask.center',31)),
   // Let the phone and Jobs's gesture carry the music demo.
   shot(at('shots'),view([.13,2.49,-.19],[-1.04,2.38,-2.17],32),view([.02,2.50,-.45],[-1.05,2.38,-2.16],32)),
-  shot(SHOT_CUT,view([-9.75,1.3,6.75],[-8.3,1.15,7.2],40),view([-9.65,1.3,6.8],[-8.3,1.2,7.2],36)),
+  shot(SHOT_CUT,view([-7.75,1.42,5.95],[-8.41,1.14,7.2],42),view([-7.85,1.42,6.05],[-8.41,1.18,7.2],40)),
   // call: Jobs with the phone at his ear under the map; Grignon's shot.
   shot(at('call'),view([.55,2.66,.08],[-1.12,2.58,-2.28],31),view([.27,2.65,-.13],[-1.11,2.6,-2.27],30)),
-  shot(ROW_CUT,view([-6.9,1.35,6.2],[-7.85,1.2,7.2],38),view([-6.95,1.35,6.3],[-7.85,1.25,7.2],34)),
+  shot(ROW_CUT,view([-6.55,1.4,5.85],[-7.83,1.12,7.2],42),view([-6.65,1.4,5.95],[-7.83,1.16,7.2],40)),
   // Stay close enough to read Jobs switching features, then cut to the team.
   shot(at('finale'),view([-.24,2.62,-.52],[-1.09,2.36,-2.17],36),view([.05,2.58,-.38],[-1.04,2.4,-2.19],33)),
   shot(HOLD_CUT,view([-9.20,1.3,5.3],[-7.20,1.0,7.25],46),view([-9.15,1.28,5.5],[-7.30,1.0,7.25],44)),
   // end: the flask goes up and is drained; June, people tapping their iPhones in front of the hall.
-  shot(at('end'),view([-6.8,1.4,6.0],[-7.85,1.25,7.2],40),view([-6.9,1.4,6.15],[-7.85,1.3,7.2],34)),
+  shot(at('end'),view([-6.5,1.45,5.8],[-7.83,1.16,7.2],42),view([-6.6,1.45,5.9],[-7.83,1.2,7.2],40)),
   shot(JUNE_CUT,view([ST-7.5,1.55,8.4],[ST-10.0,1.31,4.0],45),view([ST-8.15,1.54,8.15],[ST-8.8,1.31,3.9],44)),
+  // punch: Grignon close, nearly full face, turned a little from the drinking hand so the flask shows between fist and lips.
+  shot(PUNCH,view([-7.51,1.34,6.3],[-7.83,1.22,7.2],34),view([-7.53,1.34,6.4],[-7.83,1.22,7.2],31)),
  ],
 };

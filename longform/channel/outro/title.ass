@@ -2,9 +2,12 @@
 ScriptType: v4.00+
 PlayResX: 1920
 PlayResY: 1080
+WrapStyle: 2
+
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Title,Avenir Next,100,&H00EBF3F9,&H00FFFFFF,&H90201514,&H90201514,-1,0,0,0,100,100,0,0,1,1,2,7,0,0,0,1
+Style: Title,Bedstead,101,&H00B8EBFF,&H00FFFFFF,&H00201113,&H70201113,-1,0,0,0,100,100,0,0,1,2,3,7,0,0,0,1
+
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:12.00,Title,,0,0,0,,{\pos(128,184)\fad(600,500)}Thanks for\Nwatching
+Dialogue: 0,0:00:00.00,0:00:12.00,Title,,0,0,0,,{\an7\pos(112,153)\fad(420,420)}THANKS FOR\NWATCHING

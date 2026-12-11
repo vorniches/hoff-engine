@@ -221,8 +221,8 @@ function parked(parent,list){
 
 /* ---------------- Residential street ---------------- */
 
-/** Stucco bungalow street in a Los Angeles suburb; the hero house at the origin. */
-export function createBungalow({range=true}={}){
+/** Stucco bungalow street in a Los Angeles suburb; the hero house at the origin. `palms: false` lines it with round street trees, `range: false` puts a tree line where the mountains are. */
+export function createBungalow({range=true,palms=true}={}){
  const scene=new THREE.Scene(),random=rng(41),{roadZ,northKerb,southKerb,south}=CALIFORNIA.street;
  const L=520;
  // Lawns stop at the kerbs: the road between them is asphalt.
@@ -261,7 +261,13 @@ export function createBungalow({range=true}={}){
    createStreetTree(scene,{base:new THREE.Vector3(k*13-8,0,34),crown:[k*13-8,4.4,34],size:[2,1.5,1.9],seed:k+400,trunkHeight:2.3});}
  }
  // Palms along the parkways: tall, thin, in rows; a pole line on the south side.
+ // `palms: false` plants round street trees instead (a street anywhere but the south-west).
  for(let x=-200;x<=200;x+=16){
+  if(!palms){
+   if(Math.abs(x-6)>4)createStreetTree(scene,{base:new THREE.Vector3(x,0,7.35),crown:[x,5.2,7.35],size:[2.6,2.0,2.4],seed:x+700,trunkHeight:2.6});
+   createStreetTree(scene,{base:new THREE.Vector3(x+8,0,18.2),crown:[x+8,5.4,18.2],size:[2.7,2.1,2.5],seed:x+1700,trunkHeight:2.7});
+   continue;
+  }
   if(Math.abs(x-6)>4)fanPalm(scene,x,7.35,13+((x*7)%5+5)%5,x);
   fanPalm(scene,x+8,18.2,14+((x*3)%4+4)%4,x+1000);
  }

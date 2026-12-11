@@ -12,6 +12,8 @@ Visual style: read [engine/docs/story-art-direction.md](engine/docs/story-art-di
 
 Story staging: show, don't label. No captions, name tags or explanatory cards over the picture; words appear only where they exist in the world (screens, displays). Each story gets a location that fits where it happens.
 
+For long-form episodes, follow the [long-form production guide](longform/PIPELINE.md). It covers source research, spoken scripts, recording, evidence inserts, channel assets and browser review. The beat lengths and LinkedIn format below apply to shorts.
+
 Narration: the voice-over is one continuous story told in natural, connected sentences ("so", "and", "but", "that's because"), the way the Moxie short reads. Do not chop it into clipped one-fact statements per beat ("Zoom in. These eights were sixes."): that reads as barking fragments and sounds machine-written. The same text is also posted on its own as a short story on LinkedIn, so it must work as plain text without the picture: a hook at the start, a payoff at the end, no line that only makes sense next to what is on screen.
 
 In every script, introduce an unfamiliar person at their first spoken mention. Tell the viewer who they are, what work or position they are known for, and why that matters here. Choose a specific, verified detail that connects their background to the event. Use widely recognized names directly when their relevance is clear. During review, check each introduction from the perspective of someone hearing the story for the first time.

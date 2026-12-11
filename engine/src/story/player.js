@@ -179,7 +179,7 @@ async function start({load,fallback,output:outputFor,script:scriptFor}){
   const keep=warp.toStory(t),fb=focus&&beats.find(b=>b.id===focus),inFocus=Boolean(fb&&t>=fb.t&&t<fb.end);
   plan=next;voiceLibrary={};voiceEvents=[];
   if(plan&&output){
-   for(const [k,c] of plan.clips.entries()){const name=`voice:${k}`;voiceLibrary[name]={url:output.url(c.file),gain:1/1.4,start:c.from,duration:c.to-c.from};voiceEvents.push({t:c.at,sound:name,gain:1,stem:'voice'});}
+   for(const [k,c] of plan.clips.entries()){const name=`voice:${k}`;voiceLibrary[name]={url:output.url(c.file),gain:1/1.4,start:c.from,duration:c.to-c.from,fade:.015};voiceEvents.push({t:c.at,sound:name,gain:1,stem:'voice'});}
   }
   // Takes are recorded against the story itself, so the picture never follows the voice while recording.
   const follow=Boolean(plan?.voice)&&$('#warp').checked&&!recording;

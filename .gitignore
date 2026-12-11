@@ -22,3 +22,9 @@ longform/*/recordings/
 
 # Raw camera footage
 *.mov
+
+# Long-form edit work files and review renders
+longform/*/review/build/
+longform/*/review/rough-cut.mp4
+longform/channel/*/build/
+__pycache__/

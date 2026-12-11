@@ -241,8 +241,9 @@ export function createModem(){
  * or 'bar:<fraction>' for a printed bar) are the report on the paper. `state.printed` 0..1 is how much
  * of it has come out (the first lines appear at the top as the sheet rises); the print head shuttles
  * while `state.printing` is 1. Socket `paper` is the middle of the full sheet.
+ * An optional `fanfold` path lists [y, z] points from the slot to the floor in printer coordinates.
  */
-export function createDotPrinter({lines=[],color='#d2c8b2',length=.46}={}){
+export function createDotPrinter({lines=[],color='#d2c8b2',length=.46,fanfold=null}={}){
  // Body from a public-domain photo of a Star LC-10; the sheet is real paper with the report printed on it.
  const root=new THREE.Group(),W=.4,H=.1,D=.29,side=plastic('#d6cfbd');
  deviceBox(W,H,D,{py:'printer-top',pz:'printer-front'},{parent:root,y:H/2,fill:side});
@@ -254,6 +255,12 @@ export function createDotPrinter({lines=[],color='#d2c8b2',length=.46}={}){
  const sheet=new THREE.Mesh(sheetG(),new THREE.MeshStandardMaterial({map:photoTexture('paper'),roughness:.9,side:THREE.DoubleSide,flatShading:true}));
  const print=canvasTexture(256,368,(ctx,_,w,h)=>{
   ctx.clearRect(0,0,w,h);let y=26;
+  if(fanfold){
+   ctx.fillStyle='#504c44';
+   for(let dot=10;dot<h;dot+=16){
+    ctx.fillRect(6,dot,4,4);ctx.fillRect(w-10,dot,4,4);
+   }
+  }
   for(const [text,style] of lines){
    if(style?.startsWith('bar:')){const f=Number(style.slice(4));ctx.fillStyle='#2e2e2e';for(let x=0;x<(w-56)*f;x+=4)ctx.fillRect(28+x,y-12,3,12);}
    else{ctx.fillStyle=style==='bold'?'#1e1e1e':'#3e3e3e';ctx.font=`${style==='bold'?'bold 15':'13'}px ui-monospace, monospace`;ctx.fillText(text,26,y);}
@@ -263,10 +270,49 @@ export function createDotPrinter({lines=[],color='#d2c8b2',length=.46}={}){
  const ink=new THREE.Mesh(sheetG(),new THREE.MeshBasicMaterial({map:print.texture,transparent:true,depthWrite:false,side:THREE.DoubleSide}));ink.position.z=.001;
  const hinge=new THREE.Group();hinge.position.set(0,H+.004,-.1);hinge.rotation.x=-.18;hinge.add(sheet,ink);root.add(hinge);sheet.castShadow=true;
  const paper=print;
+ const feed=fanfold?createFanfold(fanfold,sheet.material,ink.material):null;
+ if(feed){hinge.visible=false;root.add(feed.root);}
  return {root,sockets:{paper:[0,H+.004+length*.5,-.1-length*.09],top:[0,H+.03,0]},update(state,t=0){
   const p=Math.max(.001,Math.min(1,state.printed??0));
-  sheet.scale.y=p;ink.scale.y=p;paper.texture.repeat.set(1,p);paper.texture.offset.set(0,1-p);
+  if(feed)feed.update(p);
+  else{sheet.scale.y=p;ink.scale.y=p;paper.texture.repeat.set(1,p);paper.texture.offset.set(0,1-p);}
   head.position.x=(state.printing??0)>.5?Math.sin(t*14)*.14:-.14;
+ }};
+}
+
+function createFanfold(path,paper,ink){
+ const root=new THREE.Group(),positions=[],uv=[],indices=[];
+ const points=[[.104,-.1],...path];
+ let distance=0;
+ // Subdivide along the feed so the leading edge advances at the same rate on each fold.
+ const row=(y,z)=>{
+  const index=positions.length/3;
+  positions.push(-.15,y,z,.15,y,z);
+  uv.push(0,distance/.28,1,distance/.28);
+  if(index)indices.push(index-2,index-1,index,index,index-1,index+1);
+ };
+ row(...points[0]);
+ for(let i=1;i<points.length;i++){
+  const [y0,z0]=points[i-1],[y1,z1]=points[i];
+  const span=Math.hypot(y1-y0,z1-z0),steps=Math.max(1,Math.ceil(span/.012));
+  for(let j=1;j<=steps;j++){
+   distance+=span/steps;
+   row(y0+(y1-y0)*j/steps,z0+(z1-z0)*j/steps);
+  }
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ geometry.setIndex(indices);geometry.computeVertexNormals();
+ const surface=new THREE.Mesh(geometry,paper);surface.castShadow=true;surface.receiveShadow=true;root.add(surface);
+ const printed=new THREE.Mesh(geometry,ink);printed.material.polygonOffset=true;printed.material.polygonOffsetFactor=-2;
+ printed.material.map.wrapT=THREE.RepeatWrapping;root.add(printed);
+ return {root,update(p){
+  const length=distance*p;
+  let visible=0;
+  while(visible<indices.length && uv[(visible/6+1)*4+1]*.28<=length+.0001)visible+=6;
+  geometry.setDrawRange(0,visible);
+  ink.map.offset.y=-length/.28;
  }};
 }
 

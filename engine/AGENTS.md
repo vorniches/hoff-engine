@@ -4,6 +4,8 @@ This is a JavaScript ESM courtyard construction engine. Start with [the agent gu
 
 Use English for code, identifiers, comments, documents, logs, and all technical artifacts. Reply in the user's language. Use U+2013 when a typographic dash is needed. Keep new work within the requested implementation plan. Preserve valid authored state and output artifacts on rejected operations.
 
+The polygon and shorts use the same story `Timeline`. Implement reusable actions in the engine and route polygon controls through those actions.
+
 Read the containing section and central document argument before editing text. For implementation plans, maintain requirement traceability, verify negative cases and resource bounds, and report partial work honestly. Phase 1's generator bounds, finite GPU inputs, canvas shader gate, cancellation, ownership, and visual fixtures are compatibility requirements.
 
 ```sh

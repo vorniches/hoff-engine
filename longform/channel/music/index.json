@@ -1,0 +1,7 @@
+{
+  "note": "Background score for long-form episodes. Freesound high-quality previews of tracks released under CC0 1.0. Episodes place them in `music` of review/rough-cut-edl.json.",
+  "space-arp": {"character": "steady synth arpeggio, even level (LRA 4.5 LU)", "source": {"id": 473996, "title": "Space Arp F Chords.wav", "author": "BuytheField", "url": "https://freesound.org/people/BuytheField/sounds/473996/", "license": "CC0 1.0"}},
+  "parallel-universe": {"character": "dark ambient pad, low and warm", "source": {"id": 404458, "title": "Parallel Universe", "author": "Andrewkn", "url": "https://freesound.org/people/Andrewkn/sounds/404458/", "license": "CC0 1.0"}},
+  "wandering": {"character": "calm ambient, slow movement", "source": {"id": 455855, "title": "Wandering", "author": "Andrewkn", "url": "https://freesound.org/people/Andrewkn/sounds/455855/", "license": "CC0 1.0"}},
+  "pulse-build": {"character": "one note repeated in sixteenths at 120 bpm, filter opening to the end; tension build into a cut", "source": {"generated": "longform/channel/music/make-pulse.py", "license": "original, generated"}}
+}

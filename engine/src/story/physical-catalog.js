@@ -22,8 +22,8 @@ kinds('balloon sprinkler wallJack',['fixed']);
 kinds('glyphRain spray monkey',['barrier']);
 kinds('cable',['barrier','light']);
 kinds('blanket banknote paperStack',['carryable','support'],{grips:grip('edge')});
-kinds('gameCase sheet ticket licensePlate cpuChip simCard phoneBattery phoneCover tapeCartridge chipKeychain pizzaSlice coin plywood sleepingBag envelopes officeKeyboard keyboard cashWad cashPile',['carryable'],{grips:grip('edge')});
-kinds('doll dolls toyCowboy toyDino piggyBank toyHat stamp screwdriver megaphone keyring mouse packet',['carryable'],{grips:grip('upright')});
+kinds('gameCase sheet ticket licensePlate cpuChip simCard usbStick phoneBattery phoneCover tapeCartridge chipKeychain pizzaSlice coin plywood sleepingBag envelopes officeKeyboard keyboard cashWad cashPile',['carryable'],{grips:grip('edge')});
+kinds('doll dolls toyCowboy toyDino furby piggyBank toyHat stamp screwdriver megaphone keyring mouse packet',['carryable'],{grips:grip('upright')});
 // A marker leans or lies along Z, so its cross-sections follow its own axis from the tip to the back end.
 kinds('marker',['carryable'],{grips:instance=>{
  const [t,b]=[instance.sockets.tip,instance.sockets.back],at=f=>t.map((v,i)=>v+(b[i]-v)*f);
@@ -76,7 +76,7 @@ export function physicalProps(builders) {
  return Object.freeze(Object.fromEntries(Object.entries(builders).map(([name,build])=>[name,defineKind(name,build,definitions[name])])));
 }
 
-const rooms=new Set(('outback college-campus faculty-office print-room copier-interior us-street office bedroom toy-town studio back-room police-office canal-office german-flat home-office nordic-study dark-room living-room college-office exec-office warehouse-dock chip-die press-room keynote-hall machine-room block-exterior engine-scene pc-interior phone-shop phone-factory factory-front bungalow boulevard kitchen service-counter back-office').split(' '));
+const rooms=new Set(('outback interstate college-campus faculty-office print-room copier-interior us-street office bedroom toy-town studio back-room police-office canal-office german-flat home-office nordic-study dark-room living-room college-office exec-office warehouse-dock chip-die press-room keynote-hall machine-room block-exterior engine-scene pc-interior phone-shop phone-factory factory-front bungalow boulevard kitchen service-counter back-office').split(' '));
 export function physicalLocations(builders) {
  return Object.freeze(Object.fromEntries(Object.entries(builders).map(([name,build])=>[name,defineKind(name,build,
   rooms.has(name)?{roles:['fixed','barrier','support'],solid:meshShape}:null)])));

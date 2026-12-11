@@ -9,13 +9,30 @@ const root = join(studio, '..');
 const port = Number(process.env.LONGFORM_PORT || 5184);
 const sessions = new Map();
 
+const LINK = String.raw`\s*·?\s*\[[^\]]+\]\((?:research\/|https?:\/\/)[^)]+\)`;
+const LINKS = new RegExp(LINK, 'g');
+const TRAILING_LINKS = new RegExp(`(?:${LINK})+\\s*$`);
+
+// Splits script.md into chunks and their blank-line separators, so a paragraph can be rewritten in place
+// without touching the rest of the file. Spoken paragraphs are the chunks the prompter shows.
+function parse(md) {
+  const chunks = md.split(/(\r?\n\s*\n)/);
+  const spoken = [];
+  chunks.forEach((chunk, i) => {
+    if (i % 2) return;
+    const p = chunk.trim();
+    if (!p || /^(#|---$|<!--)/.test(p)) return;
+    const text = p.replace(LINKS, '').trim();
+    if (text) spoken.push({ chunk: i, text });
+  });
+  return { chunks, spoken };
+}
+
 async function episode(id) {
   const folder = join(root, id);
   const md = await fs.readFile(join(folder, 'script.md'), 'utf8');
   const title = md.match(/^# (.+)$/m)?.[1] || id;
-  const paragraphs = md.split(/\r?\n\s*\n/).map(p => p.trim())
-    .filter(p => p && !/^(#|---$|<!--)/.test(p))
-    .map(p => p.replace(/\s*·?\s*\[[^\]]+\]\((?:research\/|https?:\/\/)[^)]+\)/g, '').trim()).filter(Boolean);
+  const paragraphs = parse(md).spoken.map(p => p.text);
   let plan;
   try { plan = JSON.parse(await fs.readFile(join(folder, 'edit-plan.json'), 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') throw e; }
@@ -26,8 +43,9 @@ async function episode(id) {
   const blocks = mapped ? sequence.map(b => {
     const lines = paragraphs.slice(offset, offset + b.scriptParagraphs);
     offset += lines.length;
-    return {id:b.id, title:b.passage, text:lines.join('\n\n'), shots:b.shots};
-  }) : paragraphs.map((text,i) => ({id:'paragraph-'+(i+1), title:text.split(/\s+/).slice(0,8).join(' ')+'…', text}));
+    const first = offset - lines.length;
+    return {id:b.id, title:b.passage, text:lines.join('\n\n'), paragraphs:lines.map((text,i) => ({n:first+i, text})), shots:b.shots};
+  }) : paragraphs.map((text,i) => ({id:'paragraph-'+(i+1), title:text.split(/\s+/).slice(0,8).join(' ')+'…', text, paragraphs:[{n:i, text}]}));
   return {id,title,blocks,mapped:Boolean(mapped),sequence};
 }
 
@@ -60,6 +78,25 @@ const server = http.createServer(async (req,res) => {
         catch(e) { if(e.code !== 'ENOENT') throw e; }
       }
       return json(list);
+    }
+    const edit = path.match(/^\/episodes\/([\w-]+)\/paragraphs\/(\d+)$/);
+    if(edit && req.method === 'POST') {
+      // Rewrites one spoken paragraph of script.md, keeping its trailing research links and every other byte.
+      const file = join(root, edit[1], 'script.md');
+      const {before, text} = JSON.parse(await body(req));
+      const clean = String(text).replace(/\s*\n\s*/g, ' ').trim();
+      if(!clean) return send(400,'text/plain','A paragraph cannot be empty');
+      const md = await fs.readFile(file, 'utf8');
+      const {chunks, spoken} = parse(md);
+      const target = spoken[Number(edit[2])];
+      if(!target) return send(404,'text/plain','No such paragraph');
+      if(target.text !== before) return send(409,'text/plain','script.md changed on disk, reloading');
+      const chunk = chunks[target.chunk];
+      const lead = chunk.match(/^\s*/)[0], tail = chunk.match(/\s*$/)[0];
+      const links = chunk.trim().match(TRAILING_LINKS)?.[0] ?? '';
+      chunks[target.chunk] = lead + clean + links + tail;
+      await fs.writeFile(file, chunks.join(''));
+      return json({text: clean});
     }
     const match = path.match(/^\/episodes\/([\w-]+)(\/sessions)?$/);
     if(match && req.method === 'GET' && !match[2]) return json(await episode(match[1]));

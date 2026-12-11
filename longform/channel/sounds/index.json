@@ -1,0 +1,10 @@
+{
+  "note": "Channel transition sounds for long-form editing. Freesound high-quality previews of sounds released under CC0 1.0. `peak` is the loudest moment in seconds; the editor lines it up with the cut or the end of the move it marks.",
+  "whoosh-through": { "peak": 1.1, "source": { "id": 169867, "title": "swoosh", "author": "Halgrimm", "url": "https://freesound.org/people/Halgrimm/sounds/169867/", "license": "CC0 1.0" } },
+  "whoosh-soft": { "peak": 0.42, "source": { "id": 701104, "title": "Whoosh stereo light (transition)", "author": "xkeril", "url": "https://freesound.org/people/xkeril/sounds/701104/", "license": "CC0 1.0" } },
+  "swish-card": { "peak": 0.32, "source": { "id": 332003, "title": "whoosh.wav", "author": "LloydEvans09", "url": "https://freesound.org/people/LloydEvans09/sounds/332003/", "license": "CC0 1.0" } },
+  "swish-out": { "peak": 0.16, "source": { "id": 432922, "title": "Transition whoosh sound.wav", "author": "SKsemi", "url": "https://freesound.org/people/SKsemi/sounds/432922/", "license": "CC0 1.0" } },
+  "whoosh-push": { "peak": 0.22, "source": { "id": 683101, "title": "quick woosh", "author": "florianreichelt", "url": "https://freesound.org/people/florianreichelt/sounds/683101/", "license": "CC0 1.0" } },
+  "whoosh-rise": { "peak": 0.92, "source": { "id": 462089, "title": "Ethereal Woosh.wav", "author": "newagesoup", "url": "https://freesound.org/people/newagesoup/sounds/462089/", "license": "CC0 1.0" } },
+  "riser-sky": { "peak": 4.74, "source": { "id": 264777, "title": "Swoosh", "author": "Shinplaster", "url": "https://freesound.org/people/Shinplaster/sounds/264777/", "license": "CC0 1.0" } }
+}

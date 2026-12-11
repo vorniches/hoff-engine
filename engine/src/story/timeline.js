@@ -3,9 +3,10 @@ import { ease as EASE } from './kit.js';
 import { propSolids, staticSolids } from './contacts.js';
 import { ShotMotion } from './motion.js';
 import { clearArm } from './arm-clearance.js';
-import { applyPose, actorSocket, actorSocketFrame, fingertipWorld, gripFingers, soleWorld, solveLeg, solveArm, fitReach, hangHair, lookAt, POSES, RIG, typingMotion, typingSeed } from './actors.js';
+import { createMouthGesture, MOUTH_GESTURE_DURATION } from './mouth-gesture.js';
+import { WALK_PHASE_PER_METRE, applyPose, actorSocket, actorSocketFrame, fingertipWorld, gripFingers, soleWorld, solveLeg, solveArm, fitReach, hangHair, lookAt, POSES, RIG, typingMotion, typingSeed } from './actors.js';
 
-const STRIDE=4.8; // walk-cycle radians per meter
+const STRIDE=WALK_PHASE_PER_METRE; // walk-cycle radians per meter
 const lerp=(a,b,t)=>a+(b-a)*t;
 const lerpAngle=(a,b,t)=>{let d=((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;return a+d*t;};
 const v3=a=>new THREE.Vector3(...a);
@@ -73,6 +74,8 @@ export class Timeline {
   // Where each hand is in its pose, before arm IK, at the time being evaluated (actor id + side).
   this.restHands=new Map();
   this.tracks=Object.fromEntries(Object.entries(story.tracks).map(([id,keys])=>[id,compileTrack(keys)]));
+  this.mouthGestures=Object.keys(world.actors).flatMap(actor=>(this.tracks[actor]??[])
+   .filter(key=>key.mouthGesture).map(key=>({actor,item:key.mouthGesture,start:key.t,end:key.t+MOUTH_GESTURE_DURATION})));
   this.shots=[...story.camera].sort((a,b)=>a.t-b.t);
   this.workstations=Object.values(world.location.anchors??{}).filter(anchor=>anchor.work);
   // Prepare the counting hand while the other hand takes the bundle. Keep
@@ -212,17 +215,37 @@ export class Timeline {
 
  /** Apply the full world state for time t. Returns the camera for that time. */
  evaluate(t){
+  for(const gesture of this.mouthGestures){
+   if(t>=gesture.start&&t<gesture.end&&!gesture.draw)this.prepareMouthGesture(gesture);
+  }
   const motion=this.motion?.frame(t);
   return this.evaluatePose(t,motion);
  }
  enableMotion(){this.motion=new ShotMotion(this);}
- evaluatePose(t,motion,sampling=false){
+ /** Live navigation provides the root position and travelled distance; the story runtime poses the actor. */
+ evaluateWalkFrame(id,{p,ry,pose,prevPose,blend,distance,time}){
+  return this.evaluatePose(time,null,false,{id,p,ry,pose,prevPose,blend,phase:distance*STRIDE,visible:true});
+ }
+ prepareMouthGesture(gesture){
+  const {actor:actorId,item,start}=gesture;
+  const actor=this.world.actors[actorId],prop=this.world.props[item];
+  const attachment=this.segment(item,start)?.a.attach;
+  if(!prop||attachment?.to!==actorId||!/^hand[LR]$/.test(attachment.socket??''))
+   throw new Error(`"${actorId}" must hold "${item}" in a hand to raise it to their mouth`);
+  this.evaluatePose(start,null,true);
+  const side=attachment.socket.slice(-1),hand=actor.arms[side].hand;
+  hand.updateWorldMatrix(true,false);prop.root.updateWorldMatrix(true,false);
+  gesture.socket=attachment.socket;
+  gesture.offset=hand.matrixWorld.clone().invert().multiply(prop.root.matrixWorld);
+  gesture.draw=createMouthGesture(actor,prop,side,gesture.offset);
+ }
+ evaluatePose(t,motion,sampling=false,walking=null){
   const {actors,props}=this.world;this.time=t;this.flags={};this.frame=(this.world.frame=(this.world.frame??0)+1);
   // 0. A location may animate parts of itself (lamps, signs) as a function of story time.
   this.world.location?.update?.(t);
   // 1. Actors: forward pose, then feet onto whatever support is under them.
   for(const [id,actor] of Object.entries(actors)){
-   const tr=this.transformAt(id,t);if(!tr)continue;
+   const tr=walking?.id===id?walking:this.transformAt(id,t);if(!tr)continue;
    actor.root.visible=tr.visible;if(tr.p)actor.root.position.copy(tr.p);actor.root.rotation.y=tr.ry;
    applyPose(actor,{from:tr.prevPose,to:tr.pose,blend:tr.blend,phase:tr.phase,time:t});
    if(tr.step)this.plantSteps(actor,tr,t);
@@ -341,6 +364,15 @@ export class Timeline {
    if(t<transfer.start||t>=transfer.end)continue;
    const count=Math.round(this.stateAt(transfer.pid,t).count??transfer.first);
    transfer.pile.carrySheets(Math.max(count,transfer.first),transfer.count,transfer.hand);
+  }
+  if(!sampling)for(const gesture of this.mouthGestures){
+   if(!gesture.draw||t<gesture.start||t>=gesture.end)continue;
+   const tr=this.transformAt(gesture.item,t);
+   if(tr?.attach?.to!==gesture.actor||tr.attach.socket!==gesture.socket)
+    throw new Error(`"${gesture.item}" must stay in the same hand during raiseToMouth`);
+   gesture.draw(t-gesture.start);
+   const prop=props[gesture.item];
+   placeTree([gesture.item,prop,{...tr,attach:{...tr.attach,handFrame:gesture.offset}}]);
   }
   if(!sampling)this.story.effects?.(t,this.world,this);
   const camera=this.cameraAt(t,!motion);
@@ -789,6 +821,14 @@ export class Timeline {
   const actor=this.world.actors[toId],host=this.world.props[toId];
   if(!actor&&!host)return;
   const targetRoot=(actor??host).root;
+  if(actor&&attach.handFrame){
+   const hand=actor.arms[attach.socket.slice(-1)].hand;
+   hand.updateWorldMatrix(true,false);
+   prop.root.parent.updateWorldMatrix(true,false);
+   const local=prop.root.parent.matrixWorld.clone().invert().multiply(hand.matrixWorld).multiply(attach.handFrame);
+   local.decompose(prop.root.position,prop.root.quaternion,prop.root.scale);
+   return;
+  }
   const target=attach.socket?this.socketWorld(`${toId}.${attach.socket}`):new THREE.Vector3(...(attach.offset??[0,0,0])).applyMatrix4(targetRoot.matrixWorld);
   if(actor&&attach.offer&&attach.socket){
    const u=THREE.MathUtils.smoothstep(t,attach.offer.at,attach.offer.at+attach.offer.dur);

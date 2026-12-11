@@ -2,6 +2,7 @@ import { interior } from './physical.js';
 import * as THREE from 'three';
 import { canvasTexture } from './kit.js';
 import { block, flat, glow, panel, photoMat, prism, coronaTexture } from './look/blocks.js';
+import { photoTexture } from './look/photo.js';
 
 /**
  * Props for stories of the mid-1990s, in the engine's 2000-era look: a wall chalkboard (from a CC0 photo)
@@ -425,4 +426,132 @@ export function createWasteBin(){
  // A dark liner seen from inside, so the bin's mouth reads as a shadowed hollow, not a lit white wall.
  prism(.215,.185,.37,new THREE.MeshStandardMaterial({color:'#2a2c2e',roughness:.9,side:THREE.BackSide}),{parent:root,y:.195,sides:10,open:true});
  return {root,interior:interior([-.125,.011,-.125],[.125,.38,.125],[0,1,0]),sockets:{mouth:[0,.4,0],inside:[0,.08,0],top:[0,.38,0]}};
+}
+
+/**
+ * The talking toy of 1998 (original Furby, about 15 cm), sitting on its feet, facing +Z. A faceted egg of
+ * fur (`furby-fur`, a CC0 photo, tinted by `color`; `belly` lightens the front), a tuft on top, two big
+ * furry ears with a lighter inside (`inner`), a plastic face plate (`plate`) round two eyes with an iris
+ * (`iris`), mechanical eyelids with lashes, a forehead mark, a beak that opens over a red mouth, plush
+ * feet. `bare: true` builds it without its fur: the black plastic body of the mechanism with the white
+ * eyeballs, the beak, ear stalks and the round speaker grille in its belly.
+ *
+ * State: `lids` 0 open … 1 shut (tween it for a slow close), `blink` (a list of story times; each is a
+ * quick shut and open), `talk` 0..1 (the beak flaps on story time while it is up; the amplitude follows it),
+ * `ears` (radians the ears lift above their rest), `wiggle` 0..1 (the ears twitch on story time), `tilt`
+ * (radians the body rocks forward, as the toy does when it talks), `glow` 0..1 (the eyes shine in the dark,
+ * for a toy that wakes up in a dark room).
+ * Sockets: `center`, `top`, `base`, `eyes`, `mouth`, `gripL`, `gripR` (a hand on either side of the body,
+ * both for a two-handed hold), `grip` (a hand from below and behind, the toy sitting in the palm), `front`.
+ */
+export function createFurby({color='#9a9a9e',belly='#d8d4cc',inner='#e8b0b8',plate='#d8bc90',iris='#4a7ab0',bare=false,seed=0}={}){
+ const root=new THREE.Group(),body=new THREE.Group();root.add(body);
+ const furTex=photoTexture('furby-fur');
+ const fur=new THREE.MeshStandardMaterial({map:furTex,color:'#ffffff',vertexColors:true,roughness:1,flatShading:true});
+ const furPlain=c=>photoMat('furby-fur',{color:c,rough:1});
+ const plastic=c=>photoMat('plastic',{color:c,rough:.45});
+ const black=plastic('#1c1c1e'),white=plastic('#eeeae2');
+ const base=new THREE.Color(color),light=new THREE.Color(belly);
+ const SEG=10,TILE=.045;
+ // The body: horizontal sections [y, half width, front, back], lofted with flat facets.
+ const rows=bare?[[.012,.046,.042,.046],[.04,.056,.05,.056],[.07,.058,.052,.056],[.1,.052,.046,.05],[.125,.04,.036,.038],[.138,.016,.016,.016]]
+  :[[.012,.05,.046,.05],[.036,.064,.06,.062],[.066,.068,.064,.064],[.096,.064,.06,.06],[.121,.054,.05,.05],[.141,.036,.034,.034],[.153,.01,.01,.01]];
+ const pos=[],uv=[],col=[],idx=[],n=SEG+1;
+ rows.forEach(([y,w,f,b],j)=>{for(let i=0;i<=SEG;i++){const a=i/SEG*PI*2,c=Math.cos(a),x=Math.sin(a)*w,z=c*(c>0?f:b);
+  pos.push(x,y,z);uv.push(a*Math.max(w,.02)/TILE,y/TILE);
+  // The belly: the front below the face is lighter.
+  const k=bare?0:Math.max(0,Math.min(1,(c-.55)/.3))*Math.max(0,Math.min(1,(.088-y)/.03));const m=base.clone().lerp(light,k);col.push(m.r,m.g,m.b);}});
+ for(let j=0;j<rows.length-1;j++)for(let i=0;i<SEG;i++){const a=j*n+i,b=a+1,c=a+n,d=c+1;idx.push(a,b,c,b,d,c);}
+ const bottom=pos.length/3;pos.push(0,rows[0][0],0);uv.push(0,0);col.push(base.r,base.g,base.b);
+ for(let i=0;i<SEG;i++)idx.push(bottom,i+1,i);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();
+ const shell=new THREE.Mesh(g,bare?black:fur);shell.castShadow=shell.receiveShadow=true;body.add(shell);
+ const r=(()=>{let s=seed*9301+49297;return()=>((s=(s*9301+49297)%233280)/233280);})();
+ // Locks of fur stand out of the surface all over, so the outline is shaggy, not an egg.
+ if(!bare){const lockM=new THREE.MeshStandardMaterial({map:furTex,color:base.clone().multiplyScalar(.92),roughness:1,flatShading:true});
+  for(let i=0;i<46;i++){const j=Math.min(rows.length-2,Math.floor(r()*(rows.length-1.4))),f=r(),[y0,w0,f0,b0]=rows[j],[y1,w1,f1,b1]=rows[j+1];
+   const y=y0+(y1-y0)*f,w=w0+(w1-w0)*f,a=r()*PI*2,c=Math.cos(a);
+   // Leave the face clear.
+   if(c>.55&&y>.06&&y<.13)continue;
+   const z=c*(c>0?f0+(f1-f0)*f:b0+(b1-b0)*f),x=Math.sin(a)*w,len=.016+r()*.01;
+   const m=new THREE.Mesh(new THREE.ConeGeometry(.007+r()*.003,len,3),c>.55?new THREE.MeshStandardMaterial({map:furTex,color:light.clone().lerp(base,.3),roughness:1,flatShading:true}):lockM);
+   const out=new THREE.Vector3(x,0,z).normalize(),dir=out.clone().multiplyScalar(.38).add(new THREE.Vector3(0,-.92,0)).normalize();
+   m.position.set(x+out.x*.002,y-len*.25,z+out.z*.002);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);m.scale.z=.45;m.castShadow=true;body.add(m);}}
+ // Feet: two plush ovals poking out in front.
+ for(const s of [-1,1]){const foot=new THREE.Mesh(new THREE.SphereGeometry(1,7,4),bare?black:furPlain(belly));foot.scale.set(.02,.011,.03);foot.position.set(s*.028,.01,.04);foot.rotation.y=s*.15;foot.castShadow=true;root.add(foot);}
+ // Tuft: a few stiff locks standing up and out of the crown.
+ if(!bare)for(let i=0;i<7;i++){const a=i/7*PI*2+r()*.4,lock=prism(.001,.007,.034+r()*.012,furPlain(base.clone().lerp(light,.25).getStyle()),{parent:body,sides:4,x:Math.sin(a)*.006,y:.163,z:Math.cos(a)*.006-.004});
+  lock.rotation.set(Math.cos(a)*.45-.15,0,-Math.sin(a)*.45);}
+ // Ears: a leaf of fur with a lighter inside, pivoting at the side of the head.
+ const ears=[];
+ for(const s of [-1,1]){
+  const pivot=new THREE.Group();pivot.position.set(s*.048,.122,-.006);body.add(pivot);
+  if(bare){prism(.003,.004,.03,black,{parent:pivot,sides:5,x:s*.012,y:.006,rz:-s*1.1});ears.push({pivot,s});continue;}
+  const shape=new THREE.Shape();shape.moveTo(0,-.014);shape.quadraticCurveTo(.05,-.02,.082,.0);shape.quadraticCurveTo(.05,.024,0,.02);shape.lineTo(0,-.014);
+  const leaf=new THREE.ExtrudeGeometry(shape,{depth:.007,bevelEnabled:false,curveSegments:4});leaf.translate(0,0,-.0035);
+  const uvs=leaf.attributes.uv;for(let i=0;i<uvs.count;i++)uvs.setXY(i,uvs.getX(i)/TILE,uvs.getY(i)/TILE);
+  const outer=new THREE.Mesh(leaf,furPlain(color));outer.castShadow=true;
+  const inside=new THREE.Mesh(new THREE.ShapeGeometry(shape,4),furPlain(inner));inside.scale.set(.88,.7,1);inside.position.set(.006,.001,.0037);
+  const ear=new THREE.Group();ear.add(outer,inside);ear.scale.x=s;
+  // Out to the side, lifted, the inside turned forward.
+  ear.rotation.set(0,s*-.35,s*.5);pivot.add(ear);ears.push({pivot,s});
+ }
+ // The face: plate, eyes, lids, lashes, forehead mark, beak.
+ const face=new THREE.Group();face.position.set(0,0,0);body.add(face);
+ const eyeY=bare?.096:.1,eyeZ=bare?.044:.054,eyeX=bare?.021:.022,R=bare?.019:.0175;
+ const lids=[],glows=[];
+ if(!bare){
+  const plateM=plastic(plate);
+  for(const s of [-1,1]){const ring=new THREE.Mesh(new THREE.TorusGeometry(R+.004,.0045,4,12),plateM);ring.position.set(s*eyeX,eyeY,eyeZ+.004);ring.scale.z=.8;face.add(ring);}
+  block(.012,.012,.008,plateM,{parent:face,y:eyeY,z:eyeZ+.006});
+  // The dark mark on the forehead above the plate.
+  const mark=prism(.0055,.0025,.003,plastic('#4a3024'),{parent:face,sides:5,y:eyeY+.027,z:eyeZ-.002,rx:PI/2-.4});mark.scale.set(1.1,1,1.5);
+ }
+ const irisM=plastic(iris),pupil=plastic('#0c0c0e'),shine=new THREE.MeshBasicMaterial({color:'#ffffff'});
+ const lidM=bare?white:plastic(plate),lash=plastic('#141416');
+ for(const s of [-1,1]){
+  const eye=new THREE.Group();eye.position.set(s*eyeX,eyeY,eyeZ);face.add(eye);
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(R,10,7),white);eye.add(ball);
+  if(!bare){
+   // Iris, pupil and glow are caps on the eyeball's front, so a shut lid covers them.
+   const cap=(r,arc,m,seg=10)=>{const c=new THREE.Mesh(new THREE.SphereGeometry(r,seg,3,0,PI*2,0,arc),m);c.rotation.x=PI/2;eye.add(c);return c;};
+   cap(R*1.004,.62,irisM);cap(R*1.008,.3,pupil,8);
+   const hi=new THREE.Mesh(new THREE.CircleGeometry(R*.1,5),shine);hi.position.set(R*.2,R*.22,R*.985);eye.add(hi);
+   glows.push(cap(R*1.012,.66,glow(new THREE.MeshBasicMaterial({color:'#9ad8ff',transparent:true,opacity:0}))).material);
+  }
+  // The lid: a cap over the top half of the eyeball that rolls down over its front.
+  const lid=new THREE.Group();eye.add(lid);
+  const lidCap=new THREE.Mesh(new THREE.SphereGeometry(R*1.07,10,4,0,PI*2,0,PI/2+.08),lidM);lid.add(lidCap);
+  if(!bare)for(let k=0;k<4;k++){const a=(k-1.5)*.42;const l=block(.0012,.009,.0012,lash,{parent:lid,x:Math.sin(a)*R*1.07,y:-.001,z:Math.cos(a)*R*1.07,shadow:false});l.rotation.set(.95,0,-a*.6);}
+  lids.push(lid);
+ }
+ // Beak: upper beak fixed, lower beak hinged; a red mouth between them.
+ const beakM=plastic(bare?'#e8b820':'#f0b830'),mouthM=plastic('#b83a3a');
+ const by=bare?.07:.074,bz=bare?.05:.061;
+ const upper=new THREE.Mesh(new THREE.ConeGeometry(.012,.022,5),beakM);upper.position.set(0,by,bz+.008);upper.rotation.x=PI/2+.5;upper.scale.set(1.25,1,.8);face.add(upper);
+ const jaw=new THREE.Group();jaw.position.set(0,by-.006,bz);face.add(jaw);
+ const lower=new THREE.Mesh(new THREE.ConeGeometry(.0095,.017,5),beakM);lower.position.set(0,-.003,.008);lower.rotation.x=PI/2+1.05;lower.scale.set(1.2,1,.7);jaw.add(lower);
+ const mouth=block(.011,.005,.01,mouthM,{parent:face,y:by-.004,z:bz,shadow:false});
+ // The speaker grille in a bare toy's belly.
+ if(bare){const grill=prism(.017,.017,.004,white,{parent:body,sides:10,y:.045,z:.052,rx:PI/2-.15});
+  for(let k=0;k<6;k++){const a=k/6*PI*2;block(.003,.003,.002,black,{parent:body,x:Math.sin(a)*.008,y:.045+Math.cos(a)*.008,z:.0545,rx:-.15,shadow:false});}
+  block(.003,.003,.002,black,{parent:body,y:.045,z:.0548,rx:-.15,shadow:false});void grill;}
+ const sockets={center:[0,.075,0],top:[0,.165,0],base:[0,0,0],eyes:[0,eyeY,eyeZ+.02],mouth:[0,by,bz+.02],front:[0,.07,.07],
+  gripL:[-.078,.07,0],gripR:[.078,.07,0],grip:[0,-.012,-.01]};
+ return {root,sockets,
+  palmOrientations:{gripR:basis([0,1,0],[-1,0,0]),gripL:basis([0,1,0],[1,0,0]),grip:basis([0,0,1],[0,1,0])},
+  gripCurl:{gripR:[.55,.75],gripL:[.55,.75],grip:[.45,.6]},
+  elbowHints:{gripL:[-.6,-.5,.2],gripR:[.6,-.5,.2]},
+  update(state,t=0){
+   let shut=state.lids??0;
+   for(const b of state.blink??[]){const d=t-b;if(d>=0&&d<.32)shut=Math.max(shut,d<.12?d/.12:d<.2?1:1-(d-.2)/.12);}
+   for(const lid of lids)lid.rotation.x=-.42+shut*(PI/2+.5);
+   const talk=state.talk??0,flap=talk>0?talk*(.55+.45*Math.sin(t*17.3+Math.sin(t*5.1)*2)):0;
+   jaw.rotation.x=flap*.95;mouth.scale.y=1+flap*2.2;mouth.position.y=by-.004-flap*.004;
+   const wig=(state.wiggle??0)*Math.sin(t*9.5)*.22;
+   for(const {pivot,s} of ears)pivot.rotation.z=s*((state.ears??0)+wig);
+   body.rotation.x=(state.tilt??0)+talk*.04*Math.sin(t*6.3);
+   for(const m of glows)m.opacity=(state.glow??0)*.55*(1-shut);
+  }};
 }

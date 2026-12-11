@@ -17,7 +17,7 @@ export const TARGET = Object.freeze({ lufs: -14, truePeak: -1 });
 // Voice: rumble out, light broadband noise reduction, gentle compression.
 export const VOICE_CHAIN = 'highpass=f=80,afftdn=nr=10:nf=-45:tn=1,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=160:makeup=2dB';
 // Ducking keyed from the processed voice: effects dip a little, beds dip more.
-const DUCK = { fx: 'threshold=0.008:ratio=8:attack=20:release=500:knee=4:makeup=1', ambience: 'threshold=0.008:ratio=12:attack=30:release=700:knee=4:makeup=1' };
+export const DUCK = { fx: 'threshold=0.008:ratio=8:attack=20:release=500:knee=4:makeup=1', ambience: 'threshold=0.008:ratio=12:attack=30:release=700:knee=4:makeup=1' };
 
 /** Integrated loudness (LUFS), loudness range and true peak (dBTP) of a file, measured with ebur128. */
 export async function measure(file) {
@@ -28,19 +28,27 @@ export async function measure(file) {
 }
 
 /**
- * Mix `dir` (an export folder with voice.wav, fx.wav, ambience.wav) into `dir/mix/`.
+ * Mix `dir` (an export folder with voice.wav, fx.wav, ambience.wav) into `dir/mix/`. `voiceChain` and `duck`
+ * replace the voice filters and the sidechain settings (long-form episodes add de-essing and duck less).
  * Returns {loudness, before, gainDb, ceilingDb, peakReductionDb, files}.
  */
-export async function mixShort(dir, { target = TARGET, log = () => {} } = {}) {
+export async function mixShort(dir, { target = TARGET, log = () => {}, voiceChain = VOICE_CHAIN, duck = DUCK } = {}) {
   const out = join(dir, 'mix'); await mkdir(out, { recursive: true });
   const src = (n) => join(dir, `${n}.wav`), tmp = (n) => join(out, `${n}.pre.wav`);
   // 1. Processed, ducked stems at unity gain.
   log('  voice chain and ducking');
   // Every stem keeps the exact length of the export (filters may drop or add a partial block at the end).
   const { frames } = await readWav(src('fx')), fit = `apad,atrim=end_sample=${frames}`;
-  await ff(['-i', src('voice'), '-i', src('fx'), '-i', src('ambience'), '-filter_complex',
-    `[0:a]aformat=sample_rates=48000:channel_layouts=stereo,${VOICE_CHAIN},${fit},asplit=3[v][k1][k2];` +
-    `[1:a][k1]sidechaincompress=${DUCK.fx},${fit}[f];[2:a][k2]sidechaincompress=${DUCK.ambience},${fit}[a]`,
+  const hum = await detectHum(src('voice'));
+  log(hum.notches.length ? `  mains hum ${hum.mains} Hz: notching ${hum.notches.map((n) => `${n.f.toFixed(1)} Hz (+${n.db.toFixed(0)} dB)`).join(', ')}` : '  no mains hum');
+  // The cleaned voice is rendered first: the expander's threshold comes from its own noise floor.
+  const cleaned = join(out, 'voice.clean.wav');
+  await ff(['-i', src('voice'), '-af', `aformat=sample_rates=48000:channel_layouts=stereo,${[hum.filter, voiceChain].filter(Boolean).join(',')}`, '-c:a', 'pcm_f32le', cleaned]);
+  const gate = expander(await readWav(cleaned));
+  log(gate.filter ? `  expander: noise ${gate.floorDb.toFixed(0)} dB, speech ${gate.speechDb.toFixed(0)} dB, pauses down ${EXPANDER_RANGE_DB} dB below ${gate.thresholdDb.toFixed(0)} dB` : '  expander off (speech too close to the noise)');
+  await ff(['-i', cleaned, '-i', src('fx'), '-i', src('ambience'), '-filter_complex',
+    `[0:a]${gate.filter || 'anull'},${fit},asplit=3[v][k1][k2];` +
+    `[1:a][k1]sidechaincompress=${duck.fx},${fit}[f];[2:a][k2]sidechaincompress=${duck.ambience},${fit}[a]`,
     '-map', '[v]', '-c:a', 'pcm_f32le', tmp('voice'), '-map', '[f]', '-c:a', 'pcm_f32le', tmp('fx'), '-map', '[a]', '-c:a', 'pcm_f32le', tmp('ambience')]);
   const sum = async (files, file, extra = []) => ff([...files.flatMap((f) => ['-i', f]), '-filter_complex', `${files.map((_, i) => `[${i}:a]`).join('')}amix=inputs=${files.length}:normalize=0:duration=longest${extra.length ? ',' + extra.join(',') : ''}[m]`, '-map', '[m]', '-c:a', 'pcm_f32le', file]);
   const pre = ['voice', 'fx', 'ambience'].map(tmp);
@@ -64,8 +72,80 @@ export async function mixShort(dir, { target = TARGET, log = () => {} } = {}) {
     if (!peakOk) ceilingDb -= loudness.truePeak - target.truePeak + .1;
     gainDb += target.lufs - loudness.lufs;
   }
-  for (const f of [...pre, join(out, 'sum.pre.wav')]) await rm(f, { force: true });
+  for (const f of [...pre, join(out, 'sum.pre.wav'), cleaned]) await rm(f, { force: true });
   return { loudness, before, gainDb, ceilingDb, peakReductionDb: reduction, files: { mix: join(out, 'mix.wav'), voice: join(out, 'voice.wav'), fx: join(out, 'fx.wav'), ambience: join(out, 'ambience.wav') } };
+}
+
+/**
+ * Mains hum in a voice recording: steady tones at 50 or 60 Hz and their multiples. The quietest non-silent
+ * half-second windows (pauses, where hum is most audible) are measured with Goertzel filters; hum counts
+ * when one of the first three harmonics stands HUM_DB above the spectrum a few hertz to either side. Returns {mains, notches:[{f, db}], filter}
+ * where `filter` is an ffmpeg chain of narrow band-reject notches, or '' when there is no hum.
+ */
+const HUM_DB = 6, HUM_HARMONIC_DB = 3, HUM_HARMONICS = 10;
+export async function detectHum(file) {
+  const rate = 8000, win = rate / 2;
+  const { stdout } = await run('ffmpeg', ['-hide_banner', '-nostdin', '-i', file, '-ac', '1', '-ar', String(rate), '-f', 'f32le', '-'], { encoding: 'buffer', maxBuffer: 1 << 30 });
+  const x = new Float32Array(stdout.buffer.slice(stdout.byteOffset, stdout.byteOffset + (stdout.byteLength & ~3)));
+  const windows = [];
+  for (let s = 0; s + win <= x.length; s += win) {
+    let e = 0; for (let i = s; i < s + win; i++) e += x[i] * x[i];
+    const rms = Math.sqrt(e / win);
+    if (rms > 1e-5) windows.push({ s, rms });
+  }
+  const none = { mains: null, notches: [], filter: '' };
+  if (windows.length < 4) return none;
+  windows.sort((a, b) => a.rms - b.rms);
+  const quiet = windows.slice(0, Math.max(4, Math.round(windows.length * .25)));
+  // Hann-windowed Goertzel power at f, averaged over the quiet windows.
+  const hann = Float32Array.from({ length: win }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / (win - 1)));
+  const power = (f) => {
+    const c = 2 * Math.cos(2 * Math.PI * f / rate); let sum = 0;
+    for (const { s } of quiet) {
+      let p1 = 0, p2 = 0;
+      for (let i = 0; i < win; i++) { const p0 = x[s + i] * hann[i] + c * p1 - p2; p2 = p1; p1 = p0; }
+      sum += p1 * p1 + p2 * p2 - c * p1 * p2;
+    }
+    return sum / quiet.length + 1e-20;
+  };
+  // Mains drifts by a fraction of a hertz: take the strongest bin near each nominal harmonic.
+  const peak = (f) => { let best = { f, p: 0 }; for (let d = -1; d <= 1; d += .25) { const p = power(f + d); if (p > best.p) best = { f: f + d, p }; } return best; };
+  const prominence = ({ f, p }) => 10 * Math.log10(p / ((power(f - 6) + power(f + 6) + power(f - 9) + power(f + 9)) / 4));
+  const scan = (mains) => Array.from({ length: HUM_HARMONICS }, (_, k) => { const pk = peak(mains * (k + 1)); return { f: pk.f, db: prominence(pk) }; });
+  const candidates = [50, 60].map((mains) => ({ mains, harmonics: scan(mains) }));
+  const score = (c) => c.harmonics.slice(0, 3).reduce((a, h) => a + Math.max(0, h.db), 0);
+  const best = candidates.sort((a, b) => score(b) - score(a))[0];
+  if (best.harmonics.slice(0, 3).every((h) => h.db < HUM_DB)) return none;
+  // Once hum is confirmed, weaker harmonics of the same mains are notched too.
+  const notches = best.harmonics.filter((h) => h.db >= HUM_HARMONIC_DB);
+  // Each notch is cut twice for depth; ~4 Hz wide, so voice energy between harmonics is untouched.
+  const filter = notches.flatMap(({ f }) => Array(2).fill(`bandreject=f=${f.toFixed(2)}:width_type=h:w=4`)).join(',');
+  return { mains: best.mains, notches, filter };
+}
+
+/**
+ * Downward expander for the cleaned voice: the room noise left in the pauses of a take is pushed down towards
+ * the digital silence between takes, so beat boundaries stop being audible as noise switching on and off.
+ * The noise floor is the quiet end of the take's 20 ms levels (digital silence excluded), speech the loud end;
+ * the threshold sits a little above the noise. Returns {filter, floorDb, speechDb, thresholdDb}; '' when speech
+ * does not stand clear of the noise (an expander would chew the words).
+ */
+const EXPANDER_RANGE_DB = 30;
+function expander({ channels, sampleRate, frames, samples }) {
+  const win = Math.round(sampleRate * .02), levels = [];
+  for (let s = 0; s + win <= frames; s += win) {
+    let e = 0; for (let i = s * channels; i < (s + win) * channels; i++) e += samples[i] * samples[i];
+    const rms = Math.sqrt(e / (win * channels));
+    if (rms > 1e-6) levels.push(20 * Math.log10(rms));
+  }
+  if (levels.length < 50) return { filter: '' };
+  levels.sort((a, b) => a - b);
+  const floorDb = levels[Math.floor(levels.length * .1)], speechDb = levels[Math.floor(levels.length * .9)];
+  if (speechDb - floorDb < 18) return { filter: '', floorDb, speechDb };
+  const thresholdDb = Math.min(floorDb + 8, speechDb - 18);
+  const lin = (db) => (10 ** (db / 20)).toFixed(6);
+  const filter = `agate=threshold=${lin(thresholdDb)}:range=${lin(-EXPANDER_RANGE_DB)}:ratio=3:attack=5:release=250:knee=4:detection=rms`;
+  return { filter, floorDb, speechDb, thresholdDb };
 }
 
 /** Float WAV reader for the files this module writes (pcm_f32le, interleaved). */

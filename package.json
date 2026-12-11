@@ -18,6 +18,8 @@
     "short": "npm run short --workspace shorts --",
     "saver": "node avatar/scripts/saver.js",
     "longform": "node longform/studio/server.mjs",
-    "longform:review": "vite longform --host 127.0.0.1 --port 5185 --strictPort"
+    "longform:review": "vite longform --host 127.0.0.1 --port 5185 --strictPort",
+    "longform:cut": "node longform/edit/assemble.mjs",
+    "longform:channel": "node longform/channel/render.mjs"
   }
 }

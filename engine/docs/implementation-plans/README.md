@@ -19,4 +19,3 @@ Story mode plans:
 | [Story mode](story-mode.md) | First pass implemented |
 | [Story look: light, surface materials and the American street](street-look.md) | Planned |
 | [Story visual coherence: characters, light and motion](story-visual-coherence.md) | Proposed; implementation outstanding |
-| [Story world rules: a world that cannot produce the defects](story-world-rules.md) | In progress. Reference episode verified, load-path validation removed |

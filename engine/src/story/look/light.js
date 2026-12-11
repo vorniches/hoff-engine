@@ -125,6 +125,17 @@ export const LIGHT_PRESETS=Object.freeze({
   exposure:1.0,
   post:{saturation:1.05,contrast:1.12,bloomStrength:0,vignette:.3,grain:.03},
  }),
+ // A Midwest summer afternoon over a city interstate: a high sun from the west behind east-bound traffic,
+ // a pale humid sky, and a thin haze that still lets the downtown towers and the Arch read kilometres away.
+ 'interstate-summer':Object.freeze({
+  sun:{elevation:50,azimuth:200,color:'#fff0da',intensity:3.1},
+  sky:{color:'#c8dbf2',ground:'#9a9480',intensity:1.4},
+  haze:{color:'#d4dde6',density:.00042},
+  dome:{top:'#4f8ed8',horizon:'#dde8f2',glow:'#fff6e4',glowSize:.06},
+  environment:.25,
+  exposure:1.02,
+  post:{saturation:1.08,contrast:1.05},
+ }),
  // Victorian mallee at midday in summer: a hard white sun almost overhead, a deep blue sky, red sand
  // bouncing warm light up into the shade, thin haze only towards the horizon.
  'outback-noon':Object.freeze({

@@ -38,7 +38,7 @@ export function createBlockExterior(options={}){
   const frame=photoMat('metal-panels',{color:'#8a8e94',metal:.6,rough:.4});
   const g=new THREE.PlaneGeometry(W,H),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*W/10,uv.getY(i)*H/6.25);
   block(W,H,12,[frame,frame,frame,frame,frame,frame],{parent:scene,y:H/2,z:-6.02});
-  const glassMat=new THREE.MeshStandardMaterial({map:photoTexture('glass-curtain'),roughness:.25,metalness:.35,color:o.night?'#7a8498':'#e8ecf2'});
+  const glassMat=new THREE.MeshStandardMaterial({map:photoTexture('glass-curtain'),roughness:.25,metalness:.35,color:o.glassColor??(o.night?'#7a8498':'#e8ecf2')});
   const front=new THREE.Mesh(g,glassMat);front.position.set(0,H/2,.0);scene.add(front);
   const lobbyH=Math.min(H,o.floorH*1.1),lg=new THREE.PlaneGeometry(W,lobbyH),luv=lg.attributes.uv;
   for(let i=0;i<luv.count;i++)luv.setXY(i,luv.getX(i)*W/10,luv.getY(i)*lobbyH/6.25);

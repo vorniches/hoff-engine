@@ -1,16 +1,53 @@
 {
  "story": "iphone-golden-path",
  "beats": [
-  {"id": "hook", "vo": "In January 2007, Steve Jobs walks on stage with the first iPhone – and in the fifth row, the engineers who built it are passing round a flask of Scotch."},
-  {"id": "broken", "vo": "Because the phone in his hand barely works. All week at rehearsals it freezes, drops calls and shuts itself down."},
-  {"id": "path", "vo": "So the engineers find the one order of steps it survives, and they call it the golden path."},
-  {"id": "order", "vo": "Send an email, then open the web, and the phone holds. Do it the other way round, and it can crash."},
-  {"id": "bars", "vo": "The phone is hard-coded to always show five bars, and AT&T rolls a cell tower of its own up to the hall."},
-  {"id": "spares", "vo": "A row of spare iPhones waits on stage, in case the one in his hand runs out of memory."},
-  {"id": "flask", "vo": "On the day, Andy Grignon, who built the phone's radios, sits in the fifth row with that flask."},
-  {"id": "shots", "vo": "Every time a part of the demo goes through, the engineer who built it takes a shot."},
-  {"id": "call", "vo": "Then Jobs makes a live call over Grignon's radios – to a Starbucks, ordering four thousand lattes to go."},
-  {"id": "finale", "vo": "The finale chains it all together – music, two calls, a photo, the web and back to the music – and the phone holds."},
-  {"id": "end", "vo": "The fifth row drains the flask. Six months later the iPhone goes on sale, to millions of people who tap things in any order they like."}
+  {
+   "id": "hook",
+   "vo": "January 2007. Steve Jobs walks on stage with the first iPhone – and in the fifth row, the engineers who built it are passing round a flask of Scotch."
+  },
+  {
+   "id": "broken",
+   "vo": "Because the phone in his hand barely works. All week at rehearsals it freezes, drops calls and shuts itself down."
+  },
+  {
+   "id": "path",
+   "vo": "So the engineers find the one order of steps it survives, and they call it the golden path."
+  },
+  {
+   "id": "order",
+   "vo": "Send an email, then open the web, and the phone holds. Do it the other way round, and it can crash."
+  },
+  {
+   "id": "bars",
+   "vo": "The phone is hard-coded to always show five bars, and AT&T rolls a cell tower of its own up to the hall."
+  },
+  {
+   "id": "spares",
+   "vo": "A row of spare iPhones waits on stage, in case the one in his hand runs out of memory."
+  },
+  {
+   "id": "flask",
+   "vo": "On the day, Andy Grignon, who built the phone's radios, sits in the fifth row with that flask."
+  },
+  {
+   "id": "shots",
+   "vo": "Every time a part of the demo goes through, the engineer who built it takes a shot."
+  },
+  {
+   "id": "call",
+   "vo": "Then Jobs makes a live call over Grignon's radios – to a Starbucks, ordering four thousand lattes to go."
+  },
+  {
+   "id": "finale",
+   "vo": "The finale chains it all together – music, two calls, a photo, the web and back to the music – and the phone holds."
+  },
+  {
+   "id": "end",
+   "vo": "The fifth row drains the flask. Six months later the iPhone goes on sale, to millions of people who tap things in any order they like."
+  },
+  {
+   "id": "punch",
+   "vo": "Remember this next time you want to polish your MVP."
+  }
  ]
 }

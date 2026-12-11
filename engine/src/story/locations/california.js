@@ -105,7 +105,11 @@ export function createKitchen({view='view-day',ceiling=false,lamp=false}={}) {
 }
 
 /** Public agency counter, with office partitions and a recessed service window. */
-export function createServiceCounter() {
+/**
+ * Option `signs` ({main, window, display: arrays of lines}) replaces the hall's sign texts, so the same
+ * counter serves as another public office (an agency's staff security office). Default: a California DMV.
+ */
+export function createServiceCounter({signs={}}={}) {
   const wall=photoMat('painted-plaster',{color:'#decfb4'}),oak=photoMat('wood-paneling',{color:'#ad8861'});
   const steel=photoMat('metal-grime',{color:'#838986'}),edge=photoMat('plastic',{color:'#394a47'});
   const scene=room(photoMat('paving',{color:'#aaada2'}),wall);
@@ -121,7 +125,7 @@ export function createServiceCounter() {
   block(7,.09,.08,steel,{parent:scene,y:1.10,z:-2.77});
   block(7,.06,6,photoMat('ceiling-tiles',{color:'#dad9ca'}),{parent:scene,y:2.85,tile:.65});
   for(const x of [-1.6,.95])block(.48,.045,1.12,new THREE.MeshBasicMaterial({color:'#fff3ce'}),{parent:scene,x,y:2.80,z:-1.30});
-  label(2.42,.43,['CALIFORNIA DMV'],'#365451','#f6f1db',-.24,2.12,-2.81);
+  label(2.42,.43,signs.main??['CALIFORNIA DMV'],'#365451','#f6f1db',-.24,2.12,-2.81);
   for(const x of [-2.63,2.48]){
     block(.84,1.35,.49,steel,{parent:scene,x,y:.675,z:-2.50});
     for(let i=0;i<4;i++){
@@ -143,13 +147,13 @@ export function createServiceCounter() {
     block(w,.025,.039,steel,{parent:scene,x,y:base});
   }
   block(5.12,.12,.17,edge,{parent:scene,y:2.34});
-  label(.90,.20,['REGISTRATION'],'#35534f','#f6f0dc',0,2.35,.091);
+  label(.90,.20,signs.window??['REGISTRATION'],'#35534f','#f6f0dc',0,2.35,.091);
   // Slotted forms rack and the public copy of the service notice.
   for(let i=0;i<3;i++){
     block(.25,.22,.032,photoMat('paper',{color:'#e4ddc4'}),{parent:scene,x:-1.25+i*.027,y:1.10+i*.019,z:-.05,rx:-.21});
   }
   block(.42,.075,.16,edge,{parent:scene,x:-1.23,y:1.016,z:-.04});
-  label(.64,.39,['NOW SERVING','B 047'],'#263834','#e7ba77',1.50,1.82,-2.80);
+  label(.64,.39,signs.display??['NOW SERVING','B 047'],'#263834','#e7ba77',1.50,1.82,-2.80);
   return {scene,light:'office-morning',shadowMap:2048};
 }
 
@@ -189,8 +193,8 @@ export function createBackOffice(){
   block(.42,.24,.38,beige,{parent:scene,x:.62,y:.87,z:-1.06});
   block(.3,.012,.2,dark,{parent:scene,x:.62,y:.996,z:-1.0,shadow:false});
   block(.016,.016,.01,glow(new THREE.MeshBasicMaterial({color:'#62e07a'})),{parent:scene,x:.78,y:.95,z:-.866,shadow:false});
-  // Office chair, pushed in.
-  officeChair(scene,-.62,.05);
+  // Office chair, pushed in; a person sits on it at 'processor.chair', facing the desk.
+  officeChair(scene,-.62,.05,'processor.seat');
   // Neighbouring cubicles, dark: desks with monitors off, chairs.
   for(const [x,z,ry] of [[-2.3,-.91,0],[2.5,-.91,0],[-2.3,2.1,PI],[-.2,2.1,PI]]){
     const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
@@ -206,12 +210,13 @@ export function createBackOffice(){
     block(.62,1.32,.46,steelGrey,{parent:scene,x:-3.18,y:.66,z,ry:PI/2});
     for(let k=0;k<4;k++)block(.12,.025,.02,rail,{parent:scene,x:-2.94,y:.25+k*.31,z});
   }
-  return {scene,light:'office-night',shadowMap:1024};
+  const anchors={'processor.chair':{p:[-.62,.05],ry:Math.PI,kind:'seat',support:'processor.seat'}};
+  return {scene,light:'office-night',shadowMap:1024,anchors};
 }
 
-function officeChair(parent,x,z){
+function officeChair(parent,x,z,surface=false){
   const fabric=photoMat('fabric',{color:'#2f3434'}),metal=photoMat('metal-panels',{color:'#4a4d4e'});
-  block(.48,.08,.46,fabric,{parent,x,y:.47,z});
+  block(.48,.08,.46,fabric,{parent,x,y:.47,z,surface});
   block(.46,.5,.07,fabric,{parent,x,y:.8,z:z+.24});
   prism(.025,.025,.4,metal,{parent,x,y:.25,z,sides:6});
   for(let k=0;k<5;k++){const a=k*2*PI/5;block(.32,.03,.04,metal,{parent,x:x+Math.cos(a)*.15,y:.05,z:z+Math.sin(a)*.15,ry:-a});}

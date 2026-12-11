@@ -1,10 +1,18 @@
 import * as THREE from 'three';
 import { RIG } from './model.js';
 
+export const WALK_PHASE_PER_METRE=4.8;
 const P=(o)=>o;
 const HANDSET_HOLD=P({hipsY:.94,torso:.04,head:[.14,0],aL:[0,.06,-.25],aR:[-.66,-.12,-.92],lL:[0,0],lR:[0,0],screenHand:1});
+// Audience hands rest on the forward part of each thigh, inside the seat width.
+const AUDIENCE={seated:true,hipsY:.5,torso:-.05,head:[0,0],aL:[-.15,-.12,-.98],aR:[-.15,.12,-.98],lL:[-1.5,1.45],lR:[-1.5,1.45]};
 /** Named poses. Angles in radians. Thigh/shoulder rx < 0 swings forward; knee rx > 0 bends back; elbow rx < 0 bends forward. */
 export const POSES={
+ sitAudience:P({...AUDIENCE,thighL:1,thighR:1}),
+ sitAudienceHoldR:P({...AUDIENCE,thighL:1}),
+ sitAudienceHoldL:P({...AUDIENCE,thighR:1}),
+ sitAudienceSipR:P({...AUDIENCE,head:[-.12,0],thighL:1}),
+ sitAudienceSipL:P({...AUDIENCE,head:[-.12,0],thighR:1}),
  stand:P({hipsY:.94,torso:0,head:[0,0],aL:[.015,.11,-.16],aR:[-.075,-.07,-.25],lL:[0,0],lR:[0,0]}),
  walk:P({hipsY:.94,torso:.04,head:[0,0],aL:[0,.06,-.25],aR:[0,-.06,-.25],lL:[0,0],lR:[0,0],cycle:'walk'}),
  run:P({hipsY:.92,torso:.2,head:[-.1,0],aL:[0,.1,-1.3],aR:[0,-.1,-1.3],lL:[0,0],lR:[0,0],cycle:'run'}),
@@ -51,6 +59,7 @@ export const POSES={
  phone:P({hipsY:.94,torso:0,head:[.05,.12],aL:[.05,.08,-.08],aR:[-.55,-.2,-1.9],lL:[0,0],lR:[0,0]}),
  sitPhoneL:P({seated:true,hipsY:.5,torso:.05,head:[.05,-.12],aL:[-.55,.2,-1.9],aR:[-.45,-.12,-.6],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
  sitSip:P({seated:true,hipsY:.5,torso:-.04,head:[-.1,0],aL:[-.45,.12,-.6],aR:[-.55,-.2,-1.9],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
+ sitSipL:P({seated:true,hipsY:.5,torso:-.04,head:[-.1,0],aL:[-.55,.2,-1.9],aR:[-.45,-.12,-.6],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
  sitPhoneSip:P({seated:true,hipsY:.5,torso:-.04,head:[-.1,-.1],aL:[-.55,.2,-1.9],aR:[-.55,-.2,-1.9],lL:[-1.5,1.45],lR:[-1.5,1.45]}),
  // Choking on a drink while on the phone: lurching forward, the head turned away from the phone.
  sitPhoneChoke:P({seated:true,hipsY:.5,torso:.12,head:[.12,.42],aL:[-.55,.2,-1.9],aR:[-.9,-.3,-1.2],lL:[-1.5,1.45],lR:[-1.5,1.45],brow:.025}),
@@ -95,6 +104,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 function blendPose(a,b,t){
  const out={};for(const k of Object.keys(b)){const va=a[k]??b[k],vb=b[k];out[k]=Array.isArray(vb)?vb.map((v,i)=>lerp(va[i]??v,v,t)):typeof vb==='number'?lerp(va??vb,vb,t):vb;}
  if(a.brow!==undefined&&b.brow===undefined)out.brow=lerp(a.brow,0,t);
+ for(const key of ['thighL','thighR'])out[key]=lerp(a[key]??0,b[key]??0,t);
  return out;
 }
 
@@ -184,6 +194,15 @@ export function applyPose(actor,{from,to,blend,phase=0,time=0}){
   const f=actor.arms[key].fingers;if(!f)continue;
   const typing=cycle==='type',[k0,k1]=typing?CURL.type:CURL.rest,tap=typing?typingMotion(time,key,typingSeed(actor.root.name)).curl:0;
   f[0].rotation.x=k0+tap*.7;f[1].rotation.x=k1+tap*.5;
+ }
+ // Thigh contacts anchor the resting palms to the legs.
+ for(const side of ['L','R']){
+  const weight=p['thigh'+side]??0;if(weight<=0)continue;
+  const point=actor.legs[side].thigh.localToWorld(new THREE.Vector3(0,-.28,.13));
+  const palm=actor.root.getWorldQuaternion(new THREE.Quaternion()).multiply(
+   new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-Math.PI/2));
+  solveArm(actor,side,point,weight,palm,[-.3,-1,-.1]);
+  gripFingers(actor,side,[.08,.12],weight);
  }
  // Body-relative gestures follow the animated head at every point in the blend.
  for (const [name, offset] of Object.entries(FACE_GESTURES)) {

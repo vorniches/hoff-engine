@@ -148,7 +148,12 @@ export function createDarkRoom(){
  */
 export const LIVING={standY:.52,stand:[0,-1.74],tv:[0,-1.76],console:[.78,-1.28],table:[0,.35],tableY:.42,couch:[-.05,1.38],
  deskY:.74,desk:[-1.8,-1.62],deskChair:[-1.8,-1.0],window:{z:.35,w:1.4,sill:.85,h:1.3},door:{z:-.9,w:.82,h:2.05},bar:{x:4.07,y:1.22,z:-.9},bath:[3.62,-.9]};
-export function createLivingRoom(){
+/**
+ * Options: `leather` (a dark brown leather couch instead of the fabric one), `view` (the photo behind the
+ * window, `view-street-night` by default), `day` (daylight through the window: the lamps are off, light
+ * preset `office-morning`). Two more seats on the couch's cushions: `living.couchL`, `living.couchR`.
+ */
+export function createLivingRoom({leather=false,view='view-street-night',day=false}={}){
  const scene=new THREE.Scene(),L=LIVING,XA=-2.4,XB=2.4,ZA=-2,ZB=2.2,C=2.45;
  const wallMat=photoMat('painted-plaster',{color:'#c8bca8',rough:.95}),trim=photoMat('wood',{color:'#ece8de',rough:.6});
  block(XB-XA,.1,ZB-ZA,photoMat('cloth',{color:'#a89a7e',rough:1}),{parent:scene,y:-.05,tile:.5,surface:'living.floor'});
@@ -159,7 +164,7 @@ export function createLivingRoom(){
  const {z:wz,w:ww,sill,h:wh}=L.window;
  for(const [a,b] of [[ZA,wz-ww/2],[wz+ww/2,ZB]])wall(b-a,C,XA-.05,C/2,(a+b)/2,PI2);
  wall(ww,sill,XA-.05,sill/2,wz,PI2);wall(ww,C-sill-wh,XA-.05,sill+wh+(C-sill-wh)/2,wz,PI2);
- panel(ww+2.6,wh+1.5,new THREE.MeshBasicMaterial({map:photoTexture('view-street-night'),color:'#b0aca8'}),{parent:scene,x:XA-1.8,y:sill+wh/2+.2,z:wz,ry:PI2});
+ panel(ww+2.6,wh+1.5,new THREE.MeshBasicMaterial({map:photoTexture(view),color:day?'#e8e6e2':'#b0aca8'}),{parent:scene,x:XA-1.8,y:sill+wh/2+.2,z:wz,ry:PI2});
  for(const dz of [-ww/2,ww/2])block(.08,wh,.06,trim,{parent:scene,x:XA,y:sill+wh/2,z:wz+dz,ry:PI2});
  for(const y of [sill,sill+wh])block(ww+.06,.06,.1,trim,{parent:scene,x:XA,y,z:wz,ry:PI2});
  const bl=new THREE.Group();bl.position.set(XA+.07,sill+wh/2,wz);bl.rotation.y=PI2;scene.add(bl);blinds(bl,{w:ww-.04,h:wh-.04,open:.5,color:'#e4e0d6'});
@@ -202,7 +207,7 @@ export function createLivingRoom(){
  for(const ox of [-.45,.45])for(const oz of [-.22,.22])block(.045,L.tableY-.035,.045,lam,{parent:scene,x:tx+ox,y:(L.tableY-.035)/2,z:tz+oz});
  // Couch facing the television.
  const couch=new THREE.Group();couch.position.set(L.couch[0],0,L.couch[1]+.08);couch.rotation.y=PI;scene.add(couch);
- const cloth=photoMat('cloth',{color:'#7a6a58',rough:1});
+ const cloth=leather?photoMat('leather',{color:'#5a3626',rough:.55}):photoMat('cloth',{color:'#7a6a58',rough:1});
  block(2.0,.24,.9,cloth,{parent:couch,y:.17,tile:.5});
  for(const x of [-.48,.48])block(.94,.14,.66,cloth,{parent:couch,x,y:.36,z:.09,tile:.5,surface:'living.couch.seat'});
  block(2.0,.5,.24,cloth,{parent:couch,y:.6,z:-.33,tile:.5});
@@ -220,17 +225,25 @@ export function createLivingRoom(){
  prism(.13,.14,.025,steel,{parent:scene,x:lampX,y:.0125,z:lampZ,sides:10});
  prism(.012,.012,1.45,steel,{parent:scene,x:lampX,y:.74,z:lampZ,sides:6});
  prism(.13,.2,.26,photoMat('cloth',{color:'#e8dcc0',rough:1,emissive:'#ffcf8a',emissiveIntensity:.55}),{parent:scene,x:lampX,y:1.55,z:lampZ,sides:10,open:true});
- coronaSprite('#ffd8a0',.5,{parent:scene,x:lampX,y:1.5,z:lampZ,opacity:.45});
- const lampLight=new THREE.PointLight('#ffc888',4.2,6.5,1.2);lampLight.position.set(lampX,1.45,lampZ);scene.add(lampLight);
- // Bounce from the lamp off the ceiling, so the room reads at night.
- const bounce=new THREE.PointLight('#d8c0a0',1.6,7,1.1);bounce.position.set(.4,2.2,.2);scene.add(bounce);
- const street=new THREE.PointLight('#8a98b8',1.2,5,1.3);street.position.set(XA+.4,1.6,wz);scene.add(street);
+ if(!day){
+  coronaSprite('#ffd8a0',.5,{parent:scene,x:lampX,y:1.5,z:lampZ,opacity:.45});
+  const lampLight=new THREE.PointLight('#ffc888',4.2,6.5,1.2);lampLight.position.set(lampX,1.45,lampZ);scene.add(lampLight);
+  // Bounce from the lamp off the ceiling, so the room reads at night.
+  const bounce=new THREE.PointLight('#d8c0a0',1.6,7,1.1);bounce.position.set(.4,2.2,.2);scene.add(bounce);
+  const street=new THREE.PointLight('#8a98b8',1.2,5,1.3);street.position.set(XA+.4,1.6,wz);scene.add(street);
+ }else{
+  // Daylight from the window: a broad cool fill from the left wall and a soft bounce off the floor.
+  const sky=new THREE.PointLight('#e8f0ff',6,7,1.1);sky.position.set(XA+.5,1.7,wz);scene.add(sky);
+  const bounce=new THREE.PointLight('#f0e4d0',2.2,7,1.1);bounce.position.set(.6,2.1,.4);scene.add(bounce);
+ }
  scene.traverse(n=>{if(n.isMesh)n.receiveShadow=true;});
  const anchors={
   'living.couch':{p:L.couch,ry:PI,kind:'seat',support:'living.couch.seat'},
+  'living.couchL':{p:[L.couch[0]+.48,L.couch[1]],ry:PI,kind:'seat',support:'living.couch.seat'},
+  'living.couchR':{p:[L.couch[0]-.48,L.couch[1]],ry:PI,kind:'seat',support:'living.couch.seat'},
   'living.desk':{p:L.deskChair,ry:PI,kind:'seat',support:'living.desk.seat'},
   'living.console':{p:[L.console[0],L.console[1]+.62],ry:PI,kind:'spot'},
   'living.bath':{p:L.bath,ry:PI2,kind:'spot'},
  };
- return {scene,light:'room-night',shadowMap:2048,ambience:{beds:[],extras:[]},anchors,layout:{...LIVING}};
+ return {scene,light:day?'office-morning':'room-night',shadowMap:2048,ambience:{beds:[],extras:[]},anchors,layout:{...LIVING}};
 }

@@ -1,0 +1,16 @@
+{
+ "story": "jeep-hack",
+ "beats": [
+  {"id": "highway", "vo": "In July 2015, Andy Greenberg, a Wired reporter who covers hackers, is doing seventy on the highway through St. Louis –"},
+  {"id": "listen", "vo": "and his Jeep is about to stop listening to him. He signed up for this."},
+  {"id": "couch", "vo": "Ten miles west, on a couch, sit Charlie Miller, a former NSA hacker, and Chris Valasek, who researches car security for a living."},
+  {"id": "prius", "vo": "Two years earlier they hijacked a Prius with a laptop wired in under its dashboard, and carmakers shrugged – a hacker would have to be sitting in your car."},
+  {"id": "air", "vo": "So this time there's no wire. They get in through the Jeep's own cellular connection, from anywhere in the country."},
+  {"id": "blast", "vo": "First the vents blast cold air at full power, then the radio jumps to a hip-hop station at full volume, and the knob does nothing."},
+  {"id": "wipers", "vo": "The wipers come on, washer fluid floods the windscreen, and the dashboard screen shows a photo of the two hackers in tracksuits."},
+  {"id": "cut", "vo": "Then they cut the transmission. He floors the pedal, the engine just roars, and the Jeep slows to a crawl – on a long overpass with no shoulder."},
+  {"id": "semi", "vo": "Cars swerve around him honking, an eighteen-wheeler fills the mirror, and Greenberg grabs his phone and begs them to stop."},
+  {"id": "recall", "vo": "Within days, Chrysler recalls 1.4 million cars, and the fix for a car that was hacked over the air comes the old-fashioned way – by mail."},
+  {"id": "end", "vo": "In the envelope is a USB stick, and owners are asked to do the one thing security people beg everyone never to do – plug it in."}
+ ]
+}

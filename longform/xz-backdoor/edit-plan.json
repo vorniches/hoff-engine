@@ -12,7 +12,7 @@
     },
     "statement": {
       "source": "research/project-statement.html",
-      "task": "Prepare the facts section and the repository note."
+      "task": "Keep the project heading, Lasse Collin byline and sentence attributing both release archives to Jia Tan in one legible excerpt. Use the repository section for the later contrast."
     },
     "patch": {
       "source": "research/first-patch.html",
@@ -31,45 +31,54 @@
       "task": "Crop the March 27 and 28 distribution entries."
     },
     "debian_request": {
-      "source": "https://bugs.debian.org/1067708",
-      "task": "Retrieve and crop the original request, sender and date."
+      "source": "research/debian-request.html",
+      "task": "Capture Hans Jansen’s name and the date from the original Debian issue."
     },
     "interview": {
-      "source": "https://www.wired.com/story/jia-tan-xz-backdoor/",
-      "task": "Prepare a short readable excerpt of Raiu's attributed remarks."
+      "source": "research/wired-interview.html",
+      "task": "Crop Raiu’s remarks directly from the original WIRED page."
     },
     "time_study": {
-      "source": "https://rheaeve.substack.com/p/xz-backdoor-times-damned-times-and",
-      "task": "Capture the time-zone study and Joey Hess's comment from the same thread."
+      "source": "research/time-zone-study.html",
+      "task": "Crop the time-zone analysis and Hess’s comment directly from the source page."
     },
     "ssh_diagram": {
       "source": "research/disclosure.html",
       "task": "Build one continuous character-free Hoff diagram with two cueable states: library loading and privilege before login. Render to the selected voice take after timing is known."
     },
-    "test_evidence": {
-      "source": "https://www.fhnw.ch/plattformen/imvs/wp-content/uploads/sites/329/Cybererdbeben_openssh.pdf#page=21",
-      "reference": "https://www.youtube.com/watch?v=vV_WdTBbww4",
-      "task": "Prepare a readable crop of the passage on slide 21 identifying the demonstration and the replacement key. Keep the source attribution visible."
-    },
     "test_result": {
-      "source": "https://youtu.be/vV_WdTBbww4?t=492",
-      "task": "Frame the result file at 8:12 so uid=0(root) is legible."
+      "source": "https://youtu.be/vV_WdTBbww4?t=478",
+      "footage": "inserts/footage/llt-root.mp4",
+      "credit": "Low Level, \"revealing the features of the XZ backdoor\" (YouTube, 2024-04-03), 7:58-8:22",
+      "task": "Full-screen footage of the controlled demonstration: xzbot sends the command, then cat prints uid=0(root). Crop to the terminal's top-left region so the output reads at player size, and land the root line on the spoken result."
     },
     "debian_advisory": {
-      "source": "https://lists.debian.org/debian-security-announce/2024/msg00057.html",
-      "task": "Crop the March 29 advisory around the stable release assessment and the affected branches."
+      "source": "research/debian-advisory.html",
+      "task": "Capture the affected branches and the assessment for stable from the official advisory."
     },
     "channel_intro": {
       "source": "../channel/intro/intro.mp4",
       "task": "Use the rendered XZ intro after the opening line. For another episode, set its title on the separate overlay.",
       "cleanPicture": "../channel/intro/picture.mp4",
-      "titleLayer": "../channel/intro/title.ass"
+      "titleLayer": "../channel/intro/title.ass",
+      "music": {
+        "source": "../../automation.mp3",
+        "start": 0,
+        "duration": 10,
+        "fadeOut": 2
+      }
     },
     "channel_outro": {
       "source": "../channel/outro/outro.mp4",
       "task": "Use the rendered rooftop pass and mix the approved channel sign-off when recorded.",
       "cleanPicture": "../channel/outro/picture.mp4",
-      "titleLayer": "../channel/outro/title.ass"
+      "titleLayer": "../channel/outro/title.ass",
+      "music": {
+        "source": "../../automation.mp3",
+        "start": 74.667,
+        "duration": 12,
+        "fadeOut": 2.3
+      }
     },
     "outro_voice": {
       "source": "../PIPELINE.md#channel-intro-and-outro",
@@ -121,7 +130,9 @@
           "cue": "The March 29 email",
           "mode": "host_voice_over",
           "asset": "disclosure",
-          "picture": "Open on sender, date and subject. Move to the comparison as the host describes the test. Frame both elapsed times and the refused login together; hold through the question about compression."
+          "picture": "Open on sender, date and subject. Move to the comparison as the host describes the test. Frame both elapsed times and the refused login together; hold through the question about compression.",
+          "layout": "document_over_full_frame_host_shot",
+          "framing": "Punch in and move the host into the left third. Overlay the source crop on the right with the room still visible around it."
         }
       ],
       "scriptParagraphs": 1
@@ -134,7 +145,8 @@
           "cue": "The server loads libsystemd",
           "mode": "host_voice_over",
           "asset": "ssh_diagram",
-          "picture": "Trace the dependencies from sshd to libsystemd to liblzma. Keep sshd in view as the library loads into its process."
+          "picture": "Trace the dependencies from sshd to libsystemd to liblzma. Keep sshd in view as the library loads into its process.",
+          "layout": "full_frame"
         }
       ],
       "scriptParagraphs": 1
@@ -147,7 +159,13 @@
           "cue": "The operator holds a private key",
           "mode": "host_voice_over",
           "asset": "ssh_diagram",
-          "picture": "Continue in the same frame. Follow an incoming request to the privileged part of the server. Show that the command runs while the ordinary login is still pending. Hold that state until the host asks how researchers tested it."
+          "picture": "Continue the diagram through the privileged result. Return to the host for the consequence.",
+          "layout": "full_frame"
+        },
+        {
+          "cue": "The person at the other end can tell the machine what to do before it has even opened a user session.",
+          "mode": "host_close_center",
+          "picture": "Bring the host forward for the consequence of the mechanism just shown."
         }
       ],
       "scriptParagraphs": 1
@@ -159,19 +177,14 @@
         {
           "cue": "How could researchers test this?",
           "mode": "host_on_camera",
-          "picture": "Cut from the diagram to the host for the question about the private key."
+          "picture": "Stay on the host through the explanation of the test key."
         },
         {
-          "cue": "The test copy trusts the researchers’ key",
-          "mode": "host_voice_over",
-          "asset": "test_evidence",
-          "picture": "Hold the excerpt while the host explains which key the test copy trusts."
-        },
-        {
-          "cue": "He opens the result file",
-          "mode": "host_voice_over",
+          "cue": "It says root.",
+          "mode": "footage",
           "asset": "test_result",
-          "picture": "Reveal the result on the spoken word root."
+          "picture": "Cut to the demonstration footage during the explanation of the test key, cropped to the terminal. The uid=0(root) line appears as the host says it. The insert shows the result of a controlled demonstration.",
+          "layout": "full_frame"
         }
       ],
       "scriptParagraphs": 1
@@ -181,21 +194,25 @@
       "passage": "The compromised archives and the first small patch",
       "shots": [
         {
-          "cue": "Who put it there?",
-          "mode": "host_on_camera",
-          "picture": "Come back to the host for the change from technical discovery to authorship."
+          "cue": "So who put it there?",
+          "mode": "host_close_center",
+          "picture": "Emphasize the turn from the demonstration to authorship."
         },
         {
           "cue": "The two releases have a signature",
           "mode": "host_voice_over",
           "asset": "statement",
-          "picture": "Frame the maintainer's statement naming both versions and their signer."
+          "picture": "Show the XZ project heading, Lasse Collin byline and the sentence naming both releases and their signer.",
+          "layout": "document_over_full_frame_host_shot",
+          "framing": "Punch in and move the host into the left third. Overlay the source crop on the right with the room still visible around it."
         },
         {
           "cue": "What Jia first offered to change",
           "mode": "host_voice_over",
           "asset": "patch",
-          "picture": "Cut directly from the signature to the sender and subject of the editor configuration patch. Keep its date visible into the next passage."
+          "picture": "Overlay the original patch header during the description of the first change.",
+          "layout": "document_over_full_frame_host_shot",
+          "framing": "Punch in and move the host into the left third. Overlay the source crop on the right with the room still visible around it."
         }
       ],
       "scriptParagraphs": 1
@@ -220,7 +237,9 @@
           "cue": "Jigar calls for a new maintainer",
           "mode": "host_voice_over",
           "asset": "pressure",
-          "picture": "Hold on the writer's name and the question about changing maintainer."
+          "picture": "Hold on the writer's name and the question about changing maintainer.",
+          "layout": "document_over_full_frame_host_shot",
+          "framing": "Punch in and move the host into the left third. Overlay the source crop on the right with the room still visible around it."
         },
         {
           "cue": "Lasse explains what he can take on",
@@ -231,7 +250,9 @@
           "cue": "Lasse's own reply",
           "mode": "host_voice_over",
           "asset": "reply",
-          "picture": "Show the quoted suggestion from Dennis, then move down to Lasse's words about help off-list. Leave the attribution and the sentence together during the reading."
+          "picture": "Show the quoted suggestion from Dennis, then move down to Lasse's words about help off-list. Leave the attribution and the sentence together during the reading.",
+          "layout": "document_over_full_frame_host_shot",
+          "framing": "Punch in and move the host into the left third. Overlay the source crop on the right with the room still visible around it."
         }
       ],
       "scriptParagraphs": 1
@@ -244,6 +265,11 @@
           "cue": "Were the complaints part of the operation?",
           "mode": "host_on_camera",
           "picture": "Stay on the host from the question about coordination through the limits of what the letters establish."
+        },
+        {
+          "cue": "The identities at the keyboard are still an open question.",
+          "mode": "host_close_center",
+          "picture": "Emphasize the limit of the evidence from the correspondence."
         }
       ],
       "scriptParagraphs": 1
@@ -258,16 +284,17 @@
           "picture": "Let the host carry the jump from listed co-maintainer to release signer."
         },
         {
-          "cue": "The project's test archives",
-          "mode": "host_voice_over",
-          "asset": "disclosure",
-          "picture": "Frame the passage identifying the test files while the host explains why a decompressor needs damaged samples."
+          "cue": "Part of the backdoor is sitting among the project's test archives.",
+          "mode": "host_on_camera",
+          "picture": "Stay on the host while the narration explains why a decompressor needs damaged samples."
         },
         {
           "cue": "The repository and the release archive differ",
           "mode": "host_voice_over",
           "asset": "statement",
-          "picture": "Frame the project note about the trigger code in the archives, then return to the signature line when the narrator identifies who prepared them."
+          "picture": "Show the project statement with its byline and the passage about the code absent from the Git repository.",
+          "layout": "document_over_full_frame_host_shot",
+          "framing": "Punch in and move the host into the left third. Overlay the source crop on the right with the room still visible around it."
         }
       ],
       "scriptParagraphs": 1
@@ -280,25 +307,33 @@
           "cue": "Debian receives the request",
           "mode": "host_voice_over",
           "asset": "debian_request",
-          "picture": "Show the request and its sender. On the update reaching unstable, switch to the next source."
+          "picture": "Show the request and its sender. On the update reaching unstable, switch to the next source.",
+          "layout": "document_over_full_frame_host_shot",
+          "framing": "Punch in and move the host into the left third. Overlay the source crop on the right with the room still visible around it."
         },
         {
           "cue": "Debian updates on March 27",
           "mode": "host_voice_over",
           "asset": "timeline",
-          "picture": "Use the dated Debian and Ubuntu entries in order. Keep the distinction between an update and a request visible."
+          "picture": "Use the dated Debian and Ubuntu entries in order. Keep the distinction between an update and a request visible.",
+          "layout": "document_over_full_frame_host_shot",
+          "framing": "Punch in and move the host into the left third. Overlay the source crop on the right with the room still visible around it."
         },
         {
           "cue": "Freund's email goes public",
           "mode": "host_voice_over",
           "asset": "disclosure",
-          "picture": "Match the final date to the email header now familiar from the timing test."
+          "picture": "Match the final date to the email header now familiar from the timing test.",
+          "layout": "document_over_full_frame_host_shot",
+          "framing": "Punch in and move the host into the left third. Overlay the source crop on the right with the room still visible around it."
         },
         {
           "cue": "Debian reports where the packages landed",
           "mode": "host_voice_over",
           "asset": "debian_advisory",
-          "picture": "Keep the affected branch names and the dated assessment for stable visible together."
+          "picture": "Keep the affected branch names and the dated assessment for stable visible together.",
+          "layout": "document_over_full_frame_host_shot",
+          "framing": "Punch in and move the host into the left third. Overlay the source crop on the right with the room still visible around it."
         }
       ],
       "scriptParagraphs": 1
@@ -311,6 +346,11 @@
           "cue": "Why invest years?",
           "mode": "host_on_camera",
           "picture": "Return to the host. Keep the operator's key, the possible theft of a target's keys, and the unknown targets in the same passage."
+        },
+        {
+          "cue": "Stealing keys is one possible use.",
+          "mode": "host_close_center",
+          "picture": "Emphasize the status of key theft as a proposed motive."
         }
       ],
       "scriptParagraphs": 1
@@ -335,7 +375,9 @@
           "cue": "Raiu explains why the preparation suggests state backing",
           "mode": "host_voice_over",
           "asset": "interview",
-          "picture": "Frame the attributed passage with Raiu's name and his candidate groups."
+          "picture": "Frame the attributed passage with Raiu's name and his candidate groups.",
+          "layout": "document_over_full_frame_host_shot",
+          "framing": "Punch in and move the host into the left third. Overlay the source crop on the right with the room still visible around it."
         },
         {
           "cue": "Aitel draws a comparison with SolarWinds",
@@ -353,12 +395,14 @@
           "cue": "Researchers try to place Jia from commit times",
           "mode": "host_voice_over",
           "asset": "time_study",
-          "picture": "Frame the byline and the time-zone observation. Scroll to Hess's comment when his check is introduced. Hold both commit references and his explanation through the distinction between author and committer."
+          "picture": "Show the study’s claim, then switch to the excerpt attributed to Joey Hess as the host describes the commit records.",
+          "layout": "document_over_full_frame_host_shot",
+          "framing": "Punch in and move the host into the left third. Overlay the source crop on the right with the room still visible around it."
         },
         {
-          "cue": "Whose clock does the time zone represent?",
-          "mode": "host_on_camera",
-          "picture": "Return to the host on the limit of the inference. Use the delivery that proceeds directly into the timing callback."
+          "cue": "Before you could use a timestamp to put Jia in a country, you had to work out whose clock you were reading.",
+          "mode": "host_close_center",
+          "picture": "Return to the host for the limit of the time-zone inference."
         }
       ],
       "scriptParagraphs": 1
@@ -370,7 +414,12 @@
         {
           "cue": "Freund had it easier",
           "mode": "host_on_camera",
-          "picture": "Carry the same shot through the callback and That is all. End after the host finishes."
+          "picture": "Start the callback on the ordinary host shot, then let its second sentence land in close-up."
+        },
+        {
+          "cue": "Both times, he knew exactly whose computer it was.",
+          "mode": "host_close_center",
+          "picture": "Emphasize the final comparison with the ambiguous commit timestamps."
         },
         {
           "cue": "After That is all",

@@ -1,0 +1,375 @@
+{
+  "camera": "IMG_3400.mov",
+  "shotRanges": "Seconds from the start of the corresponding microphone file. as: card (evidence beside the host), full (full-screen page, video or image), close (centred close-up).",
+  "music": [
+    {
+      "source": "longform/channel/music/pulse-build.mp3",
+      "from": "opening",
+      "to": "opening",
+      "start": 3.13,
+      "lufs": -28,
+      "fadeIn": 0.4,
+      "fadeOut": 0.06
+    },
+    {
+      "source": "longform/channel/music/space-arp.mp3",
+      "from": "freund",
+      "to": "test-key"
+    },
+    {
+      "source": "longform/channel/music/wandering.mp3",
+      "from": "signature",
+      "to": "distribution",
+      "start": 20
+    },
+    {
+      "source": "longform/channel/music/parallel-universe.mp3",
+      "from": "motive",
+      "to": "close",
+      "start": 60
+    }
+  ],
+  "cuts": [
+    {
+      "block": "opening",
+      "mic": "longform/xz-backdoor/recordings/2026-12-10T00-55-42.760Z-1a13d294/voice.webm",
+      "micIn": 4,
+      "cameraIn": 15.132,
+      "timeline": 0,
+      "duration": 46.86666666666667,
+      "shots": [],
+      "camera": "IMG_3412.mov"
+    },
+    {
+      "asset": "longform/channel/intro/intro.mp4",
+      "timeline": 46.867,
+      "duration": 10.00781
+    },
+    {
+      "block": "freund",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-16-40.476Z-d271449a/voice.webm",
+      "micIn": 3.3000000000000003,
+      "cameraIn": 127.42287499999999,
+      "timeline": 56.867,
+      "duration": 49.733333333333334,
+      "shots": []
+    },
+    {
+      "block": "timings",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-17-49.514Z-e2c23b18/voice.webm",
+      "micIn": 2.9200000000000004,
+      "cameraIn": 196.081625,
+      "timeline": 106.6,
+      "duration": 38.2,
+      "shots": [
+        {
+          "as": "card",
+          "show": "times",
+          "from": 19.12,
+          "to": 33.96
+        }
+      ]
+    },
+    {
+      "block": "dependencies",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-18-36.196Z-5d8075c6/voice.webm",
+      "micIn": 3,
+      "cameraIn": 242.845375,
+      "timeline": 144.8,
+      "duration": 32.43333333333333,
+      "shots": [
+        {
+          "as": "full",
+          "page": "inserts/ssh.html",
+          "step": 0,
+          "from": 8.8,
+          "to": 13.4
+        },
+        {
+          "as": "full",
+          "page": "inserts/ssh.html",
+          "step": 1,
+          "from": 13.4,
+          "to": 25.9
+        },
+        {
+          "as": "full",
+          "page": "inserts/ssh.html",
+          "step": 2,
+          "from": 25.9,
+          "to": 37
+        }
+      ]
+    },
+    {
+      "block": "privileges",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-19-32.542Z-8d3c3b15/voice.webm",
+      "micIn": 2.72,
+      "cameraIn": 298.91606250000007,
+      "timeline": 177.233,
+      "duration": 39.333333333333336,
+      "shots": [
+        {
+          "as": "full",
+          "page": "inserts/ssh.html",
+          "step": 3,
+          "from": 1,
+          "to": 15.9
+        },
+        {
+          "as": "full",
+          "page": "inserts/ssh.html",
+          "step": 4,
+          "from": 15.9,
+          "to": 25.7
+        },
+        {
+          "as": "full",
+          "page": "inserts/ssh.html",
+          "step": 5,
+          "from": 25.7,
+          "to": 33.67
+        },
+        {
+          "as": "close",
+          "from": 33.67,
+          "to": 42.1
+        }
+      ]
+    },
+    {
+      "block": "test-key",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-20-19.442Z-dac6b925/voice.webm",
+      "micIn": 3.88,
+      "cameraIn": 346.9656875,
+      "timeline": 216.567,
+      "duration": 37.03333333333333,
+      "shots": [
+        {
+          "as": "full",
+          "video": "inserts/footage/llt-root.mp4",
+          "in": 3.85,
+          "crop": [
+            0,
+            0.01,
+            0.4,
+            0.4
+          ],
+          "from": 31,
+          "to": 40.6,
+          "source": "Low Level, revealing the features of the XZ backdoor, https://youtu.be/vV_WdTBbww4?t=478 (clip 7:58-8:22)"
+        }
+      ]
+    },
+    {
+      "block": "signature",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-21-04.640Z-4ad19481/voice.webm",
+      "micIn": 3.24,
+      "cameraIn": 391.52756250000004,
+      "timeline": 253.6,
+      "duration": 39.2,
+      "shots": [
+        {
+          "as": "close",
+          "from": 3.54,
+          "to": 5.8
+        },
+        {
+          "as": "card",
+          "show": "signed",
+          "from": 12.15,
+          "to": 23.7
+        },
+        {
+          "as": "card",
+          "show": "patch",
+          "from": 35.7,
+          "to": 42.5
+        }
+      ]
+    },
+    {
+      "block": "trust",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-21-51.828Z-51d07583/voice.webm",
+      "micIn": 2.8200000000000003,
+      "cameraIn": 438.33581250000003,
+      "timeline": 292.8,
+      "duration": 42.56666666666667,
+      "shots": []
+    },
+    {
+      "block": "letters",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-22-48.420Z-2f094642/voice.webm",
+      "micIn": 1.13,
+      "cameraIn": 493.20225,
+      "timeline": 335.367,
+      "duration": 51.633333,
+      "shots": [
+        {
+          "as": "card",
+          "show": "pressure",
+          "from": 4.72,
+          "to": 10.3
+        },
+        {
+          "as": "card",
+          "show": "reply",
+          "from": 36.8,
+          "to": 46
+        }
+      ]
+    },
+    {
+      "block": "coordination",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-23-46.055Z-bc70cdb8/voice.webm",
+      "micIn": 4.52,
+      "cameraIn": 554.2227499999999,
+      "timeline": 387,
+      "duration": 40.9,
+      "shots": [
+        {
+          "as": "close",
+          "from": 39.3,
+          "to": 45.4
+        }
+      ]
+    },
+    {
+      "block": "release",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-24-35.138Z-f2b868f0/voice.webm",
+      "micIn": 1.15,
+      "cameraIn": 599.978875,
+      "timeline": 427.9,
+      "duration": 51.683333,
+      "shots": [
+        {
+          "as": "card",
+          "show": "build",
+          "from": 44.65,
+          "to": 52.83
+        }
+      ]
+    },
+    {
+      "block": "distribution",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-25-32.133Z-8f68f92b/voice.webm",
+      "micIn": 1,
+      "cameraIn": 656.78475,
+      "timeline": 479.567,
+      "duration": 58.9,
+      "shots": [
+        {
+          "as": "card",
+          "show": "request",
+          "from": 6.73,
+          "to": 15.5
+        },
+        {
+          "as": "card",
+          "show": "dates",
+          "from": 21,
+          "to": 31.1
+        },
+        {
+          "as": "card",
+          "show": "warning",
+          "from": 32.2,
+          "to": 39.4
+        },
+        {
+          "as": "card",
+          "show": "debian",
+          "from": 43.2,
+          "to": 61
+        }
+      ]
+    },
+    {
+      "block": "motive",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-26-35.655Z-7c865286/voice.webm",
+      "micIn": 1.38,
+      "cameraIn": 720.6888749999999,
+      "timeline": 538.467,
+      "duration": 53.13333333333333,
+      "shots": [
+        {
+          "as": "close",
+          "from": 37.46,
+          "to": 40.31
+        }
+      ]
+    },
+    {
+      "block": "china",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-27-33.385Z-403deb63/voice.webm",
+      "micIn": 1.44,
+      "cameraIn": 778.4870000000001,
+      "timeline": 591.6,
+      "duration": 45.5,
+      "shots": []
+    },
+    {
+      "block": "attribution",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-28-30.586Z-a4b42747/voice.webm",
+      "micIn": 1.03,
+      "cameraIn": 835.27175,
+      "timeline": 637.1,
+      "duration": 84.16666666666667,
+      "shots": [
+        {
+          "as": "card",
+          "show": "raiu",
+          "from": 15.2,
+          "to": 25.7
+        }
+      ]
+    },
+    {
+      "block": "clocks",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-30-05.585Z-475ac2bb/voice.webm",
+      "micIn": 1.15,
+      "cameraIn": 930.409188,
+      "timeline": 721.267,
+      "duration": 51.583333,
+      "shots": [
+        {
+          "as": "card",
+          "show": "study",
+          "from": 10.2,
+          "to": 21.6
+        },
+        {
+          "as": "card",
+          "show": "hess",
+          "from": 28,
+          "to": 41.9
+        },
+        {
+          "as": "close",
+          "from": 42.06,
+          "to": 52.8
+        }
+      ]
+    },
+    {
+      "block": "close",
+      "mic": "longform/xz-backdoor/recordings/2026-12-08T23-31-03.501Z-9bea089f/voice.webm",
+      "micIn": 1,
+      "cameraIn": 988.1656875,
+      "timeline": 772.833,
+      "duration": 12.433333333333334,
+      "shots": [
+        {
+          "as": "close",
+          "from": 6.42,
+          "to": 11.02
+        }
+      ]
+    },
+    {
+      "asset": "longform/channel/outro/outro.mp4",
+      "timeline": 785.267,
+      "duration": 12.00473
+    }
+  ]
+}

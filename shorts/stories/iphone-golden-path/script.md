@@ -6,17 +6,17 @@ Status: staged in `story.js`, ready for voice recording. Beat lengths are estima
 
 | Beat | Place | Picture and action |
 | --- | --- | --- |
-| hook | the keynote hall on the day (`keynote-hall`, full, house dark) | Track Jobs from the wing into the stage light with the iPhone in his hand. Cut to the fifth row by the aisle: the engineers in a line of seats, a flask going from hand to hand. |
+| hook | the keynote hall on the day (`keynote-hall`, full, house dark) | Track Jobs from the wing into the stage light with the iPhone in his hand. Cut close to the fifth row, between two seats: Grignon's hand holds the flask out and the next engineer's hand takes it. |
 | broken | the same hall at the rehearsals (`keynote-hall`, prefix `rehearsal.`, empty, work lights) | Close on the phone as Jobs touches the screen and it goes dark. Cut to the demo table. Jobs sets the dead unit down, and an engineer slides the spare over. |
 | path | the rehearsal stage | The engineer leans toward the replacement. Jobs taps it, and they watch it respond. |
 | order | the rehearsal stage | From the edge of the demo table, his left hand taps the phone to send a message and then open the web. Match cut to his second attempt: web first, then mail, and the screen freezes and goes dark. |
 | bars | backstage in the wing; the street in front of the hall's glass front at dawn (`block-exterior`, `facade: 'glass'`) | Over Grignon's hands: the phone's signal bars jump between one and three, then lock at five. Cut outside: a cell-tower trailer beside the hall; a technician watches the lattice mast telescope up above the roof and the beacon come on. |
 | spares | the rehearsal stage, the demo table | From behind the demo table: a row of spare iPhones on it; the engineer lays the fifth beside them. The empty seats behind him. |
-| flask | the hall on the day, the fifth row | Grignon in his seat with a hip flask in his hand. Close: his other hand turns the cap off. |
-| shots | the hall | At the stage edge, Jobs starts the music on the handset. Cut to the end of the row in profile: the engineer beside Grignon takes a swig and hands it back. |
+| flask | the hall on the day, the fifth row | Grignon in his seat holds a hip flask in front of him. Close: the cap snaps open with a short pop while the free hand stays down. |
+| shots | the hall | At the stage edge, Jobs starts the music on the handset. Cut to the row, three-quarters from the front: the engineer beside Grignon has the flask in his hand and lifts it to his mouth for a swig. |
 | call | the hall | Jobs centre stage with the phone at his ear, the map on the screen behind him, then the call screen. Cut to the row: Grignon's own swig. |
-| finale | the hall | Stay close to Jobs as he works the handset through the final sequence. Cut to the row: the engineers freeze, then slump back in their seats as the hall erupts. |
-| end | the fifth row; the street in front of the hall in June | Grignon tips the flask right up and drains it while the applause goes on. Cut: a sunny street in front of the glass front, people walk past tapping their own iPhones. |
+| finale | the hall | Stay close to Jobs as he works the handset through the final sequence. Cut to the row: the engineers wait with their hands still, then slump back in their seats as the hall erupts. |
+| end | the fifth row; the street in front of the hall in June | Grignon lifts the flask to his mouth twice and drains it while the applause goes on. Cut: a sunny street in front of the glass front, people walk past tapping their own iPhones. |
 
 ## Sound
 

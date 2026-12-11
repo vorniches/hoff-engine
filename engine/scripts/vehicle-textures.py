@@ -317,6 +317,128 @@ CARS = {
         'paint': {'photo': 'troopy.jpg', 'side_box': (.5, .58, .58, .68), 'size': (64, 16)},
         'colours': 40,
     },
+
+    # Jeep Cherokee (KL) 2014, US market Sport/Latitude body. Wheel base 2.70 m, tyres 225/60 R17 (0.70 m),
+    # 4.62 m long, 1.86 m wide. OSX, "2014 Jeep Cherokee (KL) Sport wagon (2015-05-29) 01.jpg" (front
+    # three-quarter) and "... 02.jpg" (rear three-quarter), both public domain, saved as cherokee-01.jpg and
+    # cherokee-02.jpg. The front photo foreshortens the tail too much, so the side behind the B-pillar
+    # (x < 0) comes from the rear photo (`second`), stretched along x so its rear wheel sits on its axle.
+    'cherokee': {
+        'side': {
+            'photo': 'cherokee-01.jpg',
+            'world': [(1.35, .70), (1.35, 0), (-1.35, .70), (-1.35, 0)],
+            'image': [(803, 875), (822, 1290), (158, 685), (165, 965)],
+            'second': {
+                'photo': 'cherokee-02.jpg',
+                'image': [(1810, 667), (1795, 947), (1165, 898), (1145, 1365)],
+                'below': 0, 'stretch': 1.35 / 1.27,
+            },
+            'region': (-2.36, 2.44, .16, 1.74),
+            'belt': 1.16,
+            'size': (512, 168),
+            # the CHEROKEE script on the front door, painted out: (x0, x1, y0, y1) in metres, sampled below it
+            'paint_m': [(.25, .62, .56, .68, .5)],
+            'keep': [(1.86, 2.44, .86, 1.06), (-2.36, -2.12, 1.02, 1.3)],
+        },
+        'front': {
+            'photo': 'cherokee-01.jpg',
+            # the car's right half (nearer the camera), from the centre line of the grille to the corner
+            'strips': [
+                ((0, .45), [(1651, 735), (1430, 742), (1418, 1222), (1765, 1240)]),
+                ((.45, 1), [(1430, 742), (985, 742), (1002, 1102), (1418, 1222)]),
+            ],
+            'size': (256, 112),
+            # the Jeep badge on the bonnet edge and the reference car's plate holder
+            'paint': [(108, 0, 148, 8, 96, 3), (104, 60, 152, 88, 100, 56)],
+            'keep': [(0, .55, .3, .9), (.5, 1, .62, 1), (.45, 1, .3, .55), (0, 1, 0, .3)],
+        },
+        'rear': {
+            'photo': 'cherokee-02.jpg',
+            'strips': [
+                ((0, .5), [(420, 592), (660, 582), (650, 1190), (350, 1125)]),
+                ((.5, 1), [(660, 582), (880, 588), (960, 1250), (650, 1190)]),
+            ],
+            'size': (256, 112),
+            # the SPORT badges (one of them mirrored) and the reference car's plate
+            'paint': [(70, 52, 114, 68, 92, 48), (160, 52, 194, 68, 176, 48), (110, 68, 146, 92, 104, 64)],
+            'keep': [(.3, 1, .68, 1), (0, 1, 0, .4)],
+        },
+        'wheel': {'center': (1.35, .35), 'radius': .36, 'size': 48},
+        'glass': {'photo': 'cherokee-01.jpg', 'image': [(600, 360), (1010, 352), (1340, 545), (790, 585)], 'size': (96, 48)},
+        'paint': {'photo': 'cherokee-01.jpg', 'box': (1060, 610, 1440, 680), 'size': (64, 16)},
+        'colours': 40,
+    },
+    # Toyota Prius (XW30) 2010-2015: 4.48 m long, 1.745 m wide, 1.49 m high, 2.70 m wheel base, 195/65 R15.
+    # Side: IFCAR, "2012 Toyota Prius -- 07-08-2012 2.jpg"; front and paint: IFCAR, "2012 Toyota Prius --
+    # 02-16-2012.jpg"; rear: Cutlass, "2010 Toyota Prius Two in Winter Gray Metallic, rear left, 07-04-2026.jpg".
+    'prius': {
+        'side': {
+            'photo': 'prius-side.jpg',
+            'world': [(1.35, .635), (1.35, 0), (-1.35, .635), (-1.35, 0)],
+            'image': [(645, 563), (650, 835), (1688, 527), (1692, 752)],
+            'region': (-2.14, 2.30, .14, 1.56),
+            'belt': 1.08,
+            'size': (512, 164),
+            # the Hybrid Synergy Drive badge on the front wing
+            'paint_m': [(.96, 1.16, .82, .92, .78)],
+            'keep': [(1.86, 2.30, .78, 1.0), (-2.14, -1.92, .98, 1.26)],
+        },
+        'front': {
+            'photo': 'prius-front.jpg',
+            # the car's left half (nearer the camera), from the badge on the centre line to the corner
+            'strips': [
+                ((0, .5), [(1683, 668), (1290, 738), (1300, 1185), (1690, 1100)]),
+                ((.5, 1), [(1290, 738), (925, 662), (905, 1120), (1300, 1185)]),
+            ],
+            'size': (256, 112),
+            'paint': [],
+            'keep': [(.45, 1, .5, 1), (0, .5, .55, .85), (0, .75, 0, .3), (.55, .85, .05, .4)],
+        },
+        'rear': {
+            'photo': 'prius-rear.jpg',
+            'strips': [
+                ((0, .5), [(1513, 325), (1330, 328), (1315, 882), (1513, 890)]),
+                ((.5, 1), [(1330, 328), (1015, 360), (1025, 872), (1315, 882)]),
+            ],
+            'size': (256, 112),
+            'gain': 1.65,
+            'paint': [],
+            'keep': [(.6, 1, .45, 1), (0, 1, 0, .35)],
+        },
+        'wheel': {'center': (1.35, .317), 'radius': .33, 'size': 48},
+        'glass': {'photo': 'prius-front.jpg', 'image': [(640, 230), (1450, 260), (1760, 640), (980, 600)], 'size': (96, 48)},
+        'paint': {'photo': 'prius-front.jpg', 'box': (1350, 580, 1650, 640), 'size': (64, 16)},
+        'colours': 40,
+    },
+    # Freightliner Cascadia sleeper tractor: about 7.6 m long, 2.5 m wide, 4.1 m to the roof fairing,
+    # 11R22.5 tyres (1.05 m), a steer axle and a drive tandem. FLGALine1999, "Walmart Freightliner
+    # Cascadia truck - Bainbridge, GA 2026.jpg" (CC0), resized to 1920 px; the fleet words painted out.
+    'cascadia': {
+        'side': {
+            'photo': 'cascadia.jpg',
+            'world': [(2.9, 1.05), (2.9, 0), (-2.35, 1.05), (-2.35, 0)],
+            'image': [(483, 853), (472, 1033), (977, 882), (980, 1030)],
+            'region': (-4.35, 4.35, .3, 4.2),
+            'belt': 2.1,
+            'size': (512, 228),
+            'paint_m': [(1.35, 2.3, 1.55, 1.85, 1.45), (.45, 1.2, 1.08, 1.32, 1.42), (-.5, -.05, 2.45, 2.8, 2.35)],
+            'keep': [(1.3, 2.3, 2.0, 2.8), (2.4, 4.35, 2.0, 3.2), (-4.35, 4.35, .3, 1.0)],
+        },
+        'front': {
+            'photo': 'cascadia.jpg',
+            'strips': [
+                ((0, .5), [(165, 748), (255, 758), (255, 1005), (165, 1000)]),
+                ((.5, 1), [(255, 758), (388, 705), (382, 995), (255, 1005)]),
+            ],
+            'size': (256, 112),
+            'paint': [],
+            'keep': [(0, .5, .2, 1), (.6, 1, .35, .65), (0, 1, 0, .2)],
+        },
+        'wheel': {'center': (2.9, .525), 'radius': .55, 'size': 48},
+        'glass': {'photo': 'cascadia.jpg', 'image': [(255, 560), (560, 540), (600, 690), (265, 700)], 'size': (96, 48)},
+        'paint': {'photo': 'cascadia.jpg', 'box': (262, 702, 330, 740), 'size': (64, 16)},
+        'colours': 40,
+    },
 }
 
 
@@ -420,6 +542,15 @@ def build_face(name, face, front, open_photo, colours, out_dir):
         half.paste(strip, (round(u0 * S), 0))
     if front.get('level'):
         half = level(half, front['level'])
+    if front.get('gain'):
+        # A reference car in a dark colour: brighten it towards a light paint, so the tint reads as on the side.
+        # The grey of the reference has a blue cast: take most of the colour out of the panels first, but
+        # keep the red of the lamps.
+        a = np.asarray(half).astype(float)
+        red = (a[..., 0] > a[..., 2] * 1.3) & (a[..., 0] > 90)
+        grey = np.asarray(ImageEnhance.Color(half).enhance(.25)).astype(float)
+        a = np.where(red[..., None], a, grey * front['gain'])
+        half = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     full = Image.new('RGB', (2 * S, S))
     full.paste(half.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (0, 0))
     full.paste(half, (S, 0))
@@ -441,9 +572,29 @@ def build(name, spec, refs, out_dir):
     side = spec['side']
     x0, x1, y0, y1 = side['region']
     big = rectify(open_photo(side['photo']), side['world'], side['image'], side['region'], 400)
+    if 'second' in side:
+        # The side below x = `below` from a second photo of the same car, rectified over a region shrunk by
+        # `stretch` along x and stretched back, so its wheel lands on the axle the geometry has.
+        sec = side['second']
+        cut, k = sec.get('below', 0), sec.get('stretch', 1)
+        part = rectify(open_photo(sec['photo']), sec.get('world', side['world']), sec['image'], (x0 / k, cut / k, y0, y1), 400)
+        width = round((cut - x0) * 400)
+        part = part.resize((width, big.height), Image.Resampling.BICUBIC)
+        # The two photos are lit differently: match the panels' brightness on both sides of the cut
+        # (a band of door below the belt), so the seam does not show as a step.
+        band = lambda im, a, b: np.asarray(im.crop((a, round((y1 - sec.get('band', (.6, 1.0))[1]) * 400), b,
+                                                   round((y1 - sec.get('band', (.6, 1.0))[0]) * 400)))).astype(float).mean()
+        gain = band(big, width, width + 120) / max(1, band(part, width - 120, width))
+        part = Image.fromarray(np.clip(np.asarray(part).astype(float) * gain, 0, 255).astype(np.uint8))
+        big.paste(part, (0, 0))
     img = reduce(big, side['size'], colours)
     for box in side.get('paint', []):
         paint_over(img, box)
+    # Marks given in metres: (x0, x1, y0, y1, y of the sample just below).
+    for a, b, c, d, s in side.get('paint_m', []):
+        px = lambda x: round((x - x0) / (x1 - x0) * img.width)
+        py = lambda y: round((y1 - y) / (y1 - y0) * img.height)
+        paint_over(img, (px(a), py(d), px(b), py(c), px((a + b) / 2), py(s)))
     keep = [((a - x0) / (x1 - x0), (b - x0) / (x1 - x0), (c - y0) / (y1 - y0), (d - y0) / (y1 - y0)) for a, b, c, d in side['keep']]
     belt = (side['belt'] - y0) / (y1 - y0)
     mask = paint_mask(img, keep, belt, side.get('floor', .3))

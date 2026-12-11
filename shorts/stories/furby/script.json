@@ -1,0 +1,45 @@
+{
+ "story": "furby",
+ "beats": [
+  {
+   "id": "hook",
+   "vo": "If you think AI only became a security problem for the NSA with chatbots – it actually started in 1998, with a furry toy."
+  },
+  {
+   "id": "craze",
+   "vo": "That Christmas every kid in America wants a Furby, a fuzzy owl-like robot that blinks and talks, and parents fight over the last boxes."
+  },
+  {
+   "id": "learns",
+   "vo": "Its big trick: out of the box it babbles in its own made-up language, and the more you play with it, the more English it speaks."
+  },
+  {
+   "id": "meade",
+   "vo": "Some of those Furbies go home to parents who work at Fort Meade, Maryland – the headquarters of the National Security Agency."
+  },
+  {
+   "id": "worry",
+   "vo": "And inside the agency, people on the internal mailing list start to worry: a toy with an AI chip that learns from the speech around it."
+  },
+  {
+   "id": "alert",
+   "vo": "So security sends out a Furby Alert: toys with built-in recorders are banned, and anyone who brought one in has to see their security officer."
+  },
+  {
+   "id": "basement",
+   "vo": "When the Washington Post prints the memo, Stewart Baker, who used to be the NSA's top lawyer, jokes that you'd have to take the Furbies down to the basement and sweat them."
+  },
+  {
+   "id": "maker",
+   "vo": "Its maker, Tiger Electronics, answers that the NSA didn't do its homework: Furby can't record a single sound."
+  },
+  {
+   "id": "truth",
+   "vo": "All its English is on the chip from the factory – the toy just lets out a few more words the more you play."
+  },
+  {
+   "id": "end",
+   "vo": "So the agency that listens to the whole planet had its first AI scare over a toy that couldn't remember a single word you said."
+  }
+ ]
+}

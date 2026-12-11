@@ -15,19 +15,52 @@ function enqueue(task) {
     if (recorder?.state === 'recording') recorder.stop();
   });
 }
-function event(type) {
+function event(type, extra={}) {
   if (!session) return;
-  const entry = JSON.stringify({type, ms:Math.round(performance.now()-started), block:ep.blocks[index].id, take});
+  const entry = JSON.stringify({type, ms:Math.round(performance.now()-started), block:ep.blocks[index].id, take, ...extra});
   enqueue(() => api('/sessions/'+session.id+'/event',entry));
 }
 function selectBlock(n, log=true) {
   if (!ep?.blocks[n]) return;
   index = n;
   el('block').value = n;
-  el('text').textContent = ep.blocks[n].text;
+  el('text').replaceChildren(...ep.blocks[n].paragraphs.map(paragraph));
   reader.scrollTop = 0;
   remainder = 0;
   if (log) { take++; event('block'); }
+}
+// Each paragraph is edited in place and saved back into script.md shortly after typing stops.
+const saving = new Map();
+function paragraph(item) {
+  const p = document.createElement('p');
+  p.contentEditable = 'plaintext-only';
+  p.spellcheck = true;
+  p.textContent = item.text;
+  p.addEventListener('keydown', e => {
+    if (e.key === 'Enter') e.preventDefault();
+    if (e.key === 'Escape') p.blur();
+  });
+  p.addEventListener('input', () => {
+    clearTimeout(saving.get(item));
+    saving.set(item, setTimeout(() => save(item, p), 700));
+  });
+  p.addEventListener('blur', () => { if (saving.has(item)) { clearTimeout(saving.get(item)); save(item, p); } });
+  return p;
+}
+async function save(item, p) {
+  saving.delete(item);
+  const text = p.textContent.replace(/\s*\n\s*/g, ' ').trim();
+  if (!text || text === item.text) return;
+  try {
+    const saved = await api('/episodes/'+ep.id+'/paragraphs/'+item.n, JSON.stringify({before:item.text, text}));
+    item.text = saved.text;
+    ep.blocks.forEach(b => { b.text = b.paragraphs.map(x => x.text).join('\n\n'); });
+    event('edit', {paragraph:item.n, text:item.text});
+    say('Saved to script.md');
+  } catch (error) {
+    say(error.message);
+    if (/changed on disk/.test(error.message)) { const at = index; await loadEpisode(); selectBlock(Math.min(at, ep.blocks.length-1), false); }
+  }
 }
 function toggleScroll(value) {
   playing = value;
@@ -135,7 +168,7 @@ for (const [id,unit] of [['size','px'],['width','vw'],['spacing',''],['speed',''
   control.oninput();
 }
 document.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,select')||e.repeat)return;
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,select')||e.target.isContentEditable||e.repeat)return;
   const action={' ':'scroll',ArrowRight:'next',ArrowLeft:'prev',r:'retry',k:'mark'}[e.key];
   if(action){e.preventDefault();el(action).click();}
 });
